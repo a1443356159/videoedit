@@ -1,0 +1,42 @@
+{
+  "reviewer": "Qwen3-VL-30B-A3B-Instruct",
+  "candidates": {
+    "A": "turn0",
+    "B": "turn12"
+  },
+  "sampling": {
+    "frames_per_block": 3,
+    "dense_blocks": [
+      34,
+      36
+    ]
+  },
+  "goal": "One golden retriever gallops by the sea, makes a continuous visible U-turn and runs back. Maintain identity, leg motion and ground contact.",
+  "response": {
+    "ratings": [
+      {
+        "alias": "A",
+        "visual": 5,
+        "identity": 5,
+        "physics": 5,
+        "motion": 5,
+        "task": 5,
+        "major": [],
+        "evidence": "The dog maintains consistent identity, leg motion, and ground contact throughout. It gallops along the shoreline, makes a continuous U-turn visible in frames B34 to B36, and runs back along the same path. The motion is fluid and physically plausible, with no teleportation or reversal without turning. The background and lighting are consistent, and the dog's silhouette and gait are stable."
+      },
+      {
+        "alias": "B",
+        "visual": 5,
+        "identity": 5,
+        "physics": 5,
+        "motion": 5,
+        "task": 5,
+        "major": [],
+        "evidence": "The dog maintains consistent identity, leg motion, and ground contact throughout. It gallops along the shoreline, makes a continuous U-turn visible in frames B34 to B36, and runs back along the same path. The motion is fluid and physically plausible, with no teleportation or reversal without turning. The background and lighting are consistent, and the dog's silhouette and gait are stable."
+      }
+    ],
+    "best": "A",
+    "decision": "accept",
+    "reason": "Both candidates A and B show a golden retriever galloping along the sea, making a continuous U-turn, and running back. The motion is consistent, with stable leg movement and ground contact. The dog's identity is maintained throughout. The U-turn is clearly visible in frames B34 to B36, and the return path is continuous. There are no major violations such as teleportation, reversal without turning, or loss of identity. Both are excellent, but A is slightly more consistent in the U-turn and return motion, making it the preferred choice."
+  }
+}

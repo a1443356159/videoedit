@@ -1,4 +1,5 @@
 """Self Forcing DMD EMA. Run with model assets and the upstream checkout in cwd."""
+
 import json
 import time
 from pathlib import Path
@@ -6,7 +7,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
-from .sf_model import DT, F, Rollout, encode_prompts, load_net, load_vae, encode
+
+from .sf_model import DT, F, Rollout, encode, encode_prompts, load_net, load_vae
 
 
 def u8(x):
@@ -18,22 +20,22 @@ def store(path, frames, size=None):
     for i, x in enumerate(frames, 1):
         if size:
             x = cv2.resize(x, size, interpolation=cv2.INTER_AREA)
-        if not cv2.imwrite(str(path / f'{i:02}.jpg'), x[:, :, ::-1], [1, 95]):
-            raise IOError(path)
+        if not cv2.imwrite(str(path / f"{i:02}.jpg"), x[:, :, ::-1], [1, 95]):
+            raise OSError(path)
 
 
 def condition(r, c):
     if r.condition is not c:
         r.condition = c
-        r.cross = [dict(is_init=False) for _ in r.net.blocks]
+        r.cross = [{"is_init": False} for _ in r.net.blocks]
 
 
 def prefill(r, history, base):
     """One anchor plus five recent blocks. Recompute all keys after a fork."""
     condition(r, base)
     for kv in r.kv:
-        kv['global_end_index'].zero_()
-        kv['local_end_index'].zero_()
+        kv["global_end_index"].zero_()
+        kv["local_end_index"].zero_()
     short = history if len(history) <= 6 else history[:1] + history[-5:]
     for i, z in enumerate(short):
         r.commit(i, z)
@@ -42,74 +44,96 @@ def prefill(r, history, base):
 
 @torch.inference_mode()
 def render(task, branch, out, prefix=None):
-    start = branch['start']
+    start = branch["start"]
     out = Path(out)
-    seed = branch.get('seed', task['seed'])
-    prompts = {'base': task['prompt']}
-    periods = branch['timeline']
+    seed = branch.get("seed", task["seed"])
+    prompts = {"base": task["prompt"]}
+    periods = branch["timeline"]
     for i, d in enumerate(periods):
-        if d['prompt'] != task['prompt']:
-            prompts[str(i)] = d['prompt']
+        if d["prompt"] != task["prompt"]:
+            prompts[str(i)] = d["prompt"]
     texts = encode_prompts(prompts)
-    r = Rollout(load_net(), texts['base'], seed)
+    r = Rollout(load_net(), texts["base"], seed)
     vae = load_vae()
     vae.model.clear_cache()
     history, tail = [], []
     cv2.setNumThreads(1)
+
     def decode(z):
-        return vae.decode_to_pixel(z, use_cache=True)[0].permute(0, 2, 3, 1)*.5 + .5
+        return vae.decode_to_pixel(z, use_cache=True)[0].permute(0, 2, 3, 1) * 0.5 + 0.5
 
     for b in range(1, start):
-        z = torch.load(Path(prefix)/f'b{b:04}/latent.pt', map_location='cuda', weights_only=True)
+        z = torch.load(Path(prefix) / f"b{b:04}/latent.pt", map_location="cuda", weights_only=True)
         history.append(z)
+        history = history[:1] + history[-5:] if len(history) > 6 else history
         tail = (tail + [decode(z)])[-2:]
     begin = time.monotonic()
-    for b in range(start, task['blocks'] + 1):
-        p = out / f'b{b:04}'
+    for b in range(start, task["blocks"] + 1):
+        p = out / f"b{b:04}"
         p.mkdir(parents=True, exist_ok=True)
-        pos = prefill(r, history, texts['base'])
-        key = next((str(i) for i, d in enumerate(periods) if d['first'] <= b <= d['last']), 'base')
-        seed = periods[int(key)]['seed']
+        pos = prefill(r, history, texts["base"])
+        current = next(i for i, d in enumerate(periods) if d["first"] <= b <= d["last"])
+        key = str(current)
+        seed = periods[current]["seed"]
         r.seed = seed
         if key not in texts:
-            key = 'base'
+            key = "base"
         condition(r, texts[key])
-        edits = {e['step']: e for e in branch.get('edits', []) if e['block'] == b}
+        edits = {e["step"]: e for e in branch.get("edits", []) if e["block"] == b}
         events = []
 
-        def tap(j, z):
-            if j not in edits and j not in task.get('previews', [2, 3]):
+        def tap(j, z, *, b=b, edits=edits, p=p, tail=tail, events=events):
+            if j not in edits and j not in task.get("previews", [2, 3]):
                 return z
             saved = [v.clone() if torch.is_tensor(v) else v for v in vae.model._feat_map]
             x = decode(z)
             raw = u8(x)
-            store(p / f'step{j}', raw, (416, 240))
+            store(p / f"step{j}", raw, (416, 240))
             if j in edits:
                 from videoedit.pixels import apply
-                target = apply(edits[j]['program'], raw, [u8(f) for f in tail])
+
+                target = apply(edits[j]["program"], raw, [u8(f) for f in tail])
                 delta = target.astype(np.float32) - raw
                 if not delta.any():
-                    raise ValueError(f'Empty edit at {b}/{j}')
+                    raise ValueError(f"Empty edit at {b}/{j}")
                 # Align the last three causal latents to the same 1+4k window.
                 X = torch.cat(tail + [x])[-33:].contiguous().float()
                 Y = X.clone()
-                Y[-len(raw):] = (X[-len(raw):] + torch.tensor(delta, device='cuda')/255).clamp(0, 1)
+                Y[-len(raw) :] = (X[-len(raw) :] + torch.tensor(delta, device="cuda") / 255).clamp(
+                    0, 1
+                )
                 dz = (encode(vae, Y.to(DT))[:, -F:] - encode(vae, X.to(DT))[:, -F:]).float()
                 z = (z.float() + dz).to(DT)
-                events.append(dict(step=j, rgb_mae=float(np.abs(delta).mean()),
-                                   latent_rms=dz.square().mean().sqrt().item()))
-                store(p / f'draft{j}', target, (416, 240))
+                events.append(
+                    {
+                        "step": j,
+                        "rgb_mae": float(np.abs(delta).mean()),
+                        "latent_rms": dz.square().mean().sqrt().item(),
+                    }
+                )
+                store(p / f"draft{j}", target, (416, 240))
             vae.model.clear_cache()
             vae.model._feat_map = saved
             return z
 
-        z = r.sample(pos, tap, noise_index=b-1)
+        z = r.sample(pos, tap, noise_index=b - 1)
         history.append(z)
-        torch.save(z.cpu().clone(), p/'latent.pt')
+        history = history[:1] + history[-5:] if len(history) > 6 else history
+        torch.save(z.cpu().clone(), p / "latent.pt")
         x = decode(z)
         tail = (tail + [x])[-2:]
         assert len(x) == (9 if b == 1 else 12)
-        store(p/'frames', u8(x))
-        (p/'events.json').write_text(json.dumps(dict(seed=seed, block=b, prompt_key=key,
-            frames=len(x), steps=r.ts, edits=events)))
-        print('block', b, round(time.monotonic()-begin, 1), key, events, flush=True)
+        store(p / "frames", u8(x))
+        (p / "events.json").write_text(
+            json.dumps(
+                {
+                    "seed": seed,
+                    "block": b,
+                    "prompt_key": key,
+                    "frames": len(x),
+                    "steps": r.ts,
+                    "edits": events,
+                }
+            )
+        )
+        print("block", b, round(time.monotonic() - begin, 1), key, events, flush=True)

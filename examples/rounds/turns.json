@@ -1,0 +1,26 @@
+{
+  "action": "repair",
+  "diagnosis": "Operator ablation of the Qwen reframe. Inverse mapping sign changed, all other settings held fixed.",
+  "state": "dog running left on beach",
+  "branches": [
+    {
+      "id": "sign_control",
+      "start": 25,
+      "directives": [
+        {
+          "first": 25,
+          "last": 34,
+          "prompt": "A golden retriever gallops along the waterline at a sunny beach. Full-body side tracking shot of the running dog with its ears bouncing and its tail raised. It makes a wide U-turn on the wet sand, turns toward the camera and runs back in the opposite direction. White waves break behind it. Its paws kick droplets of water into the air. One continuous low-angle live-action shot with natural light and realistic physics."
+        }
+      ],
+      "edits": [
+        {
+          "block": 25,
+          "through": 34,
+          "step": 3,
+          "program": "x + 0.012*ramp(t)*ramp((1-x)/0.08), y, 1, 0"
+        }
+      ]
+    }
+  ]
+}

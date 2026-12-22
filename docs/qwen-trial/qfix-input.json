@@ -1,0 +1,94 @@
+{
+  "role": "plan",
+  "input": {
+    "goal": "One golden retriever gallops by the sea, makes a continuous visible U-turn and runs back. Maintain identity, leg motion and ground contact.",
+    "fps": 16,
+    "lengths": [
+      9,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "candidates": [
+      "A"
+    ],
+    "focus": [
+      25,
+      32,
+      34
+    ],
+    "sampling": {
+      "frames_per_block": 2,
+      "dense_blocks": [
+        25,
+        32,
+        34
+      ]
+    },
+    "prompt": "A golden retriever gallops along the waterline at a sunny beach. Full-body side tracking shot of the running dog with its ears bouncing and its tail raised. It makes a wide U-turn on the wet sand, turns toward the camera and runs back in the opposite direction. White waves break behind it. Its paws kick droplets of water into the air. One continuous low-angle live-action shot with natural light and realistic physics.",
+    "seed": 91388,
+    "blocks": 40,
+    "capabilities": {
+      "reseed": true,
+      "directives": true,
+      "steps": [
+        1,
+        2,
+        3
+      ],
+      "total_steps": 4,
+      "penultimate": 3
+    },
+    "memory": {
+      "observation": "The opening is a LEFT-facing dog (muzzle on the left, plume on the right). During the turn it approaches the camera and exits to the right. The desired return is RIGHT-facing. Preserve motion and keep all paws in view. Start a wider camera move before the approach. Choose a conservative time-varying shift of the whole view, preserving initial coordinates and tapering near the edge. Do not freeze any part of the dog."
+    },
+    "require_step": 3,
+    "compact_trial": true
+  },
+  "images": [
+    "panel001.jpg",
+    "panel002.jpg",
+    "panel003.jpg",
+    "panel004.jpg",
+    "panel005.jpg",
+    "panel006.jpg",
+    "panel007.jpg",
+    "panel008.jpg"
+  ]
+}

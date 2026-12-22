@@ -58,6 +58,17 @@ python -m videoedit decide work/review work/judge.json
 python -m videoedit export work/compare.mp4 work/base work/fork
 ```
 
+## 专门做消融时
+
+默认允许规划器保留原片。需要度量某一步的实际干预效果时，可以另外建立强制实验包。六字段模式要求规划器输出 diagnosis、state、start、last、prompt 和 program。控制器将其展开为一个保留原种子的连续区间，保存模型原始字段与标准化计划。这样的请求不能用于统计自主检出率。通过 agent 命令自动转换，手动接收六字段回复时可运行 `python -m videoedit validate work/trial work/raw.json --normalized work/expanded.json`，再将 expanded.json 交给渲染器。
+
+```bash
+python -m videoedit pack work/trial work/turn0 --focus 31 34 36 --require-step 3 --compact-trial
+python -m videoedit pack work/ab work/turn0 work/turn12 --role review --per 2 --paired --focus 34 36
+```
+
+两路比较的 paired 模式将同一时刻的两张图并排放在同一图板。评审必须分别说明两版的证据。即使评分全满，若不同候选的依据只更换了候选字母、完全相同，或引用了不存在的帧号，decide 也会将结果退回 provisional。更多注意事项见 [Qwen 实验](docs/qwen.md)。
+
 ## 自动闭环
 
 在能运行生成模型的机器上配置 [loop.json](examples/loop.json)。可分别指定规划器、多个评审和最大轮数。为不同模型选用不同服务，把 API 密钥放进环境变量。使用远程服务意味着任务文字和抽取的图板会发送给该服务。
@@ -69,5 +80,16 @@ python -m videoedit loop work/search work/base examples/loop.json
 每轮输出计划、可选的证据请求、独立候选目录、随机打乱的评审包、逐人评分和 decision.json。只有上轮的候选状态和问题摘要进入新的规划请求。盲评不会获得历史结论。多次调用同一模型可以隔离上下文，不能当成多个独立模型的证据。达到轮数上限仍未通过时，path 只是暂时首选。正式发布前请检查原速成片。
 
 非 OpenAI 协议可以指定可信本地包装器，传入 `--command python your_wrapper.py` 或在 JSON 配置中写 `{"command":["python","your_wrapper.py"]}`。包装器最后一个参数为任务包目录，标准输入是系统提示，标准输出必须只含 JSON。为每次调用创建新的对话，加载 packet.json 中的 input 和按顺序列出的图片。命令来自本地配置，模型不能给自己指定可执行文件。
+
+可选的 `confirmation` 在初选通过后单独重审首选视频。建议选择动作发生的块和远期结果，覆盖最后一次干预之外的关键时间段。若复核失败，自动取消接受并带着新证据进入下一轮。下面这段设置适合 40 块的金毛折返任务，加入配置文件的顶层即可。
+
+```json
+{
+  "confirmation": {
+    "layout": {"focus": [23, 25, 27, 33, 37]},
+    "reviewer": {"url": "http://127.0.0.1:8765/v1", "env": "VIDEOEDIT_KEY", "model": "Qwen3-VL-30B-A3B-Instruct"}
+  }
+}
+```
 
 生成和评审也能在两台机器上分别执行。计算节点只需要执行 render 与 pack，具备视觉理解的独立 Agent 只需要任务包。这样可以在不共享生成权重、缓存、历史对话或 API 密钥的情况下迭代。

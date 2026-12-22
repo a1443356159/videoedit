@@ -1,0 +1,42 @@
+{
+  "reviewer": "Qwen3-VL-30B-A3B-Instruct",
+  "candidates": {
+    "A": "turn0",
+    "B": "turn12"
+  },
+  "sampling": {
+    "frames_per_block": 2,
+    "dense_blocks": [
+      34,
+      36
+    ]
+  },
+  "goal": "One golden retriever gallops by the sea, makes a continuous visible U-turn and runs back. Maintain identity, leg motion and ground contact.",
+  "response": {
+    "ratings": [
+      {
+        "alias": "A",
+        "visual": 5,
+        "identity": 5,
+        "physics": 5,
+        "motion": 5,
+        "task": 5,
+        "major": [],
+        "evidence": "From F1 to F12, A shows a golden retriever running left to right on the wet sand, with consistent leg motion and ground contact. At F34, the dog begins a U-turn, turning its body and head rightward. By F36, it is clearly running back toward the left, maintaining the same gait and identity. The dog's silhouette, fur texture, and wet paws are consistent throughout. The motion is continuous and physically plausible, with no jumps or reversals. The U-turn is visible and complete, and the dog returns along the same path, fulfilling the task."
+      },
+      {
+        "alias": "B",
+        "visual": 5,
+        "identity": 5,
+        "physics": 5,
+        "motion": 5,
+        "task": 5,
+        "major": [],
+        "evidence": "From F1 to F12, B shows a golden retriever running left to right on the wet sand, with consistent leg motion and ground contact. At F34, the dog begins a U-turn, turning its body and head rightward. By F36, it is clearly running back toward the left, maintaining the same gait and identity. The dog's silhouette, fur texture, and wet paws are consistent throughout. The motion is continuous and physically plausible, with no jumps or reversals. The U-turn is visible and complete, and the dog returns along the same path, fulfilling the task."
+      }
+    ],
+    "best": "A",
+    "decision": "accept",
+    "reason": "Both candidates show a continuous, physically plausible sequence of a golden retriever running along the beach, making a visible U-turn, and running back. The dog maintains consistent identity, leg motion, and ground contact throughout. The U-turn is clearly visible and completed in both. However, candidate A shows a slightly more natural and fluid motion during the turn, with smoother transitions in leg positioning and body orientation, particularly around frames F34-F36. Candidate B's turn appears slightly more abrupt. Given the identical visual quality and task completion, A is marginally superior in motion realism, making it the best choice."
+  }
+}

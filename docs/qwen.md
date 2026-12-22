@@ -27,6 +27,33 @@ kill "$server"
 
 规划和渲染分别使用独立的资源。若服务占用了全部 GPU，就先完成计划、关闭服务再渲染，然后重新打包盲评。生成器与服务可以使用不同的 Python 环境。已有 vLLM、SGLang 或其他 OpenAI 兼容视觉服务时，可以直接配置其地址和模型名。
 
+## 显存与长图板
+
+本次使用两张 40 GB A100。第一次读入整组图像时，Transformers 4.57.3 在 MoE 专家输出张量处超出显存。参考服务对该版本的 Qwen3VLMoeTextExperts 层按 512 个 token 拆分前向计算，保留完整自注意力上下文。只为单序列请求启用。小型同类专家层的 1029 token 对照在 CPU float32 上最大绝对误差为 0。实际 BF16 推理仍可能存在舍入差异。更换依赖版本时需要复核专家层接口。
+
+## 实测行为
+
+实际在同一台计算节点运行本仓库的服务和 HTTP 客户端。每个请求都是一条系统消息加一条含有任务信息和图板的用户消息。脚本结束后释放 GPU，服务没有对外开放。图板是 Self Forcing 生成的真实视频预测和成片。
+
+| 请求 | 实际表现 | 处理 |
+| --- | --- | --- |
+| 常规分支规划 | 首次输出用了未定义的 u、v 变量，重试后给出 [keep](qwen-trial/qplan.json)，把出画判断为顺利掉头 | 不采用，保留原始失败证据 |
+| 指定步骤的多层 JSON | 两次缺少闭合符号 | 新增六字段受控试验协议 |
+| 第一次简版请求 | [模型输出](qwen-trial/qcompact.source.json) 的坐标只有时间和常数，所有位置从同一像素采样 | 早期版本已实际跑过，B31 的即时 RGB 平均变化为 42.65。现在要求空间变量并检查维度塌缩 |
+| 受控复试 | 提供了[起跑方向和出画观察](qwen-trial/qfix-input.json)，模型输出[六字段计划](qwen-trial/qfixplan.source.json) | 展开为 [B25–34 第 3 步编辑](../examples/rounds/turnq.json)，由渲染器重跑完整后缀 |
+| 盲评 | [分开图板](reviews/qcompare.json)和[同步并排](reviews/qpaired.json)都选了原片，对两版都给五项满分。并排评语只改了候选字母，还将块号误写为 F34、F36 | 原始回复中的 accept 不等于系统放行。更新后 decide 会把同文证据、无效帧号退回 provisional |
+
+第二次简版规划在本次机器上的输入为 5036 token，输出为 177 token，计时 16.3 秒，不含装载模型和重新渲染。该次使用已知错误信息，适合评估按观察执行编辑的能力，不能据此声称自动预警成功。
+
+复现时在模型工作目录运行以下命令。输入基线的准备见 [模型适配](adapters.md)。若只想重放原始方案，直接使用存档计划。Qwen 的程序在来源坐标中减去偏移，倾向于将画面向右推。主控额外构建了[反号对照](../examples/rounds/turns.json)，仅改变水平位移符号。两组都保持 91388 和基础提示词。
+
+```bash
+python -m videoedit.render videoedit/examples/turn.json work/qgood1 \
+  --parent work/turn0 --plan videoedit/examples/rounds/turnq.json --branch trial
+python -m videoedit.render videoedit/examples/turn.json work/qsign \
+  --parent work/turn0 --plan videoedit/examples/rounds/turns.json --branch sign_control
+```
+
 ## 失败处理
 
 * 每次请求都有尺寸限制。先用 `--per 3 --rows 8 --width 176` 看全程，把逐帧图限定在真正有风险的块。评审包中的候选越多，图像预算消耗越大。

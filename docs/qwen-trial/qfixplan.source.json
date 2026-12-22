@@ -1,0 +1,8 @@
+{
+  "diagnosis": "Camera does not reframe as the dog approaches, causing a sudden shift in framing at the turn",
+  "state": "dog running left on beach",
+  "start": 25,
+  "last": 34,
+  "prompt": "A golden retriever gallops along the waterline at a sunny beach. Full-body side tracking shot of the running dog with its ears bouncing and its tail raised. It makes a wide U-turn on the wet sand, turns toward the camera and runs back in the opposite direction. White waves break behind it. Its paws kick droplets of water into the air. One continuous low-angle live-action shot with natural light and realistic physics.",
+  "program": "x - 0.012*ramp(t)*ramp((1-x)/0.08), y, 1, 0"
+}

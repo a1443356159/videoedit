@@ -1,0 +1,63 @@
+{
+  "diagnosis": "B4 F12 to B5 F1 matches in the step 2 and 3 previews and final frames. B5's rear center then moves from x~0.58 to ~0.62 as the left bend opens, approaching the outside line. At B6 F12 to B7 F1 and B7 F12 to B8 F1 it stays near x~0.64 beside the darker right shoulder. Dust and sparse B6/B8 samples preclude claiming a particular wheel crossed the verge. B12 F12 and B13 F1 still show the rear, then B13 F7 through B14 F12 reveal a side view and B16 F12 shows the front. The orbit repeats around B27-B32. This violates rear pursuit without proving reverse driving. Intermediate frames outside B4, B5 and B7 are unsampled.",
+  "state": "Preserve B1-B4. Keep one bright red car accelerating away, rear wing, window, both lamps and rear tire contact visible, centered on the winding gravel with fast continuous ground flow and trailing dust. B4 F12 rear spans about x 0.47-0.685 and y 0.42-0.71. Each step 2 blend takes only the latest completed tail, feathering over the tire patches. The inverse map starts at identity, brings the rear center from 0.575 to 0.567 with modest growth in B5, then guides it left by 0.011 per block through B8. Later offsets are at most 0.003 per block at the center, allowing small changes in scale and pose. Two diffusion passes remain. Reject any ghosting, locked motion, lost contact or repeated background if prediction and mask diverge.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "rolling_rear",
+      "start": 5,
+      "seed": 91363,
+      "directives": [
+        {
+          "first": 5,
+          "last": 40,
+          "prompt": "Continuous photorealistic high-speed rear chase shot in daylight. A single bright red rally hatchback races away down the middle of a broad pale gravel road winding through evergreen forest. A low stabilized camera follows directly behind at a steady gap, steering into every bend in unison with the car. The black rear spoiler spans about one fifth of the image. The dark rear window, both red tail lamps and rear license plate stay in view just below center, with subtle suspension movement. All four tires roll on firm gravel well inside both road edges. The road stretches ahead above the roof. Gravel and sunlit shadows stream rapidly toward and under the camera, pines whip past on both sides, and low dust trails back from the rear tires."
+        }
+      ],
+      "edits": [
+        {
+          "block": 5,
+          "step": 2,
+          "program": "x+0.008*t-0.045*t*(x-0.567), y-0.045*t*(y-0.420), (0.47+0.31*ramp(2*t))*ramp((0.145-abs(x-0.572)-0.022*ramp((0.536-y)/0.062))/0.049)*ramp((y-0.393)/0.05)*ramp((0.75+0.025*ramp((abs(x-0.572)-0.055)/0.038)-y)/0.069), -1"
+        },
+        {
+          "block": 6,
+          "through": 8,
+          "step": 2,
+          "program": "x+0.011*t, y, (0.47+0.31*ramp(2*t))*ramp((0.158-abs(x-0.553)-0.022*ramp((0.536-y)/0.062))/0.049)*ramp((y-0.393)/0.05)*ramp((0.75+0.025*ramp((abs(x-0.553)-0.055)/0.038)-y)/0.069), -1"
+        },
+        {
+          "block": 9,
+          "through": 15,
+          "step": 2,
+          "program": "x+0.003*t+0.008*t*(x-0.524), y+0.008*t*(y-0.52), (0.47+0.29*ramp(2*t))*ramp((0.153-abs(x-0.524)-0.022*ramp((0.536-y)/0.062))/0.049)*ramp((y-0.393)/0.05)*ramp((0.75+0.025*ramp((abs(x-0.524)-0.055)/0.038)-y)/0.069), -1"
+        },
+        {
+          "block": 16,
+          "through": 26,
+          "step": 2,
+          "program": "x-0.002*t-0.002*t*(x-0.524), y-0.002*t*(y-0.52), (0.47+0.29*ramp(2*t))*ramp((0.151-abs(x-0.524)-0.022*ramp((0.536-y)/0.062))/0.049)*ramp((y-0.393)/0.05)*ramp((0.75+0.025*ramp((abs(x-0.524)-0.055)/0.038)-y)/0.069), -1"
+        },
+        {
+          "block": 27,
+          "through": 40,
+          "step": 2,
+          "program": "x+0.001*t, y, (0.47+0.29*ramp(2*t))*ramp((0.151-abs(x-0.528)-0.022*ramp((0.536-y)/0.062))/0.049)*ramp((y-0.393)/0.05)*ramp((0.75+0.025*ramp((abs(x-0.528)-0.055)/0.038)-y)/0.069), -1"
+        }
+      ]
+    },
+    {
+      "id": "matched_control",
+      "start": 5,
+      "seed": 91363,
+      "directives": [
+        {
+          "first": 5,
+          "last": 40,
+          "prompt": "Continuous photorealistic high-speed rear chase shot in daylight. A single bright red rally hatchback races away down the middle of a broad pale gravel road winding through evergreen forest. A low stabilized camera follows directly behind at a steady gap, steering into every bend in unison with the car. The black rear spoiler spans about one fifth of the image. The dark rear window, both red tail lamps and rear license plate stay in view just below center, with subtle suspension movement. All four tires roll on firm gravel well inside both road edges. The road stretches ahead above the roof. Gravel and sunlit shadows stream rapidly toward and under the camera, pines whip past on both sides, and low dust trails back from the rear tires."
+        }
+      ],
+      "edits": []
+    }
+  ]
+}

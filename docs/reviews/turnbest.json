@@ -1,0 +1,47 @@
+{
+  "reviewer": "isolated agent",
+  "candidates": {
+    "A": "turnc1",
+    "B": "turn31"
+  },
+  "sampling": {
+    "frames_per_block": 4,
+    "dense_blocks": [
+      23,
+      25,
+      27,
+      33,
+      37
+    ]
+  },
+  "goal": "One golden retriever gallops by the sea, makes a continuous visible U-turn and runs back. Maintain identity, leg motion and ground contact.",
+  "response": {
+    "ratings": [
+      {
+        "alias": "A",
+        "visual": 4,
+        "identity": 4,
+        "physics": 4,
+        "motion": 4,
+        "task": 5,
+        "major": [],
+        "evidence": "B1–B8 前腿伸展、收拢再伸展，湿沙上有倒影，水花落在身后，支持向左跑。B17–B22 减速压低身体。B23 F1–F12 一只前爪支撑，另一只从交叉位置向外探，B24 F1–F12 胸口转向镜头并扬沙。B25 F1–F12 前爪分开并换重心，头先转向右，B26 F1–B27 F1 肩、髋跟上，尾巴转到画面左侧。B27 F6–F12 伸出的前爪落入浅水，另一前爪向前摆，B28–B30 后腿收拢再蹬出。B33 F1–F12、B37 F1–F12 可见后爪离地、前腿前探与支撑转换，沙迹留在左后方。至 B40 犬向右前方跑远。全程一只金色犬，浪带与岸线连续。弯中部分支撑相偏长，浅水和腿部重叠使个别落点难辨，未见明显跳位。"
+      },
+      {
+        "alias": "B",
+        "visual": 4,
+        "identity": 4,
+        "physics": 3,
+        "motion": 3,
+        "task": 3,
+        "major": [
+          "转弯中段连续多块近乎停步，前爪长时间维持支撑或悬抬，跑动的连续性明显中断。"
+        ],
+        "evidence": "B1–B16 单犬向左跑，前后腿伸收和身后水花清楚。B22 F5–F12 前腿靠拢，B23 F1–F8 双前爪几乎钉在同一片沙地，之后才抬起一爪。B24 迈开后，B25 F1–F12 前爪又长时间分撑在近乎相同的位置，主要是头和尾在转，浪仍在推进。B27 F1–F12 斜交抬起的前爪迟迟未完成一步，身体位移很小。B28–B30 逐渐转成右侧身，B33 F1–F12 及 B37 F1–F12 恢复清楚的落脚和蹬伸，至 B40 仍向右跑。岸线连续，未见换犬或硬切，转向可见但中段停顿突出。"
+      }
+    ],
+    "best": "A",
+    "decision": "accept",
+    "reason": "A 的慢动作中能沿着前爪换撑、躯干转向和反向蹬地追踪完整折返，回程仍有多次换步。B 同样完成方向变化，但弯中多次停在相近脚位。重点块以外每块仅有四帧，无法排除采样间的短暂滑脚或闪烁。"
+  }
+}

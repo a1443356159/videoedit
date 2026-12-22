@@ -1,0 +1,8 @@
+{
+  "diagnosis": "Inconsistent U-turn trajectory; dog appears to reverse direction abruptly without a continuous turn",
+  "state": "dog running left to right on beach",
+  "start": 31,
+  "last": 36,
+  "prompt": "A golden retriever runs along the waterline at a sunny beach, moving from left to right. Its legs pump steadily, paws kicking up water droplets. The dog gradually turns its body in a wide arc, maintaining contact with the wet sand. As it completes the U-turn, it faces the camera and begins running back in the opposite direction. The camera follows smoothly at a low angle, capturing the full motion with natural lighting and consistent physics.",
+  "program": "0.1 + 0.8*t, 0.5, ramp(t), 0"
+}
