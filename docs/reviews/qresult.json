@@ -1,0 +1,74 @@
+{
+  "reviewer": "isolated agent",
+  "candidates": {
+    "A": "turn0",
+    "B": "qgood1",
+    "C": "qsign",
+    "D": "qtrial1"
+  },
+  "sampling": {
+    "frames_per_block": 3,
+    "dense_blocks": [
+      31,
+      34,
+      36
+    ]
+  },
+  "goal": "One golden retriever gallops by the sea, makes a continuous visible U-turn and runs back. Maintain identity, leg motion and ground contact.",
+  "response": {
+    "ratings": [
+      {
+        "alias": "A",
+        "visual": 3,
+        "identity": 4,
+        "physics": 3,
+        "motion": 3,
+        "task": 2,
+        "major": [
+          "The decisive part of the U-turn leaves the right side of the frame. The head, shoulders and footwork needed to see the reversal are lost for an extended interval."
+        ],
+        "evidence": "B1-B16 show one gold dog bounding left, alternately gathering and extending the legs, with spray and a reflection below. B21-B27 angle toward the camera, then B31 F1-F12 still face left with low paws clipped. The dog drifts rapidly to the right edge in B33 as the wave band stays level. The face comes around in B34 F1-F6 and disappears by F9. In B35 and all of B36 only the hindquarters or part of the torso and legs remain. A rear paw reaches the sand in B36 F5-F7, but the full pivot cannot be checked. B37-B38 show a rear view before clear rightward bounding with touchdown and spray in B39-B40. The coat and build look consistent where visible."
+      },
+      {
+        "alias": "B",
+        "visual": 4,
+        "identity": 4,
+        "physics": 4,
+        "motion": 4,
+        "task": 3,
+        "major": [
+          "The visible arc ends with the dog still running mostly away. The shot ends before it clearly completes the U-turn and establishes a sustained return along the beach."
+        ],
+        "evidence": "The leftward gallop and wet-sand contact in B2-B16 lead into a shallow approach in B21-B26. Across B28 F1, B29 F7, B31 and B32 F12 the head then the torso rotate smoothly toward the surf. One dog's gold back, pale tail and proportions remain coherent, with continuous surf and no apparent cut. In B34 F1-F12 the hind feet draw in from a spread stance and the spray trails behind. B35 F7-B37 F12 show a new push, spread and recovery, although the splayed stance lasts much of B36. The distant speck shifts left as the camera follows, and takeoff marks are left of the dog in B38-B40, supporting some real rightward travel. The dog recedes and remains nearly rear-on at B40 F7-F12, with little of the reverse heading established."
+      },
+      {
+        "alias": "C",
+        "visual": 4,
+        "identity": 4,
+        "physics": 4,
+        "motion": 4,
+        "task": 2,
+        "major": [
+          "The dog approaches and angles back toward the sea while maintaining its original leftward heading. There is no visible reversal or run back."
+        ],
+        "evidence": "The single retriever running left through B1-B16 comes more front-on in B25-B29. Its forelegs change support through B31, with some paws below the frame. B32-B34 return to a left-facing profile as the tracking camera lets the dog drift right on screen. B34 F1-F12 show reaching and folding forelegs, and B36 F2-F10 show hind-leg extension with a splash to the right. The wave breaks continuously and the dog recedes across B37-B40, still leading with its muzzle to the left and tail to the right through B40 F12. Coat, silhouette and surf stay legible."
+      },
+      {
+        "alias": "D",
+        "visual": 1,
+        "identity": 3,
+        "physics": 3,
+        "motion": 2,
+        "task": 1,
+        "major": [
+          "Repeated full-frame dark, orange and near-white flashes obscure both subject and shoreline across B31-B36.",
+          "No visible U-turn or return is established. The dog continues left in the recovered ending."
+        ],
+        "evidence": "B1-B24 show a single golden dog, alternating reach and push-off, reflections and consistent tracking. B25-B30 angle toward the camera and then left. The whole image turns orange, dark red and washed out in B31 F6-F12. B33 F12 and B34 F1 are nearly blank before a left-facing dog reappears at B34 F2. B34 F8-F12 and B36 F7-F12 lose both dog and wave detail again, preventing reliable checks of identity, foot placement or camera continuity across the gaps. A clear leftward gallop with spray and reflections resumes in B37-B40."
+      }
+    ],
+    "best": "B",
+    "decision": "retry",
+    "reason": "B keeps the turn in view and gives the strongest continuous evidence of an arc, but needs a clearer finish running back along the shore. A shows opposite headings while losing the pivot at the frame edge. C keeps going left. D also fails the action and has severe exposure flashes. Only B31, B34 and B36 are consecutive-frame panels. The other three samples per block cannot establish every paw contact or exclude brief flicker."
+  }
+}
