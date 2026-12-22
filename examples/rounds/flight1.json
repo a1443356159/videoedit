@@ -1,0 +1,51 @@
+{
+  "diagnosis": "The two tracks around B5–6 briefly make the route ambiguous, but B7 F1/F7 recover a clear dirt lane. From B7 F12 to B8 F1 its near section is slightly right of the nose. The first sustained drift is in B8. By B8 F12 and B9 F1 the lane at about y=0.87 is near x=0.65 while the camera advances over its grassy left shoulder. At B9 F12 and B10 F1 the fork pine passes on the right. The tan surface then slips out below the view through B10 F5–F12. A thin gold streak in grass does not establish a continuous dirt trail. B11 F1 still shows the streak. A trunk approaches the center at B12 F7 and the broad trail reappears between B13 F1 and F7. Later samples show lateral sweeps past trunks at B20–21 and B27–29, another departure onto greenery at B32–33 and a separate dark drone-like shape ahead from B37. Only B8–10 are dense. Exact contact, a cut at B13 and the origin of the dark shape cannot be established from the other samples.",
+  "state": "Preserve B1–7, the low first-person viewpoint with a small fixed nose at the bottom, swift forward parallax, tall straight pines, green ferns and sun from high on the right. Recenter over the near lane while looking through its left bend, pass left of the fork pine and keep advancing over the winding dirt beyond. The pixel branch nudges the lower trail left by sampling farther right. Peak source offsets run 0 to +0.044 in B8, +0.044 to +0.034 in B9 and +0.034 to 0 in B10. The upper scene and nose stay fixed relative to each prediction. Guidance must regenerate the missing trail and sustained forward motion. The second branch tests the original prompt with fresh noise.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "lane_guide",
+      "start": 8,
+      "directives": [
+        {
+          "first": 8,
+          "last": 9,
+          "prompt": "A continuous cinematic first-person FPV flight rushes a few feet above a pale tan dirt trail in a tall pine forest. The small dark camera mount stays at the bottom edge. The camera eases right over the near strip of dirt and banks gently left with its curve, flowing through the clear gap to the left of the pine at the fork. That pine sweeps past on the right. The two edges of the chosen lane fan out beneath the camera. Sunlight streams from the upper right, bright ferns rush past in natural motion blur, distant pines move slowly."
+        },
+        {
+          "first": 10,
+          "last": 13,
+          "prompt": "In the same uninterrupted low first-person FPV shot, the camera levels smoothly out of the left bend and races forward along a continuous tan dirt trail between tall pines. The compacted dirt runs from the lower center into the next gentle bend. Moss and ferns border both sides. Pine trunks pass wide on either side of the open corridor, branches high overhead. A sliver of the dark mount stays at the lower edge. Patches of sunlight from the right stream beneath the lens with strong near-ground parallax and realistic motion blur."
+        },
+        {
+          "first": 14,
+          "last": 40,
+          "prompt": "A single uninterrupted cinematic FPV shot races forward a few feet above the center of a winding tan dirt path through tall pines. The view leads into each bend with a gentle bank, follows the curve all the way around and levels smoothly, always moving forward along the open lane between the trunks. The dirt flows continuously beneath the camera, a tiny dark mount at the lower edge, clear empty trail ahead. Sunlit ferns and nearby trunks rush out past the sides, distant trees drift slowly, realistic dappled light, fine forest detail and natural motion blur."
+        }
+      ],
+      "edits": [
+        {
+          "block": 8,
+          "step": 2,
+          "program": "x+0.044*ramp(t)*ramp((x-0.18)/0.27)*ramp((0.94-x)/0.28)*ramp((y-0.52)/0.28)*ramp((0.95-y)/0.06), y, 1, 0"
+        },
+        {
+          "block": 9,
+          "step": 2,
+          "program": "x+(0.044-0.010*ramp(t))*ramp((x-0.18)/0.27)*ramp((0.94-x)/0.28)*ramp((y-0.52)/0.28)*ramp((0.95-y)/0.06), y, 1, 0"
+        },
+        {
+          "block": 10,
+          "step": 2,
+          "program": "x+0.034*(1-ramp(t))*ramp((x-0.18)/0.27)*ramp((0.94-x)/0.28)*ramp((y-0.52)/0.28)*ramp((0.95-y)/0.06), y, 1, 0"
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "start": 8,
+      "seed": 54761,
+      "edits": []
+    }
+  ]
+}

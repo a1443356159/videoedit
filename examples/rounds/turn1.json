@@ -1,0 +1,62 @@
+{
+  "diagnosis": "A shows a leftward gallop in B1–B19. The chest gradually comes into view across B20–B23. At B23 F12 to B24 F1 the dog is still intact, but the approaching dog has little room under its feet by B24 F12 and B25 F1. This is the first actionable framing risk. The forepaws reach the lower edge around B27 F12 to B28 F1 and are cut off in B28 F12 to B29 F1. The dog grows larger through B32 F12 to B33 F1, still facing partly left. Its rump passes out of the right edge in B33 F8–F12. B34 F5 shows only a sliver of the frontal view, then B34 F12 through B35 show mainly the hindquarters at the edge. At B36 F12 to B37 F1 and through B37 F8 there appear to be two tail-like plumes and no clear head. A distinct right-facing muzzle reappears by B38 F5, followed by a convincing rightward run through B40. The reversal is largely hidden. The water is moving, so it cannot establish paw slip or exact camera speed. The sheets omit intervening frames and cannot pinpoint the first cropped frame or confirm the anatomy during occlusion.",
+  "state": "Keep the successful outbound run and the gradual bank toward the lens. One athletic golden retriever with a honey-gold back, pale chest and legs, dark nose, bouncing ears, pink tongue and one feathery raised tail runs on reflective wet sand. Preserve the low beach viewpoint, sun direction and parallel bands of blue sea and white surf. The camera follows the dog. The dog itself must turn from left profile through a readable front view to right profile, then complete several return strides. Keep paws, spray, shadow and room around the whole silhouette visible throughout. Check alternating leg reach, loaded contact and hind-leg push-off against the sand.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "wide_arc",
+      "start": 24,
+      "directives": [
+        {
+          "first": 24,
+          "last": 26,
+          "prompt": "In a single low live-action tracking shot on sunlit wet sand, one honey-gold retriever with a pale chest and legs, floppy ears, dark nose, pink tongue and one raised plumed tail bounds diagonally left and toward the lens. The head leads the shoulders and hips into a broad sweeping curve. The camera glides backward as its leftward pan eases, leaving clear reflective sand beneath the paws and space on both sides of the full body. Paws press into the sand and kick droplets behind. White waves break across the blue sea behind the dog."
+        },
+        {
+          "first": 27,
+          "last": 29,
+          "prompt": "The same low camera glides backward over sunlit wet sand as one honey-gold retriever with a pale chest and legs, floppy ears, dark nose, pink tongue and one raised plumed tail gallops through the middle of a wide curve. The left three-quarter view smoothly becomes head-on. Both eyes and the chest face the lens for a running stride as the shoulders rise and fall and the hips follow behind. The muzzle begins to angle screen-right. The whole dog stays centered with reflective sand visible beneath each landing and droplets trailing behind. Blue sea and breaking white waves stretch across the background."
+        },
+        {
+          "first": 30,
+          "last": 32,
+          "prompt": "In the continuous low beach shot, one honey-gold retriever with a pale chest and legs, floppy ears, dark nose, pink tongue and one raised plumed tail rounds the curve from a frontal view through a right-facing three-quarter view. Its nose leads to screen-right, its forepaws land along the new path and its hindquarters follow the arc until the tail trails to screen-left. The camera accelerates gently right with the full dog, keeping wet sand below every paw and space ahead of its nose. Sunlit spray and the dog's shadow follow each bound, with white breakers on blue water behind."
+        },
+        {
+          "first": 33,
+          "last": 40,
+          "prompt": "A continuous low side tracking shot follows one honey-gold retriever galloping steadily screen-right along the sunny waterline. Its dark nose leads, pink tongue out, floppy ears bouncing, pale chest and legs in profile, and one raised feathery tail flowing behind to the left. Each stride cycles through foreleg reach, weight on the wet sand, hind-leg push and airborne extension. Droplets arc back to the left. The camera travels parallel to the beach with the dog fully framed, space in front and reflective sand below its paws. White surf rolls in from the blue sea behind it."
+        }
+      ],
+      "edits": []
+    },
+    {
+      "id": "bank_push",
+      "start": 21,
+      "seed": 51703,
+      "directives": [
+        {
+          "first": 21,
+          "last": 23,
+          "prompt": "One honey-gold retriever with a pale chest and legs, dark nose, pink tongue, floppy ears and one raised plumed tail gallops left along sunlit wet sand and shortens its strides to enter a U-shaped bend. Its body lowers slightly as its forepaws take the load and its hind feet gather underneath. Its head turns toward the camera and the chest follows. A low live-action camera eases out of the leftward track into a wider view of the bend with space to the dog's right and sand under all four paws. Blue sea and white breakers span the background."
+        },
+        {
+          "first": 24,
+          "last": 25,
+          "prompt": "In the same wide low live-action shot on the sunny beach, one honey-gold retriever with a pale chest and legs, dark nose, pink tongue, floppy ears and one raised plumed tail runs toward the lens around the apex of a U-shaped path. The camera holds a steady view of the beach as the entire dog reaches the left half of the frame. The chest comes squarely into view, both eyes visible, then the dog leans toward screen-right. Successive short steps grip the wet sand, the outside legs drive the turn and the tail balances the bank. Sand, shadow and splashes remain visible under the paws. White waves break behind it on the blue sea."
+        },
+        {
+          "first": 26,
+          "last": 28,
+          "prompt": "One honey-gold retriever with a pale chest and legs, dark nose, pink tongue, floppy ears and one raised plumed tail powers out of a bank on sunny wet sand. Its head and shoulders face diagonally right, the hips swing into line behind them and its hind legs push off into longer rightward bounds. The full dog crosses from the left half toward the center of the wide shot, showing progressively more of its rightward profile. The low camera starts tracking right with it. Droplets kick back left above a visible strip of reflective sand. White surf rolls across the blue sea behind it."
+        },
+        {
+          "first": 29,
+          "last": 40,
+          "prompt": "A low continuous live-action camera tracks right at running speed beside one honey-gold retriever in full right-facing profile on a sunny beach. Its dark nose points screen-right, pink tongue out, floppy ears bouncing above a pale chest and pale legs. One plumed tail streams up and left. The dog bounds along the shoreline with its back flexing, forelegs reaching and hind feet digging into the sand before each leap. Sunlit droplets trail left. The complete dog and its moving shadow stay in view with room under the paws and ahead of the muzzle. White breaking waves and blue sea fill the distance."
+        }
+      ],
+      "edits": []
+    }
+  ]
+}

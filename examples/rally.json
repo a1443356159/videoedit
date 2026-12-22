@@ -1,0 +1,12 @@
+{
+  "id": "rally",
+  "seed": 91349,
+  "blocks": 40,
+  "fps": 16,
+  "prompt": "Rear chase camera follows a single bright red rally car with a black rear spoiler speeding away on a wide winding pale gravel road through evergreen forest. A low stabilized drone smoothly tracks from behind the red car as it accelerates through long sweeping curves. Four tires grip the gravel. The dust plume comes from its rear wheels, trailing toward the camera. Trees, sunlight and shadows rush past both sides of the road. A continuous high-speed motorsport shot, photorealistic daylight.",
+  "goal": "A red car speeds away along a winding forest road with a rear chase camera. Maintain travel direction and keep the wheels on the road.",
+  "previews": [
+    2,
+    3
+  ]
+}

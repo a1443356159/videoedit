@@ -1,0 +1,12 @@
+{
+  "id": "beach",
+  "seed": 91327,
+  "blocks": 40,
+  "fps": 16,
+  "prompt": "A continuous cinematic tracking shot of one athletic golden retriever bounding along the wet sand at the edge of the ocean. Full body side profile in the middle of the frame, facing right. The dog gallops from left to right at a steady speed, legs extending and pushing off the sand with each stride, soft long ears bouncing and tail trailing behind, kicking up droplets of water. The camera smoothly tracks alongside it, with white ocean waves rolling onto the beach in the background, sunlit golden fur reflected in wet sand. Photorealistic 35mm live-action sports footage.",
+  "goal": "One golden retriever gallops to the right along the waterline. Keep the whole dog, the physical stride and a continuous tracking camera.",
+  "previews": [
+    2,
+    3
+  ]
+}

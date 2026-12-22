@@ -1,0 +1,63 @@
+{
+  "reviewer": "isolated agent",
+  "candidates": {
+    "A": "rally0",
+    "B": "rally11",
+    "C": "rally12"
+  },
+  "sampling": {
+    "frames_per_block": 3,
+    "dense_blocks": [
+      5,
+      14
+    ]
+  },
+  "goal": "A red car speeds away along a winding forest road with a rear chase camera. Maintain travel direction and keep the wheels on the road.",
+  "response": {
+    "ratings": [
+      {
+        "alias": "A",
+        "visual": 3,
+        "identity": 2,
+        "physics": 1,
+        "motion": 2,
+        "task": 2,
+        "major": [
+          "B14–B19 and B30–B34 show prolonged apparent backward travel with the dust trail extending ahead of the nose. The rear chase repeatedly turns into a head-on view.",
+          "The dark-wheeled hatchback at B14 becomes a light-wheeled car with a high wing at B22–B24 and a sedan without that wing by B40."
+        ],
+        "evidence": "B1–B5 F12 show a coherent rear chase. B8 F7–B9 F1 approach the right verge, but dust obscures precise tire contact. At B13 F7–B14 F12 the view rotates broadside. B14 F7–F12 show dust running left from the front wheel, then the grille faces camera as the car shrinks toward the outside of the bend at B16–B18, leaving a long plume toward camera. B23–B26 recover a rear view. B30 F7–B33 F12 repeat the leading plume and receding grille. Dust hides the transition at B34. B40 ends side-on."
+      },
+      {
+        "alias": "B",
+        "visual": 3,
+        "identity": 2,
+        "physics": 2,
+        "motion": 2,
+        "task": 2,
+        "major": [
+          "The camera abandons rear pursuit for a prolonged side and frontal view at B9–B18. At B13–B16 dust tracks extend from the front as the car recedes across the bend.",
+          "B30 F7–F12 show an apparent front-to-rear swap with no corresponding turn visible against the guardrail."
+        ],
+        "evidence": "B1–B7 F7 show clear forward progression with a stable rear silhouette. By B9 F12 the right-facing side dominates. The twin dust lines lengthen toward camera at B14 F1–F12 as the nose faces us and shrinks relative to the same treeline. B19–B21 restore a rear view. At B22 F7–F12 the car yaws abruptly across the same rail. B30 F7 shows a grille, F12 a rear panel and wing from nearly the same angle, continuing rearward in view at B31 F1. B31–B36 give sustained progression along the guarded bend before B40 returns to a frontal angle."
+      },
+      {
+        "alias": "C",
+        "visual": 3,
+        "identity": 2,
+        "physics": 1,
+        "motion": 1,
+        "task": 1,
+        "major": [
+          "B8–B15 lose rear tracking for a prolonged side view with the front cropped and very little progress past the gravel mound.",
+          "B19 F7–B20 F1 drive off the visible road into vegetation. A different narrow track appears beneath the car by B20 F7.",
+          "B31 F1–F7 show an apparent reversal of the sedan's front and rear while it remains broadside."
+        ],
+        "evidence": "B5 F1–F12 retain a rear view. The car swings across the frame by B8 F12 and the nose clips out by B9 F7. The same mound stays beside the car through B14 F1–F12, where even the rear wheel spokes barely change. B16–B18 briefly restore the chase. At B19 F12 the light road curves left while the car is on the dark grassy right side. B27–B29 again straddle the pale stony verge. The spoilered crossover of B22 becomes a sedan, with the apparent leading end changing sides between B31 F1 and F7. B33–B38 regain a rear view."
+      }
+    ],
+    "best": "B",
+    "decision": "retry",
+    "reason": "B ranks ahead of A and C for its longer recovery on the road at B31–B36 and clearer visible wheel support. A repeats the receding frontal motion and C visibly leaves the road. All three fail the sustained rear chase. Only B5 and B14 are dense. Elsewhere the samples cannot establish the exact turn, wheel contact or onset frame between labels, especially around B30–B31."
+  }
+}

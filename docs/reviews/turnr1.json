@@ -1,0 +1,59 @@
+{
+  "reviewer": "isolated agent",
+  "candidates": {
+    "A": "turn12",
+    "B": "turn11",
+    "C": "turn0"
+  },
+  "sampling": {
+    "frames_per_block": 3,
+    "dense_blocks": [
+      33,
+      34,
+      36
+    ]
+  },
+  "goal": "One golden retriever gallops by the sea, makes a continuous visible U-turn and runs back. Maintain identity, leg motion and ground contact.",
+  "response": {
+    "ratings": [
+      {
+        "alias": "A",
+        "visual": 4,
+        "identity": 4,
+        "physics": 4,
+        "motion": 4,
+        "task": 5,
+        "major": [],
+        "evidence": "B1-B8 show one golden dog extending and gathering its legs to the left, with spray behind it. The stride shortens at B19-B22. The forepaws stay close together for a slow beat at B22 F7-B23 F1, then the chest rotates toward us at B24-B26. The muzzle, shoulders and finally hips turn right over B27-B29. The collar, pale chest and plumed tail remain recognizable. B32 F12 to B33 F1 preserves the reaching pose. At B33 F12-B34 F1 the hind paw lifts by a small spray of sand. That spray moves left along with the planted forepaw over B34 F1-F6 as the camera tracks right. Paws overlap briefly, but the stride continues through B35 F12-B36 F1 and the dog runs back in full view to B40. The turn is sampled sparsely, so individual footfalls there are less certain."
+      },
+      {
+        "alias": "B",
+        "visual": 3,
+        "identity": 4,
+        "physics": 3,
+        "motion": 4,
+        "task": 3,
+        "major": [
+          "The lower frame cuts off the paws through the decisive turn and return, leaving ground contact and the running stride unobservable for much of the ending."
+        ],
+        "evidence": "The leftward gallop at B4-B12 develops into a curved approach with sand kicking up behind the dog at B24-B26. The pale face, dark collar and coat remain consistent as it approaches head-on at B29-B33. B33 F12-B34 F1 and B34 F2-F12 show a gradual rotation to the right, with the tail coming into view on the left. The feet are already below the edge at B32 and remain cropped throughout the dense B33, B34 and B36 views. By B38 F7-B40 F12 the muzzle also passes the right edge. A rightward return is suggested by the shoulders and swinging legs, but the close framing prevents assessing support or sliding."
+      },
+      {
+        "alias": "C",
+        "visual": 2,
+        "identity": 2,
+        "physics": 1,
+        "motion": 2,
+        "task": 1,
+        "major": [
+          "The turn takes the head and forequarters out of view at the right edge, obscuring the required continuous change of direction.",
+          "The rear silhouette develops two tail-like ends and loses the recognizable head during the return."
+        ],
+        "evidence": "The dog bounds left at B5-B12 and is still facing left at B32 F12-B33 F1. It shifts quickly toward the right edge by B33 F12 while reaching left. Camera motion alone could contribute to that drift. The face briefly turns forward at B34 F4-F6 and disappears by F9. Only the rear and part of the body are shown at B35 F1 and across B36 F1-F12. B37 F1 and F7 show long plumed projections at opposite ends of a headless-looking body. A recognizable right-facing head reappears at B38 F7 and the dog bounds right at B39-B40. Sparse B37 samples limit the exact timing of the distortion."
+      }
+    ],
+    "best": "A",
+    "decision": "accept",
+    "reason": "A ranks first because the same dog visibly brakes, pivots toward the camera and runs back with a readable change in support and a sustained full-body return. B ranks second for its coherent change of heading but loses the paws during the turn. C ranks last for the obscured turn and broken silhouette. The supplied samples support accepting A, with less certainty about fine paw motion between the turn samples."
+  }
+}

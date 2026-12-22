@@ -1,0 +1,34 @@
+{
+  "diagnosis": "Matched ablation for the first plan.",
+  "state": "Preserve B1\u20137, the low first-person viewpoint with a small fixed nose at the bottom, swift forward parallax, tall straight pines, green ferns and sun from high on the right. Recenter over the near lane while looking through its left bend, pass left of the fork pine and keep advancing over the winding dirt beyond. The pixel branch nudges the lower trail left by sampling farther right. Peak source offsets run 0 to +0.044 in B8, +0.044 to +0.034 in B9 and +0.034 to 0 in B10. The upper scene and nose stay fixed relative to each prediction. Guidance must regenerate the missing trail and sustained forward motion. The second branch tests the original prompt with fresh noise.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "prompt_only",
+      "start": 8,
+      "directives": [
+        {
+          "first": 8,
+          "last": 9,
+          "prompt": "A continuous cinematic first-person FPV flight rushes a few feet above a pale tan dirt trail in a tall pine forest. The small dark camera mount stays at the bottom edge. The camera eases right over the near strip of dirt and banks gently left with its curve, flowing through the clear gap to the left of the pine at the fork. That pine sweeps past on the right. The two edges of the chosen lane fan out beneath the camera. Sunlight streams from the upper right, bright ferns rush past in natural motion blur, distant pines move slowly."
+        },
+        {
+          "first": 10,
+          "last": 13,
+          "prompt": "In the same uninterrupted low first-person FPV shot, the camera levels smoothly out of the left bend and races forward along a continuous tan dirt trail between tall pines. The compacted dirt runs from the lower center into the next gentle bend. Moss and ferns border both sides. Pine trunks pass wide on either side of the open corridor, branches high overhead. A sliver of the dark mount stays at the lower edge. Patches of sunlight from the right stream beneath the lens with strong near-ground parallax and realistic motion blur."
+        },
+        {
+          "first": 14,
+          "last": 40,
+          "prompt": "A single uninterrupted cinematic FPV shot races forward a few feet above the center of a winding tan dirt path through tall pines. The view leads into each bend with a gentle bank, follows the curve all the way around and levels smoothly, always moving forward along the open lane between the trunks. The dirt flows continuously beneath the camera, a tiny dark mount at the lower edge, clear empty trail ahead. Sunlit ferns and nearby trunks rush out past the sides, distant trees drift slowly, realistic dappled light, fine forest detail and natural motion blur."
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "start": 8,
+      "seed": 54761,
+      "edits": []
+    }
+  ]
+}

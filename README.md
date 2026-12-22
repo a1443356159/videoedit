@@ -1,0 +1,73 @@
+# videoedit
+
+让独立的视觉 Agent 检查长视频，定位时间轴上的风险，提出可重放的修改，再由不知道分支身份的评审比较完整成片。
+
+- **规划**　把首尾、跨块接缝、人物或物体身份、接触点、相机和场景运动一起交给规划器。证据不足时可申请连续帧、局部原尺寸裁图、去噪中间预测，再决定是否保留原片。
+- **生成**　保留可信前缀。从指定块回退，测试分段文本条件、换种子、由 Agent 编写的时变像素程序或其组合。每个候选都要跑到相同结尾。
+- **验收**　乱序匿名展示原片和候选。每位评审单独看目标、图片和帧位置。五维均达 4/5、无严重错误且所有评审同意，才将结果标为 accepted。否则继续尝试或保留 provisional，绝不覆盖输入。
+
+这里的延迟提交是离线候选选择。规划器可以看见未提交的未来。它不具备投机解码的分布保持保证，实验也不能直接证明模型在错误可见前就能预警。
+
+## 安装
+
+Python 3.10+。装在虚拟环境里。纯打包、JSON 校验和 HTTP 客户端只需基础依赖。
+
+```bash
+python -m pip install -e ".[media,pixels]"
+python -m unittest discover -s tests -v
+```
+
+| 可用入口 | 适用情况 |
+| --- | --- |
+| [独立 Agent 技能](skills/videoedit/SKILL.md) | 运行拖入式任务包，适用于具备看图和文件工具的智能体 |
+| [系统提示词](videoedit/prompts/) | 规划与盲评分开，具体协议由程序按模型能力拼接 |
+| [模型适配](docs/adapters.md) | Self Forcing、成片 RGB、自己的生成后端 |
+| [本地 VLM 服务](docs/qwen.md) | Qwen3-VL-30B-A3B-Instruct 或兼容的 Chat Completions 服务 |
+| [实验记录](docs/experiments.md) | 对照、可重放计划、盲审结果及局限 |
+
+## 先用现有视频走一遍
+
+```bash
+python -m videoedit ingest input.mp4 work/base --span 12 --goal "One dog turns visibly and runs back without sliding."
+python -m videoedit audit work/base
+python -m videoedit pack work/plan work/base --per 4 --rows 8
+```
+
+`audit` 逐帧统计下采样灰度差、长时间近静止和变化最大的接缝附近帧，方便定位复查。它无法判断真实运动方向。输入应为恒定帧率，导出不含音频。导入成片的 RGB 后端只能改已有像素，无法改变未来生成状态。
+
+把 **work/plan 目录本身** 交给一个全新上下文，并让它按技能写 `work/plan.json`。只给该目录的读权限，另给单个回复路径的写权限。也可以使用无会话 HTTP 请求。环境变量只传变量名。
+
+```bash
+python -m videoedit agent work/plan work/plan.json --url http://127.0.0.1:8765/v1 --model Qwen3-VL-30B-A3B-Instruct --env VIDEOEDIT_KEY
+python -m videoedit validate work/plan work/plan.json
+```
+
+如果回复为 `inspect`，按它的 focus 和 crop 再打一次包，换新上下文。下面的块号和裁框仅用于演示。若为 `keep`，直接让独立评审检查原片。若为 `repair`，对每个候选执行一次 render，分支名取自回复中的 id。
+
+```bash
+python -m videoedit pack work/detail work/base --focus 3 4 5 --crop 0.02 0.07 0.39 0.65 --denoise
+python -m videoedit.render work/base/task.json work/fork --adapter videoedit.adapters.rgb --parent work/base --plan work/plan.json --branch BRANCH_ID
+python -m videoedit pack work/review work/base work/fork --role review --per 4 --rows 8
+```
+
+另开上下文只给 `work/review/`。映射文件 `work/review.private.json` 留在控制端。它绑定当前机器的绝对路径。验证和裁决应使用同一次打包的回复，保留任务包以供复查。
+
+```bash
+python -m videoedit validate work/review work/judge.json
+python -m videoedit decide work/review work/judge.json
+python -m videoedit export work/compare.mp4 work/base work/fork
+```
+
+## 自动闭环
+
+在能运行生成模型的机器上配置 [loop.json](examples/loop.json)。可分别指定规划器、多个评审和最大轮数。为不同模型选用不同服务，把 API 密钥放进环境变量。使用远程服务意味着任务文字和抽取的图板会发送给该服务。
+
+```bash
+python -m videoedit loop work/search work/base examples/loop.json
+```
+
+每轮输出计划、可选的证据请求、独立候选目录、随机打乱的评审包、逐人评分和 decision.json。只有上轮的候选状态和问题摘要进入新的规划请求。盲评不会获得历史结论。多次调用同一模型可以隔离上下文，不能当成多个独立模型的证据。达到轮数上限仍未通过时，path 只是暂时首选。正式发布前请检查原速成片。
+
+非 OpenAI 协议可以指定可信本地包装器，传入 `--command python your_wrapper.py` 或在 JSON 配置中写 `{"command":["python","your_wrapper.py"]}`。包装器最后一个参数为任务包目录，标准输入是系统提示，标准输出必须只含 JSON。为每次调用创建新的对话，加载 packet.json 中的 input 和按顺序列出的图片。命令来自本地配置，模型不能给自己指定可执行文件。
+
+生成和评审也能在两台机器上分别执行。计算节点只需要执行 render 与 pack，具备视觉理解的独立 Agent 只需要任务包。这样可以在不共享生成权重、缓存、历史对话或 API 密钥的情况下迭代。

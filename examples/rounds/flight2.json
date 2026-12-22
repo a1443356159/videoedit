@@ -1,0 +1,77 @@
+{
+  "diagnosis": "B1–7 show forward travel with a brief verge crossing near B6 and recovery. B8–10 clear the fork pine on the right of the view. The near lane narrows beside a second strip at B11–13. B14–15 are the first useful lead-in to sustained drift as a slim trunk lines up ahead and tan ground separates from the lower center. In all frames of B16–18 the trunk grows near x≈0.55, sweeps to the right through B17 F7–12 and clears by B18 F1. This is a close pass, with no demonstrated impact. By B17 F12–B18 F12 grass runs beneath the lens between a thin left track and a clearer right trail. The off-trail heading persists in B19–22 samples. B22 F12 and B23 F1 show a faint strip, B23 F7 a wide bright road in its place. B24–30 have forward parallax again. B31–37 lose fern and trunk detail as the road shortens ahead. Dirt recedes from B37 F12 through B38 F12, then a thin trunk grows near center in B39–40 and vanishes by B40 F12. Collision and the exact transition at B23 are uncertain. Only B16–18 are dense.",
+  "state": "Keep B1–13 including the successful fork exit. Maintain a single low, swift forward viewpoint with the small dark mount at the bottom, warm light from the right, stable pine spacing, textured ferns and a winding tan trail of consistent physical width. Look into each bend, bank through it and level out with the same two trail edges flowing past the lower center. Trunks must move to the sides with clearance, branches stay overhead and near vegetation pass faster than distant trees. Confirm the full path and ongoing travel through B40. The guided take commits to the right trail before the trunk. The pixel alternative tests a small leftward heading change toward the thin track, moving the view right by inverse sampling, with no previous-frame reuse. Recheck each regenerated seam and the later risks in the new footage.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "right_trail",
+      "start": 14,
+      "directives": [
+        {
+          "first": 14,
+          "last": 15,
+          "prompt": "A single cinematic FPV shot continues swiftly a few feet above the tan dirt trail in a tall pine forest. A sliver of the dark mount sits at the bottom edge. The camera gently banks and looks right into the visible tan lane just right of the slim pine ahead. While the pine is still distant it glides left in the view and the dirt slides smoothly from lower right beneath the lens. Warm light filters from the right, ferns rush past in soft motion blur and distant trees drift slowly."
+        },
+        {
+          "first": 16,
+          "last": 17,
+          "prompt": "The same uninterrupted low FPV flight races forward along the tan lane to the right of the slim pine. Its trunk now passes wide along the left edge as the camera levels above bare dirt. The two green verges expand on opposite sides of the small dark mount at bottom center. Clear air stretches ahead beneath high pine boughs. Sunlight from the right dapples the trail, nearby ferns stream past with natural motion blur and distant pines drift slowly."
+        },
+        {
+          "first": 18,
+          "last": 22,
+          "prompt": "A continuous first-person FPV shot skims a few feet above the center of the same narrow tan dirt trail between tall pines. The camera looks along the winding strip of packed earth and carries its speed around the bend with a shallow bank, easing level on the exit. Both fern-lined edges flow out past the dark mount at the bottom. Pine trunks sweep past well outside the trail, high boughs shade the ground and warm light from the right picks out needles and roots in the dirt."
+        },
+        {
+          "first": 23,
+          "last": 26,
+          "prompt": "The same low FPV flight follows the narrow tan trail forward into warm shafts of sunlight from the right. The patch of light ahead grows smoothly as the camera approaches and flows under the small dark mount at the bottom. The same two fern-lined margins curve together ahead at constant trail width and the camera follows the open gap between the tall pines. Nearby bark and ferns rush past, distant trees move slowly in this uninterrupted tracking shot."
+        },
+        {
+          "first": 27,
+          "last": 31,
+          "prompt": "A single fast FPV flight continues a few feet above the winding tan dirt trail in a tall pine forest. The camera leads gently into a left bend, banks with the arc and comes level over the center of the dirt as the next stretch opens. The small dark mount stays at the lower edge. Tall trunks pass wide on both sides, layered high branches frame the sky, individual ferns rush past in soft motion blur and sunlight from the right dapples the packed earth."
+        },
+        {
+          "first": 32,
+          "last": 35,
+          "prompt": "In one continuous low first-person FPV shot, the camera races out of the curve and follows the tan trail through the next gentle bend. The near strip of packed dirt flows beneath the dark mount at bottom center while both verges lead to a visible stretch of trail ahead. Warm light filters through tall pines from the right. Bark, pine needles and fern fronds remain distinct in the middle distance, with strong parallax and natural blur at the sides."
+        },
+        {
+          "first": 36,
+          "last": 40,
+          "prompt": "The same fast uninterrupted FPV flight stays a few feet above the winding tan dirt trail. The camera looks through the next curve early, aligns with the open space between the pines and banks smoothly along the dirt. A continuous stretch of tan trail extends from the lower center past the bend into the distance as the camera races onward. The tiny dark mount remains at the bottom edge. Trunks and sunlit ferns stream past wide on either side, branches arch high overhead, with fine forest texture and warm light from the right."
+        }
+      ],
+      "edits": []
+    },
+    {
+      "id": "left_track",
+      "start": 14,
+      "edits": [
+        {
+          "block": 14,
+          "step": 3,
+          "program": "x - 0.014*ramp(t)*ramp(x/0.22)*ramp((1-x)/0.26), y, 1, 0"
+        },
+        {
+          "block": 15,
+          "through": 17,
+          "step": 3,
+          "program": "x - 0.038*ramp(t)*ramp(x/0.22)*ramp((1-x)/0.26), y, 1, 0"
+        },
+        {
+          "block": 18,
+          "step": 3,
+          "program": "x - 0.022*ramp(t)*ramp(x/0.22)*ramp((1-x)/0.26), y, 1, 0"
+        }
+      ]
+    },
+    {
+      "id": "noise_control",
+      "start": 14,
+      "seed": 91364,
+      "edits": []
+    }
+  ]
+}

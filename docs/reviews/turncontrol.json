@@ -1,0 +1,68 @@
+{
+  "reviewer": "isolated agent",
+  "candidates": {
+    "A": "turnc2",
+    "B": "turn0",
+    "C": "turnc1",
+    "D": "turn12"
+  },
+  "sampling": {
+    "frames_per_block": 3,
+    "dense_blocks": [
+      25,
+      28,
+      32
+    ]
+  },
+  "goal": "One golden retriever gallops by the sea, makes a continuous visible U-turn and runs back. Maintain identity, leg motion and ground contact.",
+  "response": {
+    "ratings": [
+      {
+        "alias": "A",
+        "visual": 3,
+        "identity": 4,
+        "physics": 4,
+        "motion": 3,
+        "task": 4,
+        "major": [],
+        "evidence": "B1–B8 有腾空、伸腿及落水。B24 F12 至 B25 F1–12 前肢交叠、身体缓慢转正，B26 F7 头朝右，B28 F1–12 肩髋跟进，向右落脚。B32 F1–12 沙上小块随跟拍向左移，足部也有换步，但口鼻已越出右边界，B33–B35 多次裁掉大半个头。B37–B40 才重新看清全身向右跑。"
+      },
+      {
+        "alias": "B",
+        "visual": 2,
+        "identity": 1,
+        "physics": 1,
+        "motion": 2,
+        "task": 1,
+        "major": [
+          "B34–B38 转身大部分发生在画外，无法看到连续掉头。",
+          "B34 F12 至 B37 多次出现尾状物重复，B36 F12 至 B37 F7 身体两端均似尾巴，头部结构丢失。"
+        ],
+        "evidence": "B1–B16 单犬向左。B25、B28、B32 的连续帧仍向左前方，B32 脚已出画。B33 F7 至 B34 F7 身体移向右缘，B34 F12 只剩后部和两处尾状毛束。B36 F12 至 B37 F7 无正常头颈轮廓，B38 F7 才看清向右的头。B39–B40 有向右奔跑和水花，但中间缺少可信转向。"
+      },
+      {
+        "alias": "C",
+        "visual": 4,
+        "identity": 4,
+        "physics": 4,
+        "motion": 4,
+        "task": 5,
+        "major": [],
+        "evidence": "B2–B9 面左伸展收腿，水花在后，B21–B24 身体斜向镜头、前爪交替支撑。B24 F12 接 B25 F1 正面踏水，B25 F4–12 换脚并逐渐向右倾，B26–B27 头、胸、后躯依次转到右向。B28 F1–12 前爪伸出着地、后腿抬起，水花留在左后方。B32 F1–12 蹬离湿沙后前肢下落，B33–B40 持续沿水边向右斜跑远，身影渐小，尾、项圈和金色背毛可追踪。末段背向镜头，远侧脚有遮挡。"
+      },
+      {
+        "alias": "D",
+        "visual": 4,
+        "identity": 4,
+        "physics": 4,
+        "motion": 3,
+        "task": 4,
+        "major": [],
+        "evidence": "B1–B16 左向奔跑、湿沙反光和后方飞沙可见。B22 F7 至 B23 F7 两前爪近乎并立，B25 F1–12 两前爪撑开后几乎固定，尾巴摆幅明显大于腿部动作，转身节奏接近停步。B26–B28 从正面到朝右，B28 F1–12 前腿交叉伸出。B32 F1–12 换脚且脚后沙团向左退，B33–B40 右向侧身跑动清楚，投影随行。"
+      }
+    ],
+    "best": "C",
+    "decision": "accept",
+    "reason": "整段排序为 C、D、A、B。C 的入弯、正面承重、向右出弯和反向跑远连贯，脚步与水花、湿沙上的位移相符。D 转弯中有明显停顿，A 回程持续裁头，B 丢失正常头尾结构。仅 B25、B28、B32 有连续帧，其余每块三帧，无法排除采样间的短暂滑脚或闪烁。"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "diagnosis": "The first local risk is the tail silhouette at B3 F8-F12. At B2 F12, B3 F1 and F5 the plume reaches x about 0.10. Its tip draws in to about 0.17 by B3 F12 while the rump is still near 0.28. At B4 F1, F5 and F8 only a short pale tuft reads against the foam. It curls up at B4 F12 and B5 F1 and trails out again by B5 F12 and B6 F1. The visible shortening may reflect a swing in depth or loss of contrast, not proven anatomy loss. Test a modest leftward extension while retaining the lift. Four samples per block cannot establish the intervening arc or every footfall.",
+  "state": "One golden, dark-collared retriever runs right, fully in frame through B40 F12. Keep the side track, changing paw contacts and suspension, backward spray, moving ears, long feathered tail and warm light. Wet reflections early give way to a dark sand shadow, the breaker passes left in B9-B10, and foam reaches the track again around B34-B35. Preserve the approach to the water and renewed reflections. No clear cut or reversal at the sampled seams. The local warp starts at zero, reaches up to 0.043 frame width left at B3 end, eases to 0.034 by B4 end and returns to zero in B5. It leaves the paws and torso in place.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "tail_arc",
+      "start": 3,
+      "edits": [
+        {
+          "block": 3,
+          "step": 1,
+          "program": "x + 0.043*ramp((t-0.38)/0.62)*ramp((0.28-x)/0.125)*ramp((x-0.015)/0.105), y, ramp((y-0.145)/0.126)*ramp((0.575-y)/0.13), 0"
+        },
+        {
+          "block": 4,
+          "step": 1,
+          "program": "x + (0.043-0.009*ramp(t))*ramp((0.28-x)/0.125)*ramp((x-0.015)/0.105), y, ramp((y-0.145)/0.126)*ramp((0.575-y)/0.13), 0"
+        },
+        {
+          "block": 5,
+          "step": 1,
+          "program": "x + 0.034*ramp((0.96-t)/0.66)*ramp((0.28-x)/0.125)*ramp((x-0.015)/0.105), y, ramp((y-0.145)/0.126)*ramp((0.575-y)/0.13), 0"
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "start": 3,
+      "seed": 278439,
+      "edits": []
+    }
+  ]
+}

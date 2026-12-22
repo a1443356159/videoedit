@@ -1,0 +1,54 @@
+{
+  "reviewer": "isolated agent",
+  "candidates": {
+    "A": "turn31",
+    "B": "turn21",
+    "C": "turn12"
+  },
+  "sampling": {
+    "frames_per_block": 3,
+    "dense_blocks": [
+      30,
+      31,
+      32
+    ]
+  },
+  "goal": "One golden retriever gallops by the sea, makes a continuous visible U-turn and runs back. Maintain identity, leg motion and ground contact.",
+  "response": {
+    "ratings": [
+      {
+        "alias": "A",
+        "visual": 4,
+        "identity": 4,
+        "physics": 4,
+        "motion": 4,
+        "task": 5,
+        "major": [],
+        "evidence": "B1F9–B2F1、B4F12–B5F1 可见同一只金毛向左伸展，湿沙有倒影，身后有水花。B20–B24 身体逐渐缩短为斜正面，B26F1 正对镜头，B27F12–B29F12 头、胸和尾依次转向右跑姿态。B30F10–B31F1 前爪落沙承重，B31F12–B32F1 屈起的另一前腿连续前摆。B32F5–F9 腹下前后爪短暂重叠，F10–F12 可分辨后爪支撑、前爪离地再前伸。B32F12–B33F1 鼻尖仍很贴边，B35–B37 前方余量恢复，浪头从右侧卷起、破碎，背景无明显跳切。B38–B40 从斜后方仍能见到交替蹬伸和贴爪投影，身体随跟拍略向画内远去。"
+      },
+      {
+        "alias": "B",
+        "visual": 3,
+        "identity": 4,
+        "physics": 3,
+        "motion": 4,
+        "task": 4,
+        "major": [],
+        "evidence": "B2F7、B7F12 向左腾伸，B21–B26 由侧面转至正面，B28–B29 前胸转右、尾巴转至左侧，始终一只金毛。B30F12–B31F1 伸出的前爪接地，B31F5–B32F3 两后腿长时间叠成窄束，B32F7–F12 后爪与回收的前腿轮廓交叠似环，难辨后爪承重时点，可能有遮挡。B32F9–F12、B33F7–B34F7 多次鼻端碰到右边界，口鼻局部出画。B34–B36 浪头连续破碎，B37–B40 恢复空间，B38F7 蹬沙、F12 伸腿，至 B40F12 仍向右跑。"
+      },
+      {
+        "alias": "C",
+        "visual": 3,
+        "identity": 4,
+        "physics": 4,
+        "motion": 4,
+        "task": 5,
+        "major": [],
+        "evidence": "B4F12–B5F1 左向腾伸，B18–B23 步幅收窄，B25–B27 正面过渡到朝右，B28F12–B29F1 跨步连续，毛色与项圈可追踪。B30F8–F12 前爪换支撑，B31F1–F6 腹下已有深色沙花而后爪尚有间隙，接触来源不够清楚。B31F12–B32F1 屈腿动作延续，B32F5–F9 后爪落下、前爪抬起，F12–B33F1 前爪继续前探。B34–B35 白浪从右侧破碎，未见硬切。B33–B39 口鼻长时间离右边缘仅数像素，尤其 B35F1、B38F12、B39F1。B40F7–F12 腿仍在交替伸收。"
+      }
+    ],
+    "best": "A",
+    "decision": "accept",
+    "reason": "整段排序 A、C、B。B1–B29 的抽样图中看不出可靠差异，三者都能看到单犬由向左、迎面到向右的连续转向。A 的回跑换脚较清楚，短暂贴边后较早恢复前方余量，直到结尾仍有奔跑和蹬沙动作。C 长时间构图偏右，B 还出现口鼻裁切和较难辨认的腿部重叠。B30–B32 之外每块仅三帧，沙面缺少稳定参照物，无法排除帧间小幅滑步、闪烁或短暂形变。"
+  }
+}

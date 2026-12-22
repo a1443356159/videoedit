@@ -1,0 +1,124 @@
+{
+  "diagnosis": "B3 F12 to B4 F1 is continuous at the left turn. Steps 2 and 3 and the final B4 and B5 frames show the rear center moving from x about 0.55 to 0.62 while growing. The outer bank closes in across B5 F12 to B6 F1. B6 F12 and dense B7 show the car near x 0.64 with the right tire close to darker gravel. B7 F12 to B8 F1 still shows the rear. This is an early line and closing-distance risk, not proof of leaving the road. Dust obscures the margin in B8-B12. B12 F12 and B13 F1 still show both taillights, B13 F7 exposes the flank, B14 F12 to B15 F1 is side-on, and B16 shows the front. The rear returns by B23-B24, then B27-B32 repeat the orbit. The car is side-on near the right edge at B40 F12. Camera position clearly fails the chase goal. Reversal cannot be established from angle or dust alone. Outside B4, B5 and B7 only samples are visible.",
+  "state": "Preserve the approach through B3 for the matched takes. One red car, black spoiler, paired rear lamps, four rolling tires on compact gravel, grounded rear shadow, a low wake toward the camera. Follow its path and heading from behind through complete bends. Let distance breathe as the car pulls ahead and trees, light and road texture move rapidly. The matched takes share captions, start and noise. In the pixel take each step-3 warp starts at identity and ends sampling up to 0.016 farther right in B4-B7, then 0.007 in B8-B9. This draws the rear, contact patches and shadow slightly left together with soft spatial falloff. Each frame uses its own prediction. The separate wide take starts farther back to show both verges.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "chase_control",
+      "start": 4,
+      "seed": 917623,
+      "directives": [
+        {
+          "first": 4,
+          "last": 7,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. It steers progressively left down the middle of the sweeping left bend, leaving a broad strip of gravel on its right. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. Steering unwinds smoothly out of the left bend. The car accelerates down the center as a long gentle right curve opens ahead. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        },
+        {
+          "first": 13,
+          "last": 20,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. It follows the full arc of the gentle right bend at speed, taking a slight set on the suspension and straightening at the exit. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        },
+        {
+          "first": 21,
+          "last": 25,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. It surges through a short sunlit straight. The gap opens slightly as the road ahead begins to sweep left. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        },
+        {
+          "first": 26,
+          "last": 34,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. It carves along the middle of the broad left sweep at speed. The trees slide right across the horizon as the chase camera follows the turn. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        },
+        {
+          "first": 35,
+          "last": 40,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. It straightens smoothly and powers into the next gentle right sweep, pulling a little farther ahead as the trees flash by. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        }
+      ],
+      "edits": []
+    },
+    {
+      "id": "chase_guided",
+      "start": 4,
+      "seed": 917623,
+      "directives": [
+        {
+          "first": 4,
+          "last": 7,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. It steers progressively left down the middle of the sweeping left bend, leaving a broad strip of gravel on its right. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. Steering unwinds smoothly out of the left bend. The car accelerates down the center as a long gentle right curve opens ahead. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        },
+        {
+          "first": 13,
+          "last": 20,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. It follows the full arc of the gentle right bend at speed, taking a slight set on the suspension and straightening at the exit. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        },
+        {
+          "first": 21,
+          "last": 25,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. It surges through a short sunlit straight. The gap opens slightly as the road ahead begins to sweep left. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        },
+        {
+          "first": 26,
+          "last": 34,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. It carves along the middle of the broad left sweep at speed. The trees slide right across the horizon as the chase camera follows the turn. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        },
+        {
+          "first": 35,
+          "last": 40,
+          "prompt": "Continuous low rear chase shot of one bright red rally car with a black rear spoiler speeding away on a wide pale gravel road through sunlit evergreens. It straightens smoothly and powers into the next gentle right sweep, pulling a little farther ahead as the trees flash by. The drone flies three car lengths behind on the same line, yawing with the car. Both taillights and the rear window stay in view. Four tires grip gravel, kicking light dust back toward the lens. Pine shadows race under the camera. Photorealistic motorsport footage."
+        }
+      ],
+      "edits": [
+        {
+          "block": 4,
+          "through": 7,
+          "step": 3,
+          "program": "x + 0.016 * ramp(t) * ramp((x - 0.055) / 0.16) * ramp((0.975 - x) / 0.18) * ramp((y - 0.27) / 0.13) * ramp((0.995 - y) / 0.065), y, 1, 0"
+        },
+        {
+          "block": 8,
+          "through": 9,
+          "step": 3,
+          "program": "x + 0.007 * ramp(t) * ramp((x - 0.055) / 0.16) * ramp((0.975 - x) / 0.18) * ramp((y - 0.27) / 0.13) * ramp((0.995 - y) / 0.065), y, 1, 0"
+        }
+      ]
+    },
+    {
+      "id": "wide_trail",
+      "start": 1,
+      "seed": 128753,
+      "directives": [
+        {
+          "first": 1,
+          "last": 10,
+          "prompt": "A continuous wide-angle daylight tracking shot from a drone four metres high and five car lengths behind a single bright red rally car with a black rear spoiler. Its rear window, tail lamps and bumper face the camera as it races away. Road and forest fill the frame around the car as it accelerates down the center into a long shallow left curve and sweeps through the exit. The camera follows its wheel tracks through each arc. Four rolling tires hold the pale gravel between two clear grassy verges. Light dust streams back low. Near pines fly past the slower distant forest. Photorealistic detail."
+        },
+        {
+          "first": 11,
+          "last": 21,
+          "prompt": "A continuous wide-angle daylight tracking shot from a drone four metres high and five car lengths behind a single bright red rally car with a black rear spoiler. Its rear window, tail lamps and bumper face the camera as it races away. It carries speed across a short straight and around a broad right bend, keeping a generous strip of road on both sides. The camera follows its wheel tracks through each arc. Four rolling tires hold the pale gravel between two clear grassy verges. Light dust streams back low. Near pines fly past the slower distant forest. Photorealistic detail."
+        },
+        {
+          "first": 22,
+          "last": 32,
+          "prompt": "A continuous wide-angle daylight tracking shot from a drone four metres high and five car lengths behind a single bright red rally car with a black rear spoiler. Its rear window, tail lamps and bumper face the camera as it races away. The car sweeps through a long left bend with a slight load on the outside tires and accelerates onto a descending stretch, revealing the road winding ahead between tall pines. The camera follows its wheel tracks through each arc. Four rolling tires hold the pale gravel between two clear grassy verges. Light dust streams back low. Near pines fly past the slower distant forest. Photorealistic detail."
+        },
+        {
+          "first": 33,
+          "last": 40,
+          "prompt": "A continuous wide-angle daylight tracking shot from a drone four metres high and five car lengths behind a single bright red rally car with a black rear spoiler. Its rear window, tail lamps and bumper face the camera as it races away. It rounds the gentle right curve and powers down the middle of the open exit. The gap widens gradually while the drone keeps pace through alternating sun and shade. The camera follows its wheel tracks through each arc. Four rolling tires hold the pale gravel between two clear grassy verges. Light dust streams back low. Near pines fly past the slower distant forest. Photorealistic detail."
+        }
+      ],
+      "edits": []
+    }
+  ]
+}

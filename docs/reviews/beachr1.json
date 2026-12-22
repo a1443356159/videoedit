@@ -1,0 +1,52 @@
+{
+  "reviewer": "isolated agent",
+  "candidates": {
+    "A": "beach11",
+    "B": "beach0",
+    "C": "beach12"
+  },
+  "sampling": {
+    "frames_per_block": 3,
+    "dense_blocks": [
+      4
+    ]
+  },
+  "goal": "One golden retriever gallops to the right along the waterline. Keep the whole dog, the physical stride and a continuous tracking camera.",
+  "response": {
+    "ratings": [
+      {
+        "alias": "A",
+        "visual": 4,
+        "identity": 4,
+        "physics": 4,
+        "motion": 4,
+        "task": 5,
+        "major": [],
+        "evidence": "B3 F12 至 B4 F1 前爪由前伸过渡到触地，B4 F5–F10 支撑爪向身后移，后方扬起湿沙，倒影随爪移动。B4 F8–F12 尾尖从短钩展开成较钝的扇形，至 B5 F1 仍连贯。B9 F7 至 B10 F7 浪花从犬头前方移至左侧，B21–B24 仍沿水边跟拍。B33 F7–F12 尾尖显得突然变短，B40 F12 犬仍完整向右跑。采样间隔内的摆尾过程不能确认。"
+      },
+      {
+        "alias": "B",
+        "visual": 3,
+        "identity": 4,
+        "physics": 4,
+        "motion": 4,
+        "task": 5,
+        "major": [],
+        "evidence": "B3 F12 至 B4 F1 身体和前爪衔接，B4 F6–F12 后肢蹬地、前肢前摆。尾尖从 B4 F8 的内钩变为 F11–F12 近乎直立的粗圆头，持续到 B5 F1，轮廓显得生硬。B9–B10 浪头向画面左侧移，B20–B22 单犬仍在水边向右奔跑。B31 F7、B33 F1 和 B36 F12 足部出现明显黄绿色亮边，B35–B37 湿沙倒影可见，B40 F12 全身仍入画。稀疏采样不足以判断亮边是否逐帧闪烁。"
+      },
+      {
+        "alias": "C",
+        "visual": 4,
+        "identity": 5,
+        "physics": 4,
+        "motion": 4,
+        "task": 5,
+        "major": [],
+        "evidence": "B3 F12 至 B4 F1 前腿承重、后腿收拢，B4 F5–F9 后爪向后蹬出湿沙，另一前爪向右伸展，F12 至 B5 F1 接地，倒影位置相符。B4 F5–F7 尾尖短暂变浅，但尾根连续，F8–F12 平顺下摆。B17–B20 犬影贴地延伸，B25 F7 至 B26 F1 浪头由右向左移，犬仍向右跑。B38 F12 至 B39 F1 前伸的爪子落向沙面，尾尖保持低垂，至 B40 F12 仍是一只完整的金毛。腿部交叠时无法确认每只爪的精确触地时刻。"
+      }
+    ],
+    "best": "C",
+    "decision": "accept",
+    "reason": "全片排序为 C、A、B。C 的尾部轮廓、支撑与腾空的转换最自然，水线和浪花相对犬身向后移动，跟拍持续到结尾。所见样本没有明显切镜、倒退或主体出框。只有 B4 提供逐帧画面，其余每段三帧，无法排除短暂滑步或闪烁。"
+  }
+}

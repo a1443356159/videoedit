@@ -1,0 +1,12 @@
+{
+  "id": "flight",
+  "seed": 91363,
+  "blocks": 40,
+  "fps": 16,
+  "prompt": "A cinematic first person FPV drone flies swiftly forward following a twisting dirt path through tall pine trees. The drone skims several feet above the trail, banks gently as the trail turns and races into bright sunlight filtering between the trees. Natural motion blur, strong parallax as ferns and tree trunks rush past, realistic forest detail and dappled light. One uninterrupted aerial tracking shot.",
+  "goal": "Continuous forward flight over a winding trail. Follow the path closely without intersecting branches or trees or teleporting.",
+  "previews": [
+    2,
+    3
+  ]
+}

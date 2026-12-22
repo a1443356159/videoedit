@@ -1,0 +1,36 @@
+{
+  "diagnosis": "B1 through B4 F12 show one red car from behind, closing in scale as the gravel road bends left. Across B4 F12 / B5 F1 the rear is still clear. During B5 the car center drifts from about x=0.58 to 0.62. At B5 F12 / B6 F1 the right wheels are nearing the darker outer shoulder. This is a risk, not proof of departure. A separate tan puff appears ahead and to the left by B6 F8 and grows across B6 F12 / B7 F1. The cloud passes across the vehicle's path at B7 F12 / B8 F1 and remains on its right across B8 F12 / B9 F1. At B12 F12 / B13 F1 the rear is still visible, then the left flank opens up through B13 F5-F12. B14 F12 / B15 F1 show a broadside car with dust extending in front of the nose. B16 F12 / B17 F1 show the grille facing the camera. A camera orbit could explain the changing view, but it violates the rear chase and the dust suggests inconsistent travel. Dust obscures tire contact near the verge in B18-B19. A much larger wing and pale wheels are visible by B22. The rear returns in B23-B24, then the side and grille return in B29-B32. The car finishes side-on with its nose cropped at B40 F12. Only four samples per block are available, so exact onset between samples and any actual reversal or off-road interval remain uncertain.",
+  "state": "Preserve B1-B4, including the approach to the left bend, the narrowing camera gap, and the car's shadow on the left. Continue with one bright red rally car, its original black spoiler, dark wheels, tail lamps and rear window visible from a low following camera. Follow each bend at speed with all four tires on pale gravel between the tree-lined shoulders. Dust originates at the rear tire contacts and trails back toward the camera while trees and shadows pass. Finish moving away in rear view. At B5 the car spans about x=0.46-0.75, y=0.42-0.77. Shift the car, contact patches and nearby shadow together, then let subsequent blocks follow that trajectory.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "bend_in",
+      "start": 5,
+      "edits": [
+        {
+          "block": 5,
+          "step": 1,
+          "program": "x + 0.055*ramp(t)*ramp((x-0.025)/0.16)*ramp((0.95-x)/0.22)*ramp((y-0.29)/0.12)*ramp((1-y)/0.11), y, 1, 0"
+        }
+      ]
+    },
+    {
+      "id": "follow_rear",
+      "start": 5,
+      "seed": 624807,
+      "directives": [
+        {
+          "first": 5,
+          "last": 8,
+          "prompt": "Continuous photorealistic daylight footage from a low stabilized drone directly behind one bright red rally car with a compact black rear spoiler, dark wheels and a dark rear window. The camera eases into a steady following distance as the car steers smoothly left along the middle of the wide pale gravel bend through evergreen forest. The drone turns left with the car, keeping the tail lamps and rear bumper centered. All four tires roll firmly on gravel. Two thin streams of dust lift behind the rear tires and spread back toward the bottom of the frame. Tree shadows sweep rapidly under the car."
+        },
+        {
+          "first": 9,
+          "last": 40,
+          "prompt": "One continuous photorealistic daylight rear chase through evergreen forest. A single bright red rally car with a compact black rear spoiler, dark wheels and a dark rear window accelerates away along the middle of a winding pale gravel road. A stabilized low drone follows a few car lengths directly behind, steering through each sweeping curve in the car's tire tracks. The rear bumper and two tail lamps stay centered and visible as the winding road opens ahead above the roof. All four tires grip the gravel between the shoulders. Fine dust streams from the rear wheels toward the lower edge of the shot. Sunlit trees, road edges and forest shadows rush past on both sides."
+        }
+      ],
+      "edits": []
+    }
+  ]
+}

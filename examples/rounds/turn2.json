@@ -1,0 +1,16 @@
+{
+  "diagnosis": "The sampled leftward gallop rotates through frontal views in B24-B26 and a rightward bank in B27-B28. B28 F12 to B29 F1, B29 F12 to B30 F1 and B30 F12 to B31 F1 retain progressing strides. The first framing warning is in B30: the nose advances from about x=0.85 to x=0.92, then to about x=0.97 at B31 F12. Step 2 and final frames agree. The paws are also close to the bottom. Some B32-B39 samples have very little lead room, but the sheets do not establish clipping or a failed turn. Outside B29-B31 only sampled frames are available. Test a slight leftward reframe before the nose reaches the edge and compare with the unchanged take. Check later blocks for drift and edge stretching.",
+  "state": "Keep B1-B28, the visible turn and all scheduled prompts and seeds. Preserve one golden retriever, right-facing return, leg timing, paw contact, shadow and moving surf. Sample only the current prediction. Shift dog and beach together horizontally by at most 1.8 percent of frame width, easing from zero through 0.9 percent at the B29/B30 seam to 1.8 percent at B30/B31 and back to zero by B31 F12. Keep the vertical coordinates unchanged.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "lead_room",
+      "start": 29,
+      "edits": [
+        {"block": 29, "step": 2, "program": "x + 0.018*ramp(t/2)*ramp(x/0.18)*ramp((1-x)/0.055), y, 1, 0"},
+        {"block": 30, "step": 2, "program": "x + 0.018*ramp((1+t)/2)*ramp(x/0.18)*ramp((1-x)/0.055), y, 1, 0"},
+        {"block": 31, "step": 2, "program": "x + 0.018*ramp(1-t)*ramp(x/0.18)*ramp((1-x)/0.055), y, 1, 0"}
+      ]
+    }
+  ]
+}

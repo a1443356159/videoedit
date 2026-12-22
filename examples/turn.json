@@ -1,0 +1,12 @@
+{
+  "id": "turn",
+  "seed": 91388,
+  "blocks": 40,
+  "fps": 16,
+  "prompt": "A golden retriever gallops along the waterline at a sunny beach. Full-body side tracking shot of the running dog with its ears bouncing and its tail raised. It makes a wide U-turn on the wet sand, turns toward the camera and runs back in the opposite direction. White waves break behind it. Its paws kick droplets of water into the air. One continuous low-angle live-action shot with natural light and realistic physics.",
+  "goal": "One golden retriever gallops by the sea, makes a continuous visible U-turn and runs back. Maintain identity, leg motion and ground contact.",
+  "previews": [
+    2,
+    3
+  ]
+}
