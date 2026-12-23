@@ -44,6 +44,10 @@ summary{cursor:pointer}
 <div id="timeline"></div>
 <div class="row"><strong id="action"></strong><div class="tools"><a id="redo" hidden>回退慢放</a><a id="base">原始单片</a><a id="corrected">Agent 单片</a></div></div>
 <div id="info"><section><h2>Agent 在去噪时观察到的现象</h2><p id="evidence"></p></section><section><h2>Agent 在生成后的自评</h2><p id="review"></p></section></div>
+<section id="physics" hidden>
+<h2 id="risk"></h2><p id="initial"></p>
+<div class="row"><p id="contact"></p><p id="wake"></p></div>
+</section>
 <pre id="code"></pre>
 <details><summary>本块回退记录、扩散提示词与实验配置</summary><pre id="more"></pre></details>
 <p id="error" role="alert"></p>
@@ -80,6 +84,14 @@ function draw(n){
   $("action").textContent="B"+(i+1)+"   ·   S"+b.step+"   ·   "+(b.program?"像素编辑":b.action==="keep"?"保留预测":"问题未解")+
     (h?"   ·   "+h.history+(h.applied?" 已生效":" 未生效"):"")+(b.revision?"   ·   已回退一次":"");
   $("evidence").textContent=b.evidence;$("review").textContent=b.review;
+  $("physics").hidden=!b.alarm;
+  if(b.alarm){
+    const labels={stable:"稳定",warning:"风险",failure:"可见错误",unknown:"不确定"};
+    $("risk").textContent="Agent 初次预测　"+labels[b.alarm]+"　→　最终自评　"+labels[b.status];
+    $("initial").textContent=b.initial_evidence===b.evidence?"":b.initial_evidence;
+    $("contact").textContent="接触　"+b.contact;
+    $("wake").textContent="尾迹与阴影　"+b.wake;
+  }
   $("code").textContent=b.program||"本块未执行像素程序";
   $("more").textContent=[b.revision||"",shot.prompt,JSON.stringify(shot.settings||"原始默认配置",null,2)].join("\n\n").trim();
 }

@@ -77,7 +77,7 @@ class MaterialTrace:
             self.previous[stage] = record["current"]
 
 
-def measure(run, category):
+def measure(run, category, *, contact=False):
     receipt = read(run / "receipt.json")
     blocks = []
     prev = None
@@ -88,6 +88,10 @@ def measure(run, category):
         rgb = np.stack([cv.imread(str(f))[:, :, ::-1] for f in files])
         mask = masks(rgb, category)
         diag = motion(rgb, mask)
+        if contact:
+            from .contact import local_flow
+
+            diag["local_flow"] = local_flow(rgb, mask)
         frames = [frame_stats(x, m) for x, m in zip(rgb, mask, strict=True)]
         small = np.stack(
             [
@@ -138,13 +142,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument(
+        "--contact", action="store_true", help="Include image-space flanking and base tracks"
+    )
     p.add_argument("--category", choices=["dog", "horse", "car"])
     args = p.parse_args()
     cv.setNumThreads(1)
     category = args.category or read(args.run / "task.json")["director_category"]
     if category == "none":
         p.error("A known single-subject class is required")
-    blocks = measure(args.run, category)
+    blocks = measure(args.run, category, contact=args.contact)
     save(
         args.output,
         {

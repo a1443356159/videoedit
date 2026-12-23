@@ -13,11 +13,13 @@ def collect(label, timeline, pair):
     report = pair["director_report"]
     history = {item["block"]: item for item in report["history_calls"]}
     n = 0
-    pending = None
+    pending = first = None
     for row in timeline:
         b = row["block"]
         if row["phase"] == "predict":
             pending = row
+            if first is None:
+                first = row
         if row["phase"] != "review":
             continue
         if not pending or pending["block"] != b or b != len(reviews) + 1:
@@ -31,6 +33,9 @@ def collect(label, timeline, pair):
                     "start": n,
                     "end": end,
                     "review": row["assessment"],
+                    "alarm": first.get("alarm"),
+                    "initial_evidence": first.get("evidence"),
+                    **{k: row.get("state", {}).get(k) for k in ("status", "contact", "wake")},
                     "revision": revision,
                     "history": history.get(b),
                     **{k: pending[k] for k in ("step", "evidence", "program", "action")},
@@ -38,6 +43,7 @@ def collect(label, timeline, pair):
             )
             n = end
             revision = None
+            first = None
         else:
             raise ValueError("Unreleased video")
         pending = None

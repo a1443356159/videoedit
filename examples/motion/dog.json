@@ -1,0 +1,52 @@
+{
+  "id": "directed",
+  "experiment": {
+    "pixel_tools": [
+      "geometry",
+      "tone",
+      "surface",
+      "memory"
+    ],
+    "edit_steps": [
+      2,
+      3
+    ],
+    "history_tools": [
+      "clean",
+      "refresh"
+    ],
+    "allow_revision": true,
+    "recent_blocks": 5,
+    "pixel_gain": 1.0,
+    "refresh_strength": 1.0,
+    "refresh_static": 0.85,
+    "color_gain": 0.9,
+    "light_gain": 0.55,
+    "diagnostics": true,
+    "preserve_dynamics": true,
+    "material_feedback": true,
+    "literal_prompt": true
+  },
+  "director": {
+    "kind": "mailbox"
+  },
+  "goal": "One uninterrupted photorealistic side tracking shot in clear daylight. A single golden retriever gallops steadily toward screen left across wet beach sand through a thin layer of shallow seawater. Full body seen in left-facing profile throughout, black nose on the left, long feathered tail streaming right, detailed honey-gold fur and floppy ears blowing back. Powerful natural repeated strides, paws plant on wet sand and kick sparkling sprays behind to the right. The camera travels smoothly left alongside at the dog's pace, holding a consistent medium-wide framing with room around all four paws and tail. Silver-blue surf, wet reflective sand and foam slide past to the right. Natural sunlight and realistic athletic motion.",
+  "prompt": "One uninterrupted photorealistic side tracking shot in clear daylight. A single golden retriever gallops steadily toward screen left across wet beach sand through a thin layer of shallow seawater. Full body seen in left-facing profile throughout, black nose on the left, long feathered tail streaming right, detailed honey-gold fur and floppy ears blowing back. Powerful natural repeated strides, paws plant on wet sand and kick sparkling sprays behind to the right. The camera travels smoothly left alongside at the dog's pace, holding a consistent medium-wide framing with room around all four paws and tail. Silver-blue surf, wet reflective sand and foam slide past to the right. Natural sunlight and realistic athletic motion.",
+  "seed": 91403,
+  "blocks": 32,
+  "profile": {
+    "fps": 16,
+    "first_frames": 9,
+    "next_frames": 12,
+    "after_s2": 2,
+    "after_s3": 1,
+    "subject_tools": true,
+    "revision": true
+  },
+  "fps": 16,
+  "previews": [
+    2,
+    3
+  ],
+  "director_category": "dog"
+}

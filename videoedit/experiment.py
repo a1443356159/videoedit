@@ -25,12 +25,15 @@ class Experiment:
     preserve_dynamics: bool = False
     material_feedback: bool = False
     literal_prompt: bool = False
+    physics: bool = False
+    start_block: int = 1
+    scene_gain: float = 0.72
 
     def __post_init__(self):
         for name, allowed in (
-            ("pixel_tools", PIXELS),
+            ("pixel_tools", (*PIXELS, "field")),
             ("edit_steps", (2, 3)),
-            ("history_tools", HISTORY),
+            ("history_tools", (*HISTORY, "scene")),
         ):
             values = getattr(self, name)
             if (
@@ -46,17 +49,27 @@ class Experiment:
             "preserve_dynamics",
             "material_feedback",
             "literal_prompt",
+            "physics",
         ):
             if type(getattr(self, key)) is not bool:
                 raise ValueError(f"Expected a boolean for {key}")
+        if type(self.start_block) is not int or self.start_block < 1:
+            raise ValueError("start_block must be a positive integer")
         if type(self.recent_blocks) is not int or not 1 <= self.recent_blocks <= 5:
             raise ValueError("recent_blocks must be 1..5 in addition to B1")
-        for key in ("pixel_gain", "refresh_strength", "refresh_static", "color_gain", "light_gain"):
+        for key in (
+            "pixel_gain",
+            "refresh_strength",
+            "refresh_static",
+            "color_gain",
+            "light_gain",
+            "scene_gain",
+        ):
             v = getattr(self, key)
             cap = 2 if key == "pixel_gain" else 1
             if type(v) not in (int, float) or not math.isfinite(v) or not 0 <= v <= cap:
                 raise ValueError(f"Invalid {key}, expected [0,{cap}]")
-            if v == 0 and key in ("pixel_gain", "refresh_strength"):
+            if v == 0 and key in ("pixel_gain", "refresh_strength", "scene_gain"):
                 raise ValueError(f"Disable the corresponding tool instead of setting {key} to zero")
 
     @classmethod
@@ -75,13 +88,13 @@ class Experiment:
         return {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(self).items()}
 
     def available(self, category, b):
-        if not self.edit_steps:
+        if not self.edit_steps or b < self.start_block:
             return []
         return [
             t
             for t in self.pixel_tools
             if not (
-                (t == "surface" and category == "none")
+                (t in ("surface", "field") and category == "none")
                 or (t == "memory" and (category not in ("dog", "horse") or b < 4))
             )
         ]
@@ -90,9 +103,12 @@ class Experiment:
         return self.allow_revision and bool(self.available(category, b))
 
     def history(self, b, total, category):
-        if category != "none" and 5 <= b < total:
-            return ["full", *self.history_tools]
-        return ["full"]
+        if category == "none" or b >= total or b + 1 < self.start_block:
+            return ["full"]
+        return [
+            "full",
+            *(t for t in self.history_tools if b >= (4 if t == "scene" else 5)),
+        ]
 
     def instruction(self):
         msg = """
@@ -109,4 +125,18 @@ Prioritize forward progress, phase changes of legs or wheels, camera parallax an
         if self.material_feedback:
             msg += """
 The material table compares full resolution masked core (central torso) and lower (bottom 35% of the box) with accepted B1-3 medians at the SAME denoise stage and the last observation. Missing entries mean insufficient support. Each vector is [Lab L50, a50, b50, fine50, medium50, percent clipped in any RGB channel, percent yellow-green (a<-5 and b>12)]. Positive a means redder. Check the lower region separately, especially while the torso looks healthy. Confirm drift visually. Change in pose, spray, contact or illumination can confound these features. Prefer a smooth local correction before channels saturate. Track whether it survives on subsequent final frames. Avoid a repeated tug-of-war between camera movement and colour. Reassess before amplifying any correction."""
+        if self.start_block > 1:
+            msg += f"""
+Observe and assess normally until B{self.start_block}. First permitted change, including history, is to B{self.start_block}."""
+        if self.physics:
+            msg += """
+For this run extend the JSON examples above. At EVERY prediction add one top-level field "alarm" equal to stable, warning (projected risk), failure (already visible), or unknown. Use present evidence BEFORE changing this prediction. Give evidence for the label, and separate a possible future defect from a current one. At EVERY review extend state with three required strings "contact" (feet or tires vs local surface, stance/phase and uncertainty), "wake" (shadow, dust, spray, direction and origin or unknown), "status" (same four labels, realized result). No extra fields in plan. Keep each field concise.
+Track signed direction and viewpoint against early accepted evidence, not just the last frame. Treat progressive view drift as a risk while the intended side still dominates. For tracking shots compare the ground on both sides, perspective expansion, fixed landmarks, wheel or foot contacts, trailing effects and occlusion. Do not infer a reversal from yaw, airborne feet, road curvature or camera motion alone. Don't recentre a drifting subject while moving the road with it. A rig shift should affect all layers together. Prefer preventing a wrong turn to stretching a side view or freezing the background.
+When local_flow is present vectors are medians in pixels/frame at width 416, +x right +y down, followed by number of valid frame pairs. body is eroded upper torso, base the lowest foreground band (may move independently), left/right are unmasked strips flanking the subject near the bottom of its box. These are not identified contacts or a reconstructed road. Sparse, reflecting, blurred or moving surfaces can mislead. Prior and early only include accepted final observations."""
+        if "field" in self.pixel_tools:
+            msg += """
+For a detected subject the field program is "field:car:sx,sy,bx,by" (use exact category). Four FORWARD displacements in pixels at width 416, positive right/down, for the subject with soft surrounding contact/shadow halo, then for the rest of the image. Variables x,y,t as usual, u,v relative to the tracked box (0..1 inside, extending outside). Same numeric functions, max 480 syntax nodes. One continuous warp, not a pasted cutout. Each component limited to +/-24, automatically multiplied by t, tapered at borders. Use a constant for a velocity change over this block, a spatial function to adapt to depth, bend, plume or parallax. Equal vectors pan the rig. Use gentle differences to avoid stretching. Use only with reliable mask support. Never invent a wake or substitute an old frame for a moving surface."""
+        if "scene" in self.history_tools:
+            msg += """
+Review may choose scene when listed. Use before a predicted loss of shot direction, contact rhythm or motion when B1/B2 exemplify the intended action. For the NEXT block only the renderer guides the whole scene toward a second prediction using accepted B1, B2 and the latest block on the SAME noisy input as long history. Influence increases away from the seam, stops before final polish. This may recover a tracking viewpoint or reintroduce outdated motion. Check turn, ground parallax and seam before repeating. It cannot reliably undo an established reversal. Prefer full when motion and view are healthy."""
         return msg

@@ -1,0 +1,52 @@
+{
+  "id": "directed",
+  "experiment": {
+    "pixel_tools": [
+      "geometry",
+      "tone",
+      "surface",
+      "memory"
+    ],
+    "edit_steps": [
+      2,
+      3
+    ],
+    "history_tools": [
+      "clean",
+      "refresh"
+    ],
+    "allow_revision": true,
+    "recent_blocks": 5,
+    "pixel_gain": 1.0,
+    "refresh_strength": 1.0,
+    "refresh_static": 0.85,
+    "color_gain": 0.9,
+    "light_gain": 0.55,
+    "diagnostics": true,
+    "preserve_dynamics": true,
+    "material_feedback": true,
+    "literal_prompt": true
+  },
+  "director": {
+    "kind": "mailbox"
+  },
+  "goal": "Continuous realistic motorsport footage in bright natural daylight. A single red rally hatchback with a black rear wing and dark tires races forward away from the camera around flowing bends on a winding light gravel road through a dense pine forest. A smooth low chase camera follows just behind and to the left of the car at matching speed for the whole shot, keeping the full car in clear rear three-quarter view near the center. The spinning tires stay planted on the gravel as the car steers through the curves and kicks up a thin trailing plume of pale dust. Gravel streams back under the car, sunlit pine trees rush past on both sides. One uninterrupted tracking shot.",
+  "prompt": "Continuous realistic motorsport footage in bright natural daylight. A single red rally hatchback with a black rear wing and dark tires races forward away from the camera around flowing bends on a winding light gravel road through a dense pine forest. A smooth low chase camera follows just behind and to the left of the car at matching speed for the whole shot, keeping the full car in clear rear three-quarter view near the center. The spinning tires stay planted on the gravel as the car steers through the curves and kicks up a thin trailing plume of pale dust. Gravel streams back under the car, sunlit pine trees rush past on both sides. One uninterrupted tracking shot.",
+  "seed": 82117,
+  "blocks": 32,
+  "profile": {
+    "fps": 16,
+    "first_frames": 9,
+    "next_frames": 12,
+    "after_s2": 2,
+    "after_s3": 1,
+    "subject_tools": true,
+    "revision": true
+  },
+  "fps": 16,
+  "previews": [
+    2,
+    3
+  ],
+  "director_category": "car"
+}

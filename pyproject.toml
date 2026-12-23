@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "videoedit-loop"
-version = "0.3.0"
+version = "0.4.0"
 description = "Agent-directed text-to-video generation with live pixel correction and review"
 requires-python = ">=3.10"
 dependencies = ["Pillow>=10.1"]

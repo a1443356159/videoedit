@@ -66,12 +66,22 @@ def render(task, branch, out, prefix=None, controller=None):
     directed = controller is not None and hasattr(controller, "review")
     settings = Experiment.parse(task.get("experiment")) if directed else Experiment()
     tools = {}
-    material_trace = None
+    material_trace = scene = local_trace = None
     if directed and category != "none":
         from videoedit.subject import masks
 
         from .palette_history import PaletteHistory
         from .refresh import Refresh
+
+        if settings.physics:
+            from videoedit.contact import LocalTrace
+
+            local_trace = LocalTrace()
+
+        if "scene" in settings.history_tools:
+            from .scene import Scene
+
+            scene = Scene(Rollout(r.net, texts["base"], seed), settings.scene_gain)
 
         if settings.material_feedback:
             from videoedit.shot_metrics import MaterialTrace
@@ -80,7 +90,10 @@ def render(task, branch, out, prefix=None, controller=None):
 
         if "refresh" in settings.history_tools:
             tools["refresh"] = Refresh(
-                {"strength": settings.refresh_strength, "static": settings.refresh_static},
+                {
+                    "strength": settings.refresh_strength,
+                    "static": settings.refresh_static,
+                },
                 r,
                 vae,
                 category,
@@ -166,7 +179,10 @@ def render(task, branch, out, prefix=None, controller=None):
             if len(history) > len(kept):
                 selected = history[:1] + history[-settings.recent_blocks :]
             admission.update(history=controller.history, kept=kept, b=b)
-            if controller.history != "full":
+            if controller.history == "scene":
+                scene.apply(kept, selected, admission)
+                refine = scene.refine
+            elif controller.history != "full":
                 tool = tools[controller.history]
                 selected, _ = tool.apply(r, kept, selected, admission)
                 refine = getattr(tool, "refine", None)
@@ -195,7 +211,17 @@ def render(task, branch, out, prefix=None, controller=None):
         edits = {e["step"]: e for e in branch.get("edits", []) if e["block"] == b}
         events = []
 
-        def tap(j, z, *, b=b, edits=edits, p=p, tail=tail, events=events, admission=admission):
+        def tap(
+            j,
+            z,
+            *,
+            b=b,
+            edits=edits,
+            p=p,
+            tail=tail,
+            events=events,
+            admission=admission,
+        ):
             request = controller is not None and controller.wants(b, j)
             if not request and j not in edits and j not in task.get("previews", [2, 3]):
                 return z
@@ -205,7 +231,10 @@ def render(task, branch, out, prefix=None, controller=None):
             store(p / f"step{j}", raw, (416, 240))
             diagnostics = {}
             if material_trace is not None or (
-                request and directed and settings.diagnostics and category != "none"
+                request
+                and directed
+                and (settings.diagnostics or local_trace is not None)
+                and category != "none"
             ):
                 soft = masks(raw, category)
                 if material_trace is not None:
@@ -213,6 +242,8 @@ def render(task, branch, out, prefix=None, controller=None):
                     record = material_trace.measure(stage, raw, soft)
                     admission["material"][stage] = record
                     diagnostics["material"] = record
+                if request and local_trace is not None:
+                    diagnostics["local_flow"] = local_trace.observe(raw, soft)
                 if request and settings.diagnostics:
                     diagnostics["motion"] = motion(raw, soft)
             if request:
@@ -273,8 +304,14 @@ def render(task, branch, out, prefix=None, controller=None):
         rgb = u8(x)
         store(p / "frames", rgb)
         alpha = None
-        if directed and (settings.diagnostics or material_trace is not None) and category != "none":
+        if (
+            directed
+            and (settings.diagnostics or material_trace is not None or local_trace is not None)
+            and category != "none"
+        ):
             soft = masks(rgb, category)
+            if local_trace is not None:
+                admission["local_flow"] = local_trace.observe(rgb, soft)
             if settings.diagnostics:
                 admission["motion"] = motion(rgb, soft)
             if material_trace is not None:
@@ -300,6 +337,10 @@ def render(task, branch, out, prefix=None, controller=None):
             continue
         if material_trace is not None:
             material_trace.commit(b, admission["material"])
+        if local_trace is not None:
+            local_trace.commit(b, admission["local_flow"])
+        if scene is not None:
+            scene.anchor(b, z)
         history.append(z)
         history = history[:1] + history[-5:] if len(history) > 6 else history
         torch.save(z.cpu().clone(), p / "latent.pt")

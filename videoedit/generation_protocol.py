@@ -48,6 +48,11 @@ def text_fields(value, keys):
         raise ValueError(f"Expected nonempty text fields {sorted(keys)}")
 
 
+def check_status(status):
+    if status not in ("stable", "warning", "failure", "unknown"):
+        raise ValueError("Expected stable, warning, failure or unknown")
+
+
 def check(
     value,
     phase,
@@ -71,7 +76,11 @@ def check(
         if value["action"] != "render" or value["category"] not in choices:
             raise ValueError(f"Expected render and one category from {choices}")
     elif phase == "predict":
-        validate(value, block, step)
+        if experiment.physics:
+            check_status(value.get("alarm"))
+            validate({k: v for k, v in value.items() if k != "alarm"}, block, step)
+        else:
+            validate(value, block, step)
         code = value["program"].strip()
         if value["action"] == "edit":
             kind = code.split(":", 1)[0] if ":" in code else "geometry"
@@ -80,7 +89,7 @@ def check(
                 or step not in experiment.edit_steps
             ):
                 raise ValueError("Tool or edit step disabled by experiment")
-        if code.startswith(("surface:", "memory:")):
+        if code.startswith(("surface:", "memory:", "field:")):
             if category == "none" or code.split(":")[1] != category:
                 raise ValueError("Use only the planned subject class")
             if code.startswith("memory:") and category not in ("dog", "horse"):
@@ -96,9 +105,13 @@ def check(
             raise ValueError("Revision requires a new corrective program")
     elif phase == "review":
         text_fields(
-            {k: v for k, v in value.items() if k != "state"}, {"action", "assessment", "history"}
+            {k: v for k, v in value.items() if k != "state"},
+            {"action", "assessment", "history"},
         )
-        text_fields(value.get("state"), STATE)
+        fields = STATE | {"contact", "wake", "status"} if experiment.physics else STATE
+        text_fields(value.get("state"), fields)
+        if experiment.physics:
+            check_status(value["state"]["status"])
         actions = ["abort", "finish" if block == total else "continue"]
         if profile.revision and not revision and experiment.can_revise(category, block):
             actions.append("revise")
@@ -128,6 +141,16 @@ def check_events(events, b, task, decision, history, count):
         expected = sorted(({1} if b > 1 else set()) | set(range(max(1, b - window), b)))
         if events["kept"] != expected:
             raise ValueError("Renderer did not use the configured history window")
+    if history == "scene" and (
+        events.get("aux") != [1, 2, b - 1]
+        or events.get("scene_gain") != Experiment.parse(task.get("experiment")).scene_gain
+        or "delta4" in events
+        or not all(
+            math.isfinite(events.get(f"delta{s}", 0)) and events.get(f"delta{s}", 0) > 0
+            for s in (1, 2, 3)
+        )
+    ):
+        raise ValueError("Missing scene guidance or wrong auxiliary history")
     edits = events["edits"]
     if not isinstance(edits, list) or len(edits) != int(decision["action"] == "edit"):
         raise ValueError("Missing or unsolicited pixel edit")
@@ -203,7 +226,12 @@ def inspect_run(run, video):
             raise ValueError("Wrong observation checkpoint")
         if info["images"] != sorted(p.name for p in packet.glob("*.jpg")):
             raise ValueError("Wrong observation panels")
-        if (info["request"], info["state"], info["current_history"], info["revision"]) != (
+        if (
+            info["request"],
+            info["state"],
+            info["current_history"],
+            info["revision"],
+        ) != (
             task["goal"],
             state,
             mode,
@@ -212,7 +240,18 @@ def inspect_run(run, video):
             raise ValueError("Incorrect state or revision carried forward")
         if info.get("experiment") != task.get("experiment"):
             raise ValueError("Experiment changed mid-run")
-        check(reply, phase, b, total, category, step, profile, revision, experiment, task["goal"])
+        check(
+            reply,
+            phase,
+            b,
+            total,
+            category,
+            step,
+            profile,
+            revision,
+            experiment,
+            task["goal"],
+        )
         cursor += 1
         return reply, info, packet
 
@@ -274,7 +313,7 @@ def inspect_run(run, video):
             edits.append({"block": b, "step": decision["step"], "program": pred["program"]})
         if mode != "full":
             applied = bool(events.get("action", 0))
-            if mode == "refresh":
+            if mode in ("refresh", "scene"):
                 applied = any(events.get(f"delta{s}", 0) > 0 for s in (2, 3))
             calls.append({"block": b, "history": mode, "applied": applied})
         state, mode, revision = review["state"], review["history"], None

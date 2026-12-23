@@ -25,7 +25,8 @@ def parse(program, available):
     memory = program.startswith("memory:")
     if memory and available < 1:
         raise ValueError("Memory needs committed history")
-    if memory or program.startswith("surface:"):
+    field = program.startswith("field:")
+    if field or memory or program.startswith("surface:"):
         _, category, program = program.split(":", 2)
         if not 1 <= len(category) <= 32 or not category.replace(" ", "").isalpha():
             raise ValueError("Invalid category")
@@ -36,7 +37,7 @@ def parse(program, available):
     if not isinstance(node, ast.Tuple) or len(node.elts) != 4:
         raise ValueError("Expected four bounded expressions")
     count = sum(1 for _ in ast.walk(node))
-    limit = 950 if category else (480 if tone else 160)
+    limit = 480 if field or tone else (950 if category else 160)
     if count > limit:
         raise ValueError(
             f"Program uses {count} AST nodes, maximum {limit}. Simplify the expressions."
@@ -50,9 +51,11 @@ def parse(program, available):
             return (
                 n.id in ("x", "y", "t")
                 or (tone and n.id in ("r", "g", "b", "l", "c"))
+                or (field and n.id in ("u", "v"))
                 or (memory and n.id in MEMORY)
                 or (
                     category is not None
+                    and not field
                     and (n.id in ("l", "a", "b", "c", "u", "v") or n.id in FEEDBACK)
                 )
             )
@@ -97,11 +100,12 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
     import numpy as np
 
     exprs, src = parse(program, len(history))
-    surface = isinstance(src, str)
+    field = program.strip().startswith("field:")
+    surface = isinstance(src, str) and not field
     recalled = program.strip().startswith("memory:")
     if recalled and memory is None:
         raise ValueError("Supply an early coat reference for a memory program")
-    if surface:
+    if surface or field:
         from .subject import masks
         from .surface import context, correct
 
@@ -109,6 +113,10 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
             subject_masks = masks(frames, src)
         if subject_masks.shape != frames.shape[:3]:
             raise ValueError("Expected one subject probability map per frame")
+    if field:
+        from .field import boxes, coordinates, warp
+
+        trajectory = boxes(subject_masks)
     count, h, w, _ = frames.shape
     y, x = np.ogrid[0:h, 0:w]
     env = {
@@ -161,6 +169,8 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
     for j, img in enumerate(frames):
         t = j / max(1, count - 1)
         env["t"] = t
+        if field:
+            env.update(coordinates(trajectory[j], env["x"], env["y"], h, w))
         if surface:
             ctx = context(img, subject_masks[j])
             if ctx is None:
@@ -184,6 +194,9 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
             fields = [np.broadcast_to(val(e), (h, w)).astype("float32") for e in exprs]
         if any(not np.isfinite(q).all() or np.max(np.abs(q)) > 1e5 for q in fields):
             raise ValueError("Nonfinite or excessive field")
+        if field:
+            out[j] = warp(img, fields, env)
+            continue
         if surface:
             out[j] = correct(img, subject_masks[j], ctx, fields)
             continue
