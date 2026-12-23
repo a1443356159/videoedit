@@ -1,0 +1,111 @@
+{
+  "diagnosis": "Test if corrupted visual history inhibits synthesis of natural hair.",
+  "state": "Preserve recent gait and first-frame identity. Same prompt and per-block noise.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "admit",
+      "start": 6,
+      "history": {
+        "method": "score",
+        "category": "dog",
+        "reason": "Keep B1 for coat identity and the last block for gait. Admit extra history only near early fur statistics so smoothing and etched ridges do not accumulate.",
+        "recent": 1,
+        "anchors": 1,
+        "threshold": 0.91,
+        "weights": [
+          0.35,
+          0.27,
+          0.23,
+          0.1,
+          0.05
+        ]
+      }
+    },
+    {
+      "id": "short",
+      "start": 6,
+      "history": {
+        "method": "fixed",
+        "category": "dog",
+        "anchors": 1,
+        "recent": 1,
+        "weights": [
+          0.35,
+          0.27,
+          0.23,
+          0.1,
+          0.05
+        ],
+        "threshold": 0.0,
+        "reason": "Length control, only B1 and preceding block."
+      }
+    },
+    {
+      "id": "salvage",
+      "start": 6,
+      "history": {
+        "method": "fixed",
+        "category": "dog",
+        "anchors": 3,
+        "recent": 1,
+        "weights": [
+          0.35,
+          0.27,
+          0.23,
+          0.1,
+          0.05
+        ],
+        "threshold": 0.0,
+        "reason": "Early bank, keep B1 to B3 and preceding block, regardless of scores."
+      }
+    },
+    {
+      "id": "mix",
+      "start": 6,
+      "history": {
+        "method": "score",
+        "category": "dog",
+        "reason": "Keep B1 for coat identity and the last block for gait. Admit extra history only near early fur statistics so smoothing and etched ridges do not accumulate.",
+        "recent": 1,
+        "anchors": 1,
+        "threshold": 0.91,
+        "weights": [
+          0.35,
+          0.27,
+          0.23,
+          0.1,
+          0.05
+        ]
+      },
+      "edits": [
+        {
+          "program": "memory:dog: (1.7 + 1.8 * ramp((27 - shade) / 6)) * ramp((50 - l) / 32) * ramp((l - 1) / 10) - 3.0 * ramp((l - 60) / 34) + coat*( (0.70+0.47*loss+0.35*flat)*fiber+0.57*tuft-0.42*ridge+0.20*glow), 0.95 * ramp((b + 3) / 13) * max(0, min(16, 4 + 0.34 * b) - a) * ramp((16 - a) / 15) - 0.36 * max(a - 21, 0) + 0.28 * max(0, 0.47 * b - a) * ramp((b - 13) / 10)+0.21*coat*amber, -(0.32 + 0.32 * ramp((v - 0.44) / 0.19)) * max(0, b - 26) - 0.3 * max(b - 8, 0) * ramp((11 - a) / 13) + 0.2 * max(0, 17 - b) * ramp((a - 4) / 10)+0.23*coat*gold, ((0.29 + 0.72 * ramp((1.58 - fmed) / 0.8) + 0.2 * ramp((0.35 - spread) / 0.12)) * ramp((2.1 - fmed) / 0.58) * ramp((l - 3) / 10) * ramp((80 - l) / 31) * (1 - 0.65 * ramp((fhigh - 11) / 4)))*(1-0.88*coat)",
+          "block": 6,
+          "step": 3,
+          "through": 40,
+          "every": 1
+        }
+      ]
+    },
+    {
+      "id": "localGate",
+      "start": 6,
+      "history": {
+        "method": "local",
+        "category": "dog",
+        "reason": "Keep B1 for coat identity and the last block for gait. Admit extra history only near early fur statistics so smoothing and etched ridges do not accumulate.",
+        "recent": 1,
+        "anchors": 1,
+        "threshold": 0.91,
+        "weights": [
+          0.35,
+          0.27,
+          0.23,
+          0.1,
+          0.05
+        ]
+      }
+    }
+  ]
+}

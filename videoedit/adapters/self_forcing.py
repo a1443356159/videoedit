@@ -57,6 +57,42 @@ def render(task, branch, out, prefix=None, controller=None):
     vae = load_vae()
     vae.model.clear_cache()
     history, tail = [], []
+    anchors, memories = [], {}
+    policy = branch.get("history")
+    recent, measurements, token_masks = {}, {}, {}
+
+    def remember(i, frames):
+        if i <= 3:
+            anchors.append(u8(frames)[1::3].copy())
+        if policy and (i <= 3 or i >= start - 5):
+            recent[i] = history[-1]
+            if i - 5 > 3:
+                recent.pop(i - 5, None)
+                token_masks.pop(i - 5, None)
+            if policy["method"] != "fixed":
+                from videoedit.retention import measure
+
+                measurements[i] = measure(
+                    u8(frames),
+                    policy["category"],
+                    token_masks=token_masks if policy["method"] == "local" else None,
+                    block=i,
+                )
+
+    def material(program, block):
+        if not program.strip().startswith("memory:"):
+            return None
+        if block <= 3:
+            raise ValueError("Commit blocks 1-3 before using memory")
+        from videoedit.coat import Coat
+        from videoedit.subject import masks
+
+        name = program.split(":")[1]
+        if name not in memories:
+            rgb = np.concatenate(anchors)
+            memories[name] = Coat(rgb, masks(rgb, name))
+        return memories[name]
+
     cv2.setNumThreads(1)
 
     def decode(z):
@@ -67,11 +103,36 @@ def render(task, branch, out, prefix=None, controller=None):
         history.append(z)
         history = history[:1] + history[-5:] if len(history) > 6 else history
         tail = (tail + [decode(z)])[-2:]
+        remember(b, tail[-1])
     begin = time.monotonic()
     for b in range(start, task["blocks"] + 1):
         p = out / f"b{b:04}"
         p.mkdir(parents=True, exist_ok=True)
-        pos = prefill(r, history, texts["base"])
+        admission = {}
+        selected = history
+        if policy:
+            from videoedit.retention import route
+
+            kept, scores = route(policy, measurements, b)
+            if policy["method"] == "local":
+                kept = sorted({1} | set(range(max(1, b - 5), b)))
+            selected = [recent[i] for i in kept]
+            admission = {"context": kept, "scores": scores}
+        pos = prefill(r, selected, texts["base"])
+        if policy and policy["method"] == "local":
+            from videoedit.retention import trim_tokens
+
+            drop = [
+                i
+                for i in kept
+                if i > policy["anchors"]
+                and i < b - policy["recent"]
+                and scores[i] < policy["threshold"]
+            ]
+            mask = np.concatenate(
+                [token_masks[i] if i in drop else np.zeros_like(token_masks[i]) for i in kept]
+            )
+            admission.update(masked_blocks=drop, removed_tokens=trim_tokens(r.kv, mask))
         current = next(i for i, d in enumerate(periods) if d["first"] <= b <= d["last"])
         key = str(current)
         seed = periods[current]["seed"]
@@ -97,7 +158,9 @@ def render(task, branch, out, prefix=None, controller=None):
             if j in edits:
                 from videoedit.pixels import apply
 
-                target = apply(edits[j]["program"], raw, [u8(f) for f in tail])
+                program = edits[j]["program"]
+                bank = material(program, b)
+                target = apply(program, raw, [u8(f) for f in tail], memory=bank)
                 delta = target.astype(np.float32) - raw
                 if not delta.any():
                     raise ValueError(f"Empty edit at {b}/{j}")
@@ -114,6 +177,11 @@ def render(task, branch, out, prefix=None, controller=None):
                         "step": j,
                         "rgb_mae": float(np.abs(delta).mean()),
                         "latent_rms": dz.square().mean().sqrt().item(),
+                        **(
+                            {"anchor": bank.anchor, "area_loss": bank.loss}
+                            if bank is not None
+                            else {}
+                        ),
                     }
                 )
                 store(p / f"draft{j}", target, (416, 240))
@@ -127,6 +195,7 @@ def render(task, branch, out, prefix=None, controller=None):
         torch.save(z.cpu().clone(), p / "latent.pt")
         x = decode(z)
         tail = (tail + [x])[-2:]
+        remember(b, x)
         assert len(x) == (9 if b == 1 else 12)
         store(p / "frames", u8(x))
         (p / "events.json").write_text(
@@ -138,6 +207,7 @@ def render(task, branch, out, prefix=None, controller=None):
                     "frames": len(x),
                     "steps": r.ts,
                     "edits": events,
+                    **admission,
                 }
             )
         )

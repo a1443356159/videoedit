@@ -1,0 +1,7 @@
+{
+  "reason": "Keep B1 for coat identity and the last block for gait. Admit extra history only near early fur statistics so smoothing and etched ridges do not accumulate.",
+  "recent": 1,
+  "anchors": 1,
+  "threshold": 0.91,
+  "weights": [0.35, 0.27, 0.23, 0.10, 0.05]
+}

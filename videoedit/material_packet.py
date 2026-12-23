@@ -9,12 +9,14 @@ from pathlib import Path
 from .observe import observe
 
 
-def packet(run, root, block, dest, category):
+def packet(run, root, block, dest, category, mode="material"):
     import numpy as np
     from PIL import Image
 
-    if block < 2:
+    if block < 2 or (mode != "material" and block < 4):
         raise ValueError("Need history")
+    if mode not in ("material", "history", "memory"):
+        raise ValueError("Unknown agent type")
     observe(run, block, 3, dest, ready=False)
     by_block = {}
     with (root / (run.name + "-0.5.csv")).open() as f:
@@ -40,7 +42,11 @@ def packet(run, root, block, dest, category):
     for i in sorted({i for i in (3, 7, block - 1) if i < block}):
         frames = np.load(root / (run.name + "_rgb") / f"b{i:04}.npy")
         Image.fromarray(frames[min(5, len(frames) - 1)]).save(dest / f"B{i:02}.png")
-    prompt = (Path(__file__).parent / "prompts/material.md").read_text(encoding="utf8")
+    if mode != "material":
+        for i in range(1, 4):
+            frames = np.load(root / (run.name + "_rgb") / f"b{i:04}.npy")
+            Image.fromarray(frames[min(4, len(frames) - 1)]).save(dest / f"ref{i}.png")
+    prompt = (Path(__file__).parent / f"prompts/{mode}.md").read_text(encoding="utf8")
     (dest / "system.md").write_text(prompt.replace("{category}", category), encoding="utf8")
     (dest / "READY").touch()
 
@@ -52,4 +58,5 @@ if __name__ == "__main__":
     p.add_argument("block", type=int)
     p.add_argument("dest", type=Path)
     p.add_argument("category")
+    p.add_argument("--mode", choices=("material", "history", "memory"), default="material")
     packet(**vars(p.parse_args()))

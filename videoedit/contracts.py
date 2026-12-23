@@ -4,6 +4,7 @@ import re
 
 SCORES = ("visual", "identity", "physics", "motion", "task")
 SF_CAPS = {
+    "history_policy": True,
     "reseed": True,
     "directives": True,
     "steps": [1, 2, 3],
@@ -87,7 +88,7 @@ def check_plan(plan, task):
     caps = task.get("capabilities", SF_CAPS)
     seen = set()
     for br in items:
-        fields(br, ["id", "start"], ["seed", "directives", "edits"])
+        fields(br, ["id", "start"], ["seed", "directives", "edits", "history"])
         key = br["id"]
         require(
             string(key)
@@ -99,6 +100,13 @@ def check_plan(plan, task):
         seen.add(key)
         lo, hi = br["start"], task["blocks"]
         require(index(lo, 1, hi), "Invalid rollback block")
+        if "history" in br:
+            from .retention import check
+
+            require(
+                lo >= 4 and caps.get("history_policy"), "Unsupported history policy or short prefix"
+            )
+            check(br["history"])
         if "seed" in br:
             require(
                 caps.get("reseed") and index(br["seed"], 0, 2**31 - 1),
@@ -110,7 +118,9 @@ def check_plan(plan, task):
             p["last"] >= lo and br["seed"] != p["seed"] for p in previous
         )
         require(
-            isinstance(ds, list) and isinstance(es, list) and (ds or es or changed),
+            isinstance(ds, list)
+            and isinstance(es, list)
+            and (ds or es or changed or "history" in br),
             "Empty or invalid branch",
         )
         occupied = set()
@@ -145,6 +155,8 @@ def check_plan(plan, task):
             require(not (used & targets), "Duplicate edit target")
             used.update(targets)
             parse(edit["program"], b - 1)
+            if edit["program"].strip().startswith("memory:"):
+                require(b >= 4, "Need three completed anchor blocks")
     return plan
 
 

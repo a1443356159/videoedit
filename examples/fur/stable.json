@@ -1,0 +1,7 @@
+{
+  "reason": "Keep B1–2 for coat and framing and three consecutive recent blocks for gait. Give the sixth slot to a block with similar lightness and evenly distributed detail to limit glare and hard fur ridges.",
+  "recent": 3,
+  "anchors": 2,
+  "threshold": 0.915,
+  "weights": [0.22, 0.15, 0.23, 0.35, 0.05]
+}

@@ -11,17 +11,21 @@ BINARY = {
 }
 FUNCS = {"clip": 1, "abs": 1, "ramp": 1, "sin": 1, "cos": 1, "min": 2, "max": 2}
 FEEDBACK = {"fmed", "fhigh", "spread", "shade", "legred", "legc", "bad"}
+MEMORY = {"coat", "fiber", "tuft", "ridge", "flat", "glow", "amber", "gold", "loss"}
 
 
 def parse(program, available):
     if type(program) != str or len(program) > (
-        2500 if program.strip().startswith("surface:") else 1500
+        2500 if program.strip().startswith(("surface:", "memory:")) else 1500
     ):
         raise ValueError("Expected a short pixel program")
     program = program.strip()
     tone = program.startswith("tone:")
     category = None
-    if program.startswith("surface:"):
+    memory = program.startswith("memory:")
+    if memory and available < 1:
+        raise ValueError("Memory needs committed history")
+    if memory or program.startswith("surface:"):
         _, category, program = program.split(":", 2)
         if not 1 <= len(category) <= 32 or not category.replace(" ", "").isalpha():
             raise ValueError("Invalid category")
@@ -46,6 +50,7 @@ def parse(program, available):
             return (
                 n.id in ("x", "y", "t")
                 or (tone and n.id in ("r", "g", "b", "l", "c"))
+                or (memory and n.id in MEMORY)
                 or (
                     category is not None
                     and (n.id in ("l", "a", "b", "c", "u", "v") or n.id in FEEDBACK)
@@ -87,12 +92,15 @@ def parse(program, available):
     return node.elts[:3], src
 
 
-def apply(program, frames, history, *, subject_masks=None, previous_masks=None):
+def apply(program, frames, history, *, subject_masks=None, previous_masks=None, memory=None):
     import cv2
     import numpy as np
 
     exprs, src = parse(program, len(history))
     surface = isinstance(src, str)
+    recalled = program.strip().startswith("memory:")
+    if recalled and memory is None:
+        raise ValueError("Supply an early coat reference for a memory program")
     if surface:
         from .subject import masks
         from .surface import context, correct
@@ -107,8 +115,10 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None):
         "x": x.astype("float32") / max(w - 1, 1),
         "y": y.astype("float32") / max(h - 1, 1),
     }
-    if surface and any(
-        isinstance(n, ast.Name) and n.id in FEEDBACK for e in exprs for n in ast.walk(e)
+    if (
+        recalled
+        or surface
+        and any(isinstance(n, ast.Name) and n.id in FEEDBACK for e in exprs for n in ast.walk(e))
     ):
         from .surface import feedback
 
@@ -120,6 +130,8 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None):
         if previous_masks.shape != past.shape[:3]:
             raise ValueError("Expected masks matching the previous block")
         env.update(feedback(past, previous_masks))
+        if recalled:
+            memory.begin(past, previous_masks)
 
     def clip(v):
         return np.clip(v, 0, 1)
@@ -152,8 +164,12 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None):
         if surface:
             ctx = context(img, subject_masks[j])
             if ctx is None:
+                if recalled:
+                    memory.reset()
                 continue
             env.update(ctx)
+            if recalled:
+                env.update(memory.fields(img, subject_masks[j], ctx))
         if src is None:
             rgb = img.astype("float32") / 255
             r, g, b = np.moveaxis(rgb, -1, 0)

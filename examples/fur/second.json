@@ -1,0 +1,45 @@
+{
+  "diagnosis": "Test if corrupted visual history inhibits synthesis of natural hair.",
+  "state": "Preserve recent gait and first-frame identity. Same prompt and per-block noise.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "stable",
+      "start": 6,
+      "history": {
+        "method": "score",
+        "category": "dog",
+        "reason": "Keep B1\u20132 for coat and framing and three consecutive recent blocks for gait. Give the sixth slot to a block with similar lightness and evenly distributed detail to limit glare and hard fur ridges.",
+        "recent": 3,
+        "anchors": 2,
+        "threshold": 0.915,
+        "weights": [
+          0.22,
+          0.15,
+          0.23,
+          0.35,
+          0.05
+        ]
+      }
+    },
+    {
+      "id": "guarded",
+      "start": 6,
+      "history": {
+        "method": "score",
+        "category": "dog",
+        "reason": "Keep three early anchors for natural coat and two recent blocks for gait continuity and framing. Admit one additional high-scoring recent block.",
+        "recent": 2,
+        "anchors": 3,
+        "threshold": 0.92,
+        "weights": [
+          0.22,
+          0.15,
+          0.23,
+          0.35,
+          0.05
+        ]
+      }
+    }
+  ]
+}
