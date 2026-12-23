@@ -6,6 +6,8 @@
 
 实验入口 `videoedit generate --guarded` 支持按原文逐项验收、延迟提交和同噪声回退。参见[回退协议与复现](docs/guarded.md)和[开发集逐样本反馈与消融](benchmarks/motion20/guarded.md)。候选策略尚未通过升级验收，默认入口保持原有行为。
 
+加入 `--forecast 4` 可让视觉 Agent 每个块预判未来四个块的镜头漂移、物理冲突和主体出框，声明预计失守时间、干预窗口与可回退位置。[预警实验](benchmarks/motion20/foresight.md)分开报告同噪声时机对照、二次纠错与停止编辑后的长程轨迹。
+
 在[准备生成模型](docs/adapters.md)并[接入视觉 Agent](docs/generator.md)后即可调用。
 
 ```python

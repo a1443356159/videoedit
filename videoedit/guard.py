@@ -6,6 +6,8 @@ import gc
 import sys
 from pathlib import Path
 
+from .forecast import check_outlook, ledger_entry
+from .forecast import packet as outlook_packet
 from .generate import TextToVideo, agent_from_env, mailbox
 from .generation_protocol import digest, evidence, read
 from .render import save
@@ -23,6 +25,8 @@ def advance(pending, reply, block):
 
 
 def check_review(reply, guard, block, total):
+    if "outlook" in guard:
+        check_outlook(reply, guard["outlook"], block)
     checks = reply.get("checks")
     if (
         not isinstance(checks, dict)
@@ -65,7 +69,17 @@ class Rewind(RuntimeError):
 
 
 class Guard:
-    def __init__(self, agent, hold, remaining, previous=None, repair=None):
+    def __init__(
+        self,
+        agent,
+        hold,
+        remaining,
+        previous=None,
+        repair=None,
+        *,
+        forecast=0,
+        total=40,
+    ):
         self.agent = agent
         self.transport = dict(
             getattr(
@@ -76,6 +90,11 @@ class Guard:
             guarded=True,
         )
         self.pending = {}
+        self.horizon, self.total = forecast, total
+        self.ledger = []
+        if forecast:
+            self.transport["forecast"] = forecast
+            self.transport["forecast_observations"] = True
         self.hold, self.remaining = hold, remaining
         self.repair = repair
         self.source = Prefix(previous, repair["restart"]) if previous else None
@@ -110,7 +129,7 @@ class Guard:
                     "repair": self.repair,
                 },
             )
-        return {
+        result = {
             "pending": self.pending,
             "hold": self.hold,
             "remaining": self.remaining,
@@ -118,6 +137,11 @@ class Guard:
             if self.repair and b == self.repair["restart"]
             else None,
         }
+        if self.horizon:
+            result["outlook"] = outlook_packet(
+                self.ledger, b, self.horizon, self.total, self.repair is not None
+            )
+        return result
 
     def __call__(self, path):
         return self.source(path) if self.replaying else self.agent(path)
@@ -138,6 +162,21 @@ class Guard:
             if self.repair and block == self.repair["observed"]:
                 verify_change(self.run, self.source.prior, self.repair)
             self.pending = advance(self.pending, reply, block)
+            if self.horizon and reply["action"] == "continue":
+                key = read(self.run / "timeline.json")[-1]["key"]
+                notice = read(self.run / "requests" / key / "input.json")["guard"][
+                    "outlook"
+                ]
+                self.ledger.append(
+                    ledger_entry(
+                        block,
+                        self.horizon,
+                        self.total,
+                        reply["forecast"],
+                        notice["post_rollback"],
+                        read(path / "events.json"),
+                    )
+                )
 
 
 def verify_change(run, previous, repair):
@@ -229,13 +268,23 @@ def verify_lineage(run):
     return links
 
 
-def generate(prompt, factory, *, hold=3, retries=2, **model_args):
+def generate(prompt, factory, *, hold=3, retries=2, forecast=0, **model_args):
     """Use a new stateless director transport per fork. Depth and retry count are independent."""
     if type(hold) is not int or type(retries) is not int or min(hold, retries) < 0:
         raise ValueError("Expected nonnegative integer limits")
+    if type(forecast) is not int or not 0 <= forecast <= 8:
+        raise ValueError("Expected forecast horizon 0..8")
     previous = repair = None
     for remaining in range(retries, -1, -1):
-        guard = Guard(factory(), hold, remaining, previous, repair)
+        guard = Guard(
+            factory(),
+            hold,
+            remaining,
+            previous,
+            repair,
+            forecast=forecast,
+            total=model_args.get("blocks", 40),
+        )
         try:
             return TextToVideo(guard, **model_args).generate(prompt)
         except Rewind:
@@ -253,6 +302,7 @@ def main():
     add_arguments(parser)
     parser.add_argument("--hold", type=int, default=3)
     parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--forecast", type=int, default=0)
     run_guarded(parser.parse_args())
 
 
@@ -263,6 +313,7 @@ def run_guarded(a):
             (lambda: mailbox) if a.mailbox else agent_from_env,
             hold=3 if a.hold is None else a.hold,
             retries=2 if a.retries is None else a.retries,
+            forecast=a.forecast,
             root=a.root,
             seed=a.seed,
             blocks=a.blocks,

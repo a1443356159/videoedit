@@ -20,6 +20,7 @@ def main():
     generation.add_argument("--guarded", action="store_true", help="enable delayed review and rollback")
     generation.add_argument("--hold", type=int, help="maximum unresolved lookahead in blocks")
     generation.add_argument("--retries", type=int, help="rollback budget, independent of depth")
+    generation.add_argument("--forecast", type=int, default=0, help="forecast 1–8 future blocks")
     verify = cmds.add_parser("verify-generation", help="verify a directed run and its output")
     verify.add_argument("run", type=Path)
     verify.add_argument("--lineage", action="store_true", help="also check discarded branch journals")
@@ -78,8 +79,8 @@ def main():
             from .guard import run_guarded
 
             run_guarded(a)
-        elif a.hold is not None or a.retries is not None:
-            cli.error("Use --guarded for hold and retries")
+        elif a.hold is not None or a.retries is not None or a.forecast:
+            cli.error("Use --guarded for hold, retries and forecast")
         else:
             run_cli(a)
     elif a.command == "reply":

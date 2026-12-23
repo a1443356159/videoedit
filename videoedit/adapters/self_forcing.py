@@ -151,6 +151,8 @@ def render(task, branch, out, prefix=None, controller=None):
 
     for b in range(1, start):
         z = torch.load(Path(prefix) / f"b{b:04}/latent.pt", map_location="cuda", weights_only=True)
+        if scene is not None:
+            scene.anchor(b, z)
         history.append(z)
         history = history[:1] + history[-5:] if len(history) > 6 else history
         tail = (tail + [decode(z)])[-2:]

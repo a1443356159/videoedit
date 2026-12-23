@@ -185,6 +185,8 @@ class Director:
             system = self.system
             if "guard" in info:
                 system += "\n" + load(Path(__file__).parent / "prompts/guard.md")
+                if "outlook" in info["guard"]:
+                    system += "\n" + load(Path(__file__).parent / "prompts/forecast.md")
             if phase == "predict":
                 system += "\n\nPrediction tool instructions\n" + load(path / "system.md")
             (path / "system.md").write_text(

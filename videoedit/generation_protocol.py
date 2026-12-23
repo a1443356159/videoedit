@@ -43,7 +43,10 @@ def text_fields(value, keys):
     if (
         not isinstance(value, dict)
         or set(value) != keys
-        or any(not isinstance(v, str) or not v.strip() or len(v) > 4000 for v in value.values())
+        or any(
+            not isinstance(v, str) or not v.strip() or len(v) > 4000
+            for v in value.values()
+        )
     ):
         raise ValueError(f"Expected nonempty text fields {sorted(keys)}")
 
@@ -90,7 +93,9 @@ def check(
                 or step not in experiment.edit_steps
             ):
                 raise ValueError("Tool or edit step disabled by experiment")
-        if code.startswith(("surface:", "memory:", "field:", "layers:", "pose:", "cabin:")):
+        if code.startswith(
+            ("surface:", "memory:", "field:", "layers:", "pose:", "cabin:")
+        ):
             if category == "none" or code.split(":")[1] != category:
                 raise ValueError("Use only the planned subject class")
             if code.startswith("memory:") and category not in ("dog", "horse"):
@@ -100,7 +105,8 @@ def check(
             and value["action"] not in ("inspect", "unresolved")
             and (
                 not code
-                or "".join(code.split()) == "".join(revision["decision"]["program"].split())
+                or "".join(code.split())
+                == "".join(revision["decision"]["program"].split())
             )
         ):
             raise ValueError("Revision requires a new corrective program")
@@ -109,7 +115,10 @@ def check(
             from .guard import check_review
 
             check_review(value, guard, block, total)
-            value = {k: v for k, v in value.items() if k not in ("checks", "restart", "resolved")}
+            extras = {"checks", "restart", "resolved"}
+            if "outlook" in guard:
+                extras.update(("forecast", "followup"))
+            value = {k: v for k, v in value.items() if k not in extras}
         text_fields(
             {k: v for k, v in value.items() if k != "state"},
             {"action", "assessment", "history"},
@@ -143,7 +152,9 @@ def check_events(events, b, task, decision, history, count):
         history,
         count,
     ):
-        raise ValueError("Renderer did not follow the requested block, seed, history or duration")
+        raise ValueError(
+            "Renderer did not follow the requested block, seed, history or duration"
+        )
     if "kept" in events:
         window = Experiment.parse(task.get("experiment")).recent_blocks
         expected = sorted(({1} if b > 1 else set()) | set(range(max(1, b - window), b)))
@@ -151,7 +162,8 @@ def check_events(events, b, task, decision, history, count):
             raise ValueError("Renderer did not use the configured history window")
     if history == "scene" and (
         events.get("aux") != [1, 2, b - 1]
-        or events.get("scene_gain") != Experiment.parse(task.get("experiment")).scene_gain
+        or events.get("scene_gain")
+        != Experiment.parse(task.get("experiment")).scene_gain
         or "delta4" in events
         or not all(
             math.isfinite(events.get(f"delta{s}", 0)) and events.get(f"delta{s}", 0) > 0
@@ -201,7 +213,11 @@ def inspect_run(run, video):
     experiment = Experiment.parse(task.get("experiment"))
     total = task["blocks"]
     lengths = [profile.frames(b) for b in range(1, total + 1)]
-    if receipt["task"] != task or receipt["lengths"] != lengths or task["fps"] != profile.fps:
+    if (
+        receipt["task"] != task
+        or receipt["lengths"] != lengths
+        or task["fps"] != profile.fps
+    ):
         raise ValueError("Inconsistent render receipt")
     log = read(run / "timeline.json")
     cursor = 0
@@ -210,9 +226,18 @@ def inspect_run(run, video):
     frame_hash = hashlib.sha256()
 
     pending = {}
+    horizon = task["director"].get("forecast", 0)
+    if (
+        type(horizon) is not int
+        or not 0 <= horizon <= 8
+        or (horizon and not task["director"].get("guarded"))
+    ):
+        raise ValueError("Invalid guarded forecast configuration")
+    forecasts = []
+    retrospective = False
 
     def consume(phase, b, step=0):
-        nonlocal cursor
+        nonlocal cursor, retrospective
         if cursor >= len(log):
             raise ValueError("Incomplete director timeline")
         row = log[cursor]
@@ -254,6 +279,16 @@ def inspect_run(run, video):
             raise ValueError("Missing or unexpected guard")
         if "guard" in info and info["guard"]["pending"] != pending:
             raise ValueError("Continuity of pending checks lost")
+        if horizon:
+            from .forecast import packet as outlook_packet
+
+            retrospective = retrospective or bool(info["guard"].get("repair"))
+            if info["guard"].get("outlook") != outlook_packet(
+                forecasts, b, horizon, total, retrospective
+            ):
+                raise ValueError("Forecast origin or active ledger changed")
+        elif "outlook" in info.get("guard", {}):
+            raise ValueError("Unexpected forecast")
         check(
             reply,
             phase,
@@ -328,8 +363,25 @@ def inspect_run(run, video):
             from .guard import advance
 
             pending = advance(pending, review, b)
+            if horizon and review["action"] == "continue":
+                from .forecast import ledger_entry
+
+                forecasts.append(
+                    ledger_entry(
+                        b,
+                        horizon,
+                        total,
+                        review["forecast"],
+                        retrospective,
+                        events
+                        if task["director"].get("forecast_observations")
+                        else None,
+                    )
+                )
         if events["edits"]:
-            edits.append({"block": b, "step": decision["step"], "program": pred["program"]})
+            edits.append(
+                {"block": b, "step": decision["step"], "program": pred["program"]}
+            )
         if mode != "full":
             applied = bool(events.get("action", 0))
             if mode in ("refresh", "scene"):
