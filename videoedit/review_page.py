@@ -86,12 +86,26 @@ def item(label, timeline, pair, directory, video, original, agent):
     return entry
 
 
-def write_page(target, items):
+def write_page(target, items, extras=()):
     if not items:
         raise ValueError("No comparisons")
     template = (Path(__file__).parent / "templates/comparison.html").read_text(encoding="utf8")
     data = json.dumps(items, ensure_ascii=False).replace("<", "\\u003c")
-    target.write_text(template.replace("_DATA_", data), encoding="utf8")
+    import html
+
+    links = []
+    for label, name in extras:
+        file = target.parent / name
+        if file.name != name or file.suffix != ".mp4" or not file.is_file():
+            raise ValueError("Expected a local supplemental MP4")
+        links.append(f'<a href="./{html.escape(name)}">{html.escape(label)}</a>')
+    extra = ""
+    if links:
+        extra = "<h2>更多同步对照</h2><nav>" + "".join(links) + "</nav>"
+    # Extras precede the embedded data. Never substitute into the input text.
+    target.write_text(
+        template.replace("_DATA_", data, 1).replace("_EXTRAS_", extra, 1), encoding="utf8"
+    )
 
 
 def main():
@@ -104,12 +118,13 @@ def main():
         required=True,
         metavar=("LABEL", "TIMELINE", "PAIR", "COMPARE_MP4", "RAW_MP4", "AGENT_MP4"),
     )
+    p.add_argument("--extra", nargs=2, action="append", default=[], metavar=("LABEL", "VIDEO"))
     args = p.parse_args()
     items = [
         item(label, Path(timeline), Path(pair), args.target.parent, *names)
         for label, timeline, pair, *names in args.shot
     ]
-    write_page(args.target, items)
+    write_page(args.target, items, args.extra)
 
 
 if __name__ == "__main__":

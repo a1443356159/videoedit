@@ -34,7 +34,6 @@ def coordinates(box, x, y, h, w):
 
 def warp(img, fields, env):
     """Integrate a smooth inverse velocity field by scaling and squaring."""
-    h, w = img.shape[:2]
     u, v = env["u"], env["v"]
     # The soft box surrounds body, ground contacts and the base of an attached wake.
     d = np.hypot(
@@ -43,14 +42,69 @@ def warp(img, fields, env):
     )
     a = np.clip(1 - d, 0, 1)
     a = a * a * (3 - 2 * a)
-    x, y = env["x"], env["y"]
     sx, sy, bx, by = [np.clip(q, -24, 24) for q in fields]
+    mapping = integrate(a * sx + (1 - a) * bx, a * sy + (1 - a) * by, env)
+    return sample(img, mapping)
+
+
+def integrate(dx, dy, env):
+    h, w = dx.shape
+    x, y = env["x"], env["y"]
     scale = -env["t"] * w / (416 * 16)
-    dx = (a * sx + (1 - a) * bx) * np.clip(np.minimum(x, 1 - x) * 9, 0, 1) * scale
-    dy = (a * sy + (1 - a) * by) * np.clip(np.minimum(y, 1 - y) * 6, 0, 1) * scale
+    dx = dx * np.clip(np.minimum(x, 1 - x) * 9, 0, 1) * scale
+    dy = dy * np.clip(np.minimum(y, 1 - y) * 6, 0, 1) * scale
     flow = np.stack([dx, dy], axis=-1).astype(np.float32)
     flow = cv.GaussianBlur(flow, (0, 0), max(1, w / 100))
     grid = np.stack(np.meshgrid(np.arange(w), np.arange(h)), axis=-1).astype(np.float32)
     for _ in range(4):
         flow += cv.remap(flow, grid + flow, None, cv.INTER_LINEAR, borderMode=cv.BORDER_REPLICATE)
-    return cv.remap(img, grid + flow, None, cv.INTER_CUBIC, borderMode=cv.BORDER_REPLICATE)
+    return grid + flow
+
+
+def sample(img, mapping):
+    return cv.remap(img, mapping, None, cv.INTER_CUBIC, borderMode=cv.BORDER_REPLICATE)
+
+
+def attached_shadow(img, mask, env):
+    """Small dark components contiguous with the subject at its base."""
+    u, v = env["u"], env["v"]
+    band = (u > -0.75) & (u < 1.75) & (v > 0.57) & (v < 1.48)
+    gray = cv.cvtColor(img, cv.COLOR_RGB2GRAY)
+    support = mask > 0.45
+    ground = gray[band & ~support]
+    if len(ground) < 100:
+        return support
+    dark = (gray < min(78, np.percentile(ground, 65) * 0.57)) & band
+    _, labels, stats, _ = cv.connectedComponentsWithStats((dark & ~support).astype(np.uint8))
+    ring = cv.dilate(support.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    touching = np.bincount(labels[ring & dark], minlength=len(stats))
+    valid = (touching > 6) & (stats[:, cv.CC_STAT_AREA] < 1.2 * support.sum())
+    valid[0] = False
+    return support | valid[labels]
+
+
+def layers(img, mask, fields, env):
+    """Keep the pavement in the background, fill thin exposed regions before polish."""
+    if env["t"] == 0:
+        return img
+    sx, sy, bx, by = [np.clip(q, -24, 24) for q in fields]
+    back = integrate(bx, by, env)
+    if np.array_equal(sx, bx) and np.array_equal(sy, by):
+        return sample(img, back)
+    if (mask > 0.55).sum() < 100:
+        return warp(img, fields, env)
+    front = integrate(sx, sy, env)
+    solid = attached_shadow(img, mask, env)
+    halo = cv.dilate(solid.astype(np.uint8), np.ones((5, 5), np.uint8))
+    alpha = cv.GaussianBlur(solid.astype(np.float32), (0, 0), 1.5)
+    a = np.clip(sample(alpha, front), 0, 1)
+    # Only the newly exposed strip needs reconstruction. Use pixels from outside
+    # the whole source silhouette so that inpainting cannot copy the old car.
+    h, w = img.shape[:2]
+    size = (max(1, w // 3), max(1, h // 3))
+    tiny = cv.resize(img, size, interpolation=cv.INTER_AREA)
+    tiny_mask = cv.resize(halo.astype(np.float32), size, interpolation=cv.INTER_AREA) > 0.02
+    fill = cv.inpaint(tiny, tiny_mask.astype(np.uint8), 3, cv.INPAINT_TELEA)
+    repaired = np.where(halo[..., None] > 0, cv.resize(fill, (w, h)), img)
+    out = a[..., None] * sample(img, front) + (1 - a[..., None]) * sample(repaired, back)
+    return np.rint(out).clip(0, 255).astype(np.uint8)

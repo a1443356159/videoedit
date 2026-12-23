@@ -21,6 +21,8 @@ video = model.generate("镜头沿海岸平移，跟拍一只湿毛金毛犬向�
 
 当前内置在线后端为 Self Forcing。每块最多退回一次未提交的草稿，沿用原噪声，须写新纠错程序。[五组独立 Agent 在线实测](docs/live-trials.md)覆盖海滩奔犬、林道赛车与草地奔马，包含[实际程序、回退记录和逐块统计](examples/live/)。下面的历史实验使用不同入口。
 
+[物理状态与干预时机试验](docs/motion-trials.md)记录了同种子的主动纠错、延迟至 B13 再允许干预、单次像素修正和历史引导对照。可用 [physics](examples/generation/physics.json) 启动新版流程。[时机试验](experiments/README.md)可以单独复现。
+
 ## 配对和消融
 
 每次运行可用 `--config` 选择[实验设置](examples/generation/)，也可传 `TextToVideo(config={"recent_blocks": 2, "history_tools": []})`。所有设置都写入证据包并在验收时复核。参见[配对、超参数、网络恢复与逐帧审片](docs/ablations.md)。

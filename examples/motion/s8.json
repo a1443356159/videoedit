@@ -1,0 +1,574 @@
+{
+  "prompt": "One uninterrupted photorealistic side tracking shot in clear daylight. A single golden retriever gallops steadily toward screen left across wet beach sand through a thin layer of shallow seawater. Full body seen in left-facing profile throughout, black nose on the left, long feathered tail streaming right, detailed honey-gold fur and floppy ears blowing back. Powerful natural repeated strides, paws plant on wet sand and kick sparkling sprays behind to the right. The camera travels smoothly left alongside at the dog's pace, holding a consistent medium-wide framing with room around all four paws and tail. Silver-blue surf, wet reflective sand and foam slide past to the right. Natural sunlight and realistic athletic motion.",
+  "seed": 91403,
+  "fps": 16,
+  "settings": {
+    "pixel_tools": [
+      "geometry",
+      "tone",
+      "surface",
+      "memory",
+      "field"
+    ],
+    "edit_steps": [
+      2,
+      3
+    ],
+    "history_tools": [
+      "clean",
+      "refresh",
+      "scene"
+    ],
+    "allow_revision": true,
+    "recent_blocks": 5,
+    "pixel_gain": 1.0,
+    "refresh_strength": 1.0,
+    "refresh_static": 0.85,
+    "color_gain": 0.9,
+    "light_gain": 0.55,
+    "diagnostics": true,
+    "preserve_dynamics": true,
+    "material_feedback": true,
+    "literal_prompt": true,
+    "physics": true,
+    "start_block": 1,
+    "scene_gain": 0.82
+  },
+  "first_intervention": 6,
+  "first_nonidentical_jpeg": 58,
+  "prefix_matches": true,
+  "expected_common_frames": 57,
+  "original_sha256": "b2eda56ee136f74f409e76eafc10a3141ff3021f8399687bc440c3ca80af03c0",
+  "director_report": {
+    "schema": 1,
+    "director": {
+      "kind": "mailbox"
+    },
+    "adapter": "self_forcing",
+    "blocks": 32,
+    "frames": 381,
+    "fps": 16,
+    "decisions": 71,
+    "revised_blocks": [],
+    "edited_blocks": [
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      19,
+      22,
+      23,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31,
+      32
+    ],
+    "history_calls": [
+      {
+        "block": 7,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 9,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 10,
+        "history": "scene",
+        "applied": true
+      },
+      {
+        "block": 11,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 14,
+        "history": "scene",
+        "applied": true
+      },
+      {
+        "block": 16,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 17,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 18,
+        "history": "scene",
+        "applied": true
+      },
+      {
+        "block": 21,
+        "history": "scene",
+        "applied": true
+      },
+      {
+        "block": 22,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 24,
+        "history": "scene",
+        "applied": true
+      },
+      {
+        "block": 26,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 27,
+        "history": "refresh",
+        "applied": false
+      },
+      {
+        "block": 28,
+        "history": "scene",
+        "applied": true
+      },
+      {
+        "block": 31,
+        "history": "scene",
+        "applied": true
+      }
+    ],
+    "timeline_sha256": "f54549752762d286f678a9a424e3a5120b39014fd0fca819dc9b4973d6de7a2d",
+    "receipt_sha256": "87d891f076d75b5a078ea1e51bd8f881b0d5f90249032ca6b80b28aaa6f2336b",
+    "frames_sha256": "9f88a21ce38c2d44ca500e40a27da14e03ce88c966f76efc6757d0e6d72687de",
+    "video_sha256": "0dfb67a31496b51c4bf15c21990dd3e32eb480dfd6885b005bebe4b24a42bc2c"
+  },
+  "attempts": [
+    {
+      "b": 1,
+      "first_alarm": "warning",
+      "step": 3,
+      "decision": "keep",
+      "alarm": "stable",
+      "program": "",
+      "review": "continue",
+      "status": "stable",
+      "contact": "Hind sweeps right under hip, lead fore reaches over water.",
+      "wake": "Droplets behind hind merge with rightward foam.",
+      "next_history": "full"
+    },
+    {
+      "b": 2,
+      "first_alarm": "stable",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "stable",
+      "program": "",
+      "review": "continue",
+      "status": "stable",
+      "contact": "Fore touches near F8, rear extends to F12. Exact slip uncertain.",
+      "wake": "Low white spray right at rear overlaps foam.",
+      "next_history": "full"
+    },
+    {
+      "b": 3,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "warning",
+      "program": "",
+      "review": "continue",
+      "status": "stable",
+      "contact": "F1–5 low fore, F6–12 sweeps right, hind folds.",
+      "wake": "Fine rear droplets to right, clear mirror below.",
+      "next_history": "full"
+    },
+    {
+      "b": 4,
+      "first_alarm": "stable",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "stable",
+      "program": "",
+      "review": "continue",
+      "status": "stable",
+      "contact": "Fore sweeps right then lifts, hind loading, slip unknown.",
+      "wake": "White splash just behind hind to right.",
+      "next_history": "full"
+    },
+    {
+      "b": 5,
+      "first_alarm": "stable",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "stable",
+      "program": "",
+      "review": "continue",
+      "status": "stable",
+      "contact": "Rear sweeps right, opposite rear and fore airborne.",
+      "wake": "Low rear fan right over wet mirror.",
+      "next_history": "full"
+    },
+    {
+      "b": 6,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "field:dog:-16,0,-16,0",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore lands then flexes, hind convergence, slip uncertain.",
+      "wake": "Weak rear mist under right hind.",
+      "next_history": "refresh"
+    },
+    {
+      "b": 7,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "memory:dog:ramp(t*1.6)*coat*ramp((75-l)/18)*ramp((l-7)/13)*(6+0.38*max(0,min(16,glow))+0.45*flat*fiber),ramp(t*1.6)*coat*ramp((72-l)/20)*min(5,max(0,0.45*amber)),ramp(t*1.6)*coat*ramp((72-l)/20)*min(9,max(0,0.45*gold)),ramp(t*1.6)*coat*0.8*ramp((73-l)/20)",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Diagonal support to extended push, fore airborne.",
+      "wake": "Hind splash trails right over mirrored sand.",
+      "next_history": "full"
+    },
+    {
+      "b": 8,
+      "first_alarm": "stable",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "stable",
+      "program": "",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore and hind low in sequence, wet reflection, skid uncertain.",
+      "wake": "Low mist right at hind F8–12.",
+      "next_history": "clean"
+    },
+    {
+      "b": 9,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "field:dog:-19,0,-19,0",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Diagonal push then brief flight around F11.",
+      "wake": "Distinct rightward rear water fan.",
+      "next_history": "scene"
+    },
+    {
+      "b": 10,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "surface:dog:12*ramp(1.5*t)*ramp((l-6)/17)*ramp((76-l)/25)*ramp((b+3)/15)-4*ramp(t)*ramp((l-80)/15),6*ramp(1.5*t)*ramp((b-4)/18)*ramp((74-l)/22),8*ramp(1.5*t)*ramp((b-4)/15)*ramp((74-l)/22),0.7*ramp(t*1.5)*ramp((76-l)/18)*ramp((b+2)/20)",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore sweeps right, opposite hind tucks, slip unknown.",
+      "wake": "Thin trailing droplets at rear.",
+      "next_history": "refresh"
+    },
+    {
+      "b": 11,
+      "first_alarm": "warning",
+      "step": 3,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "memory:dog:coat*ramp(t*1.4)*ramp((78-l)/18)*(min(15,max(4,0.65*glow+4))+flat*(0.7*fiber+0.45*tuft)),coat*ramp(t*1.4)*ramp((75-l)/20)*min(8,max(0,amber*0.65)),coat*ramp(t*1.4)*ramp((75-l)/20)*min(13,max(0,gold*0.7)),coat*ramp(t*1.4)*(0.4+flat)*ramp((76-l)/20)",
+      "review": "continue",
+      "status": "stable",
+      "contact": "Rear push with fore reach, slip uncertain.",
+      "wake": "Hind spray right F4–12.",
+      "next_history": "full"
+    },
+    {
+      "b": 12,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "field:dog:-22,0,-22,0",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore sweeps under shoulder, hind loads in foam.",
+      "wake": "Low sprays trail right, reflection coherent.",
+      "next_history": "full"
+    },
+    {
+      "b": 13,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "warning",
+      "program": "",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Rear foot sweeps right then fore descends, overlap.",
+      "wake": "Low hind plume right.",
+      "next_history": "scene"
+    },
+    {
+      "b": 14,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "field:dog:-5-18*(x-0.16),-10*(y-0.35),-5-18*(x-0.16),-10*(y-0.35)",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore crosses then stretches, rear lands.",
+      "wake": "Low trail right below tail.",
+      "next_history": "full"
+    },
+    {
+      "b": 15,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "field:dog:0,-13,0,-13",
+      "review": "continue",
+      "status": "stable",
+      "contact": "Fore sweeps right F6–12, no fixed marker.",
+      "wake": "Rear spray right and fore ripple.",
+      "next_history": "refresh"
+    },
+    {
+      "b": 16,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "surface:dog:7*ramp(1.6*t)*ramp((b-3)/14)*ramp((l-8)/14)*ramp((78-l)/23),ramp(t*1.6)*ramp((b-4)/14)*ramp((80-l)/18)*min(13,max(0,(13-a)*0.73)),ramp(t*1.6)*ramp((b-3)/14)*ramp((80-l)/18)*(3*ramp(a/12)-4*ramp((5-a)/10)),0.35*ramp(1.6*t)*ramp((b-7)/19)*ramp((72-l)/18)",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore lifts as rear plants and pushes right.",
+      "wake": "Distinct rear spray and reflection.",
+      "next_history": "clean"
+    },
+    {
+      "b": 17,
+      "first_alarm": "stable",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "stable",
+      "program": "",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore F5–9 then rear lands, slip uncertain.",
+      "wake": "Right spray F1–3, F10–12.",
+      "next_history": "scene"
+    },
+    {
+      "b": 18,
+      "first_alarm": "stable",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "stable",
+      "program": "",
+      "review": "continue",
+      "status": "stable",
+      "contact": "Hind sweeps right, fore extends in air.",
+      "wake": "Fan follows rear right.",
+      "next_history": "full"
+    },
+    {
+      "b": 19,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "field:dog:-13,0,-13,0",
+      "review": "continue",
+      "status": "stable",
+      "contact": "Fore meets reflection F7, hind kicks after.",
+      "wake": "Right droplets then larger rear fan.",
+      "next_history": "full"
+    },
+    {
+      "b": 20,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "warning",
+      "program": "",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Front support gives way to tucked flight.",
+      "wake": "Low fans beneath and behind rightward.",
+      "next_history": "scene"
+    },
+    {
+      "b": 21,
+      "first_alarm": "warning",
+      "step": 3,
+      "decision": "keep",
+      "alarm": "warning",
+      "program": "",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Foreleg crossover, hind loads F6–12.",
+      "wake": "Right arcing droplets from rear.",
+      "next_history": "refresh"
+    },
+    {
+      "b": 22,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "field:dog:-16,-12,-16,-12",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Rear push then fore lands 11–12. Slip unclear.",
+      "wake": "Low right spray follows rear.",
+      "next_history": "full"
+    },
+    {
+      "b": 23,
+      "first_alarm": "warning",
+      "step": 3,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "tone:r+0.13*(1-r),g+0.012,b+0.038,ramp(t)*ramp((y-0.37)/0.18)*ramp((0.98-y)/0.09)*ramp((g-b-0.025)/0.11)*ramp((0.24-r+g)/0.2)*ramp((l-0.08)/0.15)*ramp((0.94-l)/0.22)",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Near fore plants to F6 then lifts, hind passes low.",
+      "wake": "Low spray from rear drifts right.",
+      "next_history": "scene"
+    },
+    {
+      "b": 24,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "warning",
+      "program": "",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore plant 05–09, hind crossing at 12.",
+      "wake": "New right fan at fore, older one disperses.",
+      "next_history": "full"
+    },
+    {
+      "b": 25,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "x+t*0.069*(x-0.5)*ramp(x/0.09)*ramp((1-x)/0.09),y+t*0.086*(y-0.23)*ramp(y/0.07)*ramp((1-y)/0.115),1,0",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Hind lands F3 and pushes, base +7.",
+      "wake": "Right fan follows push.",
+      "next_history": "clean"
+    },
+    {
+      "b": 26,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "tone:r+(0.25+0.16*ramp((r-b)/0.2))*r*(1-r),g+0.24*g*(1-g),b+0.26*b*(1-b),ramp(t)*ramp((l-0.055)/0.13)*ramp((0.92-l)/0.25)",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Near fore takes load F4–12, base +6, possible slip.",
+      "wake": "Rear fan arcs right and fore spray starts.",
+      "next_history": "refresh"
+    },
+    {
+      "b": 27,
+      "first_alarm": "warning",
+      "step": 3,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "field:dog:-13,-10,-13,-10",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore release then rear drive, exact slip unclear.",
+      "wake": "Spray trails from rear to right.",
+      "next_history": "scene"
+    },
+    {
+      "b": 28,
+      "first_alarm": "stable",
+      "step": 2,
+      "decision": "keep",
+      "alarm": "stable",
+      "program": "",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Far fore loads F2–7, near hind approaches on F12.",
+      "wake": "Fine arcing right spray separates from rear.",
+      "next_history": "full"
+    },
+    {
+      "b": 29,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "x,y+0.069*t*ramp((1-y)/0.115),1,0",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Hind loads 01–09, fore from 09. Slip unclear.",
+      "wake": "Fresh right plume at rear.",
+      "next_history": "full"
+    },
+    {
+      "b": 30,
+      "first_alarm": "warning",
+      "step": 3,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "tone:r+r*(1-r)*(0.24+0.48*ramp((g-b-0.015)/0.095)*ramp((0.31-r+g)/0.23)),g+0.29*g*(1-g),b+b*(1-b)*(0.32+0.11*ramp((0.1-r+b)/0.13)),ramp(t)*ramp((l-0.065)/0.155)*ramp((0.84-l)/0.26)",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore load until F8, opposite fore descends F12.",
+      "wake": "Rear spray right then fore plume.",
+      "next_history": "scene"
+    },
+    {
+      "b": 31,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "x+0.031*t*ramp((1-x)/0.075),y+0.021*t*ramp((1-y)/0.07),1,0",
+      "review": "continue",
+      "status": "warning",
+      "contact": "Fore crosses, hind pushes F5–12, exact slip unknown.",
+      "wake": "Fan trails behind hind contact.",
+      "next_history": "full"
+    },
+    {
+      "b": 32,
+      "first_alarm": "warning",
+      "step": 2,
+      "decision": "edit",
+      "alarm": "warning",
+      "program": "x+0.052*t*(x-0.5)*ramp(x/0.08)*ramp((1-x)/0.08),y+0.088*t*(y-0.2)*ramp(y/0.055)*ramp((1-y)/0.114),1,0",
+      "review": "finish",
+      "status": "warning",
+      "contact": "Hind comes under, fore loads F10–12, exact slip unknown.",
+      "wake": "Rear droplets drift right, long left shadow.",
+      "next_history": "full"
+    }
+  ]
+}

@@ -87,6 +87,26 @@ class PhysicsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply(self.pred["program"], data, [], subject_masks=mask * 0)
 
+    def test_layers_leave_pavement_under_subject(self):
+        im = np.full((3, 240, 416, 3), 160, np.uint8)
+        mask = np.zeros(im.shape[:3], np.float32)
+        mask[:, 80:160, 145:255] = 1
+        im[:, 80:160, 145:255] = (200, 15, 0)
+        im[:, 162:185, 188:192] = 255
+        out = apply("layers:car:16,0,0,0", im, [], subject_masks=mask)
+        np.testing.assert_array_equal(out[0], im[0])
+        self.assertGreater(out[-1, 171, 190, 1], 245)
+        self.assertLess(out[-1, 130, 264, 1], 30)
+        self.assertGreater(out[-1, 130, 149, 1], 125)
+        cfg = Experiment(pixel_tools=("layers",))
+        action = dict(self.pred, program="layers:car:16,0,0,0")
+        action.pop("alarm")
+        check(action, "predict", 9, 20, "car", 2, RenderProfile(), experiment=cfg)
+        with self.assertRaises(ValueError):
+            check(action, "predict", 9, 20, "car", 2, RenderProfile())
+        with self.assertRaises(ValueError):
+            check(action, "predict", 9, 20, "dog", 2, RenderProfile(), experiment=cfg)
+
     def test_local_evidence(self):
         rng = np.random.default_rng(12)
         im = rng.integers(24, 200, size=(240, 416), dtype=np.uint8)

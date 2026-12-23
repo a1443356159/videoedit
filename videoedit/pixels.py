@@ -25,7 +25,7 @@ def parse(program, available):
     memory = program.startswith("memory:")
     if memory and available < 1:
         raise ValueError("Memory needs committed history")
-    field = program.startswith("field:")
+    field = program.startswith(("field:", "layers:"))
     if field or memory or program.startswith("surface:"):
         _, category, program = program.split(":", 2)
         if not 1 <= len(category) <= 32 or not category.replace(" ", "").isalpha():
@@ -100,7 +100,8 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
     import numpy as np
 
     exprs, src = parse(program, len(history))
-    field = program.strip().startswith("field:")
+    layered = program.strip().startswith("layers:")
+    field = layered or program.strip().startswith("field:")
     surface = isinstance(src, str) and not field
     recalled = program.strip().startswith("memory:")
     if recalled and memory is None:
@@ -114,7 +115,7 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
         if subject_masks.shape != frames.shape[:3]:
             raise ValueError("Expected one subject probability map per frame")
     if field:
-        from .field import boxes, coordinates, warp
+        from .field import boxes, coordinates, layers, warp
 
         trajectory = boxes(subject_masks)
     count, h, w, _ = frames.shape
@@ -195,7 +196,9 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
         if any(not np.isfinite(q).all() or np.max(np.abs(q)) > 1e5 for q in fields):
             raise ValueError("Nonfinite or excessive field")
         if field:
-            out[j] = warp(img, fields, env)
+            out[j] = (
+                layers(img, subject_masks[j], fields, env) if layered else warp(img, fields, env)
+            )
             continue
         if surface:
             out[j] = correct(img, subject_masks[j], ctx, fields)

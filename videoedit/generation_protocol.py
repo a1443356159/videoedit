@@ -89,7 +89,7 @@ def check(
                 or step not in experiment.edit_steps
             ):
                 raise ValueError("Tool or edit step disabled by experiment")
-        if code.startswith(("surface:", "memory:", "field:")):
+        if code.startswith(("surface:", "memory:", "field:", "layers:")):
             if category == "none" or code.split(":")[1] != category:
                 raise ValueError("Use only the planned subject class")
             if code.startswith("memory:") and category not in ("dog", "horse"):

@@ -31,7 +31,7 @@ class Experiment:
 
     def __post_init__(self):
         for name, allowed in (
-            ("pixel_tools", (*PIXELS, "field")),
+            ("pixel_tools", (*PIXELS, "field", "layers")),
             ("edit_steps", (2, 3)),
             ("history_tools", (*HISTORY, "scene")),
         ):
@@ -94,7 +94,7 @@ class Experiment:
             t
             for t in self.pixel_tools
             if not (
-                (t in ("surface", "field") and category == "none")
+                (t in ("surface", "field", "layers") and category == "none")
                 or (t == "memory" and (category not in ("dog", "horse") or b < 4))
             )
         ]
@@ -133,9 +133,12 @@ Observe and assess normally until B{self.start_block}. First permitted change, i
 For this run extend the JSON examples above. At EVERY prediction add one top-level field "alarm" equal to stable, warning (projected risk), failure (already visible), or unknown. Use present evidence BEFORE changing this prediction. Give evidence for the label, and separate a possible future defect from a current one. At EVERY review extend state with three required strings "contact" (feet or tires vs local surface, stance/phase and uncertainty), "wake" (shadow, dust, spray, direction and origin or unknown), "status" (same four labels, realized result). No extra fields in plan. Keep each field concise.
 Track signed direction and viewpoint against early accepted evidence, not just the last frame. Treat progressive view drift as a risk while the intended side still dominates. For tracking shots compare the ground on both sides, perspective expansion, fixed landmarks, wheel or foot contacts, trailing effects and occlusion. Do not infer a reversal from yaw, airborne feet, road curvature or camera motion alone. Don't recentre a drifting subject while moving the road with it. A rig shift should affect all layers together. Prefer preventing a wrong turn to stretching a side view or freezing the background.
 When local_flow is present vectors are medians in pixels/frame at width 416, +x right +y down, followed by number of valid frame pairs. body is eroded upper torso, base the lowest foreground band (may move independently), left/right are unmasked strips flanking the subject near the bottom of its box. These are not identified contacts or a reconstructed road. Sparse, reflecting, blurred or moving surfaces can mislead. Prior and early only include accepted final observations."""
-        if "field" in self.pixel_tools:
+        if "field" in self.pixel_tools or "layers" in self.pixel_tools:
             msg += """
 For a detected subject the field program is "field:car:sx,sy,bx,by" (use exact category). Four FORWARD displacements in pixels at width 416, positive right/down, for the subject with soft surrounding contact/shadow halo, then for the rest of the image. Variables x,y,t as usual, u,v relative to the tracked box (0..1 inside, extending outside). Same numeric functions, max 480 syntax nodes. One continuous warp, not a pasted cutout. Each component limited to +/-24, automatically multiplied by t, tapered at borders. Use a constant for a velocity change over this block, a spatial function to adapt to depth, bend, plume or parallax. Equal vectors pan the rig. Use gentle differences to avoid stretching. Use only with reliable mask support. Never invent a wake or substitute an old frame for a moving surface."""
+        if "layers" in self.pixel_tools:
+            msg += """
+When layers is listed, "layers:car:sx,sy,bx,by" uses the same syntax and units as field. It separates the masked subject and nearby dark attached shadows from the ground and fills newly exposed strips. Prefer this only when a continuous warp would pull the lane under the vehicle with it and the mask is reliable. Watch for halos, disconnected shadows and flicker. Missing detections fall back to a continuous warp."""
         if "scene" in self.history_tools:
             msg += """
 Review may choose scene when listed. Use before a predicted loss of shot direction, contact rhythm or motion when B1/B2 exemplify the intended action. For the NEXT block only the renderer guides the whole scene toward a second prediction using accepted B1, B2 and the latest block on the SAME noisy input as long history. Influence increases away from the seam, stops before final polish. This may recover a tracking viewpoint or reintroduce outdated motion. Check turn, ground parallax and seam before repeating. It cannot reliably undo an established reversal. Prefer full when motion and view are healthy."""
