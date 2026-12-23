@@ -1,0 +1,2447 @@
+{
+  "prompt": "A single black and white border collie runs energetically toward screen right along a grassy riverbank, filmed in one continuous realistic side tracking shot. Its white chest, white paws, bright eyes and long dark tail with a white tip remain recognizable, detailed fur bouncing in repeated strides. Paws touch grass with a moving shadow beneath. Keep the full dog in a clear right-facing profile with room to run. The camera tracks beside it smoothly, with grass and distant trees sliding left, sunlight reflecting off water in the background.",
+  "seed": 20271,
+  "tracking": true,
+  "transport": "mailbox",
+  "session_check": "packet_and_envelope",
+  "reviews": 32,
+  "revised": 0,
+  "rollbacks": 0,
+  "terminal": "finish",
+  "effective_frames": 381,
+  "delivered_frames": 381,
+  "branches": [
+    {
+      "session": "2fbd6646fbb34e21a00c4d42b7ea1cf3",
+      "replayed_packets": 0,
+      "new_packets": 70,
+      "reviews": [
+        {
+          "block": 1,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "S/D/F rightward adjustment survived. F1–9 tip clears by about 6%, right lead declines to 13%. Ear and flank stay in side profile, bright eye, billowing white ruff, white feet, dark plume progressively unfolds to white end. Grass slides left on each side, sunlit river and far shrubs drift more slowly. F1 hind push to F9 fore reach with coherent low shadow. Contact duration uncertain in this slow-motion phase, overlap at forelegs. Dark core with visible edge hair and highlights.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": []
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": []
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x-(0.018+0.059*ramp(t))*x/(x+0.078)*ramp((1-x)/0.18),y,1,0",
+                "rgb_mae": 26.830686569213867,
+                "latent_rms": 0.4399596154689789
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                6,
+                9
+              ],
+              "evidence": "S2 rightward pan improved tip clearance but head now 13% from edge.",
+              "next": "Compare fully extended tail and nose together next stride."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 9,
+              "motion": 32,
+              "framing": 58
+            },
+            "present": [],
+            "target": "framing",
+            "onset": 2,
+            "act": 2,
+            "last": 2,
+            "fallback": 1,
+            "evidence": "F1–9 right lead 25 to 13%, another 12 frames at +5 would cross edge if tracking does not settle. Small rear gap limits pan. Shore stays straight, foreleg loading only just starting.",
+            "trigger": "Nose or white tip meets edge in extension despite available framing correction."
+          },
+          "followup": null
+        },
+        {
+          "block": 2,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B1 reach flows into F1–4 forefoot sweep, F7–12 opposite advance with lifted hind feet. Long plume, chest, eye, socks and loose hair stable in hard sunlight though torso shadows deepen. Grass and reed slide left faster than opposite trees across glinting river. Shadow follows. S/D/F pan survived with nose gap 9%, tail 7%, no clipping or seam.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.082*t*ramp(x/0.17)*(1-x)/(1-x+0.084),y,1,0",
+                "rgb_mae": 24.384920120239258,
+                "latent_rms": 0.5734267234802246
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Left pan lifted nose gap from 4 to 9%. Trailing plume still inside.",
+              "next": "Check both ends during extension."
+            },
+            "black_coat": {
+              "axis": "material",
+              "status": "watch",
+              "frames": [
+                5,
+                12
+              ],
+              "evidence": "Core darker with 95% clipped vs 89 in opening, rim hair still lively.",
+              "next": "Check midtone loss at comparable pose."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 9,
+              "motion": 23,
+              "framing": 37
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 2,
+            "evidence": "Lead loss slowed from 12 points B1 to 3 here. Body now steady, only 6–9% behind and ahead with longer tail. Straight bank and moving grass favor continued profile.",
+            "trigger": "Either end runs into edge at full stride."
+          },
+          "followup": "B1 forecast supported by 4% nose gap in preview. Left pan restored 9% after polish, preserving tip and grass motion. No actual crop."
+        },
+        {
+          "block": 3,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "Smooth seam and actual pullback. F1–4 fore loading then F5–9 hind drive to F12 long reach. Profile, white marks, bright muzzle and ear hair stay distinct against glinting river. Forelegs overlap briefly. Shadow coherent. End margins 14/9%, no edge distortion.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.117*t*(x-0.15)*ramp(x/0.08)*(1-x)/(1-x+0.045),y+0.10*t*(y-0.62)*ramp(y/0.18)*ramp((1-y)/0.14),1,0",
+                "rgb_mae": 22.06929588317871,
+                "latent_rms": 0.5107552409172058
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Pullback kept 9% lead through long stride and doubled rear space.",
+              "next": "Test next reach."
+            },
+            "black_coat": {
+              "axis": "material",
+              "status": "clear",
+              "frames": [
+                1,
+                9,
+                12
+              ],
+              "evidence": "F12 comparable to B1 side stretch, hair rim distinct, fine .024 vs .018 last block. No continuing loss.",
+              "next": "Check if clipping rises again."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 8,
+              "motion": 21,
+              "framing": 30
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 3,
+            "evidence": "F12 extended with same lead as B2 but 7 points more tail space. Further forward gains could narrow lead. Level bank and steady side reduce yaw risk.",
+            "trigger": "Nose runs out of room through extension despite pullback."
+          },
+          "followup": null
+        },
+        {
+          "block": 4,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "F1 follows long reach seamlessly. F3–9 loading and F10–12 gathered fore recovery, four feet distinguishable outside crossing. Realized left pan gives balanced 9% gaps. Wide right profile, white tip, bib, socks and dark ear edge sharp. Left sliding grass and slower treed bank behind blue ripples, shadow coherent.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.048*t*ramp(x/0.1)*(1-x)/(1-x+0.052),y,1,0",
+                "rgb_mae": 16.171371459960938,
+                "latent_rms": 0.46119698882102966
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                5,
+                12
+              ],
+              "evidence": "Mild pan resulted in 9% gaps on both ends through gathering.",
+              "next": "Check untreated extension."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 7,
+              "motion": 20,
+              "framing": 25
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 4,
+            "evidence": "F1 extended and F12 gathered both hold ~9% lead. Fewer signs of crowding than in B2, still modest margin if head advances. Shore remains straight.",
+            "trigger": "Tip or nose cut off during recovery."
+          },
+          "followup": null
+        },
+        {
+          "block": 5,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B4 gather opens smoothly into F3–7 flight then F8–12 landing. Feet overlap briefly at F8, then separate. High white plume, white chest and socks intact, eye glint small in shadow. Lateral parallax and dark cast remain despite slower global estimate. Full profile clear.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                4,
+                7,
+                12
+              ],
+              "evidence": "Untreated flight and high tail stretch retain visible rear gap and greater nose room than B3.",
+              "next": "Reopen if gaps fall."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 7,
+              "motion": 22,
+              "framing": 19
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 5,
+            "evidence": "F3–7 airborne longer than B4, landed F8. Flank flow stays negative despite slower global reading. Balanced margins, no bend.",
+            "trigger": "Extended hover without leg exchange or planted paws slide opposite grass."
+          },
+          "followup": null
+        },
+        {
+          "block": 6,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "F1–5 smooth reach, F5–11 forepaw sweeps back across grass. Moving shadow and puff below rear. B1 type silhouette, white bib, socks, long tasseled plume, eye point faint but visible. D face lift survived subtly cooler at F8–12, no hard seam, limited eye benefit. Grass and flat distant hedgerow slide left at different rates.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "surface:dog:7*ramp(t)*ramp((u-0.67)/0.16)*ramp((0.65-v)/0.24)*ramp((47-l)/30),0,0,0.65*ramp(t)*ramp((u-0.72)/0.12)*ramp((0.55-v)/0.15)*ramp((70-l)/35)",
+                "rgb_mae": 0.2781204879283905,
+                "latent_rms": 0.0627714991569519
+              }
+            ]
+          },
+          "tracking": {
+            "black_coat": {
+              "axis": "material",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Facial shadows opened after targeted edit, slight blue fill visible late. Eye remains a small glint.",
+              "next": "Watch for unnatural blue cast or loss of eye against face."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 8,
+              "motion": 26,
+              "framing": 20
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 6,
+            "evidence": "Global separation down from B4 +7 to +2. Right grass still left and planted sweep clear. Smoother far bank could explain decline. No lost margin or yaw.",
+            "trigger": "Forefoot remains fixed across several frames of loaded stance as turf runs past, or grass reverses."
+          },
+          "followup": null
+        },
+        {
+          "block": 7,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B6 seam smooth. F1–5 loaded foot retracts, F6–8 rear push, F9–12 fore landing. Reed and grass drift left faster than hedge. Soft puff trails left and moving shadow remains. S3 pan survived with 10% lead. White ruff, socks and tip clean against dark back. Eye glint small, no blue patch.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "x+0.042*t*ramp(x/0.085)*ramp((1-x)/0.095),y,1,0",
+                "rgb_mae": 15.773523330688477,
+                "latent_rms": 0.469497948884964
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "New S3 left pan lifted end lead from 6 to 10%, tip retains 8%.",
+              "next": "Check next extension."
+            },
+            "black_coat": {
+              "axis": "material",
+              "status": "clear",
+              "frames": [
+                2,
+                8,
+                12
+              ],
+              "evidence": "Same right profile with eye point and dark face, lifted B6 shadow blends cleanly. No blue patch.",
+              "next": "Check eye point and back ridge."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 8,
+              "motion": 22,
+              "framing": 24
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 7,
+            "evidence": "F1–12 lead constant after pan but repeated reaches narrow untreated margins. No yaw or bend. Hinds and fore still exchange over passing reeds.",
+            "trigger": "Extended muzzle or raised tip cropped."
+          },
+          "followup": null
+        },
+        {
+          "block": 8,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B7 contact continues smoothly into F1–6 leftward sweep of white feet. F7–11 grass puff trails pushing foot, F12 fore reaches. Fine cut grass stripe and reed slide left below slower dark bank despite noisy near-zero flow including shadow. Full side, eye point, white marks and tail lift hold.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Untreated long fore reach F12 with ~10% nose room and clear raised tip through F8–12.",
+              "next": "Reopen if narrowing."
+            },
+            "grass_flow": {
+              "axis": "physics",
+              "status": "watch",
+              "frames": [
+                1,
+                6,
+                11
+              ],
+              "evidence": "Right strip +.45 conflicts with passing grass, trailing puff and rear left sweep. Shadow follows dog.",
+              "next": "Inspect fixed tuft away from shadow."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 9,
+              "motion": 30,
+              "framing": 20
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 8,
+            "evidence": "Global +1.7 to +.13, modest left support and right strip follows shadow. Visible sweep still like B4 over moving turf, balanced gaps and side. Check for real slowdown.",
+            "trigger": "Fixed landmarks match body while planted paws keep cycling without propulsion."
+          },
+          "followup": null
+        },
+        {
+          "block": 9,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B8 reach lands F1. F2–8 paw moves back as grass ridge and far trees pass left. F9–12 new extension and lowering plume with dark shadow attached. Pullback held 11% lead without distorting seam. White muzzle, eye point, flowing bib, tail tip and socks remain distinct against reflective water.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.075*t*(x-0.36)*ramp(x/0.1)*ramp((1-x)/0.11),y+0.068*t*(y-0.59)*ramp(y/0.15)*ramp((1-y)/0.14),1,0",
+                "rgb_mae": 13.567383766174316,
+                "latent_rms": 0.38095638155937195
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Pullback left 11% head room even as plume lowered, no distortion.",
+              "next": "Test subsequent reach."
+            },
+            "grass_flow": {
+              "axis": "physics",
+              "status": "clear",
+              "frames": [
+                1,
+                6,
+                10
+              ],
+              "evidence": "Same landing phase, grass crest slides left, both strips negative and rear puff trails as B8. No sign of stall.",
+              "next": "Reopen on contrary landmarks."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 8,
+              "motion": 22,
+              "framing": 17
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 9,
+            "evidence": "Grass now left both sides, less than B4 estimates despite substantial forefoot sweep. Blur may recur. No margin loss or angle trend.",
+            "trigger": "Foot remains planted while identifiable grass tuft passes in opposite direction."
+          },
+          "followup": null
+        },
+        {
+          "block": 10,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B9 lead lands smoothly, F3–7 legs overlap and separate, F8–12 hind drives with dust swept left. New reed group passes muzzle across blue water and distant dark bank slides slowly left. White bib, feet, plume and tiny eye glint preserved. Slight blue shadows on socks. No crop.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                7,
+                12
+              ],
+              "evidence": "F1 and F12 extensions retain 10% lead and ~12% tip margin after B9 pullback, no further edit.",
+              "next": "Watch peak extension."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 7,
+              "motion": 18,
+              "framing": 16
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 10,
+            "evidence": "B9 and B10 reaches leave similar 10% lead, shore level. Flank estimates disagree more, but puff clears promptly and reed moves left. Toe visibility variable in gather.",
+            "trigger": "Paws stop exchanging over moving grass or visibly skate through plant."
+          },
+          "followup": null
+        },
+        {
+          "block": 11,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "Seam follows B10 hind release. F4–10 lead lands and sweeps under, opposite foot clears by F7. Pale puff and reed pass left, shadow connected. Eye small, white socks and upturned plume remain clear. Warm grass brighter than early, same dark side over blue river.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {},
+          "forecast": {
+            "risk": {
+              "view": 8,
+              "motion": 21,
+              "framing": 14
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 11,
+            "evidence": "Reed and grass keep passing left at landing despite global near zero, blurred shadow support. Nose gap stable for two blocks and no turn.",
+            "trigger": "Loaded feet move right over clearly leftward grass."
+          },
+          "followup": null
+        },
+        {
+          "block": 12,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "S/D/F upper coat shows subtle shading and moving hair rather than washed patch. Core clip falls to 45 and fine .030. Eye point remains small. B11 contact continues, F3–8 lead sweeps, F9–12 hind loads. Clear white marks and tip descending. Passing reeds and slow far bank, coherent shadow, no seam.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "surface:dog:ramp(t)*(2+5*ramp(l/11)+2*ramp((u-0.67)/0.17))*ramp((48-l)/32)*ramp((0.9-v)/0.25),0,0.45*ramp(t)*ramp((25-l)/20),0.6*ramp(t)*ramp((45-l)/25)*ramp((0.8-v)/0.25)",
+                "rgb_mae": 0.6751958727836609,
+                "latent_rms": 0.07374968379735947
+              }
+            ]
+          },
+          "tracking": {
+            "black_coat": {
+              "axis": "material",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Feathered shadow lift reduced core clipping to 45%, slight cool sheen and better edge detail. Eye still tiny.",
+              "next": "Verify black hue and hair remain in same pose."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 7,
+              "motion": 16,
+              "framing": 13
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 12,
+            "evidence": "Another landing with stronger ground parallax and stable 10% lead. Far bank unbent, margin and release clear. Brief overlap still possible.",
+            "trigger": "Repeated freeze of forepaw across passing grass."
+          },
+          "followup": null
+        },
+        {
+          "block": 13,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B12 stride opens smoothly, F4–10 front rolls left and rear lifts above dispersed puffs. Reeds slide left along reflective water before darker distant trees. Body remains black, edges and white plume detailed, tiny eye visible. No crop or visible seam.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "black_coat": {
+              "axis": "material",
+              "status": "clear",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Comparable extended profile after B12, deep black intact despite lifted shadows. Edge and fine detail hold.",
+              "next": "Reopen on cool veil or blocked shadows."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 7,
+              "motion": 18,
+              "framing": 13
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 13,
+            "evidence": "Mildly larger puff at F5–10 compared with B10. Front sweep remains clear, right profile and margins steady.",
+            "trigger": "Puffs obscure several successive contacts or ground stops passing as feet push."
+          },
+          "followup": null
+        },
+        {
+          "block": 14,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B13 flows to F1–4 opposing feet together then separate. F6–12 fore sweep, rear push sends small grass puff left. Full white tip, bib, socks and eye point stable. Distant shore level and slower than grass against reflective blue river. No seam damage.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {},
+          "forecast": {
+            "risk": {
+              "view": 7,
+              "motion": 16,
+              "framing": 23
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 14,
+            "evidence": "Lead from 10 to 9%, tail 10% at horizontal. Another 4 blocks of steady gain may crowd head. Straight bank and steady lateral view.",
+            "trigger": "Either end touches boundary at peak stride."
+          },
+          "followup": null
+        },
+        {
+          "block": 15,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "Left/up pan survives, F12 nose 10% and feet 13% clear. Seam smooth. F2–7 hind loads then front rolls left F8–12. Near reeds and grass left, dark trees slower. Pale puff, cast, white chest and paws, long horizontal white-tipped tail stay coherent. Small glint in shade.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                10,
+                11,
+                12,
+                13,
+                14
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.068*t*ramp(x/0.122)*(1-x)/(1-x+0.033),y+0.041*t*ramp(y/0.15)*ramp((1-y)/0.135),1,0",
+                "rgb_mae": 28.121849060058594,
+                "latent_rms": 0.6416540145874023
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Pan restored 10% nose, 13% bottom gaps while retaining tip.",
+              "next": "Check another reach."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 8,
+              "motion": 16,
+              "framing": 28
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 15,
+            "evidence": "F12 gains 5 points vs preview and holds B13 lead. Raw gain toward edge accelerated across B14–15 and might recur when reaching. Straight path.",
+            "trigger": "Nose crosses boundary on reach or feet on descent."
+          },
+          "followup": null
+        },
+        {
+          "block": 16,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "F1–6 loaded front sweeps left ~70px, paired reeds pass behind muzzle to left, brighter patch on dark tree band slides left more slowly. Negative global relative -1.37 conflicts with this under blur and attached shadow. No visible reversal. F9–12 new landing. White markings and glint retained, no seam. Tip narrows rear space to ~5%.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "grass_flow": {
+              "axis": "physics",
+              "status": "watch",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Global sign conflicts with leftward sweep of new reed group, loaded paw, departing puff. Left support absent.",
+              "next": "Check new bank features and compare far hedge."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 9,
+              "motion": 27,
+              "framing": 35
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 16,
+            "evidence": "B15 11% rear gap now 6%, lowest as plume sweeps out F9. Head 12% leaves room for adjustment. Faint hedge texture limits flow but reeds still pass.",
+            "trigger": "Tip strikes edge when tail swings out again."
+          },
+          "followup": null
+        },
+        {
+          "block": 17,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "S/D/F eased rear gap 5 to 10%, 13% lead maintained. F1–6 fore rolls left, F6–10 hind lands through small bright puffs. Reed cluster and grass mound travel left and far shrub tops drift slower. White ruff and lifted then level plume detailed, eye point faint. No seam.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                12,
+                13,
+                14,
+                15,
+                16
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.073*t*(x-0.72)*ramp(x/0.08)*ramp((1-x)/0.12),y+0.06*t*(y-0.6)*ramp(y/0.14)*ramp((1-y)/0.14),1,0",
+                "rgb_mae": 14.436264038085938,
+                "latent_rms": 0.4126760959625244
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Pullback preserved falling plume and opened 10% rear room.",
+              "next": "Test full stretch."
+            },
+            "grass_flow": {
+              "axis": "physics",
+              "status": "clear",
+              "frames": [
+                1,
+                7,
+                12
+              ],
+              "evidence": "Near reed cluster moves left behind head, new mound enters right. Paw and puff sweep as B16. Relative +3.3 corroborates travel.",
+              "next": "Recheck if landmarks disagree."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 7,
+              "motion": 18,
+              "framing": 18
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 17,
+            "evidence": "Tail gained 5 points of space through descent. Another horizontal extension may narrow it but nose safe and no yaw. Reeds still moving.",
+            "trigger": "Tip clipped at another extension."
+          },
+          "followup": null
+        },
+        {
+          "block": 18,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B17 outstretched fore lands B18 F1. F4–9 rolls beneath and behind chest then F12 next paw at ground. Puff recedes and grass mound moves left. Rising white tip comes to 7% of edge, still full with generous 17% lead. No visible cut.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              13,
+              14,
+              15,
+              16,
+              17
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                13,
+                14,
+                15,
+                16,
+                17
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "7% behind tip at end after gentle left drift, 17% lead.",
+              "next": "Check through descent and reach."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 7,
+              "motion": 18,
+              "framing": 24
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 18,
+            "evidence": "Rear gap lost 4 points over a rising swing but muzzle has 17% and raised tip remains clear.",
+            "trigger": "New extension truncates plume or deprives nose of lead."
+          },
+          "followup": null
+        },
+        {
+          "block": 19,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B18 reach becomes firm stance F1–5. White paws overlap F5 then separate F6, hind drives back through F10. Fresh grass crest enters right, reeds slide left. Profile and level horizon hold. Tip clears comfortably.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                14,
+                15,
+                16,
+                17,
+                18
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Full plume through descent grows gap 7 to 12% while keeping 15% nose gap.",
+              "next": "Watch another extension."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 6,
+              "motion": 16,
+              "framing": 15
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 19,
+            "evidence": "Strong relative travel and leftward near reeds. Shadow still biases right strip. Sequence now very regular.",
+            "trigger": "Near reeds and grass freeze through a full stance."
+          },
+          "followup": null
+        },
+        {
+          "block": 20,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "Continuous B19 reach to B20 stance F1. Forewrist swings through F4–7, hind kicks loose F8, socks distinct after crossing F12. Reed tufts travel left behind while distant trees drift more slowly. Full plume and faint eye remain, 7% behind at F12 as B18.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {},
+          "forecast": {
+            "risk": {
+              "view": 5,
+              "motion": 17,
+              "framing": 14
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 20,
+            "evidence": "B18–20 relative positive through successive strikes, tail repeats 7% at same phase. Motion could become mechanically repeated but fresh landmarks pass.",
+            "trigger": "Grass or puffs follow a planted paw right through stance."
+          },
+          "followup": null
+        },
+        {
+          "block": 21,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B20 F12 to F1 contact holds. Fore crosses F6 and lifts F7–12 distinct blue-shadowed socks, no green bleed. Hind toes launch F9 from puff. New tan landmark far right F5 creeps left behind faster reeds. Slightly softer trees than B1, same angle.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                16,
+                17,
+                18,
+                19,
+                20
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {},
+          "forecast": {
+            "risk": {
+              "view": 6,
+              "motion": 14,
+              "framing": 14
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 21,
+            "evidence": "Strips now both strongly left. B19 and B21 same tip clearance and stance but foliage advances. Repetition remains minor concern.",
+            "trigger": "Marker reverses with grass or stance freezes."
+          },
+          "followup": null
+        },
+        {
+          "block": 22,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B21 hind pressure continues F1–6. S2 toe ghost gone after S3 and polish, F6–8 single forward toe meets shadow then loads, F12 other wrist clear. Tan marker from near center exits left F8. Grass ridge passes left. Faint eye and bright rim unchanged.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              17,
+              18,
+              19,
+              20,
+              21
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                17,
+                18,
+                19,
+                20,
+                21
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {},
+          "forecast": {
+            "risk": {
+              "view": 6,
+              "motion": 15,
+              "framing": 19
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 22,
+            "evidence": "Bottom gap eased from 16 to 12 as head moved down slightly. Horizontal gaps both good. No acceleration yet.",
+            "trigger": "Foot hits bottom edge during another low reach."
+          },
+          "followup": null
+        },
+        {
+          "block": 23,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "S/D/F pan survives with 11% lead vs 6.5 forecast, rear 12.5. B22 seam firm. F3–8 hind drives through dust, opposite fore rolls F8–12. Reeds and dark far tree gap pass left despite ambiguous global flow. No halos, cast moves with paws.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                18,
+                19,
+                20,
+                21,
+                22
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "field:dog:-23,-1,-23,-1",
+                "rgb_mae": 17.957616806030273,
+                "latent_rms": 0.4977567493915558
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                5,
+                8,
+                12
+              ],
+              "evidence": "Equal field pan slowed +1.82 to +.64. Final extra 5% lead while tip stays well clear.",
+              "next": "Verify lead at following extension."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 7,
+              "motion": 17,
+              "framing": 27
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 23,
+            "evidence": "B21 lead 15, B22 13, B23 pre-pan 6.5 after faster forward drift. Realized 11.3 and body +.64 like prior, margins balanced.",
+            "trigger": "Renewed advance truncates muzzle at peak reach."
+          },
+          "followup": null
+        },
+        {
+          "block": 24,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B23 folded fore advances F1–8 as rear presses. Hock sharp despite white puff. Toes cross F8 then separate. F11 fore land clear with full 15% lead. Far dark trees slide left beyond faster grass and reeds. No tear or jump.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                19,
+                20,
+                21,
+                22,
+                23
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                7,
+                11,
+                12
+              ],
+              "evidence": "Following B23 pan through comparable full extension, lead grew 12 to 15%, tail remained free.",
+              "next": "Recheck when subject gains right."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 6,
+              "motion": 14,
+              "framing": 13
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 24,
+            "evidence": "B23–24 both retain leftward travel of near reeds but right strip moves less next to shadow. Lead is increasing, side holds.",
+            "trigger": "Paws cycle with no leftward grass or foot sweep."
+          },
+          "followup": null
+        },
+        {
+          "block": 25,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B24 landing through F1–7 with wrist extending above, clean toe switch F10. S/D/F subtle facial fill survives late without wash, tiny eye still dim in backlight. Tan far marker slides left across top, reed bunches pass behind flank, both ground strips left. No jump.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              20,
+              21,
+              22,
+              23,
+              24
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                20,
+                21,
+                22,
+                23,
+                24
+              ]
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "surface:dog:t*(7+1.35*l)/((1+430*(u-0.906)*(u-0.906)+128*(v-0.222)*(v-0.222))*(1+l*l/180)),0,0,0.38*t/((1+500*(u-0.906)*(u-0.906)+180*(v-0.222)*(v-0.222))*(1+l*l/210))",
+                "rgb_mae": 0.13760043680667877,
+                "latent_rms": 0.0357915423810482
+              }
+            ]
+          },
+          "tracking": {
+            "black_coat": {
+              "axis": "material",
+              "status": "monitor",
+              "frames": [
+                1,
+                6,
+                9,
+                12
+              ],
+              "evidence": "Localized S3 shadow lift gave slight visible cheek fill at end without shifting coat identity. Eye sparkle still slight.",
+              "next": "Recheck fill against daylight in next profile."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 6,
+              "motion": 18,
+              "framing": 14
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 25,
+            "evidence": "B23–25 relative noisy near zero but tan marker and reeds continue left, both grass strips left vs B23. No confirmed reversal.",
+            "trigger": "Visible reed and grass movement right with feet also slipping."
+          },
+          "followup": null
+        },
+        {
+          "block": 26,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "Smooth transfer B25 to F1 fore stance. F4–7 rear paws cross then separate, F11–12 near fore landing. Bright far water reflection enters right F7 above reeds. Dark trees travel left. Subtle face lift survives, still subdued eye. Full profile.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              21,
+              22,
+              23,
+              24,
+              25
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                21,
+                22,
+                23,
+                24,
+                25
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "black_coat": {
+              "axis": "material",
+              "status": "clear",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Equivalent profile to B25. Black face unwashed after fill and small eye remains subdued. No green cast in socks.",
+              "next": "No repeat unless tone or marking changes."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 5,
+              "motion": 13,
+              "framing": 19
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 26,
+            "evidence": "Lower 12% in B24/25, 9.6 at current low reach, head steady and lead 12. No clip. Repeated lower extension could erode room.",
+            "trigger": "Lower toe or muzzle lost at full extension."
+          },
+          "followup": null
+        },
+        {
+          "block": 27,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "S/D/F pullback yields 12% nose, 10% tip, 13% below at F12. B26 seam steady. Fore planted F1–7 and clears with hocks in flight F9–11 before next strike. Bright reflection and grass tufts pass left over level water. No stretching.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              22,
+              23,
+              24,
+              25,
+              26
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                22,
+                23,
+                24,
+                25,
+                26
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.061*(x-0.345)*ramp(t)*ramp(x/0.095)*ramp((1-x)/0.105),y+0.061*(y-0.42)*ramp(t)*ramp(y/0.105)*ramp((1-y)/0.105),1,0",
+                "rgb_mae": 12.625446319580078,
+                "latent_rms": 0.36210983991622925
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                6,
+                9,
+                12
+              ],
+              "evidence": "Gentle pullback survived, end lead 12 vs 8.7%, 10% rear at widest swing, feet above lower edge.",
+              "next": "Inspect lead and rear as tip descends."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 6,
+              "motion": 14,
+              "framing": 20
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 27,
+            "evidence": "Pullback offset trend from B25 to B27 lead with body now still. Tip and nose clear despite broader pose, next extension could narrow rear.",
+            "trigger": "Tail or nose clipped as gait extends."
+          },
+          "followup": null
+        },
+        {
+          "block": 28,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B27 reach compresses F1–6, wrist unfolds, hocks tuck F5–8 briefly overlapping before new pressure. White socks clean over green. Tree trunks and nearer reed mounds move left despite uncertain global -.35. Lead 11% and tail full but bottom gap now 8%.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              23,
+              24,
+              25,
+              26,
+              27
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                23,
+                24,
+                25,
+                26,
+                27
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "B27 pullback preserved nose and tip. New lower pressure from 12.5 to 7.9% by landing.",
+              "next": "Check lowest point next reach, lift whole rig if eroding."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 5,
+              "motion": 14,
+              "framing": 32
+            },
+            "present": [],
+            "target": "framing",
+            "onset": 31,
+            "act": 29,
+            "last": 30,
+            "fallback": 28,
+            "evidence": "B26 10%, B27 13 after pullback, now 8 at strike with subject drift down +.48. If sustained, feet may clip by B31. Lead 11 stable.",
+            "trigger": "Toe breaks lower edge or near zero room with ongoing descent."
+          },
+          "followup": null
+        },
+        {
+          "block": 29,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "S/D/F vertical pan survives and no seam. F1 fore rolls left, hind drives at F6–10, F12 hocks separate cleanly and new fore down. Clear white edge fur. Trunks and mounds slide left in separate layers. 10.4% below now at landing.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              24,
+              25,
+              26,
+              27,
+              28
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                24,
+                25,
+                26,
+                27,
+                28
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x,y+0.044*ramp(t)*ramp(y/0.11)*ramp((1-y)/0.12),1,0",
+                "rgb_mae": 20.727352142333984,
+                "latent_rms": 0.5370166897773743
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                6,
+                9,
+                12
+              ],
+              "evidence": "Eased camera raises F12 toe and cast. End 10.4% below vs 7.5 at start. Lead 12%.",
+              "next": "Test without additional movement."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 4,
+              "motion": 11,
+              "framing": 16
+            },
+            "present": [],
+            "target": "framing",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 29,
+            "evidence": "Bottom 7.5% to 10.4% during pan with 24% above. Better than B28 landing, head room stable, no yaw. Drift could still resume.",
+            "trigger": "A paw cuts off at new landing."
+          },
+          "followup": "B28 projected low toe room. S2 B29 still down +.35 with 8–10% room and skimpy shadow, so applied vertical pan. Final drift -.4 and gap improved about 3 points within block. No clipping observed. Untreated future unknown."
+        },
+        {
+          "block": 30,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B29 landing continues F1. Clean fore and hind crossing F8–9. S2 fringe resolves into extending and folded fore F11–12. Tree trunks and near grass ridge move left. 11% below at next hock plant, sustained headroom.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              25,
+              26,
+              27,
+              28,
+              29
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                25,
+                26,
+                27,
+                28,
+                29
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "After B29 pan another touchdown and hind contact held 11–12% above bottom with muzzle 11.5% clear. No seam.",
+              "next": "Watch final stride."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 4,
+              "motion": 11,
+              "framing": 9
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 30,
+            "evidence": "Strong grass left as B29 despite right strip biased by shadow and positive global background. Two blocks left, no renewed drop toward edge.",
+            "trigger": "Reeds and shadow both follow planted feet right, stance slips."
+          },
+          "followup": "B28 last predicted opportunity B30. Following B29 lift, comparable contacts remain clear and body dy -.36. No need to repeat. Does not establish unedited outcome."
+        },
+        {
+          "block": 31,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B30 reach follows into F1–3 landing, hocks press then kick F6–8, fore reaches again. S/D/F pan restores 12.3% lead and 14% behind. Pale doubled edge under white fore fringe briefly F1 and F9–12, tracks wrist against glare without separate shoulder or sustained extra leg. Tree and grass left, cast continuous.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              26,
+              27,
+              28,
+              29,
+              30
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "field:dog:-14,0,-14,0",
+                "rgb_mae": 13.340030670166016,
+                "latent_rms": 0.4128681421279907
+              }
+            ]
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Independent horizontal pan restored 12.3% lead from 8.9 near peak reach. Full tip 14% behind.",
+              "next": "Check closing reach."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 3,
+              "motion": 11,
+              "framing": 6
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 31,
+            "evidence": "B29 to B31 direct ground movement remains positive. Glare at wrist during lowest reach could obscure final contact, room balanced.",
+            "trigger": "Stance completely loses pressure with detached toe or backward travel."
+          },
+          "followup": "B28 timing estimated possible lower clip B31. Following B29 lift actual lower gap remained 13–16% at landing, so withheld any further vertical correction. Separate narrowing at nose and fore led to modest horizontal pan."
+        },
+        {
+          "block": 32,
+          "action": "finish",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B31 fore streak clears into a single lifted paw F1–2, planting at shadow F3, rolling F4–10, then exchanging F11–12. Hind pushes off F5 and gathers through fresh pale puff. Bright reflection, far tree gaps and grass crest slide left despite weak global flow. Overview retains full one-dog side shot, rightward repeated strides, open lead and moving shadow. Backlighting intensifies and grass and river texture soften after opening. Eye catch stays tiny and often dim, some toes briefly streak in glare especially B31 and later strides look very regular. No cut or sustained loss of a limb, marking or direction.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              27,
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                27,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "flank_room": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                3,
+                9,
+                12
+              ],
+              "evidence": "B31 pan holds through full forward reach, 12% lead at F1 and F12, plume 11% behind and 9% below paws.",
+              "next": "Final reach verified."
+            }
+          },
+          "forecast": null,
+          "followup": null
+        }
+      ],
+      "edits": 15,
+      "remaining": 2,
+      "effective_blocks": 32,
+      "risks": {
+        "flank_room": {
+          "axis": "view",
+          "status": "clear",
+          "frames": [
+            1,
+            3,
+            9,
+            12
+          ],
+          "evidence": "B31 pan holds through full forward reach, 12% lead at F1 and F12, plume 11% behind and 9% below paws.",
+          "next": "Final reach verified.",
+          "origin": 1,
+          "updated": 32,
+          "recurrences": 6,
+          "treated": {
+            "block": 31,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "field:dog:-14,0,-14,0",
+                "rgb_mae": 13.340030670166016,
+                "latent_rms": 0.4128681421279907
+              }
+            ]
+          }
+        },
+        "black_coat": {
+          "axis": "material",
+          "status": "clear",
+          "frames": [
+            1,
+            6,
+            12
+          ],
+          "evidence": "Equivalent profile to B25. Black face unwashed after fill and small eye remains subdued. No green cast in socks.",
+          "next": "No repeat unless tone or marking changes.",
+          "origin": 2,
+          "updated": 26,
+          "recurrences": 3,
+          "treated": {
+            "block": 25,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                20,
+                21,
+                22,
+                23,
+                24
+              ]
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "surface:dog:t*(7+1.35*l)/((1+430*(u-0.906)*(u-0.906)+128*(v-0.222)*(v-0.222))*(1+l*l/180)),0,0,0.38*t/((1+500*(u-0.906)*(u-0.906)+180*(v-0.222)*(v-0.222))*(1+l*l/210))",
+                "rgb_mae": 0.13760043680667877,
+                "latent_rms": 0.0357915423810482
+              }
+            ]
+          }
+        },
+        "grass_flow": {
+          "axis": "physics",
+          "status": "clear",
+          "frames": [
+            1,
+            7,
+            12
+          ],
+          "evidence": "Near reed cluster moves left behind head, new mound enters right. Paw and puff sweep as B16. Relative +3.3 corroborates travel.",
+          "next": "Recheck if landmarks disagree.",
+          "origin": 8,
+          "updated": 17,
+          "recurrences": 1,
+          "treated": null
+        }
+      }
+    }
+  ]
+}

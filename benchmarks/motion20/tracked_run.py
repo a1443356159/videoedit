@@ -1,0 +1,43 @@
+"""Submit one original Motion20 text to the online, guarded renderer."""
+
+import argparse
+import json
+from pathlib import Path
+
+from videoedit.generate import mailbox
+from videoedit.generation_protocol import verify_generation
+from videoedit.guard import generate, verify_lineage
+
+
+def main():
+    here = Path(__file__).parent
+    source = json.loads((here / "cases.json").read_text())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("case", choices=[i["id"] for i in source["cases"]])
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--blocks", type=int, default=source["blocks"])
+    parser.add_argument("--replan", action="store_true")
+    parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--forecast", type=int, default=4)
+    args = parser.parse_args()
+    case = next(c for c in source["cases"] if c["id"] == args.case)
+    args.out.mkdir(parents=True, exist_ok=False)
+    result = generate(
+        case["prompt"],
+        lambda: mailbox,
+        root=args.out,
+        blocks=args.blocks,
+        seed=case["seed"],
+        forecast=args.forecast,
+        track=True,
+        replan=args.replan,
+        retries=args.retries,
+        config=here.parents[1] / "examples/generation/cabin.json",
+    )
+    verify_generation(result.parent)
+    verify_lineage(result.parent)
+    print(result, flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,44 @@
+{
+  "kind": "fixed_read_control",
+  "seed": 20274,
+  "block": 6,
+  "before": {
+    "mode": "full",
+    "status": "unaltered",
+    "kept": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "mode": "scene",
+  "verified": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "after": {
+    "mode": "scene",
+    "status": "applied",
+    "kept": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "aux": [
+      1,
+      2,
+      5
+    ],
+    "delta1": 0.10528993606567383,
+    "delta2": 0.051419947296381
+  },
+  "s2_preview_rgb_mae": 3.5092990398406982,
+  "s2_frames": 12
+}

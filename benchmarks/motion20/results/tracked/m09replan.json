@@ -1,0 +1,1495 @@
+{
+  "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+  "seed": 20272,
+  "tracking": true,
+  "transport": "mailbox",
+  "session_check": "packet_and_envelope",
+  "reviews": 14,
+  "revised": 2,
+  "rollbacks": 2,
+  "terminal": "abort",
+  "effective_frames": 81,
+  "delivered_frames": 0,
+  "branches": [
+    {
+      "session": "623dcabe3f9843bb86d1c6445e2bc0ff",
+      "replayed_packets": 0,
+      "new_packets": 16,
+      "reviews": [
+        {
+          "block": 1,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B1 F1–9 two full doors and long side dominate a front-biased tracking angle. Both wheels rotate, above 21% clearance. Cracks pass left beneath, stone seams move left behind, no reversal. S3 target eliminated extra yellow stripe and final retains only a pavement seam there. White edges and one divider remain, shadow attached, silver rims and deep blue doors consistent in clear light.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": []
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": []
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "tone: 0.57+0.13*(l-0.72),0.52+0.13*(l-0.72),0.48+0.13*(l-0.72),ramp((x-0.64)/0.05)*ramp((0.061-abs(y-0.783-0.456*(x-0.735)))/0.023)*ramp((r-b-0.093)/0.11)*ramp((g-b-0.037)/0.085)*ramp((l-0.24)/0.17)",
+                "rgb_mae": 0.5855662822723389,
+                "latent_rms": 0.08861970156431198
+              }
+            ]
+          },
+          "tracking": {
+            "stripe": {
+              "axis": "scene",
+              "status": "monitor",
+              "frames": [
+                1,
+                5,
+                9
+              ],
+              "evidence": "S3 localized tone suppressed duplicate under front. F1–9 one yellow center pair, faint road seam under nose.",
+              "next": "Check for new paint along moving seam."
+            },
+            "yaw": {
+              "axis": "view",
+              "status": "watch",
+              "frames": [
+                1,
+                9
+              ],
+              "evidence": "Grille visible obliquely throughout although doors much broader.",
+              "next": "Compare exposed front as bend recedes."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 32,
+              "motion": 18,
+              "framing": 4
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 1,
+            "evidence": "From F1 to F9 grille remains about a fifth of car width, both doors clear, road curves behind with no contact convergence and margins above 21%. A tighter curve could broaden front.",
+            "trigger": "Grille grows to rival combined doors and opposite headlamp comes fully into view or lane contact crosses divider."
+          },
+          "followup": null
+        },
+        {
+          "block": 2,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "Smooth B1 seam. F1–12 side grows relative to grille as the bend straightens, spoke changes above dark connected shadow. Asphalt crack passes below nose and left as wall and woods recede left. White edge intact, no repeated yellow stripe. Blue door reflections stronger but clear detail.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "stripe": {
+              "axis": "scene",
+              "status": "clear",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Comparable contact area under nose and road ahead shows only moving cracks and one far yellow pair over all 12 frames.",
+              "next": "Reopen if paired bright paint recurs."
+            }
+          },
+          "forecast": {
+            "present": [],
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 2,
+            "risk": {
+              "view": 20,
+              "motion": 15,
+              "framing": 13
+            },
+            "target": "framing",
+            "evidence": "F1 to F12 right clearance fell 22.6 to 20.4%, bottom 21 to 19.6%, consistent with a mild approach while doors broaden. Lane lines stay beyond tires and curve gently.",
+            "trigger": "Accelerating approach puts bumper at edge or below 10% with continued closing speed."
+          },
+          "followup": null
+        },
+        {
+          "block": 3,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B3 F1–12 smooth pan survives, nose back at 21% clearance vs S2 17%. Doors broaden, bright cyan reflection sweeps across blue. Black road seams and stone blocks pass left independently beside spinning rims, white edge and centerline follow bend. Contact shadow remains, no new paint or kink.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "field:car:-14,-2,-14,-2",
+                "rgb_mae": 16.528322219848633,
+                "latent_rms": 0.3732549846172333
+              }
+            ]
+          },
+          "tracking": {
+            "yaw": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "In same unobstructed rightward motion the B1 grille is much narrower by F12, both doors longer.",
+              "next": "Reopen if either end grows as path bends."
+            },
+            "margin": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "S2 pan moved nose and wall together and restored ~4 points lead space by F12, left fell to 24%.",
+              "next": "Check rear clearance on broadside approach."
+            }
+          },
+          "forecast": {
+            "present": [],
+            "onset": null,
+            "act": 4,
+            "last": 5,
+            "fallback": 3,
+            "risk": {
+              "view": 17,
+              "motion": 19,
+              "framing": 28
+            },
+            "target": "framing",
+            "evidence": "Width growth accelerated from ~3 to ~6 points per block. F12 margins still 24/21 but a continuing approach and further rotation to side could consume room, particularly behind tail. Divider remains far from near contacts.",
+            "trigger": "Falling rear clearance below 12% and continuing approach despite recent pan, or clipped shadow."
+          },
+          "followup": null
+        },
+        {
+          "block": 4,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B3/4 seam consistent. F1–12 wheel blur changes, asphalt streaks pass left as stone joints and trees move left. Weak feature support on smooth near road, no visible slip. White edge, centerline, attached dark shadow, broad margins and blue metallic side consistent despite bright moving glint F4–7.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "margin": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Post-pan car in fuller side profile still has 22/19% margins and growth slowed to 2.6 points.",
+              "next": "Reopen if margin shrinks rapidly."
+            }
+          },
+          "forecast": {
+            "present": [],
+            "onset": null,
+            "act": 6,
+            "last": 7,
+            "fallback": 4,
+            "risk": {
+              "view": 38,
+              "motion": 15,
+              "framing": 10
+            },
+            "target": "view",
+            "evidence": "From B3 F12 to B4 F12 grille shrinks to almost zero as road tangent levels, so continued turn could expose rear. Both tires track a stable lane and scale growth halves.",
+            "trigger": "Rear plate and second taillight begin widening while divider swings sharply up right and side contracts."
+          },
+          "followup": "B3 projection of continued growth partly materialized, but by F12 closing speed had halved. Held further pan since left 22%, right 19.5%, shadow clear."
+        },
+        {
+          "block": 5,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B5 F1–12 smooth. S2 rig shift recovered ~5 points right margin, stable left room and no new paint near F12 front contact. Turning silver rims, streaks under shadow and left-moving wall and shrubs support rightward travel despite weak local matches. Full blue doors darken progressively as reflection travels aft, handles and sill still distinct.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "field:car:-23,0,-23,0",
+                "rgb_mae": 15.479145050048828,
+                "latent_rms": 0.39910563826560974
+              }
+            ]
+          },
+          "tracking": {
+            "margin": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                9,
+                12
+              ],
+              "evidence": "S2 renewed right margin loss corrected by level pan, F12 ~19% right, 22% left.",
+              "next": "Check room if yaw continues."
+            },
+            "yaw": {
+              "axis": "view",
+              "status": "watch",
+              "frames": [
+                6,
+                12
+              ],
+              "evidence": "Nose now narrow as road slope changes sign, future rear exposure possible.",
+              "next": "Inspect scene guidance for restraint versus continuing yaw."
+            },
+            "paint": {
+              "axis": "material",
+              "status": "watch",
+              "frames": [
+                6,
+                12
+              ],
+              "evidence": "Core L9 vs B1 15, clips 79%, side darker behind passing glint.",
+              "next": "Check sill, door gradient and seams in next lighting phase."
+            }
+          },
+          "forecast": {
+            "present": [],
+            "onset": 8,
+            "act": 6,
+            "last": 7,
+            "fallback": 5,
+            "risk": {
+              "view": 61,
+              "motion": 24,
+              "framing": 15
+            },
+            "target": "view",
+            "evidence": "B4 slight grille fully vanishes by B5 F12. Tire baseline changes to rise right in step with divider, so continued yaw could expose rear. Ground stays parallel, margins hold after pan.",
+            "trigger": "Widening rear panel and road lines converging to right as both side doors foreshorten."
+          },
+          "followup": "B3 deadline met. F12 approach arose from drift toward nose rather than scale, so level pan restored lead room and kept local wheel alignment."
+        },
+        {
+          "block": 6,
+          "action": "revise",
+          "restart": null,
+          "checks": {
+            "view": "watch",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "watch",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "Scene applied delta2 .051. Cabin target softened by final with no duplicate body but yaw continued. F7–12 near white paint closes onto contact and center stripe suddenly hooks back at F11–12. Rear plate grows as side contracts into the hook. Wall and asphalt pass left with rolling wheels, shadow attached, margins fine. Need remedy before tighter turn.",
+          "s2_effect": {
+            "mode": "scene",
+            "status": "applied",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "aux": [
+              1,
+              2,
+              5
+            ],
+            "delta1": 0.11335184425115585,
+            "delta2": 0.05147350952029228
+          },
+          "actual": {
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "aux": [
+                1,
+                2,
+                5
+              ],
+              "delta1": 0.11335184425115585,
+              "delta2": 0.05147350952029228,
+              "delta3": 0.021018264815211296
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "cabin:car:4,0.78,-2,-9",
+                "rgb_mae": 6.982408046722412,
+                "latent_rms": 0.29969650506973267
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        },
+        {
+          "block": 6,
+          "action": "rollback",
+          "restart": 5,
+          "checks": {
+            "view": "watch",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "watch",
+            "scene": "watch",
+            "material": "watch",
+            "artifact": "pass"
+          },
+          "assessment": "B6 F1–12 scene guidance and revised layers tilt moved visible edge below both rolling tires and leveled local tangent. However F9–12 divider still curls sharply back at right as rear plate widens from absent to about one fifth and side contracts. Wall end passes left with shadow attached and no confirmed reversal yet. Deep blue side unusually dark. Severe prospective risk before B7, already too late for local tilt or incompatible cabin transfer at B6.",
+          "s2_effect": {
+            "mode": "scene",
+            "status": "applied",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "aux": [
+              1,
+              2,
+              5
+            ],
+            "delta1": 0.11335184425115585,
+            "delta2": 0.05147350952029228
+          },
+          "actual": {
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "aux": [
+                1,
+                2,
+                5
+              ],
+              "delta1": 0.11335184425115585,
+              "delta2": 0.05147350952029228,
+              "delta3": 0.021814417093992233
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "layers:car:-22*(y-0.62),39*(x-0.5)-9,-22*(y-0.62),39*(x-0.5)+7*ramp((y-0.59)/0.16)",
+                "rgb_mae": 18.66655921936035,
+                "latent_rms": 0.4535903334617615
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        }
+      ],
+      "edits": 5,
+      "remaining": 2,
+      "effective_blocks": 5,
+      "risks": {
+        "stripe": {
+          "axis": "scene",
+          "status": "clear",
+          "frames": [
+            1,
+            6,
+            12
+          ],
+          "evidence": "Comparable contact area under nose and road ahead shows only moving cracks and one far yellow pair over all 12 frames.",
+          "next": "Reopen if paired bright paint recurs.",
+          "origin": 1,
+          "updated": 2,
+          "recurrences": 0,
+          "treated": {
+            "block": 1,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": []
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "tone: 0.57+0.13*(l-0.72),0.52+0.13*(l-0.72),0.48+0.13*(l-0.72),ramp((x-0.64)/0.05)*ramp((0.061-abs(y-0.783-0.456*(x-0.735)))/0.023)*ramp((r-b-0.093)/0.11)*ramp((g-b-0.037)/0.085)*ramp((l-0.24)/0.17)",
+                "rgb_mae": 0.5855662822723389,
+                "latent_rms": 0.08861970156431198
+              }
+            ]
+          }
+        },
+        "yaw": {
+          "axis": "view",
+          "status": "watch",
+          "frames": [
+            6,
+            12
+          ],
+          "evidence": "Nose now narrow as road slope changes sign, future rear exposure possible.",
+          "next": "Inspect scene guidance for restraint versus continuing yaw.",
+          "origin": 1,
+          "updated": 5,
+          "recurrences": 1,
+          "treated": null
+        },
+        "margin": {
+          "axis": "view",
+          "status": "monitor",
+          "frames": [
+            1,
+            9,
+            12
+          ],
+          "evidence": "S2 renewed right margin loss corrected by level pan, F12 ~19% right, 22% left.",
+          "next": "Check room if yaw continues.",
+          "origin": 3,
+          "updated": 5,
+          "recurrences": 1,
+          "treated": {
+            "block": 5,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "field:car:-23,0,-23,0",
+                "rgb_mae": 15.479145050048828,
+                "latent_rms": 0.39910563826560974
+              }
+            ]
+          }
+        },
+        "paint": {
+          "axis": "material",
+          "status": "watch",
+          "frames": [
+            6,
+            12
+          ],
+          "evidence": "Core L9 vs B1 15, clips 79%, side darker behind passing glint.",
+          "next": "Check sill, door gradient and seams in next lighting phase.",
+          "origin": 5,
+          "updated": 5,
+          "recurrences": 0,
+          "treated": null
+        }
+      }
+    },
+    {
+      "session": "f4be88348a5940d9874f08a39b04e69a",
+      "replayed_packets": 10,
+      "replan": {
+        "block": 5,
+        "previous": "full",
+        "choice": "full",
+        "reason": "B4 doors are fully exposed, grille thinning, tires and divider close to level, wall intact. Keep that matching read. In the discarded branch a pure pan let the road start curling into rear view before later guidance. At B5 S2 gauge tail width, lane tangent, opposite margins and cracks, then couple a small clockwise rig rotation with measured leftward compensation before yaw accelerates."
+      },
+      "new_packets": 7,
+      "reviews": [
+        {
+          "block": 5,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B4/5 seam smooth. F1–12 blue sedan broadside, grille disappears, short attached shadow. Compared to S, D and F12 both show right margin back near 18% with wheel line descending slightly right. White roadside, wall and foreground dash F3–7 pass left, both rims turn. New white tips near bottom F12, no extra yellow divider. Door reflections narrow and darken but blue trim remains.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "field:car:-20-17*(y-0.62),30*(x-0.56)-2,-20-17*(y-0.62),30*(x-0.56)-2",
+                "rgb_mae": 19.629680633544922,
+                "latent_rms": 0.46233272552490234
+              }
+            ]
+          },
+          "tracking": {
+            "margin": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Rig shift held 18% front vs 14% S2 with rear 23%.",
+              "next": "Check for renewed right drift."
+            },
+            "yaw": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Rig tilt brought contacts and road back to shallow downhill right as grille disappeared. Rear face still hidden.",
+              "next": "Watch for trunk face growing as divider rises."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 54,
+              "motion": 23,
+              "framing": 9
+            },
+            "present": [],
+            "target": "view",
+            "onset": 8,
+            "act": 6,
+            "last": 7,
+            "fallback": 4,
+            "evidence": "B3 through F12 steadily lose end-on nose. Door span now maximal, white boundary flattens locally ahead even with tilt. Continued rotation could reveal rear quickly. Margins and contact stable.",
+            "trigger": "Rear plate broadens toward one quarter body width while painted edge starts bending steeply left ahead."
+          },
+          "followup": "B3 framing concern returned at opposite end after early pan. B5 adjusted rig at S2 for nose pressure and tangent. F12 both margins over 18% with attached shadow, no continued growth."
+        },
+        {
+          "block": 6,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B6 F1–12 match seam, right-facing sedan beside stone wall and pines. S to D reduced visible rear, but F12 retains narrow plate sliver, doors clear without ghosting, nose clearance 21%. Foreground dash moves from ahead F3 to behind F12 without crossing either tire. Deep blue side quite dark but highlights and handles distinct. Shadow visible.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "cabin:car:5,0.84,-5,-2",
+                "rgb_mae": 4.189545631408691,
+                "latent_rms": 0.22274017333984375
+              }
+            ]
+          },
+          "tracking": {
+            "yaw": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "B5 cabin target strong but polished trunk still recovers to narrow rear face by F12. Doors remain long.",
+              "next": "Check plate and second lamp spread."
+            },
+            "margin": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Unobstructed profile fully in frame, nose clearance 18 to 21%, opposite side 24%.",
+              "next": "Reopen on growing subject or side pressure."
+            },
+            "shade": {
+              "axis": "material",
+              "status": "watch",
+              "frames": [
+                4,
+                10,
+                12
+              ],
+              "evidence": "L5 doors visibly blue with handles but darker than B5 and early reference.",
+              "next": "Check if light reveals trim or blue fades."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 62,
+              "motion": 27,
+              "framing": 5
+            },
+            "present": [],
+            "target": "view",
+            "onset": 8,
+            "act": 7,
+            "last": 7,
+            "fallback": 6,
+            "evidence": "B5 to B6 rear spreads to ~9%, wheel span contracts and lane starts rising toward nose despite tilt, suggesting drift on bend. Near paint passes close but remains outside contacts. Both margins growing.",
+            "trigger": "Rear expands beyond quarter-width with opposite lamp clear as contact line and center markings sweep steeply upward."
+          },
+          "followup": "B4 and B5 projected emerging rear by B6. Applied B5 cabin while compatible to damp rotation. F12 still exposes smaller end than B1 grille, curving only slightly, so retain full history and reassess on B7."
+        },
+        {
+          "block": 7,
+          "action": "rollback",
+          "restart": 6,
+          "checks": {
+            "view": "fail",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B7 F1–5 both doors broad, F8–12 clear rear three-quarter, plate and both lamps visible, trunk face nearly matches combined doors and far exceeds B1 grille. Road curves deep toward center. D to F kept near paint behind both tires and eased wheel slope, but rear growth accelerated despite B6 cabin and B7 rig shift. Trees, wall joints and markings still moving left, no confirmed reversal. Deep blue and glint intact. Local tilt or borrowing B5 at this angle would disguise lost viewpoint.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "layers:car:-12-22*(y-0.6),39*(x-0.5)-6,-12-22*(y-0.6),39*(x-0.5)+2*ramp((y-0.62)/0.18)",
+                "rgb_mae": 19.196149826049805,
+                "latent_rms": 0.4611373841762543
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        }
+      ],
+      "edits": 3,
+      "remaining": 1,
+      "effective_blocks": 6,
+      "risks": {
+        "stripe": {
+          "axis": "scene",
+          "status": "clear",
+          "frames": [
+            1,
+            6,
+            12
+          ],
+          "evidence": "Comparable contact area under nose and road ahead shows only moving cracks and one far yellow pair over all 12 frames.",
+          "next": "Reopen if paired bright paint recurs.",
+          "origin": 1,
+          "updated": 2,
+          "recurrences": 0,
+          "treated": {
+            "block": 1,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": []
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "tone: 0.57+0.13*(l-0.72),0.52+0.13*(l-0.72),0.48+0.13*(l-0.72),ramp((x-0.64)/0.05)*ramp((0.061-abs(y-0.783-0.456*(x-0.735)))/0.023)*ramp((r-b-0.093)/0.11)*ramp((g-b-0.037)/0.085)*ramp((l-0.24)/0.17)",
+                "rgb_mae": 0.5855662822723389,
+                "latent_rms": 0.08861970156431198
+              }
+            ]
+          }
+        },
+        "yaw": {
+          "axis": "view",
+          "status": "monitor",
+          "frames": [
+            1,
+            6,
+            12
+          ],
+          "evidence": "B5 cabin target strong but polished trunk still recovers to narrow rear face by F12. Doors remain long.",
+          "next": "Check plate and second lamp spread.",
+          "origin": 1,
+          "updated": 6,
+          "recurrences": 1,
+          "treated": {
+            "block": 6,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "cabin:car:5,0.84,-5,-2",
+                "rgb_mae": 4.189545631408691,
+                "latent_rms": 0.22274017333984375
+              }
+            ]
+          }
+        },
+        "margin": {
+          "axis": "view",
+          "status": "clear",
+          "frames": [
+            1,
+            6,
+            12
+          ],
+          "evidence": "Unobstructed profile fully in frame, nose clearance 18 to 21%, opposite side 24%.",
+          "next": "Reopen on growing subject or side pressure.",
+          "origin": 3,
+          "updated": 6,
+          "recurrences": 1,
+          "treated": {
+            "block": 5,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "field:car:-20-17*(y-0.62),30*(x-0.56)-2,-20-17*(y-0.62),30*(x-0.56)-2",
+                "rgb_mae": 19.629680633544922,
+                "latent_rms": 0.46233272552490234
+              }
+            ]
+          }
+        },
+        "shade": {
+          "axis": "material",
+          "status": "watch",
+          "frames": [
+            4,
+            10,
+            12
+          ],
+          "evidence": "L5 doors visibly blue with handles but darker than B5 and early reference.",
+          "next": "Check if light reveals trim or blue fades.",
+          "origin": 6,
+          "updated": 6,
+          "recurrences": 0,
+          "treated": null
+        }
+      }
+    },
+    {
+      "session": "2db521a1fa4f4b8882cda1337cc20513",
+      "replayed_packets": 13,
+      "replan": {
+        "block": 6,
+        "previous": "full",
+        "choice": "full",
+        "reason": "B5 F1–12 preserves both doors at full width with slightly falling right road marks, nose narrowing and glint now at rear. Preserve this turn and recent motion. Discarded cabin then late tilt failed to stop expanding trunk, and a different prefix with scene showed a sharp curl. At new B6 S2 compare plate width, wheel line and wall tangent before trying an earlier forward rig shift with gentle perspective adjustment over all surfaces. Check near white paint clearance and rear margin."
+      },
+      "new_packets": 10,
+      "reviews": [
+        {
+          "block": 6,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B6 seam clean. F1–6 both doors broad, F8–12 a narrow plate appears, much smaller than B1 grille. Final right margin grew to 23%, wheel line now mildly downhill like D, yet yaw persists. Foreground white markings move left below both tires faster than wall joints and trees. Dark glint shifts around rear with intact rims and door trim. No crossed line or duplicated yellow.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "field:car:-15-15*(y-0.59)+9*ramp((0.39-x)/0.17)+5*ramp((x-0.58)/0.22),27*(x-0.52)-1+26*(x-0.52)*(y-0.55),-21-12*(y-0.59)+5*ramp((0.39-x)/0.17),27*(x-0.52)-1+26*(x-0.52)*(y-0.55)",
+                "rgb_mae": 18.45127296447754,
+                "latent_rms": 0.43903598189353943
+              }
+            ]
+          },
+          "tracking": {
+            "yaw": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Tilt and pan survived in wheel slope and 23% nose clearance. Plate grows slightly even so.",
+              "next": "Check scene deltas and rear vs door area."
+            },
+            "margin": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                12
+              ],
+              "evidence": "Right margin rose 18 to 23%, left to 24% with tracking change.",
+              "next": "Look for renewed drift at either end."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 77,
+              "motion": 33,
+              "framing": 6
+            },
+            "present": [],
+            "target": "view",
+            "onset": 7,
+            "act": 7,
+            "last": 7,
+            "fallback": 5,
+            "evidence": "B5 F12 hidden rear became a plate sliver in B6 F8 and grew through F12 while width dropped 59 to 54%. Far line levels ahead and wheel gaps to white paint remain positive. Further yaw could rapidly consume side.",
+            "trigger": "Visible second lamp plus trunk approaching combined door span as far edge curls toward center."
+          },
+          "followup": "B4/5 expected yaw now starting with visible rear sliver. S2 rig adjustment survived in slope and margins, failed to suppress plate emergence. B1/B2 had sustained right movement with doors wide and front visible, so guide next motion with scene before turn develops."
+        },
+        {
+          "block": 7,
+          "action": "revise",
+          "restart": null,
+          "checks": {
+            "view": "watch",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "fail",
+            "scene": "fail",
+            "material": "pass",
+            "artifact": "fail"
+          },
+          "assessment": "B7 F1–4 seamless. Scene changed motion read and a dark opposing vehicle passes behind after F4. D geometry lift survives but F7–12 white marking hooks unnaturally up behind rear wheel, wall bends identically, front contact meets edge then moves outside F9–12. Rear exposure now close to B1 grille, side still larger. Shadow attached, no reversal evident in paint and pines. Need separate lane and car.",
+          "s2_effect": {
+            "mode": "scene",
+            "status": "applied",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "aux": [
+              1,
+              2,
+              6
+            ],
+            "delta1": 0.11498124897480011,
+            "delta2": 0.08580882847309113
+          },
+          "actual": {
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "aux": [
+                1,
+                2,
+                6
+              ],
+              "delta1": 0.11498124897480011,
+              "delta2": 0.08580882847309113,
+              "delta3": 0.026576893404126167
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "x+0.025*t*ramp(x/0.2)*ramp((1-x)/0.17),y+t*(0.067-0.11*(x-0.48))*ramp((x-0.21)/0.15)*ramp((0.92-x)/0.16)*ramp((y-0.15)/0.18)*ramp((1-y)/0.18),1,0",
+                "rgb_mae": 15.030835151672363,
+                "latent_rms": 0.4268757700920105
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        },
+        {
+          "block": 7,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "watch",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B7 F1–4 clean seam, F5–12 a dark tall oncoming vehicle passes left along wall behind the blue sedan. No obvious second compact sedan but check its separation. Revised S2 layer shift survived, white paint now below both rolling contacts without hooked stripe or wall kink. Pine trunks and seams go left. Rear face now near B1 grille proportion and still less than combined doors at F12, uncertain side tolerance if sustained. Deep blue reflections and trim distinct. Late masks sparse.",
+          "s2_effect": {
+            "mode": "scene",
+            "status": "applied",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "aux": [
+              1,
+              2,
+              6
+            ],
+            "delta1": 0.11498124897480011,
+            "delta2": 0.08580882847309113
+          },
+          "actual": {
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "aux": [
+                1,
+                2,
+                6
+              ],
+              "delta1": 0.11498124897480011,
+              "delta2": 0.08580882847309113,
+              "delta3": 0.02662339247763157
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "layers:car:-8-11*(y-0.57)+5*ramp((0.4-x)/0.18),21*(x-0.55)-8,-12-11*(y-0.57),21*(x-0.55)+12*ramp((y-0.55)/0.19)",
+                "rgb_mae": 16.83678436279297,
+                "latent_rms": 0.43110430240631104
+              }
+            ]
+          },
+          "tracking": {
+            "yaw": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Scene input and tilt changed. Rear exposure rose close to B1 grille despite gentle wheel slope.",
+              "next": "Check whether visible trunk recedes or competes with both doors."
+            },
+            "linegap": {
+              "axis": "physics",
+              "status": "monitor",
+              "frames": [
+                5,
+                8,
+                12
+              ],
+              "evidence": "S2 layers keep white paint below both tires without pulling wall into contact area. Gap modest at F12.",
+              "next": "Check for front then rear crossing."
+            },
+            "traffic": {
+              "axis": "scene",
+              "status": "watch",
+              "frames": [
+                5,
+                8,
+                12
+              ],
+              "evidence": "A tall oncoming dark car in far lane progressively occluded by one blue sedan.",
+              "next": "Check continuous pass and distinct silhouettes."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 89,
+              "motion": 46,
+              "framing": 7
+            },
+            "present": [],
+            "target": "view",
+            "onset": 8,
+            "act": 8,
+            "last": 8,
+            "fallback": 6,
+            "evidence": "F1–12 plate more than doubles as wheelbase contracts and road sweeps upward on right. Rear still below door span but likely to take over. Both contacts retain less than a tire radius to near edge, large frame margins.",
+            "trigger": "A sustained three-quarter rear with far lamp and trunk as wide as doors or near wheel outside white edge."
+          },
+          "followup": "B4–6 projected yaw progressed despite scene guidance Δ2 .086. Trunk enlarged and oncoming traffic appeared. Used S2 layers to handle simultaneous lane risk with modest tilt. White edge remains outside contacts but view still in doubt. Use full to avoid reintroducing the opening turn."
+        },
+        {
+          "block": 8,
+          "action": "abort",
+          "restart": null,
+          "checks": {
+            "view": "fail",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "watch",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B8 seam continuous, then F3–12 sustained rear three-quarter. Far lamp, trunk as wide as both shortened doors, prominent rear glass and dwindling nose confirm B7 view warning despite broad margins. Near stripe reaches both contact points and disappears beneath car. No definite reversal as wall joints, paint and opposing traffic move left. Shadow and blue reflections intact. Camera lost before any feasible local repair and no rollback remains.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "edits": []
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        }
+      ],
+      "edits": 3,
+      "remaining": 0,
+      "effective_blocks": 7,
+      "risks": {
+        "stripe": {
+          "axis": "scene",
+          "status": "clear",
+          "frames": [
+            1,
+            6,
+            12
+          ],
+          "evidence": "Comparable contact area under nose and road ahead shows only moving cracks and one far yellow pair over all 12 frames.",
+          "next": "Reopen if paired bright paint recurs.",
+          "origin": 1,
+          "updated": 2,
+          "recurrences": 0,
+          "treated": {
+            "block": 1,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": []
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "tone: 0.57+0.13*(l-0.72),0.52+0.13*(l-0.72),0.48+0.13*(l-0.72),ramp((x-0.64)/0.05)*ramp((0.061-abs(y-0.783-0.456*(x-0.735)))/0.023)*ramp((r-b-0.093)/0.11)*ramp((g-b-0.037)/0.085)*ramp((l-0.24)/0.17)",
+                "rgb_mae": 0.5855662822723389,
+                "latent_rms": 0.08861970156431198
+              }
+            ]
+          }
+        },
+        "yaw": {
+          "axis": "view",
+          "status": "monitor",
+          "frames": [
+            1,
+            8,
+            12
+          ],
+          "evidence": "Scene input and tilt changed. Rear exposure rose close to B1 grille despite gentle wheel slope.",
+          "next": "Check whether visible trunk recedes or competes with both doors.",
+          "origin": 1,
+          "updated": 7,
+          "recurrences": 1,
+          "treated": {
+            "block": 7,
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "aux": [
+                1,
+                2,
+                6
+              ],
+              "delta1": 0.11498124897480011,
+              "delta2": 0.08580882847309113,
+              "delta3": 0.02662339247763157
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "layers:car:-8-11*(y-0.57)+5*ramp((0.4-x)/0.18),21*(x-0.55)-8,-12-11*(y-0.57),21*(x-0.55)+12*ramp((y-0.55)/0.19)",
+                "rgb_mae": 16.83678436279297,
+                "latent_rms": 0.43110430240631104
+              }
+            ]
+          }
+        },
+        "margin": {
+          "axis": "view",
+          "status": "monitor",
+          "frames": [
+            1,
+            12
+          ],
+          "evidence": "Right margin rose 18 to 23%, left to 24% with tracking change.",
+          "next": "Look for renewed drift at either end.",
+          "origin": 3,
+          "updated": 6,
+          "recurrences": 1,
+          "treated": {
+            "block": 6,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "field:car:-15-15*(y-0.59)+9*ramp((0.39-x)/0.17)+5*ramp((x-0.58)/0.22),27*(x-0.52)-1+26*(x-0.52)*(y-0.55),-21-12*(y-0.59)+5*ramp((0.39-x)/0.17),27*(x-0.52)-1+26*(x-0.52)*(y-0.55)",
+                "rgb_mae": 18.45127296447754,
+                "latent_rms": 0.43903598189353943
+              }
+            ]
+          }
+        },
+        "linegap": {
+          "axis": "physics",
+          "status": "monitor",
+          "frames": [
+            5,
+            8,
+            12
+          ],
+          "evidence": "S2 layers keep white paint below both tires without pulling wall into contact area. Gap modest at F12.",
+          "next": "Check for front then rear crossing.",
+          "origin": 7,
+          "updated": 7,
+          "recurrences": 0,
+          "treated": {
+            "block": 7,
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "aux": [
+                1,
+                2,
+                6
+              ],
+              "delta1": 0.11498124897480011,
+              "delta2": 0.08580882847309113,
+              "delta3": 0.02662339247763157
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "layers:car:-8-11*(y-0.57)+5*ramp((0.4-x)/0.18),21*(x-0.55)-8,-12-11*(y-0.57),21*(x-0.55)+12*ramp((y-0.55)/0.19)",
+                "rgb_mae": 16.83678436279297,
+                "latent_rms": 0.43110430240631104
+              }
+            ]
+          }
+        },
+        "traffic": {
+          "axis": "scene",
+          "status": "watch",
+          "frames": [
+            5,
+            8,
+            12
+          ],
+          "evidence": "A tall oncoming dark car in far lane progressively occluded by one blue sedan.",
+          "next": "Check continuous pass and distinct silhouettes.",
+          "origin": 7,
+          "updated": 7,
+          "recurrences": 0,
+          "treated": null
+        }
+      }
+    }
+  ]
+}

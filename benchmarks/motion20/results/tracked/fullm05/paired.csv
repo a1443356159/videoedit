@@ -1,0 +1,5 @@
+suite,baseline,subject_consistency_pp,background_consistency_pp,aesthetic_quality_pp,imaging_quality_pp,motion_smoothness_pp,dynamic_degree_pp
+standard,original,1.5072,2.722,4.1906,0.4002,-0.2239,0.0
+standard,agent,1.138,0.9683,0.8439,-0.0987,0.2165,0.0
+long,original,0.5663,0.4761,3.9298,-0.601,-0.2151,0.0
+long,agent,-0.025,0.2108,0.8388,-0.5579,0.1875,0.0

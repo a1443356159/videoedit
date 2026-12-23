@@ -40,7 +40,28 @@ def sheet(rows, path):
     page.save(path, quality=95)
 
 
-def review_panels(p, block, total, count, decision, dest):
+def contact_detail(files, block, dest):
+    """Keep ground contacts legible across the whole stride, including the last frame."""
+    from PIL import Image, ImageDraw
+
+    panels = []
+    for file in files:
+        with Image.open(file) as img:
+            band = img.crop((0, img.height * 2 // 5, img.width, img.height)).convert("RGB")
+        band.thumbnail((768, 300), Image.Resampling.LANCZOS)
+        panels.append(band)
+    w = max(panel.width for panel in panels)
+    h = max(panel.height for panel in panels) + 20
+    page = Image.new("RGB", (2 * w, ((len(panels) + 1) // 2) * h), "#17202a")
+    draw = ImageDraw.Draw(page)
+    for i, panel in enumerate(panels):
+        x, y = i % 2 * w, i // 2 * h
+        draw.text((x + 4, y + 3), f"B{block} F{i + 1}", fill="white")
+        page.paste(panel, (x, y + 20))
+    page.save(dest, quality=96)
+
+
+def review_panels(p, block, total, count, decision, dest, *, contacts=False):
     dest.mkdir()
 
     def rows(i, kind="frames", label="F", pick=None):
@@ -53,6 +74,8 @@ def review_panels(p, block, total, count, decision, dest):
 
     current = rows(block)
     sheet(current, dest / "result.jpg")
+    if contacts:
+        contact_detail(sorted((p / "frames").glob("*.jpg")), block, dest / "contact_detail.jpg")
     if block > 1:
         sheet(rows(1)[-2:] + rows(block - 1)[-4:] + current[:2], dest / "continuity.jpg")
     if block == total and total > 2:

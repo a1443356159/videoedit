@@ -18,6 +18,8 @@ def main():
     generation = cmds.add_parser("generate", help="direct diffusion from a single prompt")
     add_arguments(generation)
     generation.add_argument("--guarded", action="store_true", help="enable delayed review and rollback")
+    generation.add_argument("--replan", action="store_true", help="choose history again before the restart block (implies --track)")
+    generation.add_argument("--track", action="store_true", help="persistent risks and branch-specific replies")
     generation.add_argument("--hold", type=int, help="maximum unresolved lookahead in blocks")
     generation.add_argument("--retries", type=int, help="rollback budget, independent of depth")
     generation.add_argument("--forecast", type=int, default=0, help="forecast 1–8 future blocks")
@@ -26,6 +28,7 @@ def main():
     verify.add_argument("--lineage", action="store_true", help="also check discarded branch journals")
     reply = cmds.add_parser("reply", help="send one director mailbox decision as JSON on stdin")
     reply.add_argument("packet", type=Path)
+    reply.add_argument("--session", help="host-issued branch id for tracked mailbox replies")
     pack = cmds.add_parser("pack", help="build a standalone agent packet")
     pack.add_argument("dest", type=Path)
     pack.add_argument("runs", nargs="+", type=Path)
@@ -79,14 +82,14 @@ def main():
             from .guard import run_guarded
 
             run_guarded(a)
-        elif a.hold is not None or a.retries is not None or a.forecast:
-            cli.error("Use --guarded for hold, retries and forecast")
+        elif a.hold is not None or a.retries is not None or a.forecast or a.track or a.replan:
+            cli.error("Use --guarded for hold, retries, track, replan and forecast")
         else:
             run_cli(a)
     elif a.command == "reply":
         from .generate import submit_reply
 
-        submit_reply(a.packet, json.load(sys.stdin))
+        submit_reply(a.packet, json.load(sys.stdin), session=a.session)
     elif a.command == "verify-generation":
         from .generation_protocol import verify_generation
 

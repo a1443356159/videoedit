@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 from dataclasses import asdict
@@ -28,6 +29,11 @@ from .observe import observe, review_panels
 from .render import dispatch, load, save
 
 
+def _tracking(path):
+    file = path / "input.json"
+    return read(file).get("guard", {}).get("tracking") if file.exists() else None
+
+
 def mailbox(path, timeout=600):
     target = path.with_suffix(".json")
     deadline = time.monotonic() + timeout
@@ -35,15 +41,27 @@ def mailbox(path, timeout=600):
         if time.monotonic() > deadline:
             raise TimeoutError(f"No director reply for {path.name}")
         time.sleep(0.25)
-    return parse_text(load(target))
+    data = parse_text(load(target))
+    tracking = _tracking(path)
+    if tracking:
+        if data.get("session") != path.parent.parent.name or data.get("packet") != path.name:
+            raise ValueError("Stale mailbox envelope")
+        return data["answer"]
+    return data
 
 
-def submit_reply(packet, answer):
+def submit_reply(packet, answer, *, session=None):
     """Validate a mailbox reply, then publish it atomically without overwriting."""
     packet = Path(packet)
     if not (packet / "READY").is_file() or (packet / "reply.json").exists():
         raise ValueError("Not a pending packet")
     info = read(packet / "input.json")
+    tracking = info.get("guard", {}).get("tracking")
+    if tracking:
+        run = packet.resolve().parent.parent
+        if (session != tracking["branch"] or session != run.name
+                or (run / "rollback.json").exists() or (run / "failed.json").exists()):
+            raise ValueError("Missing or stale branch session")
     check(
         answer,
         info["phase"],
@@ -59,7 +77,8 @@ def submit_reply(packet, answer):
     )
     tmp = packet.parent / f".{uuid.uuid4().hex}.tmp"
     try:
-        save(tmp, answer)
+        save(tmp, {"session": session, "packet": packet.name, "answer": answer}
+             if tracking else answer)
         os.link(tmp, packet.with_suffix(".json"))
     finally:
         tmp.unlink(missing_ok=True)
@@ -73,6 +92,19 @@ def agent_from_env():
             raise ValueError("VIDEOEDIT_DIRECTOR must be a JSON argv array")
 
         def call(path):
+            tracking = _tracking(path)
+            if tracking:
+                # An external wrapper may still have persistent storage. Do not attest isolation.
+                with tempfile.TemporaryDirectory() as tmp:
+                    dest = Path(tmp) / "packet"
+                    dest.mkdir()
+                    for filename in evidence(path):
+                        shutil.copyfile(path / filename, dest / filename)
+                    (dest / "READY").touch()
+                    return parse_text(subprocess.run(
+                        [*args, str(dest)], env=dict(os.environ, VIDEOEDIT_SESSION=tracking["branch"]),
+                        check=True, timeout=600, stdout=subprocess.PIPE, encoding="utf8",
+                    ).stdout)
             return parse_text(
                 subprocess.run(
                     [*args, str(path)],
@@ -129,6 +161,7 @@ class Director:
         self.pending = None
         self.committed = 0
         self.log = []
+        self.track = bool(getattr(agent, "transport", {}).get("tracking"))
         self.system = load(Path(__file__).parent / "prompts/director.md")
 
     def ask(self, phase, b, step=0, extra=None, prepare=None):
@@ -144,6 +177,8 @@ class Director:
                 path.mkdir()
             if self.revision and phase == "predict":
                 shutil.copyfile(self.rejected / "result.jpg", path / "rejected.jpg")
+                if (self.rejected / "contact_detail.jpg").is_file():
+                    shutil.copyfile(self.rejected / "contact_detail.jpg", path / "rejected_contact.jpg")
             old = json.loads(load(path / "input.json")) if (path / "input.json").exists() else {}
             info = {
                 **old,
@@ -180,13 +215,35 @@ class Director:
             if error:
                 info["retry_error"] = error
             if hasattr(self.agent, "guard_for"):
-                info["guard"] = self.agent.guard_for(b, path)
+                if self.track and not getattr(self.agent, "replaying", False):
+                    info["guard"] = self.agent.guard_for(b, path, info)
+                else:
+                    info["guard"] = self.agent.guard_for(b, path)
+                    if self.track:
+                        source = getattr(self.agent, "source", self.agent)
+                        diagnostic = source.prior / "requests" / key / "diagnosis.jpg"
+                        if diagnostic.is_file():
+                            shutil.copyfile(diagnostic, path / diagnostic.name)
+                if self.track:
+                    info["images"] = sorted(x.name for x in path.glob("*.jpg"))
             save(path / "input.json", info)
             system = self.system
             if "guard" in info:
                 system += "\n" + load(Path(__file__).parent / "prompts/guard.md")
                 if "outlook" in info["guard"]:
                     system += "\n" + load(Path(__file__).parent / "prompts/forecast.md")
+            if self.track:
+                system += "\n" + load(Path(__file__).parent / "prompts/tracking.md")
+            if phase == "review" and "contact_detail.jpg" in info["images"]:
+                system += (
+                    "\nInspect contact_detail.jpg alongside the full frames. Track each foot "
+                    "or wheel through adjacent frames, including ground contact and release. "
+                    "Distinguish blur and rim light from a second moving endpoint. Cite local "
+                    "frames in assessment. Mark uncertain current anatomy or slip in checks "
+                    "as watch/unknown. For confirmed damage revise, roll back or abort."
+                )
+            if phase == "replan":
+                system += "\n" + load(Path(__file__).parent / "prompts/replan.md")
             if phase == "predict":
                 system += "\n\nPrediction tool instructions\n" + load(path / "system.md")
             (path / "system.md").write_text(
@@ -256,6 +313,35 @@ class Director:
         }
         return self.task
 
+    def before_history(self, b):
+        """At a rewind, reopen the read decision but never mutate the accepted prefix."""
+        if not self.task["director"].get("replan") or self.revision:
+            return
+        if getattr(self.agent, "replaying", False):
+            source = getattr(self.agent, "source", self.agent)
+            if source.log[source.index]["phase"] != "replan":
+                return
+        elif (getattr(self.agent, "repair", None) or {}).get("restart") != b:
+            return
+
+        def prepare(path):
+            path.mkdir()
+            if b > 1:
+                key = self.log[-1]["key"]
+                shutil.copyfile(self.folder / key / "result.jpg", path / "prefix.jpg")
+
+        msg = self.ask(
+            "replan",
+            b,
+            extra={
+                "restart_choices": self.experiment.history(
+                    b - 1, self.total, self.category
+                ),
+            },
+            prepare=prepare,
+        )
+        self.history = msg["history"]
+
     def wants(self, b, s):
         return s == 2 or (s == 3 and self.pending == b)
 
@@ -308,7 +394,10 @@ class Director:
             "review",
             b,
             extra={"decision": self.memory[-1], "events": events},
-            prepare=lambda path: review_panels(p, b, self.total, count, self.memory[-1], path),
+            prepare=lambda path: review_panels(
+                p, b, self.total, count, self.memory[-1], path,
+                contacts=self.category != "none" and self.task["director"].get("contact_detail", False),
+            ),
         )
         save(p / "review.json", answer)
         if hasattr(self.agent, "reviewed"):

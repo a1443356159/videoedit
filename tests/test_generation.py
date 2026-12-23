@@ -54,6 +54,7 @@ def fake_renderer(task, out, controller):
     lengths, edits = [], []
     while controller.committed < task["blocks"]:
         b = controller.committed + 1
+        controller.before_history(b)
         d = out / f"b{b:04}"
         n = controller.profile.frames(b)
 

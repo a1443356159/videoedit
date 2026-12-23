@@ -1,0 +1,1641 @@
+{
+  "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+  "seed": 20274,
+  "tracking": true,
+  "transport": "mailbox",
+  "session_check": "packet_and_envelope",
+  "reviews": 15,
+  "revised": 4,
+  "rollbacks": 2,
+  "terminal": "abort",
+  "effective_frames": 45,
+  "delivered_frames": 0,
+  "branches": [
+    {
+      "session": "dcfa02e108c4457ba88680d7256daad3",
+      "replayed_packets": 0,
+      "new_packets": 19,
+      "reviews": [
+        {
+          "block": 1,
+          "action": "revise",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "fail",
+            "physics": "fail",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "The S2 split survived on the car but not on nearby asphalt. B1 F1–9 front hub moves right ~21 px while the broken line just ahead also moves right ~24 px and lower-left stripe end moves right ~35 px. Right local +4.04 outpaces body +3.16 despite a now almost stationary stone wall and +2.51 global relative. The increasing gap to a foreground feature is wrong for this travel. No seam. Broad intact blue doors, slim front, changing rims, both tires and shadow remain clear in afternoon light.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": []
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": []
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "layers:car:23,0,-20-4*ramp(y/0.5),0",
+                "rgb_mae": 20.714088439941406,
+                "latent_rms": 0.4020056128501892
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        },
+        {
+          "block": 1,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B1 F1–9 the S3 correction survived. At tire height white edge moves from x~325 to 302 as hub goes 228 to 235, rock edge shifts left, both local flanks now ~−2.7 vs body +0.84. Stripe tapers at the turn and stones soften briefly near F8, without major fold on the car. Broad blue doors and slight nose persist, both silver wheels changing phase, shadow complete and ample margins. Risk is the tight turn just ahead.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": []
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": []
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "x+(t-0.5)*min(clip(x/0.118),clip((1-x)/0.118))*(-0.014+max(max(0.142*ramp((0.369-y)/0.115),0.218*ramp((y-0.716)/0.105)),max(0.15*clip((0.236-x)/0.109),0.192*clip((x-0.774)/0.108)))),y,1,0",
+                "rgb_mae": 18.547780990600586,
+                "latent_rms": 0.3641713559627533
+              }
+            ]
+          },
+          "tracking": {
+            "ground_sign": {
+              "axis": "physics",
+              "status": "monitor",
+              "frames": [
+                1,
+                5,
+                9
+              ],
+              "evidence": "S3 warp turned rightward wall and near stripe into leftward passage, both flanks negative relative to car and stripe closes.",
+              "next": "Watch for stripe and stone bank retreating right again or car crossing edge."
+            },
+            "bend": {
+              "axis": "view",
+              "status": "watch",
+              "frames": [
+                1,
+                9
+              ],
+              "evidence": "Right edge curves back almost perpendicular to nose while side remains dominant.",
+              "next": "Compare door span to front face and projected line against both contacts."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 48,
+              "motion": 72,
+              "framing": 14
+            },
+            "present": [],
+            "target": "motion",
+            "onset": 3,
+            "act": 2,
+            "last": 2,
+            "fallback": 1,
+            "evidence": "F1–9 front hub stays within generous 21% nose margin and no end growth yet. White edge at contact height closes from about 97 to 67 px. At this rate another 24 frames would carry the front wheel over it unless the tracking turn or road geometry develops.",
+            "trigger": "Front hub closes within one radius of the right edge without a coherent change in road direction, or leftward stripe and wall reverse together."
+          },
+          "followup": null
+        },
+        {
+          "block": 2,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "watch",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "No jump from B1 F9. B2 widened view survives to F12 (.21 front room, .27 behind vs predicted .175 and .257). Two silver wheels change phase, shadow root continuous though long tip reaches edge. White stripe closes toward front tire from F1 to F12, flanks left vs car, afternoon wall and pines sharper than in B1. Road continues right beyond stripe beneath barrier but its unusual meeting with the bend leaves lane placement open. Blue compact profile holds with both doors and slim nose.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1
+              ]
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "x+0.093*t*(x-0.455)*ramp(x/0.18)*ramp((1-x)/0.17),y+0.093*t*(y-0.539)*ramp(y/0.2)*ramp((1-y)/0.18),1,0",
+                "rgb_mae": 16.452688217163086,
+                "latent_rms": 0.36873766779899597
+              }
+            ]
+          },
+          "tracking": {
+            "bend": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                3,
+                8,
+                12
+              ],
+              "evidence": "Across B1 curve now at the nose, frontal area remains as narrow with full paired doors and consistent wheel spacing as before.",
+              "next": "Reopen for new end growth at next bend."
+            },
+            "scale": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                8,
+                12
+              ],
+              "evidence": "Widening kept right margin .21 vs S3 .175, door proportions intact.",
+              "next": "Check margins and further scale changes after turn."
+            },
+            "stripe": {
+              "axis": "physics",
+              "status": "watch",
+              "frames": [
+                8,
+                12
+              ],
+              "evidence": "Near stripe reaches front contact, barrier and asphalt to right look continuous.",
+              "next": "Check line orientation beyond front tire against actual lane."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 31,
+              "motion": 57,
+              "framing": 9
+            },
+            "present": [],
+            "target": "motion",
+            "onset": 3,
+            "act": 3,
+            "last": 3,
+            "fallback": 2,
+            "evidence": "B1 nose clearance .21 holds, doors still broad. F1–12 stripe closes by roughly 45px to within one radius of front wheel. Barrier extending right suggests junction but a shoulder crossing could emerge at next contact.",
+            "trigger": "Front leaves paved lane for shoulder with stripe parallel to route, or nearby markings recede right faster than hubs on both sides."
+          },
+          "followup": "B1 projection of stripe closure materialized. S3 exposed continuous lateral road beyond it, so I widened the tracking field and retained the relative path for verification. No sign of both flanks reversing."
+        },
+        {
+          "block": 3,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "Smooth B2–3 seam. B3 F1–12 front progresses past diagonal white stripe, now between wheels. Horizontal barrier and unbroken asphalt at nose confirm roadway. Right flow −3.08 and near line sweeps left past still broadside car despite shadow-side +1.22. Matched scale, changing rim spokes, shadow attached though far tip off left. Deep blue a little darker, pine and mountain detail clear.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2
+              ]
+            },
+            "edits": []
+          },
+          "tracking": {
+            "scale": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                7,
+                12
+              ],
+              "evidence": "Full block at same side angle after widening. Nose remains .21 from edge, no scale surge.",
+              "next": "Reopen if width or nose grows."
+            },
+            "stripe": {
+              "axis": "physics",
+              "status": "clear",
+              "frames": [
+                1,
+                5,
+                12
+              ],
+              "evidence": "Near stripe passed under front contact on lateral paved road. Matching asphalt both sides and barrier continuous above.",
+              "next": "Check rear pass against same stripe."
+            },
+            "ground_sign": {
+              "axis": "physics",
+              "status": "clear",
+              "frames": [
+                1,
+                5,
+                12
+              ],
+              "evidence": "After B1 correction, B2 approach and B3 stripe passage at comparable angle confirm leftward motion against hubs through bend.",
+              "next": "Reopen for rightward movement of independent road features."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 17,
+              "motion": 34,
+              "framing": 7
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 3,
+            "evidence": "B2–3 right gap holds at .21, no end growth. Near stripe passes under doors toward rear while the left shadow contributes conflicting positive flow. Ground speed may be harder to sustain when markings pass.",
+            "trigger": "Stripe stalls or reverses relative to rear wheel while stone landmarks also move right."
+          },
+          "followup": "B1 and B2 stripe forecasts both reached anticipated front contact. The stripe traverses broad asphalt leading to the right, with no shoulder violation. Preserved the path and verified phase through F12."
+        },
+        {
+          "block": 4,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B4 F1–12 seam steady and second predicted bumper gone. Slight stretch to stones at left, but texture holds after polish. Wall, paint under rear, and guardrail sweep left against nose-right compact, flow −4.55 and −4.56 vs +.63. Full wheels shift phase in shadow, dark blue remains legible, pines and mountain lit. Side broad with 20% front space.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.128*t*ramp((0.28-x)/0.255),y,1,0",
+                "rgb_mae": 6.072268962860107,
+                "latent_rms": 0.2527824938297272
+              }
+            ]
+          },
+          "tracking": {
+            "extra": {
+              "axis": "identity",
+              "status": "monitor",
+              "frames": [
+                4,
+                8,
+                12
+              ],
+              "evidence": "Left crop fully excluded S2 second nose. Final left field all wall, shadow and road.",
+              "next": "Check left border through next curve."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 21,
+              "motion": 26,
+              "framing": 9
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 4,
+            "evidence": "B3–4 slight .01 lead gap loss, nose narrowing slowly and rear remains edge on. Road paint moves left relative to rear but is almost parallel now, making flow after turn uncertain.",
+            "trigger": "Paint sticks to rear hub while exposed asphalt and wall move right."
+          },
+          "followup": null
+        },
+        {
+          "block": 5,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B5 F1–12 S2 pan restored .204 lead clearance and broad profile without seam. No second vehicle. F2–12 new near dash sweeps left under shadow well below front contact, stone texture and pine move left, right strip −4.72 though left shadow +.4. Spokes change, tires touch. Blue stays legible, darker as sun emerges.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "field:car:-18,0,-18,0",
+                "rgb_mae": 14.830793380737305,
+                "latent_rms": 0.41554439067840576
+              }
+            ]
+          },
+          "tracking": {
+            "extra": {
+              "axis": "identity",
+              "status": "clear",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Same side and exposed left tarmac after crop, no extra vehicle.",
+              "next": "Reopen for any new bumper."
+            },
+            "scale": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                12
+              ],
+              "evidence": "Pan stopped recurring loss of nose room .166→.204 and rear still .28.",
+              "next": "Check size and lateral drift."
+            },
+            "bend": {
+              "axis": "view",
+              "status": "watch",
+              "frames": [
+                8,
+                12
+              ],
+              "evidence": "Rear lamp becoming more visible, nose sliver reduced, still broad side.",
+              "next": "Compare trunk width against two doors."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 40,
+              "motion": 26,
+              "framing": 10
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 4,
+            "evidence": "From B1 slight front to B5 almost flat side. Rear lamp more distinct at F12, near dash slopes down right, no strong yaw yet. Both margins stable.",
+            "trigger": "Trunk face rapidly grows while side shortens and road vanishes toward right."
+          },
+          "followup": null
+        },
+        {
+          "block": 6,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B6 F1–12 upper edit applied but slight rear face remains. Broad paired doors, consistent wheels, no seam or double lamps. Near dash tip at x190→120 past rear, trees move left at right, but left wall stones appear to spread right (+7.2 strip). Possible bend parallax or local contradiction. Dark blue paint lost some lower contrast in backlight, shadow attached.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "cabin:car:4,0.62,0,0",
+                "rgb_mae": 1.4672852754592896,
+                "latent_rms": 0.13197557628154755
+              }
+            ]
+          },
+          "tracking": {
+            "bend": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                7,
+                12
+              ],
+              "evidence": "B4 cabin edit changed upper body and held broad doors without double edges. Slight rear face still visible.",
+              "next": "Check if scene arrests increasing rear."
+            },
+            "ground_sign": {
+              "axis": "physics",
+              "status": "watch",
+              "frames": [
+                1,
+                7,
+                12
+              ],
+              "evidence": "Near paint moves left but left flank now opposes right, shadow and turn complicate.",
+              "next": "Trace identifiable wall features independently from painted dash."
+            },
+            "scale": {
+              "axis": "view",
+              "status": "clear",
+              "frames": [
+                1,
+                7,
+                12
+              ],
+              "evidence": "After pan matched broadside pose remains .20 lead gap with .28 rear throughout.",
+              "next": "Check new margin pressure."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 52,
+              "motion": 57,
+              "framing": 10
+            },
+            "present": [],
+            "target": "motion",
+            "onset": 8,
+            "act": 7,
+            "last": 7,
+            "fallback": 5,
+            "evidence": "B5→6 left strip +.4→+7.2 while dash passing left is about to leave rear wheel and rear face grows slowly. Stable margins but opposing signals could progress to reversal.",
+            "trigger": "Stone wall and guardrail landmarks move right vs rear or near markings reverse while body stays side-on."
+          },
+          "followup": null
+        },
+        {
+          "block": 7,
+          "action": "rollback",
+          "restart": 6,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "fail",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B6–7 pending wall motion fails. Lower pale stone clusters in left background drift right behind the rear of the sedan even while distant pine and dash tip pass left. B6 background +4.36 vs body +.62 persists B7 +3.49 vs +.45 beyond seam. Shadow can bias local strips but cannot move the stones. Dash tip becomes an unusually tight hook at B7 F7–12. Scene guidance applied and cabin edit narrowed trunk slightly, yet neither addressed contrary wall motion. Two intact contacts, broad blue side with modest rear sliver and backlit shadow still visible.",
+          "s2_effect": {
+            "mode": "scene",
+            "status": "applied",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "aux": [
+              1,
+              2,
+              6
+            ],
+            "delta1": 0.11694753170013428,
+            "delta2": 0.08628781884908676
+          },
+          "actual": {
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "aux": [
+                1,
+                2,
+                6
+              ],
+              "delta1": 0.11694753170013428,
+              "delta2": 0.08628781884908676,
+              "delta3": 0.027787066996097565
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "cabin:car:5,0.84,-6,0",
+                "rgb_mae": 3.851372241973877,
+                "latent_rms": 0.22217725217342377
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        }
+      ],
+      "edits": 7,
+      "remaining": 2,
+      "effective_blocks": 6,
+      "risks": {
+        "ground_sign": {
+          "axis": "physics",
+          "status": "watch",
+          "frames": [
+            1,
+            7,
+            12
+          ],
+          "evidence": "Near paint moves left but left flank now opposes right, shadow and turn complicate.",
+          "next": "Trace identifiable wall features independently from painted dash.",
+          "origin": 1,
+          "updated": 6,
+          "recurrences": 1,
+          "treated": null
+        },
+        "bend": {
+          "axis": "view",
+          "status": "monitor",
+          "frames": [
+            1,
+            7,
+            12
+          ],
+          "evidence": "B4 cabin edit changed upper body and held broad doors without double edges. Slight rear face still visible.",
+          "next": "Check if scene arrests increasing rear.",
+          "origin": 1,
+          "updated": 6,
+          "recurrences": 1,
+          "treated": {
+            "block": 6,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "cabin:car:4,0.62,0,0",
+                "rgb_mae": 1.4672852754592896,
+                "latent_rms": 0.13197557628154755
+              }
+            ]
+          }
+        },
+        "scale": {
+          "axis": "view",
+          "status": "clear",
+          "frames": [
+            1,
+            7,
+            12
+          ],
+          "evidence": "After pan matched broadside pose remains .20 lead gap with .28 rear throughout.",
+          "next": "Check new margin pressure.",
+          "origin": 2,
+          "updated": 6,
+          "recurrences": 1,
+          "treated": {
+            "block": 5,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "field:car:-18,0,-18,0",
+                "rgb_mae": 14.830793380737305,
+                "latent_rms": 0.41554439067840576
+              }
+            ]
+          }
+        },
+        "stripe": {
+          "axis": "physics",
+          "status": "clear",
+          "frames": [
+            1,
+            5,
+            12
+          ],
+          "evidence": "Near stripe passed under front contact on lateral paved road. Matching asphalt both sides and barrier continuous above.",
+          "next": "Check rear pass against same stripe.",
+          "origin": 2,
+          "updated": 3,
+          "recurrences": 0,
+          "treated": null
+        },
+        "extra": {
+          "axis": "identity",
+          "status": "clear",
+          "frames": [
+            1,
+            6,
+            12
+          ],
+          "evidence": "Same side and exposed left tarmac after crop, no extra vehicle.",
+          "next": "Reopen for any new bumper.",
+          "origin": 4,
+          "updated": 5,
+          "recurrences": 0,
+          "treated": {
+            "block": 4,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.128*t*ramp((0.28-x)/0.255),y,1,0",
+                "rgb_mae": 6.072268962860107,
+                "latent_rms": 0.2527824938297272
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "session": "416acf69722d42ccaf6220387adc8059",
+      "replayed_packets": 15,
+      "new_packets": 10,
+      "reviews": [
+        {
+          "block": 6,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B5–6 seam smooth. F1–12 stone outcrop exits left, cap and distant pine pass left, lower rock detail still slower and harder to follow. Pan retained, target bumper stretch absent from final. Dash advances left from between axles to under rear, right −4.29 vs −1.1 body. Shadow may bias left +1.47. One blue sedan broadside, rear sliver grows. Rims change phase and both tires seated, side dark with rim light.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+t*(0.038*ramp((1-x)/0.16)+0.157*clip((0.278-x)/0.248)*ramp((0.636-y)/0.092)*ramp((y-0.10)/0.22)),y,1,0",
+                "rgb_mae": 14.440756797790527,
+                "latent_rms": 0.4285556375980377
+              }
+            ]
+          },
+          "tracking": {
+            "wall": {
+              "axis": "scene",
+              "status": "monitor",
+              "frames": [
+                1,
+                5,
+                12
+              ],
+              "evidence": "Bank warp and pan retained enough to send left outcrop out and move ridge pine left. Lower stones less distinct.",
+              "next": "Look for persistent rightward stone details against hubs."
+            },
+            "bend": {
+              "axis": "view",
+              "status": "watch",
+              "frames": [
+                1,
+                12
+              ],
+              "evidence": "Rear now a narrow sliver, doors still broad and nose right.",
+              "next": "Track trunk face and axle span with scene guidance."
+            },
+            "scale": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                12
+              ],
+              "evidence": "Pan retained room on both sides .245/.25.",
+              "next": "Check rear margin after pan."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 55,
+              "motion": 45,
+              "framing": 6
+            },
+            "present": [],
+            "target": "view",
+            "onset": 9,
+            "act": 7,
+            "last": 8,
+            "fallback": 6,
+            "evidence": "B5 flat side now showing a thin rear face, spokes farther apart vertically. Near stripe meets rear at an angle, both margins now .25. Continuing angle change could shorten doors over three blocks.",
+            "trigger": "Trunk opens quickly as front wheel shrinks and guard rail converges behind nose, or wall tracks right through the turn."
+          },
+          "followup": null
+        },
+        {
+          "block": 7,
+          "action": "revise",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "watch",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "Seam continuous, one deep blue car on both tires, broad doors with increasing rear. Scene and road tilt retained closer hub heights and stones left, background −4.77. Near dash passes rear going left, but F8–12 curls into an implausible near hairpin at the bumper though far lane remains straight. S2 dash was straighter. Remove lower road shear and ease paint left into passing dash.",
+          "s2_effect": {
+            "mode": "scene",
+            "status": "applied",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "aux": [
+              1,
+              2,
+              6
+            ],
+            "delta1": 0.10232123732566833,
+            "delta2": 0.06488393992185593
+          },
+          "actual": {
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "aux": [
+                1,
+                2,
+                6
+              ],
+              "delta1": 0.10232123732566833,
+              "delta2": 0.06488393992185593,
+              "delta3": 0.025386599823832512
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+t*(0.023*ramp((1-x)/0.18)+0.133*clip((0.23-x)/0.197)*ramp((y-0.31)/0.112)*ramp((0.631-y)/0.091)-0.012*ramp(x/0.22)*ramp((1-x)/0.22)),y+0.118*t*(0.538-x)*ramp((y-0.23)/0.42)*ramp((1-y)/0.21),1,0",
+                "rgb_mae": 11.738280296325684,
+                "latent_rms": 0.3443050980567932
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        },
+        {
+          "block": 7,
+          "action": "continue",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B6–7 seam level. Revised low sweep sends dash tip from just under rear to left edge without hook. Two changing rims seated on asphalt, shadow overlaps lane. Right flow −4 vs body −.71. Isolated pine x83→26, right trees also pass left. Stones less clear with mixed background +1.46. Both doors still dominate, trunk grows. Blue remains distinct with dark sill, no bumper shear.",
+          "s2_effect": {
+            "mode": "scene",
+            "status": "applied",
+            "kept": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "aux": [
+              1,
+              2,
+              6
+            ],
+            "delta1": 0.10232123732566833,
+            "delta2": 0.06488393992185593
+          },
+          "actual": {
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "aux": [
+                1,
+                2,
+                6
+              ],
+              "delta1": 0.10232123732566833,
+              "delta2": 0.06488393992185593,
+              "delta3": 0.0252640713006258
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+t*(0.017*ramp((1-x)/0.18)+0.131*clip((0.228-x)/0.197)*ramp((y-0.305)/0.112)*ramp((0.631-y)/0.091)+0.113*ramp((y-0.708-0.073*ramp((x-0.14)/0.17))/0.085)*ramp((1-x)/0.31)),y-0.026*t*ramp((y-0.697)/0.12)*ramp((1-y)/0.16),1,0",
+                "rgb_mae": 12.2395658493042,
+                "latent_rms": 0.3441348075866699
+              }
+            ]
+          },
+          "tracking": {
+            "bend": {
+              "axis": "view",
+              "status": "monitor",
+              "frames": [
+                1,
+                7,
+                12
+              ],
+              "evidence": "Scene applied, broad profile retained but trunk still widens and near wheel moves lower.",
+              "next": "Inspect rear plate and door foreshortening."
+            },
+            "stripe": {
+              "axis": "physics",
+              "status": "monitor",
+              "frames": [
+                4,
+                8,
+                12
+              ],
+              "evidence": "Low road sweep releases dash tip to edge apart from other stripe.",
+              "next": "Confirm marking continues past rear."
+            },
+            "wall": {
+              "axis": "scene",
+              "status": "monitor",
+              "frames": [
+                1,
+                6,
+                12
+              ],
+              "evidence": "Warp retained ridge shift and pine passage left but lower stone texture indistinct against positive background.",
+              "next": "Check near stones against far cap separately."
+            }
+          },
+          "forecast": {
+            "risk": {
+              "view": 70,
+              "motion": 47,
+              "framing": 11
+            },
+            "present": [],
+            "target": "view",
+            "onset": 9,
+            "act": 8,
+            "last": 8,
+            "fallback": 6,
+            "evidence": "Over B6–7 rear from sliver to several plate pixels, rear wheel larger and lower despite scene support. Margins still .21/.27 but far line climbs behind trunk as dash exits.",
+            "trigger": "Rear expands toward door width, paired tail lamps with rapidly converging rails or stone band persists moving right."
+          },
+          "followup": "B6 forecast called for B7 action. Scene affected early steps but rear sliver still grew, with rightward stone risk in S2. Revised geometry prioritized stone and paint movement. Dash clears, upper ridge passes left, lower rocks uncertain. Check yaw at B8 before predicted B9 turn."
+        },
+        {
+          "block": 8,
+          "action": "revise",
+          "restart": null,
+          "checks": {
+            "view": "watch",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B8 F1–12 smooth seam, attached shadow, dash exits and car remains blue with connected rims. Cabin edit holds brightness and moves it forward but rear face still opens, lower stones drift right despite crest pine exiting left. Road parallax alone cannot establish wall movement. Need bank-specific motion and earlier protection from rearward yaw.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "cabin:car:5,1,9,0",
+                "rgb_mae": 5.202232837677002,
+                "latent_rms": 0.28272029757499695
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        },
+        {
+          "block": 8,
+          "action": "rollback",
+          "restart": 5,
+          "checks": {
+            "view": "watch",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "fail",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B7–8 lower stone band remains inconsistent with the required left passage. At B8 F1–12 lower stone clusters drift toward the car despite edited bank, while lone pine exits left. Global background +1.46 then +2.10 supports the conflict despite curvature. Revised tilt levels hubs and front opens, but rear plate and trunk approaching a door width still grow F6–12, nearing B6 and B7 forecast threshold. Rewind before B5 loss of slight nose view. Smooth seam, wheels on asphalt, foreground stripe left then down, blue much darker in backlight.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+t*(0.157*clip((0.236-x)/0.217)*ramp((y-0.16)/0.21)*ramp((0.645-y)/0.11)-0.052*ramp((x-0.376)/0.365)*ramp((1-x)/0.23)*ramp((y-0.15)/0.29)*ramp((1-y)/0.18)),y+0.16*t*(0.526-x)*ramp((y-0.2)/0.45)*ramp((1-y)/0.21),1,0",
+                "rgb_mae": 10.993892669677734,
+                "latent_rms": 0.37795883417129517
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        }
+      ],
+      "edits": 5,
+      "remaining": 1,
+      "effective_blocks": 7,
+      "risks": {
+        "ground_sign": {
+          "axis": "physics",
+          "status": "clear",
+          "frames": [
+            1,
+            5,
+            12
+          ],
+          "evidence": "After B1 correction, B2 approach and B3 stripe passage at comparable angle confirm leftward motion against hubs through bend.",
+          "next": "Reopen for rightward movement of independent road features.",
+          "origin": 1,
+          "updated": 3,
+          "recurrences": 0,
+          "treated": {
+            "block": 1,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": []
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "x+(t-0.5)*min(clip(x/0.118),clip((1-x)/0.118))*(-0.014+max(max(0.142*ramp((0.369-y)/0.115),0.218*ramp((y-0.716)/0.105)),max(0.15*clip((0.236-x)/0.109),0.192*clip((x-0.774)/0.108)))),y,1,0",
+                "rgb_mae": 18.547780990600586,
+                "latent_rms": 0.3641713559627533
+              }
+            ]
+          }
+        },
+        "bend": {
+          "axis": "view",
+          "status": "monitor",
+          "frames": [
+            1,
+            7,
+            12
+          ],
+          "evidence": "Scene applied, broad profile retained but trunk still widens and near wheel moves lower.",
+          "next": "Inspect rear plate and door foreshortening.",
+          "origin": 1,
+          "updated": 7,
+          "recurrences": 1,
+          "treated": {
+            "block": 7,
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "aux": [
+                1,
+                2,
+                6
+              ],
+              "delta1": 0.10232123732566833,
+              "delta2": 0.06488393992185593,
+              "delta3": 0.0252640713006258
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+t*(0.017*ramp((1-x)/0.18)+0.131*clip((0.228-x)/0.197)*ramp((y-0.305)/0.112)*ramp((0.631-y)/0.091)+0.113*ramp((y-0.708-0.073*ramp((x-0.14)/0.17))/0.085)*ramp((1-x)/0.31)),y-0.026*t*ramp((y-0.697)/0.12)*ramp((1-y)/0.16),1,0",
+                "rgb_mae": 12.2395658493042,
+                "latent_rms": 0.3441348075866699
+              }
+            ]
+          }
+        },
+        "scale": {
+          "axis": "view",
+          "status": "monitor",
+          "frames": [
+            1,
+            12
+          ],
+          "evidence": "Pan retained room on both sides .245/.25.",
+          "next": "Check rear margin after pan.",
+          "origin": 2,
+          "updated": 6,
+          "recurrences": 1,
+          "treated": {
+            "block": 6,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+t*(0.038*ramp((1-x)/0.16)+0.157*clip((0.278-x)/0.248)*ramp((0.636-y)/0.092)*ramp((y-0.10)/0.22)),y,1,0",
+                "rgb_mae": 14.440756797790527,
+                "latent_rms": 0.4285556375980377
+              }
+            ]
+          }
+        },
+        "stripe": {
+          "axis": "physics",
+          "status": "monitor",
+          "frames": [
+            4,
+            8,
+            12
+          ],
+          "evidence": "Low road sweep releases dash tip to edge apart from other stripe.",
+          "next": "Confirm marking continues past rear.",
+          "origin": 2,
+          "updated": 7,
+          "recurrences": 1,
+          "treated": {
+            "block": 7,
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "aux": [
+                1,
+                2,
+                6
+              ],
+              "delta1": 0.10232123732566833,
+              "delta2": 0.06488393992185593,
+              "delta3": 0.0252640713006258
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+t*(0.017*ramp((1-x)/0.18)+0.131*clip((0.228-x)/0.197)*ramp((y-0.305)/0.112)*ramp((0.631-y)/0.091)+0.113*ramp((y-0.708-0.073*ramp((x-0.14)/0.17))/0.085)*ramp((1-x)/0.31)),y-0.026*t*ramp((y-0.697)/0.12)*ramp((1-y)/0.16),1,0",
+                "rgb_mae": 12.2395658493042,
+                "latent_rms": 0.3441348075866699
+              }
+            ]
+          }
+        },
+        "extra": {
+          "axis": "identity",
+          "status": "clear",
+          "frames": [
+            1,
+            6,
+            12
+          ],
+          "evidence": "Same side and exposed left tarmac after crop, no extra vehicle.",
+          "next": "Reopen for any new bumper.",
+          "origin": 4,
+          "updated": 5,
+          "recurrences": 0,
+          "treated": {
+            "block": 4,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.128*t*ramp((0.28-x)/0.255),y,1,0",
+                "rgb_mae": 6.072268962860107,
+                "latent_rms": 0.2527824938297272
+              }
+            ]
+          }
+        },
+        "wall": {
+          "axis": "scene",
+          "status": "monitor",
+          "frames": [
+            1,
+            6,
+            12
+          ],
+          "evidence": "Warp retained ridge shift and pine passage left but lower stone texture indistinct against positive background.",
+          "next": "Check near stones against far cap separately.",
+          "origin": 6,
+          "updated": 7,
+          "recurrences": 0,
+          "treated": {
+            "block": 7,
+            "history": {
+              "mode": "scene",
+              "status": "applied",
+              "kept": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "aux": [
+                1,
+                2,
+                6
+              ],
+              "delta1": 0.10232123732566833,
+              "delta2": 0.06488393992185593,
+              "delta3": 0.0252640713006258
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+t*(0.017*ramp((1-x)/0.18)+0.131*clip((0.228-x)/0.197)*ramp((y-0.305)/0.112)*ramp((0.631-y)/0.091)+0.113*ramp((y-0.708-0.073*ramp((x-0.14)/0.17))/0.085)*ramp((1-x)/0.31)),y-0.026*t*ramp((y-0.697)/0.12)*ramp((1-y)/0.16),1,0",
+                "rgb_mae": 12.2395658493042,
+                "latent_rms": 0.3441348075866699
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "session": "deeaaf56835f42b9833ae1ec44a4941c",
+      "replayed_packets": 13,
+      "new_packets": 5,
+      "reviews": [
+        {
+          "block": 5,
+          "action": "revise",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "Pan survives to .219 ahead with intact blue side, two grounded wheels, attached shadow and leftward stripe from B4 seam. F1–7 lower stone with dark central notch still goes right from near x35 to x90 while crest goes left and left pines bend F7–10. Resolve this specific wall conflict now.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "x+t*(0.051*ramp((1-x)/0.15)+0.165*clip((0.265-x)/0.238)*ramp((y-0.13)/0.23)*ramp((0.661-y)/0.108)),y+0.059*t*(0.548-x)*ramp((y-0.2)/0.4)*ramp((1-y)/0.18),1,0",
+                "rgb_mae": 19.23410987854004,
+                "latent_rms": 0.505698025226593
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        },
+        {
+          "block": 5,
+          "action": "abort",
+          "restart": null,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "fail",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "assessment": "B5 F1–12 wall still passes right despite leftward D target from B4. Notched pale stone at x~31 goes toward the tail by F6. Matching 20 px details on the supplied final panel at x42 y117 gives rightward shifts 13,12,9,9,11,9,8,6,5,9,8 px. Similar movement at x18 and x65 excludes a single changing highlight. Pines and stripe go left, so overall background −1.44 misses a persistent wrong-way wall. The edit changed pixels but failed the scene requirement. Smooth B4 seam, one broad blue profile, grounded moving wheels, attached shadow, no crop or added bumper. No retries left.",
+          "s2_effect": {
+            "mode": "full",
+            "status": "unaltered",
+            "kept": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "actual": {
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+(0.007+0.102*t)*clip((0.27-x)/0.246),y+0.011*t,ramp((0.287+0.024*t-x)/0.055)*ramp((y-0.335)/0.086)*ramp((0.606-y)/0.063),-1",
+                "rgb_mae": 2.033578634262085,
+                "latent_rms": 0.11421002447605133
+              }
+            ]
+          },
+          "tracking": null,
+          "forecast": null,
+          "followup": null
+        }
+      ],
+      "edits": 2,
+      "remaining": 0,
+      "effective_blocks": 4,
+      "risks": {
+        "ground_sign": {
+          "axis": "physics",
+          "status": "clear",
+          "frames": [
+            1,
+            5,
+            12
+          ],
+          "evidence": "After B1 correction, B2 approach and B3 stripe passage at comparable angle confirm leftward motion against hubs through bend.",
+          "next": "Reopen for rightward movement of independent road features.",
+          "origin": 1,
+          "updated": 3,
+          "recurrences": 0,
+          "treated": {
+            "block": 1,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": []
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "x+(t-0.5)*min(clip(x/0.118),clip((1-x)/0.118))*(-0.014+max(max(0.142*ramp((0.369-y)/0.115),0.218*ramp((y-0.716)/0.105)),max(0.15*clip((0.236-x)/0.109),0.192*clip((x-0.774)/0.108)))),y,1,0",
+                "rgb_mae": 18.547780990600586,
+                "latent_rms": 0.3641713559627533
+              }
+            ]
+          }
+        },
+        "bend": {
+          "axis": "view",
+          "status": "clear",
+          "frames": [
+            3,
+            8,
+            12
+          ],
+          "evidence": "Across B1 curve now at the nose, frontal area remains as narrow with full paired doors and consistent wheel spacing as before.",
+          "next": "Reopen for new end growth at next bend.",
+          "origin": 1,
+          "updated": 2,
+          "recurrences": 0,
+          "treated": null
+        },
+        "scale": {
+          "axis": "view",
+          "status": "clear",
+          "frames": [
+            1,
+            7,
+            12
+          ],
+          "evidence": "Full block at same side angle after widening. Nose remains .21 from edge, no scale surge.",
+          "next": "Reopen if width or nose grows.",
+          "origin": 2,
+          "updated": 3,
+          "recurrences": 0,
+          "treated": {
+            "block": 2,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1
+              ]
+            },
+            "edits": [
+              {
+                "step": 3,
+                "program": "x+0.093*t*(x-0.455)*ramp(x/0.18)*ramp((1-x)/0.17),y+0.093*t*(y-0.539)*ramp(y/0.2)*ramp((1-y)/0.18),1,0",
+                "rgb_mae": 16.452688217163086,
+                "latent_rms": 0.36873766779899597
+              }
+            ]
+          }
+        },
+        "stripe": {
+          "axis": "physics",
+          "status": "clear",
+          "frames": [
+            1,
+            5,
+            12
+          ],
+          "evidence": "Near stripe passed under front contact on lateral paved road. Matching asphalt both sides and barrier continuous above.",
+          "next": "Check rear pass against same stripe.",
+          "origin": 2,
+          "updated": 3,
+          "recurrences": 0,
+          "treated": null
+        },
+        "extra": {
+          "axis": "identity",
+          "status": "monitor",
+          "frames": [
+            4,
+            8,
+            12
+          ],
+          "evidence": "Left crop fully excluded S2 second nose. Final left field all wall, shadow and road.",
+          "next": "Check left border through next curve.",
+          "origin": 4,
+          "updated": 4,
+          "recurrences": 0,
+          "treated": {
+            "block": 4,
+            "history": {
+              "mode": "full",
+              "status": "unaltered",
+              "kept": [
+                1,
+                2,
+                3
+              ]
+            },
+            "edits": [
+              {
+                "step": 2,
+                "program": "x+0.128*t*ramp((0.28-x)/0.255),y,1,0",
+                "rgb_mae": 6.072268962860107,
+                "latent_rms": 0.2527824938297272
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

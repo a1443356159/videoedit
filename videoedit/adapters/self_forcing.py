@@ -162,6 +162,8 @@ def render(task, branch, out, prefix=None, controller=None):
     while b <= task["blocks"]:
         p = out / f"b{b:04}"
         p.mkdir(parents=True, exist_ok=True)
+        if directed and hasattr(controller, "before_history"):
+            controller.before_history(b)
         admission = {}
         selected = history
         if policy:
@@ -187,7 +189,14 @@ def render(task, branch, out, prefix=None, controller=None):
                 refine = scene.refine
             elif controller.history != "full":
                 tool = tools[controller.history]
+                original = selected
                 selected, _ = tool.apply(r, kept, selected, admission)
+                if controller.history == "clean" and getattr(controller, "track", False):
+                    # Measure *after* conversion back to the model dtype.
+                    admission["read_rms"] = torch.stack([
+                        (z.float() - old.float()).square().mean()
+                        for z, old in zip(selected, original, strict=True)
+                    ]).mean().sqrt().item()
                 refine = getattr(tool, "refine", None)
         pos = prefill(r, selected, texts["base"])
         if policy and policy["method"] == "local":
@@ -250,6 +259,12 @@ def render(task, branch, out, prefix=None, controller=None):
                     diagnostics["local_flow"] = local_trace.observe(raw, soft)
                 if request and settings.diagnostics:
                     diagnostics["motion"] = motion(raw, soft)
+            if request and directed and getattr(controller, "track", False):
+                from videoedit.tracking import effect
+
+                if controller.history == "refresh" and j >= 2 and "delta2" not in admission:
+                    admission["refresh_skipped"] = True
+                diagnostics["history_effect"] = effect(admission, j)
             if request:
                 program = (
                     controller.decide(out, b, j, diagnostics=diagnostics)

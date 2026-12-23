@@ -1,0 +1,63 @@
+{
+  "verified": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "s2": [
+    "83e8e26682f940fb7335f026e858b646a7c1808ab2dc4d9ae8d3dba2f28022d2",
+    "00496deb4facdee00fa88ef7443acce7baf568e22b862b01ba85422750f168d6",
+    "0b8eee84faaf151f778469344462338ff2f5a28799d9159fe2fcc414bc123a8b",
+    "9e291e55bfa773463d224fc4d70a2d337175049a4be186d7b39d731afc1222d3",
+    "57435e6690f609cd3cb744c2da467fff94e9288afca26550679bb46ca3d08589",
+    "dd7ed17c0c45a9a034f491f6e56c492e26268cfb0e7d82e0947e079f0fe0c60d",
+    "d6dbab0e8b2b0effa33c311058d2734cd83cc8e1b68504cf3d62e6cfc87838e2",
+    "26e08dac7e730c65411db00027d118000c809670b334ab2574e67b444d6d5e2c",
+    "afafc21d00f06e41d83b7fb964a1e784e60507a102d1d5b2c556b4151469a484",
+    "7b4739731cd457612c7fe1cfb98e39230bfd66050bf5a5d0572f1629a963fed0",
+    "088cd2daff557022f3eccd3a17b997603dedd502b631a989c8ef39485e4fe7b9",
+    "26fb3350c87a2f340e8820c36d7f16d9e3c948f4e42371538fb9adba3605c3c7"
+  ],
+  "reply": {
+    "action": "edit",
+    "alarm": "failure",
+    "evidence": "B31 S2 F5 has a faint split at stance. F9–12 show a second low toe beneath the reaching paw while the trailing foreleg is still under the belly, clearest F11–12. The discarded S3 pan left this split. Full history unchanged. Unlike B30 blur, the branches separate over four frames.",
+    "preserve": "Keep the reaching paw, tucked leg, hind drive, moving shadow and broad right profile. Grass runs left (-9.42 vs body -0.02), trees slower. B29 lift holds with 12–16% below and 9% lead. Core fine .032 vs .033 prior and .021 early. Preserve black fur, bright rim, socks and plume.",
+    "prediction": "Use nearby grass from each frame below the moving reach, briefly at F5 and fully F9–12. Expect two connected forelegs as the trailing paw lifts. Check F4–6 stance and F8–12 frame by frame. Reject any third toe, shortened reach, sliding plant, grass seam or clipped tip.",
+    "program": "0.754+0.24*x,y-0.026,ramp((0.939-x)/0.044)*ramp((0.883-y)/0.024)*max(ramp((t-0.61)/0.104)*ramp(40*x+1.8*t-27.7)*ramp((y-0.665-(0.74*t-0.10)*(x-0.66))/0.028),ramp(1.22-abs(11*t-4))*ramp((x-0.682)/0.025)*ramp((y-0.527-0.29*x)/0.035)),0"
+  },
+  "actual": {
+    "step": 2,
+    "program": "0.754+0.24*x,y-0.026,ramp((0.939-x)/0.044)*ramp((0.883-y)/0.024)*max(ramp((t-0.61)/0.104)*ramp(40*x+1.8*t-27.7)*ramp((y-0.665-(0.74*t-0.10)*(x-0.66))/0.028),ramp(1.22-abs(11*t-4))*ramp((x-0.682)/0.025)*ramp((y-0.527-0.29*x)/0.035)),0",
+    "rgb_mae": 0.6878504753112793,
+    "latent_rms": 0.08807355165481567
+  },
+  "sha256": "bfd8fe304261bb538e2ece17ddc8e4632f4275990421e99be8737ab122c24385"
+}

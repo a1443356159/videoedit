@@ -1,0 +1,17 @@
+{
+  "v01": {
+    "arm": "tracked",
+    "frames": 381,
+    "sha256": "cf56a9a23fd429a86a7e93d8cdc03274e530046e6f485053dc41f9b247db9275"
+  },
+  "v02": {
+    "arm": "original",
+    "frames": 381,
+    "sha256": "5e181b7e3aa21ba14ea186c8d34110482d93b0659ef8c833d1e3422194b37469"
+  },
+  "v03": {
+    "arm": "agent",
+    "frames": 381,
+    "sha256": "9d37b1f7b9bba90dc84658f63eb639b6e544401646db9877af650b9f96f57ec0"
+  }
+}

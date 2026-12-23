@@ -48,6 +48,11 @@ def main():
     p.add_argument("--end", type=int, default=12)
     p.add_argument("--repair", action="store_true")
     p.add_argument(
+        "--realized",
+        action="store_true",
+        help="Retrospective S2 treatment control only",
+    )
+    p.add_argument(
         "--second", action="store_true", help="Repair the returned rollback trajectory"
     )
     p.add_argument("--sha256", required=True)
@@ -69,7 +74,20 @@ def main():
     if digest(a.plan) != a.sha256:
         p.error("Changed plan")
     plan = read(a.plan)
-    start = validate(plan, task["director_category"], a.cut, a.horizon, a.repair)
+    if a.realized:
+        if (
+            a.repair
+            or a.second
+            or a.prefix
+            or set(plan) != {"original_forecast", "actions"}
+        ):
+            p.error("Use an observed S2 program for this control")
+        start = a.cut + 1
+        check_programs(
+            plan["actions"], task["director_category"], start, a.cut + a.horizon
+        )
+    else:
+        start = validate(plan, task["director_category"], a.cut, a.horizon, a.repair)
     prefix = source
     if a.second and not (a.repair and a.prefix):
         p.error("Second pass requires a returned rollback prefix")
@@ -147,7 +165,9 @@ def main():
     save(
         out / "probe.json",
         {
-            "kind": "second"
+            "kind": "realized_control"
+            if a.realized
+            else "second"
             if a.second
             else ("rollback" if a.repair else "prevention"),
             "plan_digest": a.sha256,

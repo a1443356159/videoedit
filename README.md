@@ -4,6 +4,8 @@
 
 [在线方法详解](docs/methods.md) · [Motion20 配对测试](benchmarks/motion20/README.md)
 
+**跨块纠错实验**　`--guarded --forecast 4 --track` 让 Agent 在 S2 看到实际历史处理量，跟踪已经修复但可能复发的问题。叠加 `--replan` 后，回退时新导演可在重启块 S1 前重选历史。详见[状态与会话协议](docs/tracking.md)和[同种子时机、材质及在线实验](benchmarks/motion20/tracking.md)。两种设置都保留为实验选项。
+
 实验入口 `videoedit generate --guarded` 支持按原文逐项验收、延迟提交和同噪声回退。参见[回退协议与复现](docs/guarded.md)和[开发集逐样本反馈与消融](benchmarks/motion20/guarded.md)。候选策略尚未通过升级验收，默认入口保持原有行为。
 
 加入 `--forecast 4` 可让视觉 Agent 每个块预判未来四个块的镜头漂移、物理冲突和主体出框，声明预计失守时间、干预窗口与可回退位置。[预警实验](benchmarks/motion20/foresight.md)分开报告同噪声时机对照、二次纠错与停止编辑后的长程轨迹。

@@ -12,6 +12,7 @@ from .generate import TextToVideo, agent_from_env, mailbox
 from .generation_protocol import digest, evidence, read
 from .render import save
 from .replay import Prefix, confirm_blocks
+from .tracking import attach_panel, diagnosis, intervention, transition
 
 AXES = ("view", "identity", "action", "physics", "scene", "material", "artifact")
 
@@ -34,6 +35,8 @@ def check_review(reply, guard, block, total):
         or any(v not in ("pass", "watch", "unknown", "fail") for v in checks.values())
     ):
         raise ValueError(f"Expected per-requirement checks for {AXES}")
+    if "tracking" in guard:
+        transition(guard["tracking"], reply, block)
     act = reply.get("action")
     if act == "rollback":
         k = reply.get("restart")
@@ -79,6 +82,9 @@ class Guard:
         *,
         forecast=0,
         total=40,
+        track=False,
+        replan=False,
+        lessons=(),
     ):
         self.agent = agent
         self.transport = dict(
@@ -89,6 +95,15 @@ class Guard:
             ),
             guarded=True,
         )
+        self.track = track
+        self.lessons = list(lessons)
+        self.risks = {}
+        if track:
+            self.transport["tracking"] = 1
+            self.transport["contact_detail"] = True
+            self.transport["history_measurements"] = True
+            if replan:
+                self.transport["replan"] = True
         self.pending = {}
         self.horizon, self.total = forecast, total
         self.ledger = []
@@ -108,7 +123,7 @@ class Guard:
     def retry_error(self):
         return self.source.retry_error()
 
-    def guard_for(self, b, packet):
+    def guard_for(self, b, packet, info=None):
         self.run = packet.parent.parent
         if self.replaying:
             g = read(self.source.prior / "requests" / packet.name / "input.json")[
@@ -116,6 +131,8 @@ class Guard:
             ]
             if self.pending != g["pending"]:
                 raise RuntimeError("Changed prefix pending evidence")
+            if self.track and g["tracking"]["risks"] != self.risks:
+                raise RuntimeError("Changed prefix risk evidence")
             return g
         if self.source is not None and not (self.run / "restored.json").exists():
             if b != self.source.start:
@@ -137,6 +154,28 @@ class Guard:
             if self.repair and b == self.repair["restart"]
             else None,
         }
+        if self.track:
+            from .generation_protocol import RenderProfile
+
+            profile = RenderProfile(**info["profile"])
+            tracking = {
+                "branch": self.run.name,
+                "risks": self.risks,
+                "frames": profile.frames(b) if b else 0,
+                "diagnosis_only": self.lessons,
+            }
+            if "events" in info:
+                tracking["actual"] = intervention(info["events"])
+            if result["repair"] and (
+                info["phase"] == "replan"
+                or (
+                    info["phase"] == "predict"
+                    and info["step"] == 2
+                    and not self.transport.get("replan")
+                )
+            ):
+                attach_panel(packet, self.source.prior, self.lessons[-1])
+            result["tracking"] = tracking
         if self.horizon:
             result["outlook"] = outlook_packet(
                 self.ledger, b, self.horizon, self.total, self.repair is not None
@@ -156,12 +195,21 @@ class Guard:
                 "source": self.run.name,
                 "timeline": digest(self.run / "timeline.json"),
             }
+            if self.track:
+                self.lessons.append(diagnosis(self.run, reply["restart"]))
+                save(self.run / "lessons.json", self.lessons)
             save(self.run / "rollback.json", self.request)
             raise Rewind("Superseded by a corrective branch")
         if reply["action"] in ("continue", "finish"):
             if self.repair and block == self.repair["observed"]:
                 verify_change(self.run, self.source.prior, self.repair)
             self.pending = advance(self.pending, reply, block)
+            if self.track:
+                key = read(self.run / "timeline.json")[-1]["key"]
+                tracking = read(self.run / "requests" / key / "input.json")["guard"][
+                    "tracking"
+                ]
+                self.risks = transition(tracking, reply, block)
             if self.horizon and reply["action"] == "continue":
                 key = read(self.run / "timeline.json")[-1]["key"]
                 notice = read(self.run / "requests" / key / "input.json")["guard"][
@@ -246,6 +294,10 @@ def verify_lineage(run):
         if confirm_blocks(parent, run, k) != record["verified"]:
             raise ValueError("Prefix evidence differs")
         boundary = read(run / "requests" / log[len(replay.log)]["key"] / "input.json")
+        if read(run / "render/task.json")["director"].get("replan") and (
+            boundary["phase"] != "replan" or boundary["block"] != k
+        ):
+            raise ValueError("Missing pre-denoising restart decision")
         last = read(parent / "timeline.json")[-1]
         if (
             last["action"] != "rollback"
@@ -268,13 +320,26 @@ def verify_lineage(run):
     return links
 
 
-def generate(prompt, factory, *, hold=3, retries=2, forecast=0, **model_args):
+def generate(
+    prompt,
+    factory,
+    *,
+    hold=3,
+    retries=2,
+    forecast=0,
+    track=False,
+    replan=False,
+    **model_args,
+):
     """Use a new stateless director transport per fork. Depth and retry count are independent."""
     if type(hold) is not int or type(retries) is not int or min(hold, retries) < 0:
         raise ValueError("Expected nonnegative integer limits")
     if type(forecast) is not int or not 0 <= forecast <= 8:
         raise ValueError("Expected forecast horizon 0..8")
+    if replan and not track:
+        raise ValueError("Replanning needs trajectory tracking")
     previous = repair = None
+    lessons = []
     for remaining in range(retries, -1, -1):
         guard = Guard(
             factory(),
@@ -284,6 +349,9 @@ def generate(prompt, factory, *, hold=3, retries=2, forecast=0, **model_args):
             repair,
             forecast=forecast,
             total=model_args.get("blocks", 40),
+            track=track,
+            replan=replan,
+            lessons=lessons,
         )
         try:
             return TextToVideo(guard, **model_args).generate(prompt)
@@ -291,6 +359,7 @@ def generate(prompt, factory, *, hold=3, retries=2, forecast=0, **model_args):
             if not guard.request or not remaining:
                 raise
             previous, repair = guard.run, guard.request
+            lessons = guard.lessons
         del guard
         gc.collect()
 
@@ -303,6 +372,8 @@ def main():
     parser.add_argument("--hold", type=int, default=3)
     parser.add_argument("--retries", type=int, default=2)
     parser.add_argument("--forecast", type=int, default=0)
+    parser.add_argument("--track", action="store_true")
+    parser.add_argument("--replan", action="store_true")
     run_guarded(parser.parse_args())
 
 
@@ -314,6 +385,8 @@ def run_guarded(a):
             hold=3 if a.hold is None else a.hold,
             retries=2 if a.retries is None else a.retries,
             forecast=a.forecast,
+            track=a.track or a.replan,
+            replan=a.replan,
             root=a.root,
             seed=a.seed,
             blocks=a.blocks,

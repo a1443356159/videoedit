@@ -79,6 +79,20 @@ def check(
         choices = ["none", "dog", "horse", "car"] if profile.subject_tools else ["none"]
         if value["action"] != "render" or value["category"] not in choices:
             raise ValueError(f"Expected render and one category from {choices}")
+    elif phase == "replan":
+        text_fields(value, {"action", "history", "reason"})
+        if (
+            not guard
+            or "tracking" not in guard
+            or not guard.get("repair")
+            or guard["repair"]["restart"] != block
+            or revision
+            or value["action"] != "resume"
+            or value["history"] not in experiment.history(block - 1, total, category)
+        ):
+            raise ValueError(
+                "A restart needs a valid history choice on the current boundary"
+            )
     elif phase == "predict":
         if experiment.physics:
             check_status(value.get("alarm"))
@@ -116,6 +130,8 @@ def check(
 
             check_review(value, guard, block, total)
             extras = {"checks", "restart", "resolved"}
+            if "tracking" in guard:
+                extras.add("tracking")
             if "outlook" in guard:
                 extras.update(("forecast", "followup"))
             value = {k: v for k, v in value.items() if k not in extras}
@@ -226,6 +242,8 @@ def inspect_run(run, video):
     frame_hash = hashlib.sha256()
 
     pending = {}
+    risks = {}
+    tracked = task["director"].get("tracking") == 1
     horizon = task["director"].get("forecast", 0)
     if (
         type(horizon) is not int
@@ -279,6 +297,18 @@ def inspect_run(run, video):
             raise ValueError("Missing or unexpected guard")
         if "guard" in info and info["guard"]["pending"] != pending:
             raise ValueError("Continuity of pending checks lost")
+        tracking = info.get("guard", {}).get("tracking")
+        if tracked != (tracking is not None):
+            raise ValueError("Missing or unexpected tracking")
+        if tracked:
+            from .tracking import intervention
+
+            if tracking["risks"] != risks or tracking["frames"] != (
+                profile.frames(b) if b else 0
+            ):
+                raise ValueError("Invalid risk state or frame count")
+            if phase == "review" and tracking["actual"] != intervention(info["events"]):
+                raise ValueError("Incorrect intervention record")
         if horizon:
             from .forecast import packet as outlook_packet
 
@@ -311,6 +341,11 @@ def inspect_run(run, video):
         raise ValueError("Rendered prompt or category differs from the plan")
     b = 1
     while b <= total:
+        if cursor < len(log) and log[cursor]["phase"] == "replan":
+            if not task["director"].get("replan"):
+                raise ValueError("Unrequested replan")
+            decision, _, _ = consume("replan", b)
+            mode = decision["history"]
         start = cursor
         pred, info, _ = consume("predict", b, 2)
         if pred["action"] == "inspect":
@@ -329,6 +364,20 @@ def inspect_run(run, video):
                 **read(source / "reply.json"),
                 "contact_sha256": digest(source / "contact.jpg"),
             }
+            preview = read(source / "input.json")
+            if (
+                tracked
+                and "kept" in details["events"]
+                and "history_effect" not in preview
+            ):
+                raise ValueError("Missing history measurement")
+            if tracked and "history_effect" in preview:
+                from .tracking import effect
+
+                if preview["history_effect"] != effect(read(p / "events.json"), s):
+                    raise ValueError(
+                        "History preview contains late or inconsistent evidence"
+                    )
             if read(p / f"decision{s}.json") != expected:
                 raise ValueError("Decision disagrees with the prediction packet")
         decision = read(p / f"decision{info['step']}.json")
@@ -340,8 +389,14 @@ def inspect_run(run, video):
             or read(p / "review.json") != review
         ):
             raise ValueError("Review disagrees with render")
-        if not (packet / "result.jpg").is_file() or (
-            events["edits"] and not (packet / "effect.jpg").is_file()
+        if (
+            not (packet / "result.jpg").is_file()
+            or (events["edits"] and not (packet / "effect.jpg").is_file())
+            or (
+                task["director"].get("contact_detail")
+                and category != "none"
+                and not (packet / "contact_detail.jpg").is_file()
+            )
         ):
             raise ValueError("Missing review evidence")
         frames = sorted((p / "frames").glob("*.jpg"))
@@ -363,6 +418,10 @@ def inspect_run(run, video):
             from .guard import advance
 
             pending = advance(pending, review, b)
+            if tracked:
+                from .tracking import transition
+
+                risks = transition(details["guard"]["tracking"], review, b)
             if horizon and review["action"] == "continue":
                 from .forecast import ledger_entry
 
@@ -383,10 +442,23 @@ def inspect_run(run, video):
                 {"block": b, "step": decision["step"], "program": pred["program"]}
             )
         if mode != "full":
-            applied = bool(events.get("action", 0))
-            if mode in ("refresh", "scene"):
-                applied = any(events.get(f"delta{s}", 0) > 0 for s in (2, 3))
-            calls.append({"block": b, "history": mode, "applied": applied})
+            if tracked and task["director"].get("history_measurements"):
+                from .tracking import effect
+
+                status = effect(events)["status"]
+                calls.append(
+                    {
+                        "block": b,
+                        "history": mode,
+                        "applied": status == "applied",
+                        "measurement": status,
+                    }
+                )
+            else:
+                applied = bool(events.get("action", 0))
+                if mode in ("refresh", "scene"):
+                    applied = any(events.get(f"delta{s}", 0) > 0 for s in (2, 3))
+                calls.append({"block": b, "history": mode, "applied": applied})
         state, mode, revision = review["state"], review["history"], None
         b += 1
     if cursor != len(log) or not total or receipt["branch"]["edits"] != edits:
@@ -411,6 +483,7 @@ def inspect_run(run, video):
         "revised_blocks": revised,
         "edited_blocks": [e["block"] for e in edits],
         "history_calls": calls,
+        **({"risks": risks} if tracked else {}),
         "timeline_sha256": digest(run / "timeline.json"),
         "receipt_sha256": digest(render / "receipt.json"),
         "frames_sha256": frame_hash.hexdigest(),

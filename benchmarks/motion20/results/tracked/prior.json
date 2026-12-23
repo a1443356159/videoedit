@@ -1,0 +1,474 @@
+{
+  "f4m19": {
+    "seed": 20274,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 10,
+    "revised": 3,
+    "rollbacks": 1,
+    "terminal": "abort",
+    "effective_frames": 21,
+    "delivered_frames": 0,
+    "edits_all_attempts": 10,
+    "replayed_packets": [
+      0,
+      1
+    ],
+    "history": {
+      "full/unaltered": 10
+    }
+  },
+  "f3m09": {
+    "seed": 20272,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 18,
+    "revised": 0,
+    "rollbacks": 2,
+    "terminal": "abort",
+    "effective_frames": 81,
+    "delivered_frames": 0,
+    "edits_all_attempts": 12,
+    "replayed_packets": [
+      0,
+      8,
+      4
+    ],
+    "history": {
+      "full/unaltered": 11,
+      "scene/applied": 7
+    }
+  },
+  "m01": {
+    "seed": 20271,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 32,
+    "revised": 0,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 18,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 16,
+      "scene/applied": 6,
+      "clean/unknown": 6,
+      "refresh/applied": 4
+    }
+  },
+  "m02": {
+    "seed": 20271,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 8,
+    "revised": 2,
+    "rollbacks": 0,
+    "terminal": "abort",
+    "effective_frames": 57,
+    "delivered_frames": 0,
+    "edits_all_attempts": 5,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 5,
+      "scene/applied": 3
+    }
+  },
+  "m03": {
+    "seed": 20271,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 32,
+    "revised": 0,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 17,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 21,
+      "clean/unknown": 2,
+      "scene/applied": 7,
+      "refresh/applied": 2
+    }
+  },
+  "m04": {
+    "seed": 20271,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 36,
+    "revised": 4,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 32,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 22,
+      "clean/unknown": 2,
+      "scene/applied": 11,
+      "refresh/applied": 1
+    }
+  },
+  "m05": {
+    "seed": 20271,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 33,
+    "revised": 1,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 21,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 25,
+      "refresh/applied": 4,
+      "scene/applied": 4
+    }
+  },
+  "m06": {
+    "seed": 20272,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 34,
+    "revised": 2,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 24,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 18,
+      "clean/unknown": 4,
+      "scene/applied": 7,
+      "refresh/applied": 5
+    }
+  },
+  "m07": {
+    "seed": 20272,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 35,
+    "revised": 3,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 30,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 18,
+      "scene/applied": 17
+    }
+  },
+  "m08": {
+    "seed": 20272,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 32,
+    "revised": 0,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 19,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 19,
+      "scene/applied": 7,
+      "refresh/applied": 2,
+      "clean/unknown": 4
+    }
+  },
+  "m09": {
+    "seed": 20272,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 35,
+    "revised": 3,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 32,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 14,
+      "scene/applied": 21
+    }
+  },
+  "m10": {
+    "seed": 20272,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 32,
+    "revised": 0,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 27,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 24,
+      "scene/applied": 4,
+      "refresh/applied": 3,
+      "clean/unknown": 1
+    }
+  },
+  "m11": {
+    "seed": 20273,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 33,
+    "revised": 1,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 23,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 21,
+      "refresh/applied": 2,
+      "scene/applied": 6,
+      "clean/unknown": 4
+    }
+  },
+  "m12": {
+    "seed": 20273,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 36,
+    "revised": 4,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 24,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 12,
+      "scene/applied": 18,
+      "refresh/applied": 4,
+      "clean/unknown": 2
+    }
+  },
+  "m13": {
+    "seed": 20273,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 32,
+    "revised": 0,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 28,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 16,
+      "scene/applied": 6,
+      "clean/unknown": 5,
+      "refresh/applied": 5
+    }
+  },
+  "m14": {
+    "seed": 20273,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 37,
+    "revised": 5,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 37,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 11,
+      "scene/applied": 23,
+      "clean/unknown": 1,
+      "refresh/applied": 2
+    }
+  },
+  "m15": {
+    "seed": 20273,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 32,
+    "revised": 0,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 26,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 23,
+      "scene/applied": 8,
+      "refresh/applied": 1
+    }
+  },
+  "m16": {
+    "seed": 20274,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 32,
+    "revised": 0,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 18,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 19,
+      "refresh/applied": 2,
+      "clean/unknown": 2,
+      "scene/applied": 9
+    }
+  },
+  "m17": {
+    "seed": 20274,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 35,
+    "revised": 3,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 27,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 21,
+      "scene/applied": 14
+    }
+  },
+  "m18": {
+    "seed": 20274,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 34,
+    "revised": 2,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 29,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 25,
+      "scene/applied": 3,
+      "clean/unknown": 4,
+      "refresh/applied": 2
+    }
+  },
+  "m19": {
+    "seed": 20274,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 42,
+    "revised": 10,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 41,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 17,
+      "scene/applied": 20,
+      "refresh/applied": 2,
+      "clean/unknown": 3
+    }
+  },
+  "m20": {
+    "seed": 20274,
+    "tracking": false,
+    "transport": "mailbox",
+    "session_check": "unverified",
+    "reviews": 32,
+    "revised": 0,
+    "rollbacks": 0,
+    "terminal": "finish",
+    "effective_frames": 381,
+    "delivered_frames": 381,
+    "edits_all_attempts": 21,
+    "replayed_packets": [
+      0
+    ],
+    "history": {
+      "full/unaltered": 18,
+      "scene/applied": 7,
+      "refresh/applied": 2,
+      "clean/unknown": 5
+    }
+  }
+}
