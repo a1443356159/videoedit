@@ -16,4 +16,6 @@ The caller supplies the shot description. Start in a fresh context per video. Th
 
 For HTTP or command integrations the host performs transport automatically. Do not use a second agent to override those replies. See [the protocol](../../docs/generator.md) and [director instructions](../../videoedit/prompts/director.md).
 
+With a guarded host, follow the [additional review protocol](../../videoedit/prompts/guard.md) included in each packet. A warning can be provisionally continued within the configured horizon. A confirmed failure requires active repair or refusal. On rollback the renderer replays the accepted prefix silently. Use only the fresh packets as evidence on the new branch. Never continue the old mailbox or treat evidence of a discarded trajectory as a fact about the new one.
+
 The host can select an [experiment profile](../../docs/ablations.md) at launch. Respect the resulting per-packet tool availability and timing. Read any supplied measurements alongside the images. Never conclude physical correctness from a proxy. If the connection drops, query the active process and current unacknowledged packet before retrying a reply. When reconnecting to a verified timeout recovery, wait for recovery.json before sending a new decision.

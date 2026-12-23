@@ -23,7 +23,7 @@ def write(path, rows):
         w.writerows(rows)
 
 
-def extract(work, suite, dim, files):
+def extract(work, suite, dim, files, *, clips=12):
     path = work / "scores" / suite / (dim + "_eval_results.json")
     result = json.loads(path.read_text(encoding="utf8"))[dim]
     overall, rows = result[0], result[-1]
@@ -46,8 +46,8 @@ def extract(work, suite, dim, files):
         by_file[name] = row
     if not math.isclose(mean(r[dim] for r in by_file.values()), overall, abs_tol=1e-5):
         raise ValueError(f"Unexpected scale or unequal weighting in {path}")
-    if suite == "long" and dim not in CONSISTENCY and len(result[1]) != 12 * len(files):
-        raise ValueError(f"Expected twelve clips per video in {path}")
+    if suite == "long" and dim not in CONSISTENCY and len(result[1]) != clips * len(files):
+        raise ValueError(f"Expected {clips} clips per video in {path}")
     return by_file
 
 

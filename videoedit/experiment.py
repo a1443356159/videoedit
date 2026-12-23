@@ -31,7 +31,7 @@ class Experiment:
 
     def __post_init__(self):
         for name, allowed in (
-            ("pixel_tools", (*PIXELS, "field", "layers")),
+            ("pixel_tools", (*PIXELS, "field", "layers", "pose", "cabin")),
             ("edit_steps", (2, 3)),
             ("history_tools", (*HISTORY, "scene")),
         ):
@@ -95,6 +95,7 @@ class Experiment:
             for t in self.pixel_tools
             if not (
                 (t in ("surface", "field", "layers") and category == "none")
+                or (t in ("pose", "cabin") and (category != "car" or b < 2))
                 or (t == "memory" and (category not in ("dog", "horse") or b < 4))
             )
         ]
@@ -142,4 +143,10 @@ When layers is listed, "layers:car:sx,sy,bx,by" uses the same syntax and units a
         if "scene" in self.history_tools:
             msg += """
 Review may choose scene when listed. Use before a predicted loss of shot direction, contact rhythm or motion when B1/B2 exemplify the intended action. For the NEXT block only the renderer guides the whole scene toward a second prediction using accepted B1, B2 and the latest block on the SAME noisy input as long history. Influence increases away from the seam, stops before final polish. This may recover a tracking viewpoint or reintroduce outdated motion. Check turn, ground parallax and seam before repeating. It cannot reliably undo an established reversal. Prefer full when motion and view are healthy."""
+        if "cabin" in self.pixel_tools:
+            msg += """
+When cabin is available use cabin:car:reference_block,gain,dx,dy for early unwanted yaw in a steady tracking shot. Use only if the last frame of that earlier block clearly shows the intended angle. Gain in (0,1], offsets within +/-24 preview pixels. It borrows upper body structure, fades on incompatible silhouettes and moves the current subject with attached shadows. Never use a stable camera angle to justify sliding across lanes. Inspect wheels and occlusion at full contact. Do not apply to an already lost viewpoint."""
+        if "pose" in self.pixel_tools:
+            msg += """
+When pose is available use pose:car:reference_block,gain,dx,dy only for emerging unwanted yaw of a rigid car in a fixed tracking view. Choose a verified earlier block with the required view. Gain in (0,1], end offsets in preview pixels within +/-24. Aligns an earlier body prior to the predicted box. The road, shadows and lowest contacts remain live. Prefer S2. Do not use on actual required turns, unreliable masks or already incompatible views. Check artifacts, wheelbase, contact, duplicated features and frozen reflections after use."""
         return msg

@@ -55,6 +55,7 @@ def submit_reply(packet, answer):
         info["revision"],
         info.get("experiment"),
         info["request"],
+        info.get("guard"),
     )
     tmp = packet.parent / f".{uuid.uuid4().hex}.tmp"
     try:
@@ -132,7 +133,9 @@ class Director:
 
     def ask(self, phase, b, step=0, extra=None, prepare=None):
         error = ""
-        for attempt in range(2):
+        if getattr(self.agent, "replaying", False):
+            error=self.agent.retry_error()
+        for attempt in range(int(bool(error)),2):
             key = f"{len(self.log):04}_{phase}_{b:04}_{step}" + ("_retry" if attempt else "")
             path = self.folder / key
             if prepare:
@@ -176,19 +179,25 @@ class Director:
                 info["stats"] = json.loads(load(path / "stats.json"))
             if error:
                 info["retry_error"] = error
+            if hasattr(self.agent, "guard_for"):
+                info["guard"] = self.agent.guard_for(b, path)
             save(path / "input.json", info)
             system = self.system
+            if "guard" in info:
+                system += "\n" + load(Path(__file__).parent / "prompts/guard.md")
             if phase == "predict":
                 system += "\n\nPrediction tool instructions\n" + load(path / "system.md")
             (path / "system.md").write_text(
                 system + "\n" + self.experiment.instruction(), encoding="utf8"
             )
             files = evidence(path)
-            (path / "READY").touch()
-            print("DIRECTOR", path.resolve(), file=sys.stderr, flush=True)
+            if not getattr(self.agent, "replaying", False):
+                (path / "READY").touch()
+                print("DIRECTOR", path.resolve(), file=sys.stderr, flush=True)
             try:
                 answer = self.agent(path)
                 save(path / "reply.json", answer)
+                (path / "READY").touch(exist_ok=True)
                 check(
                     answer,
                     phase,
@@ -200,6 +209,7 @@ class Director:
                     self.revision,
                     self.experiment,
                     self.prompt,
+                    info.get("guard"),
                 )
             except (ValueError, SyntaxError, TypeError) as exc:
                 if attempt:
@@ -299,6 +309,8 @@ class Director:
             prepare=lambda path: review_panels(p, b, self.total, count, self.memory[-1], path),
         )
         save(p / "review.json", answer)
+        if hasattr(self.agent, "reviewed"):
+            self.agent.reviewed(p, b, answer)
         if answer["action"] == "abort":
             raise RuntimeError("Director declined release. See review.json")
         if answer["action"] == "revise":

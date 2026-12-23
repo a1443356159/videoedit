@@ -1,0 +1,22 @@
+{
+  "literal_prompt": true,
+  "diagnostics": true,
+  "preserve_dynamics": true,
+  "material_feedback": true,
+  "physics": true,
+  "pixel_tools": [
+    "geometry",
+    "tone",
+    "surface",
+    "memory",
+    "field",
+    "pose",
+    "layers"
+  ],
+  "history_tools": [
+    "clean",
+    "refresh",
+    "scene"
+  ],
+  "scene_gain": 0.82
+}

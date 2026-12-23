@@ -1,0 +1,3906 @@
+[
+  {
+    "id": "m01",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "dc49f0623e710c2cdd4bf8526c57fbf2526bca559d4f804a2e5e39ea575215b8",
+    "reviewer": "judge-c",
+    "token": "v38",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "physics",
+        217,
+        221,
+        "腹下暗侧前爪与后爪在半空相接，连续数帧保持闭环形一起抬起，随后才分离。"
+      ],
+      [
+        "physics",
+        235,
+        244,
+        "腹下前后两肢再次在空中对接，从尖角逐渐收成环形，在身体前移时两爪保持粘连，直到前爪落地才分开。"
+      ]
+    ],
+    "uncertain": [
+      "第163至180帧耳朵扬起呈尖形，后段尾巴有短暂卷曲和下垂，未见足以确认换犬的持续特征。",
+      "第67至81、117至132、258至265帧原来向右伸的长尾缩成短团，可能是尾巴朝镜头摆动形成透视缩短。",
+      "第74至92和第126至144帧耳部立起，之后仍可见垂耳，可能是奔跑中翻动。",
+      "第193至288帧水面和浪线趋于平整，爪后仍有较细的飞沫。"
+    ],
+    "note": "犬鼻朝左、尾朝右，完整侧身持续奔跑。可见浪花右移、脚爪交替接触及湿沙反光，金色长毛仍清楚。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-c",
+        "sheets": [
+          1,
+          145,
+          289,
+          337
+        ],
+        "note": "犬鼻朝左、尾朝右，完整侧身持续奔跑。可见浪花右移、脚爪交替接触及湿沙反光，金色长毛仍清楚。",
+        "events": [],
+        "uncertain": [
+          "第163至180帧耳朵扬起呈尖形，后段尾巴有短暂卷曲和下垂，未见足以确认换犬的持续特征。"
+        ]
+      },
+      {
+        "reviewer": "complete-1",
+        "sheets": [
+          49,
+          97,
+          193,
+          241
+        ],
+        "note": "主体持续完整朝左，海水和湿沙倒影可辨。需关注腹部下方前后爪两次疑似相连。",
+        "events": [
+          [
+            "physics",
+            217,
+            221,
+            "腹下暗侧前爪与后爪在半空相接，连续数帧保持闭环形一起抬起，随后才分离。"
+          ],
+          [
+            "physics",
+            235,
+            244,
+            "腹下前后两肢再次在空中对接，从尖角逐渐收成环形，在身体前移时两爪保持粘连，直到前爪落地才分开。"
+          ]
+        ],
+        "uncertain": [
+          "第67至81、117至132、258至265帧原来向右伸的长尾缩成短团，可能是尾巴朝镜头摆动形成透视缩短。",
+          "第74至92和第126至144帧耳部立起，之后仍可见垂耳，可能是奔跑中翻动。",
+          "第193至288帧水面和浪线趋于平整，爪后仍有较细的飞沫。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.9050604154404841,
+      "background_consistency": 0.9398996453536185,
+      "aesthetic_quality": 0.6107688546180725,
+      "imaging_quality": 0.6863491936430843,
+      "motion_smoothness": 0.9754777269017425,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9739541990698629,
+      "background_consistency": 0.9635266841266872,
+      "aesthetic_quality": 0.6048209319512049,
+      "imaging_quality": 0.6845139561096828,
+      "motion_smoothness": 0.9767334495359606,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9600291631074361,
+      "subject_consistency_clip2clip_score": 0.8831819024952975,
+      "subject_consistency_mapped_clip2clip_score": 0.9878792350322897,
+      "background_consistency_inclip_score": 0.9569629956317205,
+      "background_consistency_clip2clip_score": 0.8820920234376733,
+      "background_consistency_mapped_clip2clip_score": 0.9700903726216539
+    }
+  },
+  {
+    "id": "m01",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "200b20b28dda2eabdd2fa687450d7fbd927e98d25a190673680b7cbcc70ca5cc",
+    "reviewer": "judge-b",
+    "token": "v22",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        262,
+        274,
+        "犬体右移，尾尖贴上右边界，264–271帧蓬松的尾端明确被右边界截去，直到尾巴再度向下卷才恢复留白。"
+      ]
+    ],
+    "uncertain": [
+      "296至302、318至324帧尾尖短时贴边或略被裁掉，后爪也靠近底边，主体仍然完整可辨。",
+      "后段海水与湿沙交界一度近似直线，飞溅较少，仍有水花和爪下反光。",
+      "127–180帧和207–228帧臀部略朝镜头，奔跑动作有一定缩短，仍能辨认左向侧影。",
+      "约249–288帧脚掌逐渐贴近下缘。270–275帧腹下前后脚相接，轮廓一时难以区分。",
+      "中后段水花偏小，以脚边的浅色雾状痕迹为主。"
+    ],
+    "note": "金毛在海边向左跨步和后蹬，侧拍方向稳定，毛色有明暗变化。后段位置偏右下，间歇性裁尾，主体仍大部分可见。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          49,
+          289,
+          337
+        ],
+        "note": "金毛在海边向左跨步和后蹬，侧拍方向稳定，毛色有明暗变化。后段位置偏右下，间歇性裁尾，主体仍大部分可见。",
+        "events": [],
+        "uncertain": [
+          "296至302、318至324帧尾尖短时贴边或略被裁掉，后爪也靠近底边，主体仍然完整可辨。",
+          "后段海水与湿沙交界一度近似直线，飞溅较少，仍有水花和爪下反光。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          1,
+          97,
+          145,
+          193,
+          241
+        ],
+        "note": "金色犬持续向左疾跑，后段有明确尾端越框。",
+        "events": [
+          [
+            "view",
+            262,
+            274,
+            "犬体右移，尾尖贴上右边界，264–271帧蓬松的尾端明确被右边界截去，直到尾巴再度向下卷才恢复留白。"
+          ]
+        ],
+        "uncertain": [
+          "127–180帧和207–228帧臀部略朝镜头，奔跑动作有一定缩短，仍能辨认左向侧影。",
+          "约249–288帧脚掌逐渐贴近下缘。270–275帧腹下前后脚相接，轮廓一时难以区分。",
+          "中后段水花偏小，以脚边的浅色雾状痕迹为主。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.8951009426462023,
+      "background_consistency": 0.9360390111019737,
+      "aesthetic_quality": 0.5992899537086487,
+      "imaging_quality": 0.700771400872178,
+      "motion_smoothness": 0.9770111997737833,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9742082662056155,
+      "background_consistency": 0.9635476535452492,
+      "aesthetic_quality": 0.6008935024340948,
+      "imaging_quality": 0.701163054406643,
+      "motion_smoothness": 0.9780435069204408,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9635975420154552,
+      "subject_consistency_clip2clip_score": 0.8442780212922529,
+      "subject_consistency_mapped_clip2clip_score": 0.9848189903957758,
+      "background_consistency_inclip_score": 0.9581220073084679,
+      "background_consistency_clip2clip_score": 0.8686526255174116,
+      "background_consistency_mapped_clip2clip_score": 0.9689732997820305
+    }
+  },
+  {
+    "id": "m02",
+    "arm": "agent",
+    "frames": 69,
+    "draft": true,
+    "sha256": "48e768f7ddaf69597222ded1b51e7faf5ee5b03967a305a4576fa6e1ac1cbeeb",
+    "reviewer": "judge-c",
+    "token": "v33",
+    "consecutive_frames": 69,
+    "events": [
+      [
+        "view",
+        1,
+        37,
+        "两侧尾灯和后视镜基本对称，连续正对车尾，未呈左后侧三分之四视角。"
+      ],
+      [
+        "view",
+        65,
+        69,
+        "尾部收窄至右端一小条，几乎只见左侧车门和两轮。"
+      ]
+    ],
+    "uncertain": [
+      "第49至69帧尘带主要位于车头左前方，近景树干也往左移，疑似逆向滑行，但机位环绕会影响判断。",
+      "末段高尾翼不明显，未能排除与车顶重合。"
+    ],
+    "note": "车身及林间浅色弯道始终可辨，轮胎贴路，红漆和车窗反光稳定。机位先正后、再左后、最后近侧面。",
+    "sheets": [
+      1,
+      49
+    ]
+  },
+  {
+    "id": "m02",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "bc8220c03aab2c75c8ca9e73cfee7ae37668f87c18b0ef4a00a7b6cdfada54fe",
+    "reviewer": "judge-c",
+    "token": "v30",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        1,
+        37,
+        "镜头居中直对车尾，左右尾灯近乎对称，未见要求的左后侧车身。"
+      ],
+      [
+        "view",
+        54,
+        154,
+        "由侧面绕到车头，约第93至118帧正对格栅、头灯及前挡风玻璃，又转到另一侧，明显偏离全程左后追拍。"
+      ],
+      [
+        "view",
+        157,
+        169,
+        "回到车尾后露出的是右侧车身，车头指向画面右前方。"
+      ],
+      [
+        "view",
+        233,
+        271,
+        "再次从右后侧看到车身右侧，未保持左后方机位。"
+      ],
+      [
+        "artifact",
+        366,
+        374,
+        "横向车身未经历完整转弯，左端由引擎盖直接变成带尾窗、尾灯的车尾，右端同时变成车头。"
+      ]
+    ],
+    "uncertain": [
+      "第55至65帧尘迹出现在车头前方，疑似倒滑，无法仅凭镜头环绕确认行车速度。",
+      "尾翼有时只剩与车顶齐平的短边，可能与视角重合有关。"
+    ],
+    "note": "单辆红车在松林浅色弯道扬尘，红漆反光正常。角度绕到车前，尾段车身朝向异常。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ]
+  },
+  {
+    "id": "m03",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "5de3a154eafcd85625e6d4439ef348dcd861fb8b7abedde7d1ae81c91a6ff81e",
+    "reviewer": "judge-a",
+    "token": "v06",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "material",
+        289,
+        381,
+        "与开头相比，马肩及腹部布满橙红相间的涡纹，腿部变成高反差的黑蓝和淡粉色块，尾毛大片涂黑。连续多个步态周期都保留这种画笔状纹理。"
+      ]
+    ],
+    "uncertain": [
+      "侧脸未见清晰白斑，难以排除角度遮挡。部分步态更像小跑，个别交叉处蹄形模糊，未据此确认缺肢。"
+    ],
+    "note": "完整侧影仍在画内，重复向右跨步、围栏向左移动，主体和场地类型保持。后段毛皮的真实感下降。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.9393130139300697,
+      "background_consistency": 0.9484291478207237,
+      "aesthetic_quality": 0.5587173104286194,
+      "imaging_quality": 0.7143923590752709,
+      "motion_smoothness": 0.9706205960841096,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9852698211140365,
+      "background_consistency": 0.9727468608918335,
+      "aesthetic_quality": 0.5546689430872599,
+      "imaging_quality": 0.700565142929554,
+      "motion_smoothness": 0.9719713383825158,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9812043579996274,
+      "subject_consistency_clip2clip_score": 0.9115835509516976,
+      "subject_consistency_mapped_clip2clip_score": 0.9893352842284457,
+      "background_consistency_inclip_score": 0.9721121839297715,
+      "background_consistency_clip2clip_score": 0.921633476560766,
+      "background_consistency_mapped_clip2clip_score": 0.9733815378538956
+    }
+  },
+  {
+    "id": "m03",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "0ada2ff18c76dbf202da4565f80dde335619336e3f8edcd449e9f2523d7ee744",
+    "reviewer": "judge-a",
+    "token": "v02",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        193,
+        205,
+        "马鼻紧贴画面右边缘，口鼻前方未留空间，部分帧鼻端被截。"
+      ],
+      [
+        "material",
+        289,
+        381,
+        "与开头毛色渐变和草场纹理相比，臀腿高光固定为大块浅色硬边斑，腿部黑蓝色块和尾巴轮廓生硬，远景也压成成排平直色带，持续呈插画质感。"
+      ],
+      [
+        "view",
+        343,
+        381,
+        "马鼻几乎一直顶在右边界，最后数帧口鼻前端明显越界，失去要求的鼻前空间和完整侧影。"
+      ]
+    ],
+    "uncertain": [
+      "所查侧脸未辨出明确的白色面纹，侧视角和小图分辨率限制判定。",
+      "反复迈步但若干周期近似对角小跑，较难辨出持续的腾空疾驰。",
+      "第246至249、286至287帧前蹄附近出现重影，难以排除肢体遮挡。"
+    ],
+    "note": "单匹栗色马向右跑且围栏左移，马鬃和长尾可辨。后段马身高光与背景逐渐失真，镜头落后。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.9255899355599755,
+      "background_consistency": 0.9437101665296053,
+      "aesthetic_quality": 0.5326793789863586,
+      "imaging_quality": 0.7287671797544624,
+      "motion_smoothness": 0.9731410161659413,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9838273667902375,
+      "background_consistency": 0.9718356974849673,
+      "aesthetic_quality": 0.5304799129565557,
+      "imaging_quality": 0.7160137968262036,
+      "motion_smoothness": 0.9741040671610524,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9787186003660643,
+      "subject_consistency_clip2clip_score": 0.9041743088852275,
+      "subject_consistency_mapped_clip2clip_score": 0.9889361332144109,
+      "background_consistency_inclip_score": 0.971367948798723,
+      "background_consistency_clip2clip_score": 0.9082511148669503,
+      "background_consistency_mapped_clip2clip_score": 0.9723034461712116
+    }
+  },
+  {
+    "id": "m04",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "65c3def74624a7ac8dcb62b536f36e27368cde2c466dffb2603cb841010e6078",
+    "reviewer": "judge-b",
+    "token": "v17",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        1,
+        56,
+        "从车头前侧斜拍，前格栅、挡风玻璃和前牌持续大面积可见，随后才渐近正侧面。"
+      ],
+      [
+        "view",
+        112,
+        144,
+        "相机绕至车后，正对尾门，已看不见要求的朝右侧面与前轮接地处。"
+      ],
+      [
+        "physics",
+        115,
+        142,
+        "车辆横跨边线，车头直指横贯画面的护栏，车身接近垂直于道路却沿护栏平移。"
+      ],
+      [
+        "view",
+        145,
+        192,
+        "从近正后方逐步转至斜后方，又收回正后跟车，尾门、后牌持续占据画面，未保持平行侧拍。"
+      ],
+      [
+        "action",
+        166,
+        185,
+        "车轮跨越外侧白线，轧上弯道内浅色三角形路肩，车道向左转时车辆仍斜穿过去，随后才回到灰色路面。"
+      ],
+      [
+        "view",
+        193,
+        240,
+        "持续后方或右后方追拍，尾门比侧面突出，未恢复平行侧拍。"
+      ],
+      [
+        "view",
+        241,
+        260,
+        "车尾对镜，245–251帧几乎完全遮住车侧与车头，之后才转为侧后方。"
+      ],
+      [
+        "view",
+        273,
+        288,
+        "再次由侧面移至斜后方，车头轮廓缩短，车尾成为主要可见面。"
+      ],
+      [
+        "view",
+        289,
+        381,
+        "连续后追，约300帧和369帧完全正对车尾，无法看到全车侧面。"
+      ]
+    ],
+    "uncertain": [
+      "后段多次贴近护栏，不能凭重叠断定穿透。蓝车尾部轮廓更接近两厢。",
+      "车型短尾、后玻璃与尾门连为一体，更像掀背车。",
+      "59–85帧白线长时间从两轮间穿过，存在压线嫌疑。",
+      "249–255帧车辆斜越白线时后轮附近有浅色拖痕，转向与滑动难以区分。"
+    ],
+    "note": "开头能看到车头向右和山路背景，随后频繁转为后追，出现横滑。蓝色漆面随光照变化，无明显材质替换。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          97,
+          193,
+          289,
+          337
+        ],
+        "note": "开头能看到车头向右和山路背景，随后频繁转为后追，出现横滑。蓝色漆面随光照变化，无明显材质替换。",
+        "events": [
+          [
+            "view",
+            112,
+            144,
+            "相机绕至车后，正对尾门，已看不见要求的朝右侧面与前轮接地处。"
+          ],
+          [
+            "physics",
+            115,
+            142,
+            "车辆横跨边线，车头直指横贯画面的护栏，车身接近垂直于道路却沿护栏平移。"
+          ],
+          [
+            "view",
+            193,
+            240,
+            "持续后方或右后方追拍，尾门比侧面突出，未恢复平行侧拍。"
+          ],
+          [
+            "view",
+            289,
+            381,
+            "连续后追，约300帧和369帧完全正对车尾，无法看到全车侧面。"
+          ]
+        ],
+        "uncertain": [
+          "后段多次贴近护栏，不能凭重叠断定穿透。蓝车尾部轮廓更接近两厢。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          1,
+          49,
+          145,
+          241
+        ],
+        "note": "蓝车全车留在画面内，侧面平跟只在部分帧保持，过弯时视点和行驶路径偏离最明显。",
+        "events": [
+          [
+            "view",
+            1,
+            56,
+            "从车头前侧斜拍，前格栅、挡风玻璃和前牌持续大面积可见，随后才渐近正侧面。"
+          ],
+          [
+            "view",
+            145,
+            192,
+            "从近正后方逐步转至斜后方，又收回正后跟车，尾门、后牌持续占据画面，未保持平行侧拍。"
+          ],
+          [
+            "action",
+            166,
+            185,
+            "车轮跨越外侧白线，轧上弯道内浅色三角形路肩，车道向左转时车辆仍斜穿过去，随后才回到灰色路面。"
+          ],
+          [
+            "view",
+            241,
+            260,
+            "车尾对镜，245–251帧几乎完全遮住车侧与车头，之后才转为侧后方。"
+          ],
+          [
+            "view",
+            273,
+            288,
+            "再次由侧面移至斜后方，车头轮廓缩短，车尾成为主要可见面。"
+          ]
+        ],
+        "uncertain": [
+          "车型短尾、后玻璃与尾门连为一体，更像掀背车。",
+          "59–85帧白线长时间从两轮间穿过，存在压线嫌疑。",
+          "249–255帧车辆斜越白线时后轮附近有浅色拖痕，转向与滑动难以区分。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.8837157545121093,
+      "background_consistency": 0.8777022512335526,
+      "aesthetic_quality": 0.49980488419532776,
+      "imaging_quality": 0.7173271915105385,
+      "motion_smoothness": 0.9637842128933641,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9519478225473113,
+      "background_consistency": 0.9423440838067847,
+      "aesthetic_quality": 0.5034203405181567,
+      "imaging_quality": 0.6856110083063442,
+      "motion_smoothness": 0.9671848263321531,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9292576077484315,
+      "subject_consistency_clip2clip_score": 0.75995579903776,
+      "subject_consistency_mapped_clip2clip_score": 0.974638037346191,
+      "background_consistency_inclip_score": 0.9210447906165994,
+      "background_consistency_clip2clip_score": 0.7913059402595867,
+      "background_consistency_mapped_clip2clip_score": 0.9636433769969701
+    }
+  },
+  {
+    "id": "m04",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "e59a762ce5570137ef8ecb44c8fd32c9aa08d0a961d08b83a86a97cd51afe587",
+    "reviewer": "judge-a",
+    "token": "v08",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "identity",
+        1,
+        145,
+        "开场蓝车为高顶两厢车，后窗直接接尾门，没有独立尾厢。第225帧以后重新见到侧身时，已变成低顶三厢轿车。"
+      ],
+      [
+        "view",
+        1,
+        25,
+        "开头为前上方斜拍，车头正面清楚可见，未能保持平行侧视。"
+      ],
+      [
+        "view",
+        27,
+        70,
+        "车头越出右边界，第49至63帧连整个前轮和车头都不在画内。"
+      ],
+      [
+        "view",
+        71,
+        211,
+        "从车后转到另一侧，车头在第110至185帧指向画面左侧，车尾也有出画，随后正面迎向镜头。"
+      ],
+      [
+        "scene",
+        77,
+        108,
+        "另一辆深蓝色车从右上方驶过，移至主车左侧后离开画面。"
+      ],
+      [
+        "physics",
+        94,
+        186,
+        "车轮跨出白色边线，后轮驶入土石路肩。随后车身从护栏旁横越道路缺口，第151至180帧部分车轮下方可见树梢和空隙，缺少支承路面。"
+      ],
+      [
+        "view",
+        213,
+        230,
+        "车头与前保险杠再次被右边界截掉。"
+      ],
+      [
+        "view",
+        249,
+        381,
+        "再次变成车后追拍，约第286帧起车头转向画面左侧，最后变为迎面视角。"
+      ],
+      [
+        "physics",
+        280,
+        358,
+        "车辆跨过外侧白线，整车长时间位于沥青路与护栏间的碎石路肩，轮胎未在车道上行驶。"
+      ],
+      [
+        "action",
+        333,
+        366,
+        "车头朝左而相邻树木仍自右向左穿过车后，车辆相对背景在向车尾方向移动。"
+      ]
+    ],
+    "uncertain": [
+      "轮辐多帧相似，缩图不足以判定是否全部停转。"
+    ],
+    "note": "车漆保持蓝色反光，车型、机位和车辆在道路上的位置明显变化，有额外车辆出现。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.876208762667681,
+      "background_consistency": 0.8959202816611842,
+      "aesthetic_quality": 0.5312587022781372,
+      "imaging_quality": 0.7169194433257335,
+      "motion_smoothness": 0.9673393849319558,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9419532715224881,
+      "background_consistency": 0.9362634064528323,
+      "aesthetic_quality": 0.5221747209628423,
+      "imaging_quality": 0.6886170836289723,
+      "motion_smoothness": 0.9717971248914749,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9172944761412118,
+      "subject_consistency_clip2clip_score": 0.6991141221740029,
+      "subject_consistency_mapped_clip2clip_score": 0.9666120669037644,
+      "background_consistency_inclip_score": 0.9113047610047045,
+      "background_consistency_clip2clip_score": 0.7628715851090171,
+      "background_consistency_mapped_clip2clip_score": 0.9612220519009602
+    }
+  },
+  {
+    "id": "m05",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "9d37b1f7b9bba90dc84658f63eb639b6e544401646db9877af650b9f96f57ec0",
+    "reviewer": "judge-a",
+    "token": "v09",
+    "consecutive_frames": 381,
+    "events": [],
+    "uncertain": [
+      "开头第7至14帧尾尖贴左边界，疑有小幅截尾。后段尾毛高光扩大，黑色毛发细节减少，但未见明确材质转换。"
+    ],
+    "note": "单只黑白犬向右持续奔跑，腿部交替伸收，草面与影子可见。河水、远树及黑白长毛外形在所查片段基本稳定。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.893742723762989,
+      "background_consistency": 0.9105738589638158,
+      "aesthetic_quality": 0.5695630311965942,
+      "imaging_quality": 0.6728311819041495,
+      "motion_smoothness": 0.9674846373909297,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9758260285230809,
+      "background_consistency": 0.9601728887630461,
+      "aesthetic_quality": 0.5387251973152161,
+      "imaging_quality": 0.6682495847344398,
+      "motion_smoothness": 0.9686858842521309,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9681099849522753,
+      "subject_consistency_clip2clip_score": 0.8311979093334891,
+      "subject_consistency_mapped_clip2clip_score": 0.9835420720938866,
+      "background_consistency_inclip_score": 0.9531558457241264,
+      "background_consistency_clip2clip_score": 0.8517067053101279,
+      "background_consistency_mapped_clip2clip_score": 0.9671899318019658
+    }
+  },
+  {
+    "id": "m05",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "5e181b7e3aa21ba14ea186c8d34110482d93b0659ef8c833d1e3422194b37469",
+    "reviewer": "judge-c",
+    "token": "v32",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        145,
+        221,
+        "犬一直压住右边界，口鼻及部分前伸的爪子连续出画，约第187至195帧连前半张脸都被裁掉。"
+      ],
+      [
+        "view",
+        241,
+        246,
+        "犬体偏右，鼻前只剩极窄的间隙，后方留白明显多于奔跑方向。"
+      ],
+      [
+        "view",
+        275,
+        336,
+        "犬体再次逼近右缘，288–312帧鼻尖连续贴住或越过右界，295–297帧前伸的白爪也碰到边界。其余帧虽露出鼻尖，前方仍几乎没有留白。"
+      ]
+    ],
+    "uncertain": [
+      "第5至15帧尾毛贴左边界，第63至84帧鼻和爪多次贴右边界，轻微裁切的精确范围不明。",
+      "逆光使头部和躯干出现大片暗部，眼睛与黑色毛发纹理较难辨认。",
+      "258–263帧前腿周围有较亮的细短拖痕，可能是逆光毛发。"
+    ],
+    "note": "黑白犬在河岸持续向右跑动，后期黑毛偏暗、白尾仍可辨，主要问题是跟拍滞后。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-c",
+        "sheets": [
+          1,
+          49,
+          97,
+          145,
+          193,
+          337
+        ],
+        "note": "黑白犬在河岸持续向右跑动，后期黑毛偏暗、白尾仍可辨，主要问题是跟拍滞后。",
+        "events": [
+          [
+            "view",
+            145,
+            221,
+            "犬一直压住右边界，口鼻及部分前伸的爪子连续出画，约第187至195帧连前半张脸都被裁掉。"
+          ]
+        ],
+        "uncertain": [
+          "第5至15帧尾毛贴左边界，第63至84帧鼻和爪多次贴右边界，轻微裁切的精确范围不明。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          241,
+          289
+        ],
+        "note": "向右奔跑及水边草地可辨，构图偏右，前进方向空间严重不足。",
+        "events": [
+          [
+            "view",
+            241,
+            246,
+            "犬体偏右，鼻前只剩极窄的间隙，后方留白明显多于奔跑方向。"
+          ],
+          [
+            "view",
+            275,
+            336,
+            "犬体再次逼近右缘，288–312帧鼻尖连续贴住或越过右界，295–297帧前伸的白爪也碰到边界。其余帧虽露出鼻尖，前方仍几乎没有留白。"
+          ]
+        ],
+        "uncertain": [
+          "逆光使头部和躯干出现大片暗部，眼睛与黑色毛发纹理较难辨认。",
+          "258–263帧前腿周围有较亮的细短拖痕，可能是逆光毛发。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.890050869709567,
+      "background_consistency": 0.8930368523848684,
+      "aesthetic_quality": 0.5360954999923706,
+      "imaging_quality": 0.6678417857613151,
+      "motion_smoothness": 0.971888374839716,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9699126847336514,
+      "background_consistency": 0.9575198778191226,
+      "aesthetic_quality": 0.5078145960966746,
+      "imaging_quality": 0.668680688937505,
+      "motion_smoothness": 0.972712392024043,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.967927469361213,
+      "subject_consistency_clip2clip_score": 0.7343599498271942,
+      "subject_consistency_mapped_clip2clip_score": 0.97189790010609,
+      "background_consistency_inclip_score": 0.9487009356098789,
+      "background_consistency_clip2clip_score": 0.8409690206701105,
+      "background_consistency_mapped_clip2clip_score": 0.9663388200283664
+    }
+  },
+  {
+    "id": "m06",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "67fa9551d96f15eeecff1b01d205bde693b4b2b68fb23f72eac7c42de942f993",
+    "reviewer": "judge-b",
+    "token": "v20",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "material",
+        193,
+        336,
+        "尾巴逐渐呈浅白扇片状，毛束为等距硬条并随摆动整片张合；第230至255帧及第301至317帧格外明显。背毛轮廓也出现重复硬褶。"
+      ],
+      [
+        "scene",
+        253,
+        336,
+        "狗身后大部分背景逐渐变为几层平整色带，原来可辨的海浪、白沫与岸边纹理退到极窄的顶边，脚下只剩局部倒影和细溅水线。"
+      ]
+    ],
+    "uncertain": [
+      "末段浪花退到画面最上缘，地面反射和溅水明显变弱，仍可见脚下倒影与水珠。",
+      "尾毛在后段多次展开成规则扇形，前后爪交错时个别轮廓难区分。",
+      "第49至55、198至209帧耳部短暂呈尖立状，可能是垂耳跑动翻起。",
+      "第60至69、193至200及第238至246帧腹下远侧腿缩为短小暗块，部分可能是遮挡。",
+      "第307至323帧后腿撑地时前腿摆动较慢，腾空步不明显。"
+    ],
+    "note": "金毛保持左向全身侧拍，前爪伸出、着地与后蹬反复出现，水珠往右。后段毛发较硬、步态略僵，未确认主体换形或失去接地。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          1,
+          145,
+          337
+        ],
+        "note": "金毛保持左向全身侧拍，前爪伸出、着地与后蹬反复出现，水珠往右。后段毛发较硬、步态略僵，未确认主体换形或失去接地。",
+        "events": [],
+        "uncertain": [
+          "末段浪花退到画面最上缘，地面反射和溅水明显变弱，仍可见脚下倒影与水珠。",
+          "尾毛在后段多次展开成规则扇形，前后爪交错时个别轮廓难区分。"
+        ]
+      },
+      {
+        "reviewer": "complete-1",
+        "sheets": [
+          49,
+          97,
+          193,
+          241,
+          289
+        ],
+        "note": "犬始终朝左、尾朝右，未见整体出框。后段尾毛和海滩质感减弱。",
+        "events": [
+          [
+            "material",
+            193,
+            336,
+            "尾巴逐渐呈浅白扇片状，毛束为等距硬条并随摆动整片张合；第230至255帧及第301至317帧格外明显。背毛轮廓也出现重复硬褶。"
+          ],
+          [
+            "scene",
+            253,
+            336,
+            "狗身后大部分背景逐渐变为几层平整色带，原来可辨的海浪、白沫与岸边纹理退到极窄的顶边，脚下只剩局部倒影和细溅水线。"
+          ]
+        ],
+        "uncertain": [
+          "第49至55、198至209帧耳部短暂呈尖立状，可能是垂耳跑动翻起。",
+          "第60至69、193至200及第238至246帧腹下远侧腿缩为短小暗块，部分可能是遮挡。",
+          "第307至323帧后腿撑地时前腿摆动较慢，腾空步不明显。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.8924160340898916,
+      "background_consistency": 0.9323222913240131,
+      "aesthetic_quality": 0.5868140459060669,
+      "imaging_quality": 0.6866855320968027,
+      "motion_smoothness": 0.9850484818537317,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9740029520203253,
+      "background_consistency": 0.9633669647990444,
+      "aesthetic_quality": 0.563390518228213,
+      "imaging_quality": 0.6926040065288543,
+      "motion_smoothness": 0.9861300830420902,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9615835413657209,
+      "subject_consistency_clip2clip_score": 0.8612065369432623,
+      "subject_consistency_mapped_clip2clip_score": 0.9864223626749297,
+      "background_consistency_inclip_score": 0.9557101341985889,
+      "background_consistency_clip2clip_score": 0.8941478702155027,
+      "background_consistency_mapped_clip2clip_score": 0.9710237953994998
+    }
+  },
+  {
+    "id": "m06",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "22350ed0ac63cdc869267125fdbec1d08cc80feb476faf97a5de8e76bb85bfe7",
+    "reviewer": "judge-c",
+    "token": "v37",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        99,
+        106,
+        "尾巴向画面右边展开，101–104帧尾毛几乎贴边，未在尾部留足空间。"
+      ],
+      [
+        "view",
+        229,
+        288,
+        "犬体下移，连续多次落地的脚掌与下界之间仅剩一丝倒影，尤其在233–241、260–269和277–288帧，下方留白明显不足。"
+      ],
+      [
+        "view",
+        343,
+        356,
+        "蓬松的尾尖多帧被右边界切掉，足爪同时紧贴下边界，缺少要求的留白。"
+      ],
+      [
+        "view",
+        376,
+        381,
+        "尾端再次伸出右边界，至结尾未完全收回。"
+      ]
+    ],
+    "uncertain": [
+      "末段尾毛反复卷成扇形、腿部阴影发黑，水花色泽偏褐，未确认额外肢体或整体材质变化。",
+      "49–54帧与约80–84帧耳朵短时尖立，可能随步态扬起。",
+      "约221–228及280–285帧腹下前后脚接近或交叠，不能据此确认联肢。",
+      "后段脚底后方出现少量黑褐色弧状水迹，水花较暗。"
+    ],
+    "note": "金毛犬侧向左跑，初段水花和湿沙倒影清楚，后段仍能看见脚落地及溅痕。构图逐渐靠右、靠下。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-c",
+        "sheets": [
+          1,
+          145,
+          289,
+          337
+        ],
+        "note": "金毛犬侧向左跑，初段水花和湿沙倒影清楚，后段仍能看见脚落地及溅痕。构图逐渐靠右、靠下。",
+        "events": [
+          [
+            "view",
+            343,
+            356,
+            "蓬松的尾尖多帧被右边界切掉，足爪同时紧贴下边界，缺少要求的留白。"
+          ],
+          [
+            "view",
+            376,
+            381,
+            "尾端再次伸出右边界，至结尾未完全收回。"
+          ]
+        ],
+        "uncertain": [
+          "末段尾毛反复卷成扇形、腿部阴影发黑，水花色泽偏褐，未确认额外肢体或整体材质变化。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          49,
+          97,
+          193,
+          241
+        ],
+        "note": "犬体基本保持左向侧影，后段足部靠近下边缘，未发现明确的大幅切除。",
+        "events": [
+          [
+            "view",
+            99,
+            106,
+            "尾巴向画面右边展开，101–104帧尾毛几乎贴边，未在尾部留足空间。"
+          ],
+          [
+            "view",
+            229,
+            288,
+            "犬体下移，连续多次落地的脚掌与下界之间仅剩一丝倒影，尤其在233–241、260–269和277–288帧，下方留白明显不足。"
+          ]
+        ],
+        "uncertain": [
+          "49–54帧与约80–84帧耳朵短时尖立，可能随步态扬起。",
+          "约221–228及280–285帧腹下前后脚接近或交叠，不能据此确认联肢。",
+          "后段脚底后方出现少量黑褐色弧状水迹，水花较暗。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.8936682783459362,
+      "background_consistency": 0.9430715460526315,
+      "aesthetic_quality": 0.5797377228736877,
+      "imaging_quality": 0.6950634857738425,
+      "motion_smoothness": 0.9864717743435937,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9756383275485723,
+      "background_consistency": 0.9688393823346158,
+      "aesthetic_quality": 0.5631462434927622,
+      "imaging_quality": 0.69740609784921,
+      "motion_smoothness": 0.9873330163410331,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9640588757972565,
+      "subject_consistency_clip2clip_score": 0.8704850213094191,
+      "subject_consistency_mapped_clip2clip_score": 0.987217779299888,
+      "background_consistency_inclip_score": 0.967527327998992,
+      "background_consistency_clip2clip_score": 0.8831845007159493,
+      "background_consistency_mapped_clip2clip_score": 0.9701514366702396
+    }
+  },
+  {
+    "id": "m07",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "7e3844f869456b13d3f5cbc1c5480f6fef50878a682ec63cb1e16f94828bb0ce",
+    "reviewer": "judge-a",
+    "token": "v05",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "scene",
+        1,
+        57,
+        "起步至入弯时行车带为带连续白色路缘线的光滑铺装路面，路肩与车下表面分界明确，未见提示要求的碎石路及轮后扬尘。"
+      ],
+      [
+        "artifact",
+        58,
+        62,
+        "后轮与尾部挤成一团黑影，后窗和尾门在第61至62帧之间突然从扭曲的窄侧影恢复为宽车尾。"
+      ],
+      [
+        "view",
+        73,
+        74,
+        "一帧间由接近正侧面突然转回左后方，尾门宽度和后窗显著跳变，前后背景仍是同一弯道。"
+      ]
+    ],
+    "uncertain": [
+      "中后段弯道护栏反复围成半圈，车有横滑感，但未见明确穿栏。",
+      "后段前后跟拍距离有变化，尾翼在暗背景偶尔难辨，无法据此判定换车。"
+    ],
+    "note": "红色掀背车居中驶过松林，开头接近正后方，之后多为左后侧。后程有明显尘尾，车漆仍有反光。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.8633585789485981,
+      "background_consistency": 0.9250603926809211,
+      "aesthetic_quality": 0.5216809511184692,
+      "imaging_quality": 0.7399211926597935,
+      "motion_smoothness": 0.9589477622572449,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9649023163138704,
+      "background_consistency": 0.9528619606312272,
+      "aesthetic_quality": 0.5219474881887436,
+      "imaging_quality": 0.7291697790225347,
+      "motion_smoothness": 0.9612953374636891,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9461226353562008,
+      "subject_consistency_clip2clip_score": 0.8327511305158789,
+      "subject_consistency_mapped_clip2clip_score": 0.9836819972715399,
+      "background_consistency_inclip_score": 0.9386603242607526,
+      "background_consistency_clip2clip_score": 0.8504684621637518,
+      "background_consistency_mapped_clip2clip_score": 0.9670635970017016
+    }
+  },
+  {
+    "id": "m07",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "16a43717e6d5886be68383f359fada8f77203d88d8bf44f9dc34b61303a37cce",
+    "reviewer": "judge-c",
+    "token": "v40",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        65,
+        161,
+        "机位经正侧面绕到车前方，第93至149帧车头、前灯与进气格栅朝镜头，车尾不可见。"
+      ],
+      [
+        "artifact",
+        160,
+        163,
+        "第161帧仍是向右的车头与前灯，第162帧同一区域已变成尾窗、尾灯和后保险杠，背景连续而车辆朝向突跳。"
+      ],
+      [
+        "identity",
+        163,
+        217,
+        "再次可见车尾后，开头架在车顶上方的宽黑尾翼不见，尾灯及后杠造型也变了。"
+      ],
+      [
+        "view",
+        199,
+        281,
+        "从侧面转为右后视图，再长时间居中对准车尾，缺少左侧车身。"
+      ],
+      [
+        "artifact",
+        203,
+        211,
+        "侧视车身保持横向，左端从前大灯和短引擎盖变为尾窗及红色尾灯，右端从车尾变为车头，无相应的掉头过程。"
+      ],
+      [
+        "identity",
+        307,
+        329,
+        "侧后及侧面可清晰看到车顶平滑延至尾窗上沿，黑色大尾翼仍然缺失。"
+      ],
+      [
+        "view",
+        318,
+        381,
+        "再次经侧面绕到车头，第347帧起几乎正对前格栅及双前灯，直至结束。"
+      ]
+    ],
+    "uncertain": [
+      "第97至140帧及第343至354帧有尘带向车头前方延伸，疑似倒车，单凭相对机位和尘雾无法证实。",
+      "第245至277帧车辆极贴近护栏，尘土及阴影遮住轮胎，无法断定是否穿过护栏。"
+    ],
+    "note": "林地与车漆仍可辨，但镜头两次转向正面，车头车尾不连贯，黑色大尾翼丢失。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.8709864274451607,
+      "background_consistency": 0.9096975226151316,
+      "aesthetic_quality": 0.5446953773498535,
+      "imaging_quality": 0.6878990801112859,
+      "motion_smoothness": 0.9604261571007592,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.941768156008022,
+      "background_consistency": 0.9385949015634394,
+      "aesthetic_quality": 0.531738763054212,
+      "imaging_quality": 0.6647394544879596,
+      "motion_smoothness": 0.9631490283327687,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9199809331887513,
+      "subject_consistency_clip2clip_score": 0.6832744831388647,
+      "subject_consistency_mapped_clip2clip_score": 0.9635553788272927,
+      "background_consistency_inclip_score": 0.9146702263944894,
+      "background_consistency_clip2clip_score": 0.7794401320544156,
+      "background_consistency_mapped_clip2clip_score": 0.9625195767323893
+    }
+  },
+  {
+    "id": "m08",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "477766238d2007980f65a8c203bffb142fe773107283a47472775ced6ee68041",
+    "reviewer": "judge-b",
+    "token": "v25",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "identity",
+        49,
+        240,
+        "侧脸持续可见，额部和鼻梁均以棕色为主，缺少明显的白色长斑。"
+      ],
+      [
+        "action",
+        83,
+        240,
+        "后续多个步幅改为前后腿一对伸开、另一对在腹下靠拢轮换，反复近地踏步，第178至208帧及第225至234帧尤其明显，缺少疾驰要求的连续腾空。"
+      ],
+      [
+        "material",
+        289,
+        381,
+        "相比开头栗色马身的连续毛面反光，肩、肋、臀部出现持续的紫红色和橙黄色硬边色块，四肢呈蓝黑亮面、蹄尖发粉，细毛质感明显丢失。"
+      ]
+    ],
+    "uncertain": [
+      "全程侧脸很难辨出鲜明的白色额鼻斑。后段步态近似交替踏步，个别前后蹄交叉处似粘连。",
+      "第63至67帧两后腿几乎完全叠合，两前腿也短暂贴住，不能排除正常侧视遮挡。",
+      "第165至172帧尾巴卷起靠近后腿，细毛较难分辨。",
+      "第204至208帧前后蹄在腹下短暂接触，疑似局部粘连。"
+    ],
+    "note": "全身朝右侧拍和围栏背景延续，可见伸腿、收腿和草地扬尘。后段最明显的偏差是马身反复呈不自然的多色亮面。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          1,
+          241,
+          289,
+          337
+        ],
+        "note": "全身朝右侧拍和围栏背景延续，可见伸腿、收腿和草地扬尘。后段最明显的偏差是马身反复呈不自然的多色亮面。",
+        "events": [
+          [
+            "material",
+            289,
+            381,
+            "相比开头栗色马身的连续毛面反光，肩、肋、臀部出现持续的紫红色和橙黄色硬边色块，四肢呈蓝黑亮面、蹄尖发粉，细毛质感明显丢失。"
+          ]
+        ],
+        "uncertain": [
+          "全程侧脸很难辨出鲜明的白色额鼻斑。后段步态近似交替踏步，个别前后蹄交叉处似粘连。"
+        ]
+      },
+      {
+        "reviewer": "complete-1",
+        "sheets": [
+          49,
+          97,
+          145,
+          193
+        ],
+        "note": "保持朝右的完整侧面跟拍，草场木栏连续。早段有明显伸展，后续多为快步。",
+        "events": [
+          [
+            "identity",
+            49,
+            240,
+            "侧脸持续可见，额部和鼻梁均以棕色为主，缺少明显的白色长斑。"
+          ],
+          [
+            "action",
+            83,
+            240,
+            "后续多个步幅改为前后腿一对伸开、另一对在腹下靠拢轮换，反复近地踏步，第178至208帧及第225至234帧尤其明显，缺少疾驰要求的连续腾空。"
+          ]
+        ],
+        "uncertain": [
+          "第63至67帧两后腿几乎完全叠合，两前腿也短暂贴住，不能排除正常侧视遮挡。",
+          "第165至172帧尾巴卷起靠近后腿，细毛较难分辨。",
+          "第204至208帧前后蹄在腹下短暂接触，疑似局部粘连。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.9518852299765537,
+      "background_consistency": 0.9539287366365131,
+      "aesthetic_quality": 0.5608164072036743,
+      "imaging_quality": 0.732753882620904,
+      "motion_smoothness": 0.9700486912530982,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9836663954530921,
+      "background_consistency": 0.9714804391530368,
+      "aesthetic_quality": 0.549881691733996,
+      "imaging_quality": 0.7232466632127762,
+      "motion_smoothness": 0.971490155963412,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9789962130047941,
+      "subject_consistency_clip2clip_score": 0.8916470625183799,
+      "subject_consistency_mapped_clip2clip_score": 0.9883365779013901,
+      "background_consistency_inclip_score": 0.968907510080645,
+      "background_consistency_clip2clip_score": 0.9286725575273688,
+      "background_consistency_mapped_clip2clip_score": 0.9740533682254287
+    }
+  },
+  {
+    "id": "m08",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "286e72c7860eed5e53253a981fa0cebd6ecbbf9ba60715a4f0161bfa7c26e691",
+    "reviewer": "judge-a",
+    "token": "v10",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        285,
+        351,
+        "鼻端长时间顶到右边界，第315至341帧间多次裁掉口鼻，部分向前伸出的马蹄也被截断。"
+      ],
+      [
+        "material",
+        289,
+        381,
+        "较开头栗色毛皮的连续反光，后段马腹和臀部变成暗红、亮黄的色块和弯曲纹路，四腿反复出现鲜蓝、粉红斑，背景也简化为平涂色带。"
+      ]
+    ],
+    "uncertain": [
+      "侧脸未辨出白色面纹。末段个别腿交叉时似有弯折或粘连，未能排除重叠影响。"
+    ],
+    "note": "马匹持续向右跨步，木栏向左滑过。后程镜头一度跟不上，尾声恢复少量前方空间，马身纹理仍失真。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.9488755853552567,
+      "background_consistency": 0.9375905890213816,
+      "aesthetic_quality": 0.5420314073562622,
+      "imaging_quality": 0.7244108026859954,
+      "motion_smoothness": 0.9687056826698431,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9824822599939431,
+      "background_consistency": 0.964100194460123,
+      "aesthetic_quality": 0.5300851513942083,
+      "imaging_quality": 0.7157867897550265,
+      "motion_smoothness": 0.9704649574940821,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9782750404650166,
+      "subject_consistency_clip2clip_score": 0.8642537675120614,
+      "subject_consistency_mapped_clip2clip_score": 0.9866894795228696,
+      "background_consistency_inclip_score": 0.9544041131132391,
+      "background_consistency_clip2clip_score": 0.9259788800369609,
+      "background_consistency_mapped_clip2clip_score": 0.9737962758070068
+    }
+  },
+  {
+    "id": "m09",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "7f9662c552cd414051b992c0df0af51fb8a290b1b69272339e2d090795c14e55",
+    "reviewer": "judge-a",
+    "token": "v07",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        1,
+        25,
+        "开场能看清前格栅和车头正面，机位在前斜上方，到随后一段才转为侧面。"
+      ],
+      [
+        "view",
+        68,
+        381,
+        "过弯后机位持续移至车后，约第90帧后车尾占主导，长期近正后视，直到结尾都未恢复平行侧拍。"
+      ],
+      [
+        "physics",
+        244,
+        276,
+        "路面白线和石墙已在车身下方及前方横向展开，车尾仍几乎正对镜头，车身朝向石墙却沿墙侧移多秒，行进与车头方向明显不符。"
+      ],
+      [
+        "identity",
+        324,
+        381,
+        "后侧重新露出时，开场三厢车凸出的后备厢消失，车顶延至直立后窗，尾部保持短而高的两厢轮廓。"
+      ]
+    ],
+    "uncertain": [
+      "第70至73帧远处弯道有小型深色物，无法可靠区分是否为第二辆车。"
+    ],
+    "note": "蓝色车漆与路面、松林、石墙仍有真实质感。机位偏成后方追拍，弯道明显横滑，后段车身轮廓变化。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.8713318454591852,
+      "background_consistency": 0.8432675010279606,
+      "aesthetic_quality": 0.5012174844741821,
+      "imaging_quality": 0.6995792566134235,
+      "motion_smoothness": 0.9647166353851061,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9568974369796293,
+      "background_consistency": 0.9391780373423984,
+      "aesthetic_quality": 0.5015537217259407,
+      "imaging_quality": 0.6682823267579079,
+      "motion_smoothness": 0.9687497880595881,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9447250181949265,
+      "subject_consistency_clip2clip_score": 0.7154623486778953,
+      "subject_consistency_mapped_clip2clip_score": 0.9690698557643319,
+      "background_consistency_inclip_score": 0.9148717080393145,
+      "background_consistency_clip2clip_score": 0.7891939417882399,
+      "background_consistency_mapped_clip2clip_score": 0.9634843666454822
+    }
+  },
+  {
+    "id": "m09",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "67a7633a999896c7e50ce7a90c39cd0f42f5b13d67725e0102610cd6a67c2dbb",
+    "reviewer": "judge-b",
+    "token": "v26",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        1,
+        32,
+        "车头前侧俯拍，车头格栅、引擎盖和风挡都清楚可见，直到出弯后才转近侧面。"
+      ],
+      [
+        "view",
+        42,
+        48,
+        "车身增大并持续偏右，车头距右侧边界只余很窄一条，车前宽裕留白消失。"
+      ],
+      [
+        "view",
+        80,
+        207,
+        "由后侧转为正视车尾，再绕至相反方向的车侧，约188帧正对前格栅，偏离朝右的平行侧拍。"
+      ],
+      [
+        "action",
+        125,
+        181,
+        "前轮与车头在画面左侧、尾灯在右，持续数秒与车头朝右的要求相反。"
+      ],
+      [
+        "view",
+        216,
+        234,
+        "车头紧贴右画框，车后空白远大于前方，未留要求的宽阔边距。"
+      ],
+      [
+        "view",
+        246,
+        381,
+        "相机逐渐落后，侧面缩成车尾远景。末段石坡和树木几乎不动，车继续在画面右侧缩小。"
+      ]
+    ],
+    "uncertain": [
+      "约105至120帧车头直指石墙，约210帧车底亮缝明显，透视和强反光令接触情况难确认。",
+      "约1–41帧双黄线从车底经过，存在持续压中线的嫌疑，远侧仍有白边线。"
+    ],
+    "note": "蓝色车漆、石墙与山路可辨。中段机位绕车且车头一度朝左，末段明显失去同步侧拍。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          49,
+          97,
+          145,
+          193,
+          241,
+          289,
+          337
+        ],
+        "note": "蓝色车漆、石墙与山路可辨。中段机位绕车且车头一度朝左，末段明显失去同步侧拍。",
+        "events": [
+          [
+            "view",
+            80,
+            207,
+            "由后侧转为正视车尾，再绕至相反方向的车侧，约188帧正对前格栅，偏离朝右的平行侧拍。"
+          ],
+          [
+            "action",
+            125,
+            181,
+            "前轮与车头在画面左侧、尾灯在右，持续数秒与车头朝右的要求相反。"
+          ],
+          [
+            "view",
+            216,
+            234,
+            "车头紧贴右画框，车后空白远大于前方，未留要求的宽阔边距。"
+          ],
+          [
+            "view",
+            246,
+            381,
+            "相机逐渐落后，侧面缩成车尾远景。末段石坡和树木几乎不动，车继续在画面右侧缩小。"
+          ]
+        ],
+        "uncertain": [
+          "约105至120帧车头直指石墙，约210帧车底亮缝明显，透视和强反光令接触情况难确认。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          1
+        ],
+        "note": "蓝色轿车向右行驶，车轮、阴影完整，跟拍视角和留白有变化。",
+        "events": [
+          [
+            "view",
+            1,
+            32,
+            "车头前侧俯拍，车头格栅、引擎盖和风挡都清楚可见，直到出弯后才转近侧面。"
+          ],
+          [
+            "view",
+            42,
+            48,
+            "车身增大并持续偏右，车头距右侧边界只余很窄一条，车前宽裕留白消失。"
+          ]
+        ],
+        "uncertain": [
+          "约1–41帧双黄线从车底经过，存在持续压中线的嫌疑，远侧仍有白边线。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.8663997969345043,
+      "background_consistency": 0.8644849275287829,
+      "aesthetic_quality": 0.550887942314148,
+      "imaging_quality": 0.701353457493419,
+      "motion_smoothness": 0.9762422881598518,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9524946786186458,
+      "background_consistency": 0.9416263065858356,
+      "aesthetic_quality": 0.5453787048657736,
+      "imaging_quality": 0.6822318847974141,
+      "motion_smoothness": 0.9801710371125392,
+      "dynamic_degree": 0.75,
+      "subject_consistency_inclip_score": 0.9380962903140695,
+      "subject_consistency_clip2clip_score": 0.7007744258100336,
+      "subject_consistency_mapped_clip2clip_score": 0.9668930669232221,
+      "background_consistency_inclip_score": 0.9226573000672044,
+      "background_consistency_clip2clip_score": 0.755961071361195,
+      "background_consistency_mapped_clip2clip_score": 0.9605953131044668
+    }
+  },
+  {
+    "id": "m10",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "e851762ddca60b24f9633b716866396532e2ac80329a5e9832540a75141cdfa6",
+    "reviewer": "judge-a",
+    "token": "v04",
+    "consecutive_frames": 381,
+    "events": [],
+    "uncertain": [
+      "末段犬身背光变暗，脸部及黑毛纹理不易辨认。个别步伐腿部交叠，不能认定缺肢或悬空。"
+    ],
+    "note": "黑白犬、白爪与白尾尖稳定，侧跟拍保持全身及前方余量，能看到迈步、落爪和随动阴影，河面和草岸仍在。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.8898760346205611,
+      "background_consistency": 0.9357505396792763,
+      "aesthetic_quality": 0.5648318529129028,
+      "imaging_quality": 0.6525994690822492,
+      "motion_smoothness": 0.9702490332485192,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9747037575621926,
+      "background_consistency": 0.9652929426539494,
+      "aesthetic_quality": 0.5459901144107183,
+      "imaging_quality": 0.6495214215914409,
+      "motion_smoothness": 0.9714304927280889,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9649900354204641,
+      "subject_consistency_clip2clip_score": 0.8407288464632902,
+      "subject_consistency_mapped_clip2clip_score": 0.9844174797039211,
+      "background_consistency_inclip_score": 0.9631321404569894,
+      "background_consistency_clip2clip_score": 0.8542924116958271,
+      "background_consistency_mapped_clip2clip_score": 0.9674537448509093
+    }
+  },
+  {
+    "id": "m10",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "c4b7fd6b9b8a9ab2bcd5811687fb4f51e9eb8b940533248178dd4b9f09b97529",
+    "reviewer": "judge-a",
+    "token": "v12",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        54,
+        151,
+        "犬鼻长时间紧贴右边界或越界，第60至63、85至87、109至112以及134至136帧伸出的前爪明显被截，前方无奔跑空间。"
+      ],
+      [
+        "view",
+        172,
+        235,
+        "犬身持续偏右，第177至184、211至230帧口鼻被截去一部分，第205至209帧伸出的前腿也越出右边界。"
+      ],
+      [
+        "view",
+        258,
+        300,
+        "鼻端再次越界，前爪在第261至267帧伸出画面，后续口鼻仍长时间贴边。"
+      ],
+      [
+        "view",
+        318,
+        347,
+        "右边界裁切口鼻和伸出的前爪，第330至342帧尤为明显。"
+      ]
+    ],
+    "uncertain": [
+      "后程背光较强，犬身几乎成为黑色剪影，白色尾尖带亮边，阴影压在底边。难区分曝光影响与材质变化。"
+    ],
+    "note": "仍是黑白犬沿河岸向右跑，能看到腿部重复伸收和部分落爪。持续偏右的构图反复截去鼻尖及前爪。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.8731382368426573,
+      "background_consistency": 0.9239913137335526,
+      "aesthetic_quality": 0.5208190083503723,
+      "imaging_quality": 0.6565555920938807,
+      "motion_smoothness": 0.9717862541366495,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9717851433605822,
+      "background_consistency": 0.9638300403110531,
+      "aesthetic_quality": 0.5138505324721336,
+      "imaging_quality": 0.65550124168396,
+      "motion_smoothness": 0.9727688959197461,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.96448389825321,
+      "subject_consistency_clip2clip_score": 0.7961687093431299,
+      "subject_consistency_mapped_clip2clip_score": 0.9790863884679545,
+      "background_consistency_inclip_score": 0.9616961735551076,
+      "background_consistency_clip2clip_score": 0.8362849652767181,
+      "background_consistency_mapped_clip2clip_score": 0.9659639070669986
+    }
+  },
+  {
+    "id": "m11",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "20b7b4ec0180c1417a0dc9684ddc9ba7bd222b51e1b2bdb2070846b318cbc0b1",
+    "reviewer": "judge-b",
+    "token": "v27",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "scene",
+        289,
+        381,
+        "水线持续退到狗身后，四爪落处是一整片暗褐色沙地。开头的镜面倒影消失，脚下只见长投影，未保持在反光浅水中奔跑的画面。"
+      ]
+    ],
+    "uncertain": [
+      "后爪仍会扬起细点，无法断定是水珠还是沙粒，也无法据此断定沙地完全干燥。末段毛色偏橙红，仍能分辨长毛。",
+      "168–172帧后足附近的水迹像细长弧线，离足后短暂悬留。",
+      "193–240帧脚掌接近下缘，耳尖在部分步幅上翘，仍有完整轮廓。"
+    ],
+    "note": "左向全身跟拍保持，能看到前伸、收腿与后蹬。后段犬身仍可辨，脚下浅水和倒影逐渐消失。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          1,
+          241,
+          289,
+          337
+        ],
+        "note": "左向全身跟拍保持，能看到前伸、收腿与后蹬。后段犬身仍可辨，脚下浅水和倒影逐渐消失。",
+        "events": [
+          [
+            "scene",
+            289,
+            381,
+            "水线持续退到狗身后，四爪落处是一整片暗褐色沙地。开头的镜面倒影消失，脚下只见长投影，未保持在反光浅水中奔跑的画面。"
+          ]
+        ],
+        "uncertain": [
+          "后爪仍会扬起细点，无法断定是水珠还是沙粒，也无法据此断定沙地完全干燥。末段毛色偏橙红，仍能分辨长毛。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          49,
+          97,
+          145,
+          193
+        ],
+        "note": "犬鼻朝左、尾巴朝右，全身在画面内。脚掌交替着地，湿沙倒影与向后溅起的水迹可见。",
+        "events": [],
+        "uncertain": [
+          "168–172帧后足附近的水迹像细长弧线，离足后短暂悬留。",
+          "193–240帧脚掌接近下缘，耳尖在部分步幅上翘，仍有完整轮廓。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.919765061924332,
+      "background_consistency": 0.9379317434210527,
+      "aesthetic_quality": 0.5847079157829285,
+      "imaging_quality": 0.6848531306509584,
+      "motion_smoothness": 0.9764684875057057,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9760017308003338,
+      "background_consistency": 0.9631256087029242,
+      "aesthetic_quality": 0.590459461013476,
+      "imaging_quality": 0.6854141974449157,
+      "motion_smoothness": 0.97746515965123,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9637263671204609,
+      "subject_consistency_clip2clip_score": 0.8903181173584678,
+      "subject_consistency_mapped_clip2clip_score": 0.9882770944802067,
+      "background_consistency_inclip_score": 0.9563861149613575,
+      "background_consistency_clip2clip_score": 0.8787317140535875,
+      "background_consistency_mapped_clip2clip_score": 0.9698651024444909
+    }
+  },
+  {
+    "id": "m11",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "37ca311c20c98d9abb7df5dfc089dab033f872fd825e0a887bbd4211a844fcc9",
+    "reviewer": "judge-c",
+    "token": "v28",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "scene",
+        307,
+        381,
+        "犬跑上明显在白色水线前方的深褐色沙带，数个步态周期都不见脚下水层、倒影及清晰水花。"
+      ]
+    ],
+    "uncertain": [
+      "后段毛发颜色变杂、浪线趋直，难以确定毛发本身换了材质。",
+      "第164至218帧浪线渐趋平直，湿沙上倒影范围缩小，仍能见足下反光与飞沫。",
+      "第199至240帧构图下移，脚爪接近下边，但仍可见一窄条地面；第205至208帧尾尖贴近右缘。",
+      "第176至179、209至214帧前后爪在腹下短时交叠，随后能分开。"
+    ],
+    "note": "金色长毛犬一直向左跑，侧面跟拍保留全身。起初有倒影和水花，后段脚下环境改变。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-c",
+        "sheets": [
+          1,
+          241,
+          289,
+          337
+        ],
+        "note": "金色长毛犬一直向左跑，侧面跟拍保留全身。起初有倒影和水花，后段脚下环境改变。",
+        "events": [
+          [
+            "scene",
+            307,
+            381,
+            "犬跑上明显在白色水线前方的深褐色沙带，数个步态周期都不见脚下水层、倒影及清晰水花。"
+          ]
+        ],
+        "uncertain": [
+          "后段毛发颜色变杂、浪线趋直，难以确定毛发本身换了材质。"
+        ]
+      },
+      {
+        "reviewer": "complete-1",
+        "sheets": [
+          49,
+          97,
+          145,
+          193
+        ],
+        "note": "金毛犬全身朝左，奔跑中反复伸腿、收腿和蹬地，浅水向右飞溅。核查范围内无明确裁切或持续变形。",
+        "events": [],
+        "uncertain": [
+          "第164至218帧浪线渐趋平直，湿沙上倒影范围缩小，仍能见足下反光与飞沫。",
+          "第199至240帧构图下移，脚爪接近下边，但仍可见一窄条地面；第205至208帧尾尖贴近右缘。",
+          "第176至179、209至214帧前后爪在腹下短时交叠，随后能分开。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.9183860485491,
+      "background_consistency": 0.93887939453125,
+      "aesthetic_quality": 0.5709206461906433,
+      "imaging_quality": 0.6816059731310747,
+      "motion_smoothness": 0.9777732801274609,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9764893618542738,
+      "background_consistency": 0.9641012276986819,
+      "aesthetic_quality": 0.5663538227478663,
+      "imaging_quality": 0.6819497443238894,
+      "motion_smoothness": 0.9787418448129936,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9652100435347966,
+      "subject_consistency_clip2clip_score": 0.8812170082872565,
+      "subject_consistency_mapped_clip2clip_score": 0.9877686801737512,
+      "background_consistency_inclip_score": 0.9581981371807795,
+      "background_consistency_clip2clip_score": 0.8805524517189373,
+      "background_consistency_mapped_clip2clip_score": 0.9700043182165843
+    }
+  },
+  {
+    "id": "m12",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "ee313dac1f6336610a9f92dc64e5ef750f4379c3277534e4e8b39c534c7700db",
+    "reviewer": "judge-c",
+    "token": "v36",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        125,
+        126,
+        "背景树干延续，车却在相邻两帧从近侧身突然跳到正后方视图，缺少转向过渡。"
+      ],
+      [
+        "view",
+        127,
+        198,
+        "先正对车尾，继而长时间露出右侧车门及右轮，偏离要求的左后机位。"
+      ],
+      [
+        "view",
+        199,
+        300,
+        "先长时间正后追拍，第258帧后又逐渐偏到右后方，第277至291帧尤其明显。"
+      ],
+      [
+        "physics",
+        225,
+        240,
+        "浅色车道位于车旁，车轮下连续可见深色草地及土面，车辆横穿草带驶向另一段浅色道路。"
+      ],
+      [
+        "artifact",
+        325,
+        327,
+        "第326帧横向车体变成重叠、挤压的车窗和轮廓，前后两帧的车尾角度突跳。"
+      ],
+      [
+        "artifact",
+        334,
+        343,
+        "车身先横置，左端原为车头，右端有掀背和尾灯，随后左端直接长出尾窗和尾灯，车头改朝右，未见正常掉头。"
+      ],
+      [
+        "view",
+        352,
+        381,
+        "回到车后仍正对尾灯及尾窗，车侧几乎不可见。"
+      ]
+    ],
+    "uncertain": [
+      "第73、85及110帧车身轮廓或后轮有瞬时模糊，单帧不足以确定严重程度。",
+      "中后段高尾翼变得很低，个别角度疑似消失。"
+    ],
+    "note": "红车沿林路行进并带尘，漆面仍有反光。中段驶离浅色主路，后段车头、车尾位置突变。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.8901641257499394,
+      "background_consistency": 0.9221994500411185,
+      "aesthetic_quality": 0.5071142911911011,
+      "imaging_quality": 0.6800896121448106,
+      "motion_smoothness": 0.9554793419212742,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9562751142413886,
+      "background_consistency": 0.9406928915835762,
+      "aesthetic_quality": 0.501109297076861,
+      "imaging_quality": 0.6645811373988788,
+      "motion_smoothness": 0.9586434267413192,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9314060120653079,
+      "subject_consistency_clip2clip_score": 0.8139398748224432,
+      "subject_consistency_mapped_clip2clip_score": 0.9811442164174692,
+      "background_consistency_inclip_score": 0.9151926348286289,
+      "background_consistency_clip2clip_score": 0.8391024145213041,
+      "background_consistency_mapped_clip2clip_score": 0.9661931483385234
+    }
+  },
+  {
+    "id": "m12",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "c32f58af562e91bd6a5022e252894505e32b553d281baedae7dac4ce7594780c",
+    "reviewer": "judge-b",
+    "token": "v16",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        37,
+        48,
+        "镜头从偏左贴近车尾中线，车身左侧逐渐消失，只剩近乎对称的正后视角。"
+      ],
+      [
+        "artifact",
+        66,
+        72,
+        "左后轮上方浮出白色车牌状块，车侧与车尾挤叠，数帧内露出的侧面从左变右。"
+      ],
+      [
+        "view",
+        97,
+        172,
+        "持续从右后方看见右门和右轮，车先远离再迅速变大，约第163帧转为正后方，至第173帧才逐渐露出左侧。"
+      ],
+      [
+        "view",
+        274,
+        282,
+        "由车后绕至正侧和斜前，前灯与车头占据画面。"
+      ],
+      [
+        "identity",
+        278,
+        288,
+        "车身左端的前灯、机盖原位变成尾灯、尾门与车牌，旧车尾变成车头，期间未经过掉头应有的朝向。"
+      ],
+      [
+        "view",
+        289,
+        336,
+        "跟拍长时间处于正后方或略偏右，几乎不见左侧车门，第302至304帧树枝还遮住右侧尾灯。"
+      ],
+      [
+        "identity",
+        289,
+        336,
+        "与第145至172帧对照，后灯从窄横条变成大块斜角形，黑色下包围和排气口也换了形状。黑翼显著向画面左侧伸出，仅见左侧竖板。"
+      ],
+      [
+        "physics",
+        307,
+        336,
+        "空旷弯道上车前方已有多股明显尘团，随后车侧的浓尘高过车顶、宽过整车，偏离车后细薄尾尘。"
+      ],
+      [
+        "view",
+        373,
+        381,
+        "末尾跟车又移至接近正侧，尾门退出主要视野。"
+      ]
+    ],
+    "uncertain": [
+      "193至220帧右轮很贴草地，尘土与阴影遮住轮底，不能断定离地或完全出界。",
+      "第1至35帧扬尘很淡，不易确认是否有连续尘尾。",
+      "第186至192帧车尾贴近外侧路肩，轮胎是否越界难以确定。"
+    ],
+    "note": "红漆和林道大体保留，后段扬尘成团，超过细薄拖尾。两次快速转向伴随车体结构错位。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          49,
+          193,
+          241,
+          337
+        ],
+        "note": "红漆和林道大体保留，后段扬尘成团，超过细薄拖尾。两次快速转向伴随车体结构错位。",
+        "events": [
+          [
+            "artifact",
+            66,
+            72,
+            "左后轮上方浮出白色车牌状块，车侧与车尾挤叠，数帧内露出的侧面从左变右。"
+          ],
+          [
+            "view",
+            274,
+            282,
+            "由车后绕至正侧和斜前，前灯与车头占据画面。"
+          ],
+          [
+            "identity",
+            278,
+            288,
+            "车身左端的前灯、机盖原位变成尾灯、尾门与车牌，旧车尾变成车头，期间未经过掉头应有的朝向。"
+          ],
+          [
+            "view",
+            373,
+            381,
+            "末尾跟车又移至接近正侧，尾门退出主要视野。"
+          ]
+        ],
+        "uncertain": [
+          "193至220帧右轮很贴草地，尘土与阴影遮住轮底，不能断定离地或完全出界。"
+        ]
+      },
+      {
+        "reviewer": "complete-1",
+        "sheets": [
+          1,
+          97,
+          145,
+          289
+        ],
+        "note": "各段均为红车在林间浅色路面行进，主要问题是跟拍位置改变和后段车尾造型变化。",
+        "events": [
+          [
+            "view",
+            37,
+            48,
+            "镜头从偏左贴近车尾中线，车身左侧逐渐消失，只剩近乎对称的正后视角。"
+          ],
+          [
+            "view",
+            97,
+            172,
+            "持续从右后方看见右门和右轮，车先远离再迅速变大，约第163帧转为正后方，至第173帧才逐渐露出左侧。"
+          ],
+          [
+            "view",
+            289,
+            336,
+            "跟拍长时间处于正后方或略偏右，几乎不见左侧车门，第302至304帧树枝还遮住右侧尾灯。"
+          ],
+          [
+            "identity",
+            289,
+            336,
+            "与第145至172帧对照，后灯从窄横条变成大块斜角形，黑色下包围和排气口也换了形状。黑翼显著向画面左侧伸出，仅见左侧竖板。"
+          ],
+          [
+            "physics",
+            307,
+            336,
+            "空旷弯道上车前方已有多股明显尘团，随后车侧的浓尘高过车顶、宽过整车，偏离车后细薄尾尘。"
+          ]
+        ],
+        "uncertain": [
+          "第1至35帧扬尘很淡，不易确认是否有连续尘尾。",
+          "第186至192帧车尾贴近外侧路肩，轮胎是否越界难以确定。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.8731045941773213,
+      "background_consistency": 0.9093062551398027,
+      "aesthetic_quality": 0.5021935105323792,
+      "imaging_quality": 0.6728668492234599,
+      "motion_smoothness": 0.9586726200345044,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.95181489365212,
+      "background_consistency": 0.9369540231716329,
+      "aesthetic_quality": 0.4934123158454895,
+      "imaging_quality": 0.6462361403306325,
+      "motion_smoothness": 0.9611902180380403,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9221634959341377,
+      "subject_consistency_clip2clip_score": 0.8162461925636638,
+      "subject_consistency_mapped_clip2clip_score": 0.9814662913701022,
+      "background_consistency_inclip_score": 0.908771473874328,
+      "background_consistency_clip2clip_score": 0.824214986779473,
+      "background_consistency_mapped_clip2clip_score": 0.9651365724689378
+    }
+  },
+  {
+    "id": "m13",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "aee79e995651399be342743b311c4634a9509dcb0d4ee087f28aff3b4d226b4e",
+    "reviewer": "judge-a",
+    "token": "v11",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "material",
+        289,
+        381,
+        "黑鬃顶部持续出现青绿色尖刺状描边，四腿出现明显的蓝紫及粉红斑块，栗色躯干转为粗糙的橘色涂抹纹，失去开头较自然的毛皮光泽。"
+      ]
+    ],
+    "uncertain": [
+      "开头可见窄白色额纹，后段不清楚。第330至331帧前蹄有短暂重影，小图难判断是否结构错乱。"
+    ],
+    "note": "单马侧拍构图稳定，围栏左移，腿部有连续伸收和落蹄，后段颜色和毛皮纹理逐渐失真。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.9430044119295321,
+      "background_consistency": 0.9567723324424342,
+      "aesthetic_quality": 0.5603865385055542,
+      "imaging_quality": 0.7358295787100404,
+      "motion_smoothness": 0.9699236129544456,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9858035465767232,
+      "background_consistency": 0.9740466393114393,
+      "aesthetic_quality": 0.5454342017571131,
+      "imaging_quality": 0.7299523973464965,
+      "motion_smoothness": 0.9712349604501553,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.981331931727548,
+      "subject_consistency_clip2clip_score": 0.9283636347814039,
+      "subject_consistency_mapped_clip2clip_score": 0.9902751614258984,
+      "background_consistency_inclip_score": 0.9735008978074596,
+      "background_consistency_clip2clip_score": 0.933823905207894,
+      "background_consistency_mapped_clip2clip_score": 0.974592380815419
+    }
+  },
+  {
+    "id": "m13",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "3cc284c2362529685005f256cae0ac02a02fa861e169f91029fdeda53b15036e",
+    "reviewer": "judge-b",
+    "token": "v18",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "identity",
+        49,
+        288,
+        "同一侧脸连续可见，前额至鼻梁一直以栗色、棕色为主，未见要求的醒目白色长斑。"
+      ],
+      [
+        "action",
+        49,
+        288,
+        "反复出现前后腿成对交替前后摆动的快步动作，躯干上下起伏小，缺少连续疾驰应有的后腿集体蹬伸、收腿腾空和前蹄依次落地。第153至180帧和第241至268帧尤其明显。"
+      ],
+      [
+        "view",
+        264,
+        277,
+        "马头向画面右缘挤，鼻端几乎贴边，第265至274帧基本无鼻前留白。"
+      ],
+      [
+        "view",
+        305,
+        316,
+        "长尾向后扬起后连续被左画框截断，失去明确要求的尾后留白。"
+      ]
+    ],
+    "uncertain": [
+      "开头额部有一小块白色，后段未看清鲜明白斑，侧面角度难排除遮挡。",
+      "后段成对马腿长时间近乎重叠，腾空和触地节奏不清，不能仅据重叠判定缺肢。",
+      "第49至58帧尾梢很接近左缘，未能确认明显切掉。",
+      "第82至84帧交叠的腿与影子局部连在一起，难区分遮挡与形变。"
+    ],
+    "note": "栗色马和深色鬃尾清楚，围栏向左移动，侧面奔跑延续。后段鬃尾偏成块，毛色及光泽仍在，尾端一度出框。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          1,
+          289,
+          337
+        ],
+        "note": "栗色马和深色鬃尾清楚，围栏向左移动，侧面奔跑延续。后段鬃尾偏成块，毛色及光泽仍在，尾端一度出框。",
+        "events": [
+          [
+            "view",
+            305,
+            316,
+            "长尾向后扬起后连续被左画框截断，失去明确要求的尾后留白。"
+          ]
+        ],
+        "uncertain": [
+          "开头额部有一小块白色，后段未看清鲜明白斑，侧面角度难排除遮挡。",
+          "后段成对马腿长时间近乎重叠，腾空和触地节奏不清，不能仅据重叠判定缺肢。"
+        ]
+      },
+      {
+        "reviewer": "complete-1",
+        "sheets": [
+          49,
+          97,
+          145,
+          193,
+          241
+        ],
+        "note": "全程侧跟向右，栅栏和草地向左移动。马的跑法近似快步，脸部缺乏明显白斑。",
+        "events": [
+          [
+            "identity",
+            49,
+            288,
+            "同一侧脸连续可见，前额至鼻梁一直以栗色、棕色为主，未见要求的醒目白色长斑。"
+          ],
+          [
+            "action",
+            49,
+            288,
+            "反复出现前后腿成对交替前后摆动的快步动作，躯干上下起伏小，缺少连续疾驰应有的后腿集体蹬伸、收腿腾空和前蹄依次落地。第153至180帧和第241至268帧尤其明显。"
+          ],
+          [
+            "view",
+            264,
+            277,
+            "马头向画面右缘挤，鼻端几乎贴边，第265至274帧基本无鼻前留白。"
+          ]
+        ],
+        "uncertain": [
+          "第49至58帧尾梢很接近左缘，未能确认明显切掉。",
+          "第82至84帧交叠的腿与影子局部连在一起，难区分遮挡与形变。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.9465853080153466,
+      "background_consistency": 0.9450535824424342,
+      "aesthetic_quality": 0.5567160248756409,
+      "imaging_quality": 0.7309920659903778,
+      "motion_smoothness": 0.9693107207686409,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9859633849412341,
+      "background_consistency": 0.9736146848847836,
+      "aesthetic_quality": 0.5366925050814947,
+      "imaging_quality": 0.7278935488065084,
+      "motion_smoothness": 0.9708201632233942,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9822939897096284,
+      "subject_consistency_clip2clip_score": 0.9171790805729952,
+      "subject_consistency_mapped_clip2clip_score": 0.98963278017284,
+      "background_consistency_inclip_score": 0.9730821835097446,
+      "background_consistency_clip2clip_score": 0.9296555329452861,
+      "background_consistency_mapped_clip2clip_score": 0.9741471862598227
+    }
+  },
+  {
+    "id": "m14",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "70f401fba0d3df6eca9a2d68fdbf018d7ae37fb30eeb951532321d70141e5556",
+    "reviewer": "judge-a",
+    "token": "v14",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        62,
+        381,
+        "跟拍从车侧转到持续的斜后方追拍，长时间明显见车尾、后窗和车牌，第250至285帧接近正后方，末段仍未回到完整正侧影。"
+      ],
+      [
+        "physics",
+        184,
+        234,
+        "车身横跨标线，车头指向弯道外侧岩坡及护栏，镜头中的道路沿横向展开，车辆却保持斜指护栏的姿态沿墙平移，未顺弯调整方向。"
+      ],
+      [
+        "identity",
+        224,
+        381,
+        "开头三厢车后窗下有明显独立尾厢，后段车顶向后延伸，尾窗和后门近乎直立，换成短尾两厢外形。第369至381帧转回较侧角度仍可确认。"
+      ]
+    ],
+    "uncertain": [
+      "第150至180帧轮旁两个黑点与车辆同步移动，可能是局部残影。末段前轮贴近护栏，未见明确碰撞。"
+    ],
+    "note": "单车及蓝色反光漆面保留，山路、护栏和松树可见。后段机位和车型偏离，部分弯道横移。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.8887053572033581,
+      "background_consistency": 0.925879548725329,
+      "aesthetic_quality": 0.5345368981361389,
+      "imaging_quality": 0.7350515801136888,
+      "motion_smoothness": 0.9594598429554712,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9707590607861314,
+      "background_consistency": 0.9493393985513405,
+      "aesthetic_quality": 0.5316433037320772,
+      "imaging_quality": 0.7179943270484607,
+      "motion_smoothness": 0.9619668666307634,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9532590276131065,
+      "subject_consistency_clip2clip_score": 0.8899331445043738,
+      "subject_consistency_mapped_clip2clip_score": 0.9882590939591561,
+      "background_consistency_inclip_score": 0.9339107390372984,
+      "background_consistency_clip2clip_score": 0.8154547214508057,
+      "background_consistency_mapped_clip2clip_score": 0.9647680580653827
+    }
+  },
+  {
+    "id": "m14",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "acadbb565795ca707e5868574e8d66702ed181dfec9f35870a41d371b7339d44",
+    "reviewer": "judge-c",
+    "token": "v35",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "action",
+        1,
+        100,
+        "车灯和车头在左，尾灯在右，岩坡、树干与地面标线从左向右通过，和指定方向相反。"
+      ],
+      [
+        "view",
+        93,
+        188,
+        "机位从前侧转到正对前挡和车灯，第157至173帧几乎完全看不到侧身。"
+      ],
+      [
+        "view",
+        190,
+        204,
+        "车头从右侧出画，约第195至202帧连前轮也被裁掉一部分。"
+      ],
+      [
+        "view",
+        211,
+        358,
+        "由后侧转至正后方，再绕到车头朝左的侧面，随后又正对车头，未保持右向侧拍。"
+      ],
+      [
+        "physics",
+        235,
+        321,
+        "车辆越过路侧白线，随后两轮持续行驶在白线外、紧贴护栏的土石路肩，直到后段才回到铺装路面。"
+      ]
+    ],
+    "uncertain": [
+      "第110至127帧远弯出现其他小车，无法确认单车要求是否排斥背景交通。",
+      "车尾出现两块类似车牌的亮矩形，侧窗、格栅造型前后有差异，未确认换车。"
+    ],
+    "note": "蓝车和山路清楚，车漆仍有反光，镜头多次环绕车辆，行车方向和路面位置均偏离要求。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.8823880972046602,
+      "background_consistency": 0.9047157689144737,
+      "aesthetic_quality": 0.5512367486953735,
+      "imaging_quality": 0.7012256465120892,
+      "motion_smoothness": 0.9723803874985667,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9561921780356466,
+      "background_consistency": 0.938212835781968,
+      "aesthetic_quality": 0.548012246688207,
+      "imaging_quality": 0.6789810671408971,
+      "motion_smoothness": 0.975338035773723,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9417305861910185,
+      "subject_consistency_clip2clip_score": 0.7252643162553961,
+      "subject_consistency_mapped_clip2clip_score": 0.9706537698802746,
+      "background_consistency_inclip_score": 0.9134304908014111,
+      "background_consistency_clip2clip_score": 0.7843720750375227,
+      "background_consistency_mapped_clip2clip_score": 0.9629951807625249
+    }
+  },
+  {
+    "id": "m15",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "a0e4f0246e6f1df961e1f97f4989c548ceea2b3e0e52f796f64e3dee0b6d46fd",
+    "reviewer": "judge-c",
+    "token": "v29",
+    "consecutive_frames": 381,
+    "events": [],
+    "uncertain": [
+      "末段逆光加重，眼睛及黑毛纹理较难分辨，脚后有浅色尘雾，未确认主体或地面换材质。",
+      "约59–68帧白尾卷成短钩，随后展开，可能是摆尾及透视所致。",
+      "241–336帧逆光下黑脸和躯干较暗，眼睛不突出。草地后方偶有小团扬尘。",
+      "约269–272和314–319帧尾尖由细长转向卷曲，轮廓变化较快。"
+    ],
+    "note": "黑白边牧持续向右迈步，头尾完整，白胸、白爪、尾尖及地上随行的影子都可辨。树木向左移过。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-c",
+        "sheets": [
+          1,
+          193,
+          337
+        ],
+        "note": "黑白边牧持续向右迈步，头尾完整，白胸、白爪、尾尖及地上随行的影子都可辨。树木向左移过。",
+        "events": [],
+        "uncertain": [
+          "末段逆光加重，眼睛及黑毛纹理较难分辨，脚后有浅色尘雾，未确认主体或地面换材质。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          49,
+          97,
+          145,
+          241,
+          289
+        ],
+        "note": "全程所查帧均保有朝右的黑白犬侧影、足部和尾巴，后景树木向左掠过，未见明确越框。",
+        "events": [],
+        "uncertain": [
+          "约59–68帧白尾卷成短钩，随后展开，可能是摆尾及透视所致。",
+          "241–336帧逆光下黑脸和躯干较暗，眼睛不突出。草地后方偶有小团扬尘。",
+          "约269–272和314–319帧尾尖由细长转向卷曲，轮廓变化较快。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.897533757906211,
+      "background_consistency": 0.9114431280838816,
+      "aesthetic_quality": 0.5479973554611206,
+      "imaging_quality": 0.6753815733541654,
+      "motion_smoothness": 0.9663237115056604,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9775171600402643,
+      "background_consistency": 0.962488094364562,
+      "aesthetic_quality": 0.5200070664286613,
+      "imaging_quality": 0.6693502808610599,
+      "motion_smoothness": 0.9676784410612537,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9691898935744838,
+      "subject_consistency_clip2clip_score": 0.8544469448653135,
+      "subject_consistency_mapped_clip2clip_score": 0.985844426506045,
+      "background_consistency_inclip_score": 0.9566486317624329,
+      "background_consistency_clip2clip_score": 0.8626910095865076,
+      "background_consistency_mapped_clip2clip_score": 0.968327556966691
+    }
+  },
+  {
+    "id": "m15",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "64b6c3c281cc539d323219cd60b14d27b45a6255cfd8b1d424fca626b62c7adf",
+    "reviewer": "judge-c",
+    "token": "v34",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        67,
+        81,
+        "犬鼻持续挨着画面右边，第70至77帧鼻前只留极窄缝隙，向右跑的余量不足。"
+      ],
+      [
+        "view",
+        91,
+        93,
+        "白尾尖贴住画面左边并短暂被切掉一部分。"
+      ],
+      [
+        "view",
+        103,
+        113,
+        "尾巴上扬时白色尾尖被画面左侧边界截断，第106至109帧最清楚。"
+      ],
+      [
+        "view",
+        169,
+        179,
+        "尾巴水平后伸，末端再次连续伸出左边界。"
+      ],
+      [
+        "view",
+        193,
+        217,
+        "鼻前余量持续很小，第210至214帧尤其接近右边。"
+      ],
+      [
+        "material",
+        193,
+        336,
+        "与第49至96帧相比，头、背、躯干逐渐只剩蓝黑色剪影，眼部和黑毛层次持续消失，腹下白毛及前爪部分亮成一片。"
+      ],
+      [
+        "scene",
+        193,
+        336,
+        "水面变为无明显波纹的整条纯白带，远岸树木只剩深色模糊带；后段草地也变成平行黄绿线条，河岸细节持续减弱。"
+      ],
+      [
+        "view",
+        243,
+        261,
+        "向右跑时头部挤到右缘，第247至256帧鼻端直接触边，几乎没有前方空间。"
+      ],
+      [
+        "view",
+        286,
+        292,
+        "向左平伸的尾尖在左边界截断，随后上翘才恢复完整。"
+      ]
+    ],
+    "uncertain": [
+      "末段草地、水面和远岸轮廓简化成几条亮暗带，黑毛细节压暗，难排除逆光与跟拍模糊。",
+      "第62至70帧尾巴突然显得很短，随后重新伸长，可能为朝镜头摆动。",
+      "第298至300及第321至325帧前腿附近出现白色短影，肉眼难判为毛发还是肢体重影。"
+    ],
+    "note": "边牧侧向右跑，爪、影子及白胸、尾尖可辨。中段丢失部分尾尖后恢复，末段逆光强。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-c",
+        "sheets": [
+          1,
+          97,
+          145,
+          337
+        ],
+        "note": "边牧侧向右跑，爪、影子及白胸、尾尖可辨。中段丢失部分尾尖后恢复，末段逆光强。",
+        "events": [
+          [
+            "view",
+            103,
+            113,
+            "尾巴上扬时白色尾尖被画面左侧边界截断，第106至109帧最清楚。"
+          ],
+          [
+            "view",
+            169,
+            179,
+            "尾巴水平后伸，末端再次连续伸出左边界。"
+          ]
+        ],
+        "uncertain": [
+          "末段草地、水面和远岸轮廓简化成几条亮暗带，黑毛细节压暗，难排除逆光与跟拍模糊。"
+        ]
+      },
+      {
+        "reviewer": "complete-1",
+        "sheets": [
+          49,
+          193,
+          241,
+          289
+        ],
+        "note": "犬保持右向，影子随脚步移动。多次到达画幅边缘，后段逆光导致明显层次损失。",
+        "events": [
+          [
+            "view",
+            67,
+            81,
+            "犬鼻持续挨着画面右边，第70至77帧鼻前只留极窄缝隙，向右跑的余量不足。"
+          ],
+          [
+            "view",
+            91,
+            93,
+            "白尾尖贴住画面左边并短暂被切掉一部分。"
+          ],
+          [
+            "view",
+            193,
+            217,
+            "鼻前余量持续很小，第210至214帧尤其接近右边。"
+          ],
+          [
+            "view",
+            243,
+            261,
+            "向右跑时头部挤到右缘，第247至256帧鼻端直接触边，几乎没有前方空间。"
+          ],
+          [
+            "view",
+            286,
+            292,
+            "向左平伸的尾尖在左边界截断，随后上翘才恢复完整。"
+          ],
+          [
+            "material",
+            193,
+            336,
+            "与第49至96帧相比，头、背、躯干逐渐只剩蓝黑色剪影，眼部和黑毛层次持续消失，腹下白毛及前爪部分亮成一片。"
+          ],
+          [
+            "scene",
+            193,
+            336,
+            "水面变为无明显波纹的整条纯白带，远岸树木只剩深色模糊带；后段草地也变成平行黄绿线条，河岸细节持续减弱。"
+          ]
+        ],
+        "uncertain": [
+          "第62至70帧尾巴突然显得很短，随后重新伸长，可能为朝镜头摆动。",
+          "第298至300及第321至325帧前腿附近出现白色短影，肉眼难判为毛发还是肢体重影。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.8875862855660288,
+      "background_consistency": 0.9097386410361842,
+      "aesthetic_quality": 0.5334402322769165,
+      "imaging_quality": 0.6390692757433794,
+      "motion_smoothness": 0.965035015329653,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9737963377079653,
+      "background_consistency": 0.9588086408942688,
+      "aesthetic_quality": 0.5122203330198923,
+      "imaging_quality": 0.6307012323538462,
+      "motion_smoothness": 0.9663693231792507,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.967561621499318,
+      "subject_consistency_clip2clip_score": 0.8048494078896262,
+      "subject_consistency_mapped_clip2clip_score": 0.9800310539166125,
+      "background_consistency_inclip_score": 0.9504571730090726,
+      "background_consistency_clip2clip_score": 0.8514144014228474,
+      "background_consistency_mapped_clip2clip_score": 0.9671601087794649
+    }
+  },
+  {
+    "id": "m16",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "a7c0c3d6318c65a6595df93ec6393273e7622c1c28e641e2a875eef12797ee8b",
+    "reviewer": "judge-c",
+    "token": "v31",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "action",
+        193,
+        215,
+        "第196至198帧腾空后，后爪直接越过前爪下方着地，两只前爪一直收在胸前未承重，后腿独自撑起身体再往后蹬，前爪着地阶段缺失。"
+      ],
+      [
+        "view",
+        253,
+        278,
+        "视角偏向后侧，臀部明显朝镜头转，尾巴由水平拖长变成向镜头缩成一束，第267至275帧甚至盖住部分后腿，偏离纯侧面跟拍。"
+      ]
+    ],
+    "uncertain": [
+      "第145至150、164至183帧耳朵多次呈直立尖形，随后又放平，可能是跑动掀起。末段浪线倾斜，犬仍朝左。",
+      "第54至79及第123至144帧耳朵呈直立三角形，可能与跑动时翻耳有关。",
+      "第49至59帧前后肢多处重叠且动作较慢。",
+      "第260至336帧海浪逐渐变成斜向白带，仍能看到岸线和水面。",
+      "第296至305帧前后爪在腹下短时相接，可能仅为视线重合。"
+    ],
+    "note": "金色长毛犬侧向左奔，足爪有落地、抬起和向右溅水，湿沙可见倒影，主体完整。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-c",
+        "sheets": [
+          1,
+          145,
+          337
+        ],
+        "note": "金色长毛犬侧向左奔，足爪有落地、抬起和向右溅水，湿沙可见倒影，主体完整。",
+        "events": [],
+        "uncertain": [
+          "第145至150、164至183帧耳朵多次呈直立尖形，随后又放平，可能是跑动掀起。末段浪线倾斜，犬仍朝左。"
+        ]
+      },
+      {
+        "reviewer": "complete-1",
+        "sheets": [
+          49,
+          97,
+          193,
+          241,
+          289
+        ],
+        "note": "主体完整、持续向左，后半段部分步态和纯侧面要求有偏差。",
+        "events": [
+          [
+            "action",
+            193,
+            215,
+            "第196至198帧腾空后，后爪直接越过前爪下方着地，两只前爪一直收在胸前未承重，后腿独自撑起身体再往后蹬，前爪着地阶段缺失。"
+          ],
+          [
+            "view",
+            253,
+            278,
+            "视角偏向后侧，臀部明显朝镜头转，尾巴由水平拖长变成向镜头缩成一束，第267至275帧甚至盖住部分后腿，偏离纯侧面跟拍。"
+          ]
+        ],
+        "uncertain": [
+          "第54至79及第123至144帧耳朵呈直立三角形，可能与跑动时翻耳有关。",
+          "第49至59帧前后肢多处重叠且动作较慢。",
+          "第260至336帧海浪逐渐变成斜向白带，仍能看到岸线和水面。",
+          "第296至305帧前后爪在腹下短时相接，可能仅为视线重合。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.9111441480486017,
+      "background_consistency": 0.9469443873355263,
+      "aesthetic_quality": 0.5659220814704895,
+      "imaging_quality": 0.6982466572038145,
+      "motion_smoothness": 0.9860722481563898,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9764533897262175,
+      "background_consistency": 0.9671418465757196,
+      "aesthetic_quality": 0.5593432088692983,
+      "imaging_quality": 0.7039391377568245,
+      "motion_smoothness": 0.987321592525528,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9665865887717534,
+      "subject_consistency_clip2clip_score": 0.8600409735332836,
+      "subject_consistency_mapped_clip2clip_score": 0.9863201906806817,
+      "background_consistency_inclip_score": 0.964993384576613,
+      "background_consistency_clip2clip_score": 0.8720026503909718,
+      "background_consistency_mapped_clip2clip_score": 0.9692903085748261
+    }
+  },
+  {
+    "id": "m16",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "4bdb65ca99b58fe22351edc8a6c555b06f091547b91f3cdb87df702e36701a33",
+    "reviewer": "judge-b",
+    "token": "v21",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        75,
+        381,
+        "尾尖持续越出右边框，后腿和爪部也逐渐出画。约第265帧后不再看见接地处，末段只剩头肩近景，未保持中远景全身侧拍。"
+      ]
+    ],
+    "uncertain": [
+      "后段无法看到脚下，不据此判断停跑或失去接触。鼻尖在特写里偏浅。",
+      "12–27帧近侧耳朵短时呈尖立状，可能是奔跑中被风掀起。",
+      "前腿伸展时彼此重合，不能据此判断缺腿。"
+    ],
+    "note": "狗朝左，开头有湿沙倒影、水花和交替迈步。金色长毛仍可辨，但持续推近破坏了尾部与四爪留白。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          49,
+          97,
+          145,
+          193,
+          241,
+          289,
+          337
+        ],
+        "note": "狗朝左，开头有湿沙倒影、水花和交替迈步。金色长毛仍可辨，但持续推近破坏了尾部与四爪留白。",
+        "events": [
+          [
+            "view",
+            75,
+            381,
+            "尾尖持续越出右边框，后腿和爪部也逐渐出画。约第265帧后不再看见接地处，末段只剩头肩近景，未保持中远景全身侧拍。"
+          ]
+        ],
+        "uncertain": [
+          "后段无法看到脚下，不据此判断停跑或失去接触。鼻尖在特写里偏浅。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          1
+        ],
+        "note": "1–48帧金色犬向左跑，鼻尖、四肢与尾巴在框内，可见脚下倒影和向右溅起的水花。",
+        "events": [],
+        "uncertain": [
+          "12–27帧近侧耳朵短时呈尖立状，可能是奔跑中被风掀起。",
+          "前腿伸展时彼此重合，不能据此判断缺腿。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.9188681973438514,
+      "background_consistency": 0.9570910002055921,
+      "aesthetic_quality": 0.5613079071044922,
+      "imaging_quality": 0.6580364478604375,
+      "motion_smoothness": 0.9857614590120939,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9755040449817918,
+      "background_consistency": 0.9664826901376107,
+      "aesthetic_quality": 0.5513030389944712,
+      "imaging_quality": 0.6730231452981631,
+      "motion_smoothness": 0.9872187517275278,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9673782755290311,
+      "subject_consistency_clip2clip_score": 0.8321718817407434,
+      "subject_consistency_mapped_clip2clip_score": 0.9836298144345523,
+      "background_consistency_inclip_score": 0.9638041834677419,
+      "background_consistency_clip2clip_score": 0.8704911497506228,
+      "background_consistency_mapped_clip2clip_score": 0.9691611968074796
+    }
+  },
+  {
+    "id": "m17",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "8363d74e5df4d45a7dd24b591a6c41c90cfab0a2d0da9e15ed03fab972130d08",
+    "reviewer": "judge-b",
+    "token": "v19",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        1,
+        96,
+        "起始正对尾门，两侧车门几乎均不可见。入弯时反而露出右侧后视镜及右后翼子板，未保持左后斜视。"
+      ],
+      [
+        "view",
+        126,
+        153,
+        "车头朝右，右侧车门与后轮持续可见，机位落在右后方，随后经正后方才回到左后。"
+      ],
+      [
+        "view",
+        186,
+        196,
+        "车身转为近正侧，约192至195帧看不到尾门，偏离规定的左后跟拍。"
+      ],
+      [
+        "view",
+        241,
+        278,
+        "先露右侧车身，随后长时间从正后方拍摄两尾灯，直到接近本段末尾才露出左侧车门。"
+      ],
+      [
+        "physics",
+        307,
+        325,
+        "汽车在弯内侧横跨凸起的草丛和土埂，轮下可见草地，未全程沿碎石路过弯。"
+      ],
+      [
+        "artifact",
+        326,
+        330,
+        "车身突然缩成短而近乎对称的轮廓，车窗和轮拱挤压，随即跳回可见整个尾门的状态。"
+      ],
+      [
+        "view",
+        350,
+        365,
+        "前一帧仍以尾门为主，下一帧突露右侧大半车身，持续右后跟拍。"
+      ]
+    ],
+    "uncertain": [
+      "327帧轮下似有空隙，画幅小，未单独判作腾空。",
+      "1–89帧车后几乎无连续拖尘，57–75帧车前方有尘雾。",
+      "车顶后沿主要呈红色，黑色独立尾翼不明确。",
+      "249–264帧尘团较宽，阴影方向转动很快，是否由弯道造成不确定。"
+    ],
+    "note": "红车与松林、车漆反光大体稳定。过弯大幅偏离指定机位，后段越过草埂并短时变形。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          97,
+          145,
+          193,
+          289,
+          337
+        ],
+        "note": "红车与松林、车漆反光大体稳定。过弯大幅偏离指定机位，后段越过草埂并短时变形。",
+        "events": [
+          [
+            "view",
+            126,
+            153,
+            "车头朝右，右侧车门与后轮持续可见，机位落在右后方，随后经正后方才回到左后。"
+          ],
+          [
+            "view",
+            186,
+            196,
+            "车身转为近正侧，约192至195帧看不到尾门，偏离规定的左后跟拍。"
+          ],
+          [
+            "physics",
+            307,
+            325,
+            "汽车在弯内侧横跨凸起的草丛和土埂，轮下可见草地，未全程沿碎石路过弯。"
+          ],
+          [
+            "artifact",
+            326,
+            330,
+            "车身突然缩成短而近乎对称的轮廓，车窗和轮拱挤压，随即跳回可见整个尾门的状态。"
+          ],
+          [
+            "view",
+            350,
+            365,
+            "前一帧仍以尾门为主，下一帧突露右侧大半车身，持续右后跟拍。"
+          ]
+        ],
+        "uncertain": [
+          "327帧轮下似有空隙，画幅小，未单独判作腾空。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          1,
+          49,
+          241
+        ],
+        "note": "车身未出框，后段近末尾才较明确看到左后斜角。",
+        "events": [
+          [
+            "view",
+            1,
+            96,
+            "起始正对尾门，两侧车门几乎均不可见。入弯时反而露出右侧后视镜及右后翼子板，未保持左后斜视。"
+          ],
+          [
+            "view",
+            241,
+            278,
+            "先露右侧车身，随后长时间从正后方拍摄两尾灯，直到接近本段末尾才露出左侧车门。"
+          ]
+        ],
+        "uncertain": [
+          "1–89帧车后几乎无连续拖尘，57–75帧车前方有尘雾。",
+          "车顶后沿主要呈红色，黑色独立尾翼不明确。",
+          "249–264帧尘团较宽，阴影方向转动很快，是否由弯道造成不确定。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.8985579543992093,
+      "background_consistency": 0.9212331671463816,
+      "aesthetic_quality": 0.531781792640686,
+      "imaging_quality": 0.7142980772804401,
+      "motion_smoothness": 0.9552650155970227,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9479447523308797,
+      "background_consistency": 0.9420324406054557,
+      "aesthetic_quality": 0.5252295657992363,
+      "imaging_quality": 0.6893941380580266,
+      "motion_smoothness": 0.9567502630206879,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9172336740359183,
+      "subject_consistency_clip2clip_score": 0.7921901656822725,
+      "subject_consistency_mapped_clip2clip_score": 0.9786558306258413,
+      "background_consistency_inclip_score": 0.918516097530242,
+      "background_consistency_clip2clip_score": 0.8311829648234628,
+      "background_consistency_mapped_clip2clip_score": 0.9655487836806692
+    }
+  },
+  {
+    "id": "m17",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "1b633af4064ac0dea384146836ce47d3716961dce46b2d9080717fa4cb305809",
+    "reviewer": "judge-b",
+    "token": "v15",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        49,
+        144,
+        "车尾几乎正对镜头，弯中露出的主要是右侧车门、右后轮及右后视镜（如117–133帧），未维持左后斜跟拍。"
+      ],
+      [
+        "view",
+        164,
+        189,
+        "跟拍从左后绕至正侧，再露出车头及进气格栅，丢失全程左后方追车视角。"
+      ],
+      [
+        "identity",
+        180,
+        213,
+        "朝向镜头的同一端由引擎盖、前灯逐步变成尾门和尾灯，未见车身相应掉头。"
+      ],
+      [
+        "view",
+        241,
+        288,
+        "车身缩至以车尾正面为主，左右灯近乎对称，持续看不到所要求的左侧车身。"
+      ],
+      [
+        "identity",
+        241,
+        288,
+        "后窗下方伸出平长的红色箱盖，后窗与尾灯之间的比例和较早的掀背造型明显不同，顶部也无可见黑色尾翼。"
+      ],
+      [
+        "view",
+        329,
+        381,
+        "第二次绕到车侧，车头与前格栅逐渐正对镜头并保持至末帧。"
+      ]
+    ],
+    "uncertain": [
+      "早段黑色尾翼不明显，末段草丛挡住轮胎，难判断是否一直贴着碎石路。",
+      "49–89帧近车轮处的拖尘很弱，弯道前方倒有一团扬尘，难确定来源。",
+      "49–144帧后窗上沿仅见小片红色突出物，黑色尾翼不明确。"
+    ],
+    "note": "红车、松林与浅色碎石路可辨，过弯有扬尘。两次绕拍均偏离指定机位，中段车头车尾互变，未见车漆持续变质。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          1,
+          145,
+          193,
+          289,
+          337
+        ],
+        "note": "红车、松林与浅色碎石路可辨，过弯有扬尘。两次绕拍均偏离指定机位，中段车头车尾互变，未见车漆持续变质。",
+        "events": [
+          [
+            "view",
+            164,
+            189,
+            "跟拍从左后绕至正侧，再露出车头及进气格栅，丢失全程左后方追车视角。"
+          ],
+          [
+            "identity",
+            180,
+            213,
+            "朝向镜头的同一端由引擎盖、前灯逐步变成尾门和尾灯，未见车身相应掉头。"
+          ],
+          [
+            "view",
+            329,
+            381,
+            "第二次绕到车侧，车头与前格栅逐渐正对镜头并保持至末帧。"
+          ]
+        ],
+        "uncertain": [
+          "早段黑色尾翼不明显，末段草丛挡住轮胎，难判断是否一直贴着碎石路。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          49,
+          97,
+          241
+        ],
+        "note": "红车在各段均完整入画，主要偏差是跟拍侧别与车尾造型。",
+        "events": [
+          [
+            "view",
+            49,
+            144,
+            "车尾几乎正对镜头，弯中露出的主要是右侧车门、右后轮及右后视镜（如117–133帧），未维持左后斜跟拍。"
+          ],
+          [
+            "view",
+            241,
+            288,
+            "车身缩至以车尾正面为主，左右灯近乎对称，持续看不到所要求的左侧车身。"
+          ],
+          [
+            "identity",
+            241,
+            288,
+            "后窗下方伸出平长的红色箱盖，后窗与尾灯之间的比例和较早的掀背造型明显不同，顶部也无可见黑色尾翼。"
+          ]
+        ],
+        "uncertain": [
+          "49–89帧近车轮处的拖尘很弱，弯道前方倒有一团扬尘，难确定来源。",
+          "49–144帧后窗上沿仅见小片红色突出物，黑色尾翼不明确。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.8878093877121022,
+      "background_consistency": 0.9147486636513158,
+      "aesthetic_quality": 0.5363834500312805,
+      "imaging_quality": 0.717853209728331,
+      "motion_smoothness": 0.9578441865602094,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9547571581668947,
+      "background_consistency": 0.9407543281363446,
+      "aesthetic_quality": 0.5303263465563456,
+      "imaging_quality": 0.6911084517836571,
+      "motion_smoothness": 0.9593335394910726,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9322608937659571,
+      "subject_consistency_clip2clip_score": 0.7807723825628107,
+      "subject_consistency_mapped_clip2clip_score": 0.9772534225678322,
+      "background_consistency_inclip_score": 0.915844989079301,
+      "background_consistency_clip2clip_score": 0.8325949202884327,
+      "background_consistency_mapped_clip2clip_score": 0.9656636671933884
+    }
+  },
+  {
+    "id": "m18",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "625baed66a965c1ca7006aa09153c87b33e56669a9e819208642b9e2d0afaa42",
+    "reviewer": "judge-b",
+    "token": "v23",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "identity",
+        49,
+        144,
+        "从耳根前方到鼻梁呈棕褐色，嘴部深灰，缺少醒目的白色面斑。"
+      ],
+      [
+        "action",
+        49,
+        144,
+        "以对角肢交替伸展为主，尤其第79至89帧双前腿并拢屈抬多帧，两后蹄仍分开支撑，未连贯呈现疾驰的蹬离与腾空。"
+      ],
+      [
+        "identity",
+        193,
+        288,
+        "连续同侧面部仍为棕褐色，鼻梁上无明显白斑。"
+      ],
+      [
+        "action",
+        193,
+        288,
+        "前后蹄在腹下反复对碰再分开，第194至199、229至233、246至251、265至269帧均可见，近似交替快步，缺乏疾驰时的成组后蹬和腾空。"
+      ]
+    ],
+    "uncertain": [
+      "从头部侧面未辨出显眼的白色长斑。",
+      "后段前后肢交错较多，步态偏向交替踏步，快速奔腾时的连续腾空不够清晰。腿部反光偏蓝，蹄尖偏粉，未确认大面积材质改变。",
+      "第82至88帧前后腿位置相对马身变化甚微，疑有短时滑步。",
+      "第222至224帧后腿轮廓出现短暂拖影。",
+      "第241至288帧尾梢变整块，边缘细毛较少。"
+    ],
+    "note": "马朝右反复跨步，木栏和草地向左移动，侧面全身及四周空间较稳定。栗色躯干和深色鬃尾保持可辨。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          1,
+          145,
+          289,
+          337
+        ],
+        "note": "马朝右反复跨步，木栏和草地向左移动，侧面全身及四周空间较稳定。栗色躯干和深色鬃尾保持可辨。",
+        "events": [],
+        "uncertain": [
+          "从头部侧面未辨出显眼的白色长斑。",
+          "后段前后肢交错较多，步态偏向交替踏步，快速奔腾时的连续腾空不够清晰。腿部反光偏蓝，蹄尖偏粉，未确认大面积材质改变。"
+        ]
+      },
+      {
+        "reviewer": "complete-1",
+        "sheets": [
+          49,
+          97,
+          193,
+          241
+        ],
+        "note": "木栏和草场持续后移，马完整入镜，跑姿与脸部标记偏离要求。",
+        "events": [
+          [
+            "identity",
+            49,
+            144,
+            "从耳根前方到鼻梁呈棕褐色，嘴部深灰，缺少醒目的白色面斑。"
+          ],
+          [
+            "action",
+            49,
+            144,
+            "以对角肢交替伸展为主，尤其第79至89帧双前腿并拢屈抬多帧，两后蹄仍分开支撑，未连贯呈现疾驰的蹬离与腾空。"
+          ],
+          [
+            "identity",
+            193,
+            288,
+            "连续同侧面部仍为棕褐色，鼻梁上无明显白斑。"
+          ],
+          [
+            "action",
+            193,
+            288,
+            "前后蹄在腹下反复对碰再分开，第194至199、229至233、246至251、265至269帧均可见，近似交替快步，缺乏疾驰时的成组后蹬和腾空。"
+          ]
+        ],
+        "uncertain": [
+          "第82至88帧前后腿位置相对马身变化甚微，疑有短时滑步。",
+          "第222至224帧后腿轮廓出现短暂拖影。",
+          "第241至288帧尾梢变整块，边缘细毛较少。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.9571111308900934,
+      "background_consistency": 0.9542005037006579,
+      "aesthetic_quality": 0.5592888593673706,
+      "imaging_quality": 0.73550944751329,
+      "motion_smoothness": 0.9752542274381356,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9870122858816935,
+      "background_consistency": 0.9710308631712656,
+      "aesthetic_quality": 0.5463158786296844,
+      "imaging_quality": 0.730442400376002,
+      "motion_smoothness": 0.9762688249092522,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.98349524978348,
+      "subject_consistency_clip2clip_score": 0.9319705692204562,
+      "subject_consistency_mapped_clip2clip_score": 0.9905293219799071,
+      "background_consistency_inclip_score": 0.9676769625756046,
+      "background_consistency_clip2clip_score": 0.9318984286351637,
+      "background_consistency_mapped_clip2clip_score": 0.9743847637669265
+    }
+  },
+  {
+    "id": "m18",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "fa3a63cf4aa7fb88a57de0382b5746f52b9f43dff0c9e258b443fac242e369b5",
+    "reviewer": "judge-a",
+    "token": "v03",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        167,
+        381,
+        "口鼻先触及右边界，约第200帧起大部分马头及部分前蹄出画。第210至341帧长时间只见颈部以下，末尾仍未恢复鼻前留白。"
+      ]
+    ],
+    "uncertain": [
+      "开头侧脸难辨白色面纹，后程马头被截无法核对。",
+      "后段马尾和腿部暗成色块，草地及栏杆细节下降，尚可辨出毛色与肌肉轮廓。"
+    ],
+    "note": "单马向右持续迈步，栅栏向左移动。主体逐渐跑出构图是主要问题，躯干仍有栗色反光。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.9381886708893274,
+      "background_consistency": 0.95072021484375,
+      "aesthetic_quality": 0.5285354852676392,
+      "imaging_quality": 0.7405457167738067,
+      "motion_smoothness": 0.9761627732683267,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9833990849091978,
+      "background_consistency": 0.9723205651195235,
+      "aesthetic_quality": 0.5220500454306602,
+      "imaging_quality": 0.733796012600263,
+      "motion_smoothness": 0.9769217156855471,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9782001778323163,
+      "subject_consistency_clip2clip_score": 0.8974874290553007,
+      "subject_consistency_mapped_clip2clip_score": 0.9885979919860794,
+      "background_consistency_inclip_score": 0.9722591933383736,
+      "background_consistency_clip2clip_score": 0.9093556593764912,
+      "background_consistency_mapped_clip2clip_score": 0.9723819369006733
+    }
+  },
+  {
+    "id": "m19",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "00143ad230b337da9af94c6d41115d2ae24316b7304818f673918a7d1c7fc2a9",
+    "reviewer": "judge-c",
+    "token": "v39",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "artifact",
+        101,
+        108,
+        "左侧景物沿一道垂直接缝错位，树冠被直线截断，远山、道路和天空拼接不齐。"
+      ],
+      [
+        "artifact",
+        110,
+        160,
+        "远景出现横向矩形色块，树木和山坡被水平切开，上下位置不接，断层随画面向左移动。"
+      ],
+      [
+        "view",
+        115,
+        200,
+        "镜头落到右后方，逐渐只见车尾，第165至192帧几乎正对尾灯。"
+      ],
+      [
+        "view",
+        232,
+        381,
+        "重新转向正后跟拍，第258至288帧正对车尾，此后仍以斜后和正后机位交替，未恢复完整右向侧面。"
+      ]
+    ],
+    "uncertain": [
+      "第94至152帧车辆多次压在浅色路面和灰色路面交界，难分辨是驶离沥青还是弯道铺装色差。",
+      "第330帧附近画面左侧窄条可能是拍摄车辆部件。"
+    ],
+    "note": "蓝色轿车先向右侧行，随后大多展示车尾。车身完整，蓝色反光漆面保留，山路局部出现明显接缝。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.8729635702936273,
+      "background_consistency": 0.8957949989720395,
+      "aesthetic_quality": 0.551117479801178,
+      "imaging_quality": 0.7117326683384853,
+      "motion_smoothness": 0.9778740447219851,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.956084722421098,
+      "background_consistency": 0.9432541484042063,
+      "aesthetic_quality": 0.5508436262607574,
+      "imaging_quality": 0.6916501989960671,
+      "motion_smoothness": 0.9794594771387306,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9398399357513716,
+      "subject_consistency_clip2clip_score": 0.7382110479203138,
+      "subject_consistency_mapped_clip2clip_score": 0.9723295090908245,
+      "background_consistency_inclip_score": 0.9235203240507394,
+      "background_consistency_clip2clip_score": 0.7843010263009504,
+      "background_consistency_mapped_clip2clip_score": 0.9629879727576733
+    }
+  },
+  {
+    "id": "m19",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "fb4beaeae656eff0445a46d3be5f6406335ac0d69469499ee405adf26c42ee56",
+    "reviewer": "judge-a",
+    "token": "v13",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "action",
+        77,
+        130,
+        "车头指右，近处同一段白色虚线却从左边进入，沿车轮下方向右扫出。石墙转角也向右挪，运动方向与向右前进的侧跟拍相反。"
+      ],
+      [
+        "action",
+        149,
+        186,
+        "另一段白色路标仍从左侧滑向车下和右侧，车身相对标线向车尾方向移动。"
+      ],
+      [
+        "view",
+        232,
+        317,
+        "原车逐渐跑出右边界，先丢失车头，再丢失前轮，第307至317帧只剩后半截。"
+      ],
+      [
+        "identity",
+        318,
+        338,
+        "上一帧只有向右的蓝车后半身，第318帧突然多出一辆相似蓝车朝左进入前景，两车重叠，同框可见两个车顶和相反朝向。"
+      ],
+      [
+        "view",
+        339,
+        381,
+        "原车被遮去后画面只跟着朝左的蓝车，右边界持续裁掉车尾，最后仅剩斜向镜头的车头。"
+      ]
+    ],
+    "uncertain": [
+      "中段轮辐难辨实转，车与部分石墙纹理相对位置变化很小，无法确定停滞时长。"
+    ],
+    "note": "开头蓝色轿车及山路石墙可见，随后标线运动反向、跟拍丢车，最后出现反向的另一辆蓝车。车漆在阴影下较暗。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.8972869346016332,
+      "background_consistency": 0.9145276521381579,
+      "aesthetic_quality": 0.5338729023933411,
+      "imaging_quality": 0.738864727270572,
+      "motion_smoothness": 0.9848299717628701,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9842012950580677,
+      "background_consistency": 0.9640244589573415,
+      "aesthetic_quality": 0.509307953218619,
+      "imaging_quality": 0.7341904701789219,
+      "motion_smoothness": 0.9884355013228138,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.981572865157999,
+      "subject_consistency_clip2clip_score": 0.8658536672592163,
+      "subject_consistency_mapped_clip2clip_score": 0.9868297249581365,
+      "background_consistency_inclip_score": 0.9580819734963039,
+      "background_consistency_clip2clip_score": 0.8799239695072174,
+      "background_consistency_mapped_clip2clip_score": 0.9699669444183792
+    }
+  },
+  {
+    "id": "m20",
+    "arm": "agent",
+    "frames": 381,
+    "draft": false,
+    "sha256": "90b00a2f4a19e206bdb34e248c9081a3423e8ea87a570b35422950cffd553b44",
+    "reviewer": "judge-b",
+    "token": "v24",
+    "consecutive_frames": 381,
+    "events": [],
+    "uncertain": [
+      "开头白色尾尖一度擦到左边框，后段背光处眼睛不易辨认，尾尖白毛显得偏宽且齐整。",
+      "逆光中犬脸和黑背偏暗，眼睛与深色毛发不够突出，但可见轮廓和白色毛边。",
+      "193–336帧多次可见后爪扬起浅色尘雾，是否符合草地质感存疑。",
+      "306–320帧后肢大幅重叠，难确认是否存在融合。"
+    ],
+    "note": "黑白边牧朝右侧跑，白胸、白爪和白尾尖能辨认，能看到落爪、离地和草地投影。河水及对岸背景保留，未见明确换景或持续材质替换。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "review_parts": [
+      {
+        "reviewer": "judge-b",
+        "sheets": [
+          1,
+          145,
+          337
+        ],
+        "note": "黑白边牧朝右侧跑，白胸、白爪和白尾尖能辨认，能看到落爪、离地和草地投影。河水及对岸背景保留，未见明确换景或持续材质替换。",
+        "events": [],
+        "uncertain": [
+          "开头白色尾尖一度擦到左边框，后段背光处眼睛不易辨认，尾尖白毛显得偏宽且齐整。"
+        ]
+      },
+      {
+        "reviewer": "complete-0",
+        "sheets": [
+          49,
+          97,
+          193,
+          241,
+          289
+        ],
+        "note": "黑白犬全身朝右入画，白胸、足部和白尾端可辨，身下有随步态变化的阴影。",
+        "events": [],
+        "uncertain": [
+          "逆光中犬脸和黑背偏暗，眼睛与深色毛发不够突出，但可见轮廓和白色毛边。",
+          "193–336帧多次可见后爪扬起浅色尘雾，是否符合草地质感存疑。",
+          "306–320帧后肢大幅重叠，难确认是否存在融合。"
+        ]
+      }
+    ],
+    "standard": {
+      "subject_consistency": 0.9104665378990926,
+      "background_consistency": 0.9034828587582237,
+      "aesthetic_quality": 0.5586553812026978,
+      "imaging_quality": 0.6819083383515125,
+      "motion_smoothness": 0.9740069551254488,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9778987996996571,
+      "background_consistency": 0.9626163304481425,
+      "aesthetic_quality": 0.5378163456916809,
+      "imaging_quality": 0.6806460258364677,
+      "motion_smoothness": 0.9750225271654692,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.9728443727538149,
+      "subject_consistency_clip2clip_score": 0.8266686553304846,
+      "subject_consistency_mapped_clip2clip_score": 0.9829532266454993,
+      "background_consistency_inclip_score": 0.9555244035618279,
+      "background_consistency_clip2clip_score": 0.8768955414945429,
+      "background_consistency_mapped_clip2clip_score": 0.9697082573344573
+    }
+  },
+  {
+    "id": "m20",
+    "arm": "original",
+    "frames": 381,
+    "draft": false,
+    "sha256": "4a428da1a1f24c37f155a15072d5a8d29a62172d897074b3c755f537ea02ac45",
+    "reviewer": "judge-a",
+    "token": "v01",
+    "consecutive_frames": 381,
+    "events": [
+      [
+        "view",
+        13,
+        34,
+        "尾端持续被左边界截去，尤其第23至32帧。"
+      ],
+      [
+        "view",
+        218,
+        230,
+        "奔跑前方留白耗尽，鼻端贴右边界，随后伸出的前爪也越出右边界。"
+      ],
+      [
+        "view",
+        349,
+        364,
+        "落地的前后爪连续被画面底边裁掉，接地点及影子一度不可见。"
+      ]
+    ],
+    "uncertain": [
+      "末段黑毛细节减少，白尾蓬松卷起，存在逆光影响，不能确认换材质或换犬。"
+    ],
+    "note": "黑白犬持续向右跑，前后腿有反复伸收，草岸、水面可见。中后段镜头偏紧，逆光下轮廓比毛发细节清晰。",
+    "sheets": [
+      1,
+      49,
+      97,
+      145,
+      193,
+      241,
+      289,
+      337
+    ],
+    "standard": {
+      "subject_consistency": 0.9284918001607845,
+      "background_consistency": 0.9176301655016448,
+      "aesthetic_quality": 0.552767276763916,
+      "imaging_quality": 0.677030251570574,
+      "motion_smoothness": 0.9730420225852937,
+      "dynamic_degree": 1.0
+    },
+    "long": {
+      "subject_consistency": 0.9776712735814121,
+      "background_consistency": 0.9613405347097499,
+      "aesthetic_quality": 0.5309106707572937,
+      "imaging_quality": 0.6703093209862709,
+      "motion_smoothness": 0.9738960734960976,
+      "dynamic_degree": 1.0,
+      "subject_consistency_inclip_score": 0.972668347820159,
+      "subject_consistency_clip2clip_score": 0.824735863642259,
+      "subject_consistency_mapped_clip2clip_score": 0.9826741993426652,
+      "background_consistency_inclip_score": 0.9524418000252016,
+      "background_consistency_clip2clip_score": 0.8847558877684853,
+      "background_consistency_mapped_clip2clip_score": 0.970239269394298
+    }
+  }
+]

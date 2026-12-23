@@ -64,6 +64,7 @@ def check(
     revision=None,
     experiment=None,
     request=None,
+    guard=None,
 ):
     experiment = Experiment.parse(experiment)
     if not isinstance(value, dict):
@@ -89,7 +90,7 @@ def check(
                 or step not in experiment.edit_steps
             ):
                 raise ValueError("Tool or edit step disabled by experiment")
-        if code.startswith(("surface:", "memory:", "field:", "layers:")):
+        if code.startswith(("surface:", "memory:", "field:", "layers:", "pose:", "cabin:")):
             if category == "none" or code.split(":")[1] != category:
                 raise ValueError("Use only the planned subject class")
             if code.startswith("memory:") and category not in ("dog", "horse"):
@@ -104,6 +105,11 @@ def check(
         ):
             raise ValueError("Revision requires a new corrective program")
     elif phase == "review":
+        if guard is not None:
+            from .guard import check_review
+
+            check_review(value, guard, block, total)
+            value = {k: v for k, v in value.items() if k not in ("checks", "restart", "resolved")}
         text_fields(
             {k: v for k, v in value.items() if k != "state"},
             {"action", "assessment", "history"},
@@ -113,6 +119,8 @@ def check(
         if experiment.physics:
             check_status(value["state"]["status"])
         actions = ["abort", "finish" if block == total else "continue"]
+        if guard is not None:
+            actions.append("rollback")
         if profile.revision and not revision and experiment.can_revise(category, block):
             actions.append("revise")
         if value["action"] not in actions:
@@ -201,6 +209,8 @@ def inspect_run(run, video):
     edits, revised, calls = [], [], []
     frame_hash = hashlib.sha256()
 
+    pending = {}
+
     def consume(phase, b, step=0):
         nonlocal cursor
         if cursor >= len(log):
@@ -240,6 +250,10 @@ def inspect_run(run, video):
             raise ValueError("Incorrect state or revision carried forward")
         if info.get("experiment") != task.get("experiment"):
             raise ValueError("Experiment changed mid-run")
+        if ("guard" in info) != bool(task["director"].get("guarded")):
+            raise ValueError("Missing or unexpected guard")
+        if "guard" in info and info["guard"]["pending"] != pending:
+            raise ValueError("Continuity of pending checks lost")
         check(
             reply,
             phase,
@@ -251,6 +265,7 @@ def inspect_run(run, video):
             revision,
             experiment,
             task["goal"],
+            info.get("guard"),
         )
         cursor += 1
         return reply, info, packet
@@ -307,8 +322,12 @@ def inspect_run(run, video):
             }
             revised.append(b)
             continue
-        if review["action"] == "abort":
+        if review["action"] in ("abort", "rollback"):
             raise ValueError("Director aborted")
+        if "guard" in details:
+            from .guard import advance
+
+            pending = advance(pending, review, b)
         if events["edits"]:
             edits.append({"block": b, "step": decision["step"], "program": pred["program"]})
         if mode != "full":

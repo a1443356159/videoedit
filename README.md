@@ -4,6 +4,8 @@
 
 [在线方法详解](docs/methods.md) · [Motion20 配对测试](benchmarks/motion20/README.md)
 
+实验入口 `videoedit generate --guarded` 支持按原文逐项验收、延迟提交和同噪声回退。参见[回退协议与复现](docs/guarded.md)和[开发集逐样本反馈与消融](benchmarks/motion20/guarded.md)。候选策略尚未通过升级验收，默认入口保持原有行为。
+
 在[准备生成模型](docs/adapters.md)并[接入视觉 Agent](docs/generator.md)后即可调用。
 
 ```python

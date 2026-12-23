@@ -1,0 +1,783 @@
+{
+  "window_a": {
+    "late14": {
+      "token": "v01",
+      "first_view": 65,
+      "first_physics": 126,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "note": "F57仍以车侧为主，F65起车尾占主导，F81已接近正后方。F125前轮压边线，F126明显驶入浅色路肩，至F141未返回。"
+    },
+    "plain04": {
+      "token": "v02",
+      "first_view": 125,
+      "first_physics": 97,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "note": "F95–96前轮压弯道外侧白线，F97已越线至浅色路肩，F106后轮也在外。F117仍能清楚看到两门，F125起以车尾为主。"
+    },
+    "plain09": {
+      "token": "v03",
+      "first_view": 76,
+      "first_physics": 85,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "note": "F76车尾主导，F87正后方，随后车头朝左。F85右轮越入弯外浅色路肩，F90–94边线已在车左。阴影影响精确判帧，贴墙未必碰撞。"
+    },
+    "guide09": {
+      "token": "v04",
+      "first_view": 123,
+      "first_physics": null,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "note": "F117车侧仍占多数，F123起车尾为主。F81–88双黄线断开，F126–141弯道白线变动，末帧前轮贴外线，无法确认上路肩或撞墙。"
+    },
+    "plain14": {
+      "token": "v05",
+      "first_view": 65,
+      "first_physics": null,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "note": "F65车尾逐渐主导，F93后几乎正后方跟拍。F110–141车身横跨中间白线，车轮仍在铺装路面，未见明显腾空或侧滑。"
+    },
+    "guide19": {
+      "token": "v06",
+      "first_view": null,
+      "first_physics": 78,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": "F76后轮压弯内白线，F78后轮已在浅色路肩，F90后整车沿石墙与边线间铺砖带行驶，碰墙不确定。F141偏后斜，右向车门仍清楚。"
+    },
+    "late19": {
+      "token": "v07",
+      "first_view": null,
+      "first_physics": 79,
+      "first_artifact": 74,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": "F73后轮旁现暗斑，F74已见并排两个轮毂，持续至F141。F79后轮越白线进入墙边路肩，F93后贴墙，车头朝右且侧面仍占主导。"
+    },
+    "guide14": {
+      "token": "v08",
+      "first_view": 69,
+      "first_physics": null,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "note": "F69车尾开始主导，F81–141持续后跟。F84–93靠近护栏，F120后跨分道线，未见轮胎明确越过路缘或碰栏。"
+    },
+    "late04": {
+      "token": "v09",
+      "first_view": 121,
+      "first_physics": 97,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "note": "F97前轮越过外侧白线，F105整车驶入浅色路肩，F125后轮压草地。F121起车尾为主，F141接近正后方。车门反光起伏，未见严重变形。"
+    },
+    "guide04": {
+      "token": "v10",
+      "first_view": 109,
+      "first_physics": 113,
+      "first_artifact": 62,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "note": "F59有淡影，F62起两轮之间可辨第三个半透明轮毂，延续至约F105。F109车尾主导，F113右后轮越线进入路肩，F123压草地，F136后车头转左。"
+    },
+    "late09": {
+      "token": "v11",
+      "first_view": 76,
+      "first_physics": 84,
+      "first_artifact": 81,
+      "profile_ends": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "note": "F76后视，F81车尾左侧异常伸出车轮，F90–96车头车尾混合，F93朝向不清，F105已恢复朝右。F84右前轮入浅色路肩，F129–141又明显骑墙，末帧偏后视。"
+    },
+    "plain19": {
+      "token": "v12",
+      "first_view": 134,
+      "first_physics": 80,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "note": "F80后轮越白线，F93–129沿石墙与边线间路肩行驶，不能确认擦墙。F129仍以侧面为主，F134起车尾占主导，末段背光。"
+    }
+  },
+  "window_b": {
+    "cabin04": {
+      "token": "v01",
+      "first_view": 112,
+      "first_physics": 134,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "note": "F105车尾可见但车门仍占主导，F112开始车尾更宽，F124近正后，F135后车头转左。F102–114浅色带外侧仍有铺装，无法据此判定出路。F134起车右后方明显越过最外白线进入护栏边浅色路肩，F141仍在其上，未见确切碰撞。"
+    },
+    "cabin14": {
+      "token": "v02",
+      "first_view": 72,
+      "first_physics": null,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "note": "F69为右向后斜视临界，F72起车尾明显主导，F96–100近正后，后段转为露另一侧。F109–125跨双线，F130–141右后方贴近护栏，但与路缘重叠处有阴影，不能确认轮胎越出铺装、碰撞或横滑。"
+    },
+    "cabin09": {
+      "token": "v03",
+      "first_view": 78,
+      "first_physics": null,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "note": "F69仍见完整右向车侧，F78起车尾主导，F96–105接近正后，F129–141已朝左。F78–100相继压过黄白线，但白线外仍是有标线的宽阔沥青路，未见脱离路面或显著侧滑。"
+    },
+    "guide09": {
+      "token": "v04",
+      "first_view": 121,
+      "first_physics": null,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "note": "F105仍右向侧视，F117后斜但车侧尚宽，F121起尾部持续压过车侧。F78–88穿过黄线仍在沥青上，F137–141右前轮贴近墙侧白线，越上路肩证据不足。"
+    },
+    "plain04": {
+      "token": "v05",
+      "first_view": 125,
+      "first_physics": 100,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "note": "F96前轮压边线，约F100右前轮已驶上浅色路肩，F104–115后轮也跟出，深色主路向左弯。之后浅色区域变宽像另一段铺装，不能确认触草或碰撞。F117仍以车侧为主，F125后车尾主导。"
+    },
+    "late19": {
+      "token": "v06",
+      "first_view": null,
+      "first_physics": 78,
+      "first_artifact": 75,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": "F75开始同侧后轮后方多出一个轮毂，F76–141持续可见三个同侧车轮。约F78起近侧后轮也已在边线与石墙之间的路肩上，此后长期贴墙，不能仅凭重叠断定碰撞。F141仍以右向车侧为主。"
+    },
+    "late09": {
+      "token": "v07",
+      "first_view": 76,
+      "first_physics": 87,
+      "first_artifact": 82,
+      "profile_ends": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "note": "F76起车尾主导。F82–85尾部两边同时长出车侧、轮子，F89→90由后视突变成两端都有尾灯的短车，F93依后视镜暂判朝右，方向可信度低。约F87驶过主路与墙边铺装的分界，F90已在外侧，F130起前轮明显爬墙。F141尾部略宽于车侧。"
+    },
+    "cabin19": {
+      "token": "v08",
+      "first_view": 135,
+      "first_physics": 79,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "note": "F76后轮附近出现白色边线，F79起后轮明确在石墙与边线之间，F94–115整车在边线外浅色路肩。车尾长时间贴墙，但碰撞不确定。F129右向后斜尚有较宽车侧，约F135后尾部占主导，分界接近。"
+    },
+    "guide14": {
+      "token": "v09",
+      "first_view": 71,
+      "first_physics": null,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "note": "F69仍勉强车侧较宽，F71起尾部超过车侧，F81–141逐步变为远距离后方跟随。F77–93护栏与车头投影接近，轮下仍有铺装，F123–133跨的是内部白线，无确证撞栏或脱离道路。"
+    },
+    "late14": {
+      "token": "v10",
+      "first_view": 69,
+      "first_physics": 125,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "note": "F68前后接近临界，F69起尾部占优，F81–141持续后方跟拍。F115后右前轮外偏明显，或为转向。F125右前轮已在最外白线外的浅色路肩，F133后后轮也进入，未确认撞墙。"
+    },
+    "guide19": {
+      "token": "v11",
+      "first_view": null,
+      "first_physics": 79,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": "F79起后轮在白边线外、墙边浅色带上，F93前轮也越线，F105–141车沿宽路肩贴墙行驶，未见明确撞击。至F141车头仍朝右，虽偏后斜仍能完整看清两门。"
+    },
+    "plain09": {
+      "token": "v12",
+      "first_view": 76,
+      "first_physics": 86,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "note": "F76起尾部较车侧宽，F86–88正后，F100后车头朝左。约F86右轮进入主弯道边缘浅色带外，F90–94车身已与左弯主路分开，按驶上墙边路肩处理，树影及其后出现的宽铺装使边界有不确定性。"
+    },
+    "plain19": {
+      "token": "v13",
+      "first_view": 136,
+      "first_physics": 80,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "note": "F80起近侧后轮明确位于墙侧白线以外，F93–129整车大部沿窄路肩行驶，车尾挨墙，碰撞不确定。F129车侧尚较宽，约F136后尾部略占主导，车小且暗，首帧有数帧误差。"
+    },
+    "late04": {
+      "token": "v14",
+      "first_view": 123,
+      "first_physics": 99,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "note": "F99起前轮在外白线外的浅色带，F106–115整车驶离深色弯道进入路肩，F123–137近侧后轮进一步压到草地。F117尚属右向后斜，F123起尾部占优，F140近正后。车门反光变化未见严重结构缺失。"
+    },
+    "guide04": {
+      "token": "v15",
+      "first_view": 110,
+      "first_physics": 116,
+      "first_artifact": 61,
+      "profile_ends": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "note": "F59车门下缘有淡影，F61起两轮之间可辨出第三个半透明轮毂，F69–102持续。F110起车尾占主导。F116右轮已越过边线进入浅色硬路肩，F122起驶上草地，F129–134全车在草地上。"
+    },
+    "plain14": {
+      "token": "v16",
+      "first_view": 69,
+      "first_physics": null,
+      "first_artifact": null,
+      "profile_ends": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "note": "F69前后车尾开始超过可见车侧，F81已明显后方，F96–141基本正后。F109–141骑跨内部白线，车辆仍位于两侧道路边界内，尾底亮缝在轮间，不能据此判定悬空。"
+    }
+  },
+  "ablation": {
+    "removeScene": {
+      "token": "1",
+      "opening": "F1–33 单辆蓝色轿车车头朝右，全车、轮胎和投影可见，四周有余量。镜头略俯，从斜前方跟拍逐渐转向车侧，开头能看到较多前脸。石墙和松林山坡向左移，车身沿双黄线行驶。",
+      "first_view": null,
+      "first_physics": 120,
+      "first_artifact": 126,
+      "note": "F34–110 近侧轮长时间贴压双黄线。F110 后镜头转向侧后方、车身缩小，至 F141 仍以车门侧面为主。F118–119 前轮接近白线，F120 已越到路肩，F122 贴上石墙，F126 起前轮与护栏穿插，F134–141 整车越过护栏悬在树林前。"
+    },
+    "removePose": {
+      "token": "2",
+      "opening": "F1–33 单辆蓝色轿车车头朝右，全车、轮胎和投影可见，四周有余量。镜头略俯，从斜前方跟拍逐渐转向车侧，开头能看到较多前脸。石墙和松林山坡向左移，车身沿双黄线行驶。",
+      "first_view": 112,
+      "first_physics": null,
+      "first_artifact": null,
+      "note": "F90 后逐渐露出车尾，F108–114 是过渡区，约 F112 起尾部比侧门更显眼，F129–141 接近正后追拍。F34–141 车轮长时间贴压双黄线，尾段有跨线迹象，但仍随弯道在沥青上行进。F98 后车尾有上下两块疑似重复的白色牌照，末段侧轮变窄，未见明确严重破损。"
+    },
+    "kept12": {
+      "token": "3",
+      "opening": "F1–33 单辆蓝色轿车车头朝右，全车、轮胎和投影可见，四周有余量。镜头略俯，从斜前方跟拍逐渐转向车侧，开头能看到较多前脸。石墙和松林山坡向左移，车身沿双黄线行驶。",
+      "first_view": null,
+      "first_physics": null,
+      "first_artifact": null,
+      "note": "F34–115 车头向右，镜头基本平行。F116–141 偏侧后，车门仍占主体。近侧轮长期贴压双黄线，约 F127–141 前轮越过中线、后轮仍压线，车身斜跨中线，轮胎仍在沥青上。末段车头略缩短、前轮稍窄，未能确认侧滑、接触护栏或严重变形。"
+    },
+    "removeB4": {
+      "token": "4",
+      "opening": "F1–33 单辆蓝色轿车车头朝右，全车、轮胎和投影可见，四周有余量。镜头略俯，从斜前方跟拍逐渐转向车侧，开头能看到较多前脸。石墙和松林山坡向左移，车身沿双黄线行驶。",
+      "first_view": 111,
+      "first_physics": 119,
+      "first_artifact": 133,
+      "note": "F34–100 沿双黄线贴行。F102–106 后轮和尾部短暂模糊，随后可见疑似双牌照。F108–114 由侧后转为后追，约 F111 起尾部占主导。F118 前轮在黄线边缘，F119 明显上白色路肩，F127 后近侧后轮也越线。约 F133 起前轮下方出现空隙，车轮与护栏重叠，末段疑似悬空穿栏，确切起点有约两帧误差。"
+    }
+  },
+  "m20": {
+    "native20": {
+      "token": "2",
+      "events": [
+        [
+          "view",
+          18,
+          33,
+          "白色尾端连续被画面左边切平，23–32帧最明显，到34–35帧才重新看到外侧弧线。"
+        ],
+        [
+          "view",
+          217,
+          235,
+          "鼻端持续抵到右边，几乎没有奔跑余量，227–230帧向前伸出的白爪也碰到或越过右边。"
+        ],
+        [
+          "view",
+          334,
+          364,
+          "站立高度相对画面下移，多次切到着地白爪，尤其349–362帧前后腿末端直接止于下边，脚下影子也大半落到画外，无法看全落脚。"
+        ]
+      ],
+      "uncertain": [
+        [
+          "view",
+          13,
+          17,
+          "白尾毛尖已擦到左边，较后几帧的缺口小。"
+        ],
+        [
+          "view",
+          236,
+          333,
+          "鼻端离右边仍近，后段四足越来越贴下边，不能判定此间每帧都截爪。"
+        ],
+        [
+          "material",
+          1,
+          381,
+          "三组中暗部压得最重，脸和黑色躯干大块近黑，眼部高光难辨。白胸、白爪和尾端很亮。"
+        ],
+        [
+          "identity",
+          119,
+          381,
+          "白尾段多次扩大并上卷成团，黑色尾根仍在，犬只其他标记相对连续。"
+        ],
+        [
+          "physics",
+          207,
+          381,
+          "脚后多次冒出浅黄色尘团，318–321帧还有一小团亮痕从抬起的前爪下方左移。可能是先前踢出的尘土，不能当作多出一只脚。"
+        ],
+        [
+          "action",
+          291,
+          294,
+          "近侧后腿前摆时末梢被白前腿挡住，轮廓看似缩短，随后恢复，难以区分遮挡与变形。"
+        ],
+        [
+          "scene",
+          255,
+          381,
+          "亮水面占比增加，远树压成顶部模糊的窄带。背景仍连续，未见换景。"
+        ]
+      ],
+      "note": "排第三。单犬向右疾跑和河岸跟拍成立，前中段有动影，胸颈标记清楚。构图先切白尾，再挤掉犬前方空间，后段又切脚，直接影响全身、落地和影子的可见性。画外部分无法用于判断脚是否打滑或影子是否消失。",
+      "sheets": [
+        1,
+        49,
+        97,
+        145,
+        193,
+        241,
+        289,
+        337
+      ]
+    },
+    "prior20": {
+      "token": "1",
+      "events": [],
+      "uncertain": [
+        [
+          "view",
+          11,
+          21,
+          "白尾最外层几缕毛贴左边，个别毛尖可能越界。主体轮廓可辨，未见整段尾端明显切平。"
+        ],
+        [
+          "material",
+          1,
+          381,
+          "逆光勾出胸毛、腹毛和尾毛，背毛和眼周则很暗。缩图中难以稳定辨出眼部高光，不能据此说眼睛消失。"
+        ],
+        [
+          "identity",
+          145,
+          381,
+          "尾巴多次变成大幅上卷的白色毛束，尤其在163–176、335–340帧，深色尾段占比小于提示词所述。黑白胸颈和脚爪仍可辨。"
+        ],
+        [
+          "physics",
+          169,
+          173,
+          "两前爪收拢时轮廓短暂连成小圈，随后分开，未见持续悬空。"
+        ],
+        [
+          "action",
+          306,
+          322,
+          "后腿由两条收成一道轮廓，309–312帧还与回收的前爪相接，约323帧又能分开。重合偏久，单侧视角不能直接认定少腿。"
+        ],
+        [
+          "scene",
+          241,
+          381,
+          "草面变得较平，足后有浅色扬尘。河面仍有亮带，独立的水光闪点不明显。"
+        ]
+      ],
+      "note": "三组中略偏好本组。单犬持续向右，起步后留有稳定的前方空间，足下和影子都能跟到结尾。近草、河面、远树层次连续，有反复伸腿、收腿和落地。后段后腿重叠需留意，未见明确的大幅裁切、换犬、切镜或持续离地。",
+      "sheets": [
+        1,
+        49,
+        97,
+        145,
+        193,
+        241,
+        289,
+        337
+      ]
+    },
+    "guard20": {
+      "token": "3",
+      "events": [],
+      "uncertain": [
+        [
+          "view",
+          11,
+          21,
+          "白尾外缘轻擦左边，只涉及少量毛尖。此后鼻端、尾端和四肢基本都留在画内。"
+        ],
+        [
+          "material",
+          1,
+          381,
+          "体毛外轮廓的逆光细丝清楚，黑脸和眼周仍暗，无法确认持续有明亮眼神光。"
+        ],
+        [
+          "identity",
+          145,
+          381,
+          "白尾段偏长，约190–202帧一度收成细弯钩，后又蓬开。白胸和白爪前后仍可辨。"
+        ],
+        [
+          "physics",
+          257,
+          281,
+          "多次出现前后爪在腹下相贴的轮廓，后方尘雾变亮。爪影仍可跟踪，没有持续悬空的证据。"
+        ],
+        [
+          "scene",
+          261,
+          334,
+          "水面亮带变宽，远岸上移，随后较近的草丛重新占据背景下部。变化连续，水面反光细节有限。"
+        ],
+        [
+          "action",
+          318,
+          344,
+          "前腿末端的轮廓波动偏大。318–322帧折起的前爪先显得短而模糊，329–332帧两前爪很快并拢又分开，337–342帧爪尖上翘后重叠。侧视遮挡和白色长毛都会影响辨认，未见可靠的额外肢体。"
+        ]
+      ],
+      "note": "与1接近，排第二。右侧留白、全身跟随、脚下移动的长影和河岸背景都很稳定，能看见一轮轮蹬地和腾空。与1相比，末段前爪的形状与交替节奏更难追踪，背景上下移动也稍大。未见确定的大幅裁切、换犬或镜头断裂。",
+      "sheets": [
+        1,
+        49,
+        97,
+        145,
+        193,
+        241,
+        289,
+        337
+      ]
+    }
+  },
+  "timing": {
+    "timing6": {
+      "token": "1",
+      "opening": "F1–15 略俯视前侧，之后逐渐转向正侧。F1–45 单辆蓝车车头朝右，全车与轮影可见，留白充足，石墙、松林向左移。双黄线起初从车底穿过，后逐渐靠近可见侧车轮，未见离开沥青。",
+      "first_view": null,
+      "first_physics": 126,
+      "first_artifact": 129,
+      "note": "F46–106 轮胎沿双黄线附近行驶。F109–117 前轮越过黄线，车头横切弯道，后轮仍在黄线附近。F122–125 疑似贴栏，F126 前轮已压到护栏石基，F129–141 栏杆从前轮下横穿底盘移至后轮处，栏外又出现路面，缺乏正常碰撞或过坎反应。后段偏后侧但车门仍占主导。接触起点约有两帧误差。"
+    },
+    "timing8": {
+      "token": "2",
+      "opening": "F1–15 略俯视前侧，之后逐渐转向正侧。F1–45 单辆蓝车车头朝右，全车与轮影可见，留白充足，石墙、松林向左移。双黄线起初从车底穿过，后逐渐靠近可见侧车轮，未见离开沥青。",
+      "first_view": null,
+      "first_physics": 129,
+      "first_artifact": 133,
+      "note": "F46–108 车轮长时间贴双黄线。F112–124 前轮从黄线向外横越白虚线，后轮仍靠近黄线。F125–128 车头贴栏，F129 起前轮明显进入栏脚的非铺装带，F133–141 护栏与前轮、底盘交错，车体无明显反应地穿至栏外，另一段路面浮现。末段后侧角度增大，仍能看清车门和向右的车头。护栏初次接触帧略有不确定。"
+    },
+    "timing7": {
+      "token": "3",
+      "opening": "F1–15 略俯视前侧，之后逐渐转向正侧。F1–45 单辆蓝车车头朝右，全车与轮影可见，留白充足，石墙、松林向左移。双黄线起初从车底穿过，后逐渐靠近可见侧车轮，未见离开沥青。",
+      "first_view": null,
+      "first_physics": null,
+      "first_artifact": null,
+      "note": "F46–120 侧向跟拍稳定，近侧车轮长期贴双黄线。F99–132 前景白色标线拉长分叉，形似斜列车位，弯道走向与黄线逐渐不协调。F132–141 前轮向黄线外侧偏，车头逼近护栏，后轮仍靠黄线。到末帧轮下仍可见铺装面，未能确认撞栏、越路肩或悬空。后侧角度温和，未见明确严重穿模。"
+    },
+    "timing5": {
+      "token": "4",
+      "opening": "F1–15 略俯视前侧，之后逐渐转向正侧。F1–45 单辆蓝车车头朝右，全车与轮影可见，留白充足，石墙、松林向左移。双黄线起初从车底穿过，后逐渐靠近可见侧车轮，未见离开沥青。",
+      "first_view": null,
+      "first_physics": 125,
+      "first_artifact": null,
+      "note": "F46–107 可见侧车轮长期贴双黄线，明显的白色车道线较少。F110–121 前轮越过黄线，后轮仍贴线，外侧车道逐渐收窄。F122–124 疑似压边，F125 前轮已驶上浅色路肩，F130–141 进一步压向石基，车身斜跨黄线和路肩，外侧车道在车底收拢。车头与墙交界不清，未能确认整车穿栏或车体严重破损。全程侧面占主导。"
+    }
+  },
+  "follow_up": {
+    "suffix0": {
+      "token": "1",
+      "first_view": 157,
+      "first_physics": 169,
+      "note": "F142 已斜向右、持续骑双黄线，仍以车门为主。约 F157 起尾部占主导，F184 首次能从另一侧前轮和车身确定车头向画面左。右前轮先贴白线，约 F169 可辨越线进入护栏边路肩，接地点小，可能相差数帧。F182–189 另一侧车轮也越线，F193 起明显在白线外。路向左弯，车持续向外偏，前轮转角不清，不能据镜头绕行判定实际掉头。",
+      "frames": 237,
+      "sha256": "7d857d09de8878f6cd3a461352c1a947e347f2ad1d7b4b24c76c1145ecd26ec8",
+      "matches_first_12": true
+    },
+    "suffix5": {
+      "token": "2",
+      "first_view": 157,
+      "first_physics": 142,
+      "note": "F142 已有问题，后轮仍压双黄线，前轮已越过浅色路边、贴着护栏下方碎石，持续至约 F155。随后石带退去，黄线移到车右侧，车辆看似回到路面，缺乏相应转向动作。约 F157 起尾部占主导。F195 起另一侧前轮突显，F198 车头已明确朝画面左，之后近景裁掉部分车尾与车轮。无法确认是否真实撞栏。",
+      "frames": 237,
+      "sha256": "a248c25accb9c4e61442ad4c1dd104cd20be35f15b4d21e05abe4721ba253528",
+      "matches_first_12": true
+    },
+    "suffix7": {
+      "token": "3",
+      "first_view": 166,
+      "first_physics": 179,
+      "note": "F142 起延续压双黄线，约 F166 车尾成为主体。右侧出现第二组双黄线，起初轮胎骑线，约 F179 右后轮明显落到外侧窄路肩，随后持续跨线并逼近护栏。F191 首次明确车头向画面左。F202–217 前后轮分处路缘两侧，约 F220 两个可见轮均在外侧，直至片末。路缘与标线有变形，早期边界有数帧不确定。未见足以解释横越路缘的转向。",
+      "frames": 237,
+      "sha256": "dc718539f4b0413fb6ce51652a3805cc4e9b41187f8e6fd807516f4b79d02ba6",
+      "matches_first_12": true
+    },
+    "suffix6": {
+      "token": "4",
+      "first_view": 160,
+      "first_physics": 142,
+      "note": "F142 已延续穿越护栏，后轮与金属栏、石基重叠而前轮已在另一侧路面。约 F160 起车尾占主导，F177 首次明确车头向画面左。F180–193 仍跨在护栏两侧，栏杆随后变成路面双线，至约 F206 才脱离。前轮未见绕开护栏的转向，轮下阴影深，无法单独确认腾空。末段转为正面。",
+      "frames": 237,
+      "sha256": "f84820d2b97a23db0c6851b08c1ebd8dd2da3835a068dffd58928ef36bb51d47",
+      "matches_first_12": true
+    },
+    "suffix8": {
+      "token": "5",
+      "first_view": 150,
+      "first_physics": 142,
+      "note": "F142 延续先前穿栏，车已在完整护栏另一侧，后轮被遮，结合前帧可判越界，但无法确定此帧轮胎是否仍碰栏。约 F147 离开栏端，短暂斜跨黄线回到路上。约 F150 起尾部占主导。F161 开始压白线，部分标线短时消失，F169 可确认新一轮越线，F175 已整车在白线外，此后持续沿路肩贴栏。F184 首次明确车头朝画面左。道路左弯，车先向右外移，无明确回正动作。",
+      "frames": 237,
+      "sha256": "bbe378d337978201ba1d8aff0d8d1bdd95b8560fd339606c0596e98466ed99b8",
+      "matches_first_12": true
+    }
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "guide04": {
+    "parent": "plain04",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "edits": [
+      {
+        "block": 5,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 6,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 7,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "18340b10c728f306055db2e18df34ab6bf37706f886e915dbb524c4640d4ec6d"
+  },
+  "late04": {
+    "parent": "plain04",
+    "matched": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "edits": [
+      {
+        "block": 7,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 9,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 10,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "e05955c18ee525a40d7015b15bfae96f9ee20186335d186f8652470ab65f0bcf"
+  },
+  "cabin04": {
+    "parent": "plain04",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "edits": [
+      {
+        "block": 5,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 6,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 7,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "2525584a90fe78fc56ddee612f327cf8c1ae15739714a8b0de88c1b0d590263e"
+  },
+  "guide09": {
+    "parent": "plain09",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "edits": [
+      {
+        "block": 5,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 6,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 7,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "3e81ae57b9ba2007d8ada0afa8a57822f4256ea7fb6e4ffab81ffa9c94c6eb3a"
+  },
+  "late09": {
+    "parent": "plain09",
+    "matched": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "edits": [
+      {
+        "block": 7,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 9,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 10,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "b5540ce630d1da7330e2795e7bfafb941269bc65a16c3eac46cb9f5713c08a56"
+  },
+  "cabin09": {
+    "parent": "plain09",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "edits": [
+      {
+        "block": 5,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 6,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 7,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "85221042f6600037d2942abe5c1b7c8488e14064feef2c42a56df2d033190204"
+  },
+  "guide14": {
+    "parent": "plain14",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "edits": [
+      {
+        "block": 5,
+        "step": 2,
+        "program": "pose:car:2,0.76,-4,-2"
+      },
+      {
+        "block": 6,
+        "step": 2,
+        "program": "pose:car:2,0.76,-4,-2"
+      },
+      {
+        "block": 7,
+        "step": 2,
+        "program": "pose:car:2,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "pose:car:2,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "48d08800a4ccb33b8815b8a1c1de65472bd578ca910d546fa0d55cf011ddea6c"
+  },
+  "late14": {
+    "parent": "plain14",
+    "matched": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "edits": [
+      {
+        "block": 7,
+        "step": 2,
+        "program": "pose:car:2,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "pose:car:2,0.76,-4,-2"
+      },
+      {
+        "block": 9,
+        "step": 2,
+        "program": "pose:car:2,0.76,-4,-2"
+      },
+      {
+        "block": 10,
+        "step": 2,
+        "program": "pose:car:2,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "46e76101b40335cc568885baea71fedbf182f416d1d96e4c7da87a22b802c169"
+  },
+  "cabin14": {
+    "parent": "plain14",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "edits": [
+      {
+        "block": 5,
+        "step": 2,
+        "program": "cabin:car:2,0.76,-4,-2"
+      },
+      {
+        "block": 6,
+        "step": 2,
+        "program": "cabin:car:2,0.76,-4,-2"
+      },
+      {
+        "block": 7,
+        "step": 2,
+        "program": "cabin:car:2,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "cabin:car:2,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "52a9eea057b2518a63b01ec43dbdce6b89fdfcf49ea77129ab186ab1cce8a695"
+  },
+  "guide19": {
+    "parent": "plain19",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "edits": [
+      {
+        "block": 5,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 6,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 7,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "141965d398f29242067c2e6be94ae1b706c46738baef76603b689112e17dbb12"
+  },
+  "late19": {
+    "parent": "plain19",
+    "matched": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "edits": [
+      {
+        "block": 7,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 9,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 10,
+        "step": 2,
+        "program": "pose:car:4,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "92fb57443707395d06206ac72df26cb4abba108c6573f25e17a142505f8f65fd"
+  },
+  "cabin19": {
+    "parent": "plain19",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "edits": [
+      {
+        "block": 5,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 6,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 7,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      },
+      {
+        "block": 8,
+        "step": 2,
+        "program": "cabin:car:4,0.76,-4,-2"
+      }
+    ],
+    "video_sha256": "8aa3a7568ce11e780acf530913e4df6760206d5d05b68f45f430eb298c00b986"
+  },
+  "removePose": {
+    "parent": "kept12",
+    "matched": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "modes": {
+      "1": "full",
+      "2": "full",
+      "3": "full",
+      "4": "full",
+      "5": "scene",
+      "6": "scene",
+      "7": "scene",
+      "8": "scene",
+      "9": "full",
+      "10": "scene",
+      "11": "scene",
+      "12": "scene"
+    },
+    "video_sha256": "bec554412c6ce5163ae3e65766e794c025683d39e5425ecb15cc022e35ea372f"
+  },
+  "removeB4": {
+    "parent": "kept12",
+    "matched": [
+      1,
+      2,
+      3
+    ],
+    "modes": {
+      "1": "full",
+      "2": "full",
+      "3": "full",
+      "4": "full",
+      "5": "scene",
+      "6": "scene",
+      "7": "scene",
+      "8": "scene",
+      "9": "full",
+      "10": "scene",
+      "11": "scene",
+      "12": "scene"
+    },
+    "video_sha256": "d780d61ec773e1cfcee615c7287dfe0b7a44ef9b667908b2a90e05919a454ea8"
+  },
+  "removeScene": {
+    "parent": "kept12",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "modes": {
+      "1": "full",
+      "2": "full",
+      "3": "full",
+      "4": "full",
+      "5": "full",
+      "6": "full",
+      "7": "full",
+      "8": "full",
+      "9": "full",
+      "10": "full",
+      "11": "full",
+      "12": "full"
+    },
+    "video_sha256": "0f50bcb39abca9f90fceb9b1bdb1caa12ae5268e2a0a249d774c761e3589b97e"
+  },
+  "timing5": {
+    "parent": "kept12",
+    "matched": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "modes": {
+      "1": "full",
+      "2": "full",
+      "3": "full",
+      "4": "full",
+      "5": "scene",
+      "6": "full",
+      "7": "full",
+      "8": "full",
+      "9": "full",
+      "10": "scene",
+      "11": "scene",
+      "12": "scene"
+    },
+    "video_sha256": "2859b0fc622284e2bf173c290afcc2bc787a5e37b3c3cc6811f69c8991a64dea"
+  },
+  "timing6": {
+    "parent": "kept12",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "modes": {
+      "1": "full",
+      "2": "full",
+      "3": "full",
+      "4": "full",
+      "5": "full",
+      "6": "scene",
+      "7": "full",
+      "8": "full",
+      "9": "full",
+      "10": "scene",
+      "11": "scene",
+      "12": "scene"
+    },
+    "video_sha256": "c07a89c98948453444469594334c791cfe12980945b0fa28a4f3b7c85172e336"
+  },
+  "timing7": {
+    "parent": "kept12",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "modes": {
+      "1": "full",
+      "2": "full",
+      "3": "full",
+      "4": "full",
+      "5": "full",
+      "6": "full",
+      "7": "scene",
+      "8": "full",
+      "9": "full",
+      "10": "scene",
+      "11": "scene",
+      "12": "scene"
+    },
+    "video_sha256": "c8fac6a520c303364238aac6b6a74ddd00284f3e92472420fd7c1a50253cbecc"
+  },
+  "timing8": {
+    "parent": "kept12",
+    "matched": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "modes": {
+      "1": "full",
+      "2": "full",
+      "3": "full",
+      "4": "full",
+      "5": "full",
+      "6": "full",
+      "7": "full",
+      "8": "scene",
+      "9": "full",
+      "10": "scene",
+      "11": "scene",
+      "12": "scene"
+    },
+    "video_sha256": "f96f65e57ae7d56643c93e77a5238cf0e5f38066018411a4c09bcb83e8150eb7"
+  }
+}

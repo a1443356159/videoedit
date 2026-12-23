@@ -1,0 +1,699 @@
+{
+  "r1m02": [
+    {
+      "run": "d1b0dd79d32641a494bdf7e087113b54",
+      "seed": 20271,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "pose",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "rollback",
+      "restored": [],
+      "terminal_block": 3,
+      "terminal_assessment": "B3 F01-08 essentially square rear after an already marginal B1-2 left shoulder. F09-12 a narrow wheel sliver returns. Pan follows bend and pale haze becomes visible at left rear, but the required three-quarter view never becomes clear. Wing stays present; gravel, rail and pines stream by with no visible seam.",
+      "decisions": 11
+    },
+    {
+      "run": "016a8c7f53f94d57b8be1decc77f3c11",
+      "seed": 20271,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "pose",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "rollback",
+      "restored": [
+        {
+          "verified": [],
+          "packets": 1,
+          "repair": {
+            "restart": 1,
+            "observed": 3,
+            "reason": "B3 F01-08 essentially square rear after an already marginal B1-2 left shoulder. F09-12 a narrow wheel sliver returns. Pan follows bend and pale haze becomes visible at left rear, but the required three-quarter view never becomes clear. Wing stays present; gravel, rail and pines stream by with no visible seam.",
+            "remedy": "Rebuild B1 at S2 with a wider near flank extending from glass through sill and perspective taper of rear face and wheelbase. Test for actual panel detail, avoid isolated fender stretching.",
+            "source": "d1b0dd79d32641a494bdf7e087113b54",
+            "timeline": "5d7941f7f533fdc9b1f5907d8ab4323468f7fc8e4d8f6b4a6a14c99f90a88b92"
+          }
+        }
+      ],
+      "terminal_block": 1,
+      "terminal_assessment": "B1 F01-09 clear dark wing, red hatch and expanding sunlit bend. S2 near side collapsed in final, dark smear by left tire. The rear is almost directly facing camera throughout with little left flank.",
+      "decisions": 5
+    },
+    {
+      "run": "f7e09298f96247138cb8a4ba23776657",
+      "seed": 20271,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "pose",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "abort",
+      "restored": [
+        {
+          "verified": [],
+          "packets": 1,
+          "repair": {
+            "restart": 1,
+            "observed": 1,
+            "reason": "B1 F01-09 clear dark wing, red hatch and expanding sunlit bend. S2 near side collapsed in final, dark smear by left tire. The rear is almost directly facing camera throughout with little left flank.",
+            "remedy": "Shift the sampled strip slightly inward from pale road and align upper transition with left glass so a continuous side, wheel pair and pillar can resolve. Use a smaller taper at ground.",
+            "source": "016a8c7f53f94d57b8be1decc77f3c11",
+            "timeline": "dcbd54e662f871d301eca07baca57b9dbfed44d320b242529080a9add6003c50"
+          }
+        },
+        {
+          "verified": [],
+          "packets": 1,
+          "repair": {
+            "restart": 1,
+            "observed": 3,
+            "reason": "B3 F01-08 essentially square rear after an already marginal B1-2 left shoulder. F09-12 a narrow wheel sliver returns. Pan follows bend and pale haze becomes visible at left rear, but the required three-quarter view never becomes clear. Wing stays present; gravel, rail and pines stream by with no visible seam.",
+            "remedy": "Rebuild B1 at S2 with a wider near flank extending from glass through sill and perspective taper of rear face and wheelbase. Test for actual panel detail, avoid isolated fender stretching.",
+            "source": "d1b0dd79d32641a494bdf7e087113b54",
+            "timeline": "5d7941f7f533fdc9b1f5907d8ab4323468f7fc8e4d8f6b4a6a14c99f90a88b92"
+          }
+        }
+      ],
+      "terminal_block": 1,
+      "terminal_assessment": "F01-09 show a nearly square rear throughout. S2 side profile adjustment resolved only a wider left lamp and bumper, no clear left side glass, side panel or separate forward wheel. Red paint, dark wing and outward road/forest parallax remain plausible; pale dust appears left of grounded tire. Required rear-left three-quarter tracking fails in opening, with no revisions or rollbacks left.",
+      "decisions": 5
+    }
+  ],
+  "r1m09": [
+    {
+      "run": "3236f8502f8a449d8a73b3ebffc781be",
+      "seed": 20272,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "pose",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "rollback",
+      "restored": [],
+      "terminal_block": 7,
+      "terminal_assessment": "F01-05 doors still broad but F08-12 rear becomes almost as wide as side, so camera is now trailing. Scene and mild rig bank too late. Right progress confirmed by post and roadside motion; direction alone cannot clear view. No seam tear.",
+      "decisions": 18
+    },
+    {
+      "run": "8ac39422c8f3499a8bc5be99e4216e1a",
+      "seed": 20272,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "pose",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "rollback",
+      "restored": [
+        {
+          "verified": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "packets": 12,
+          "repair": {
+            "restart": 5,
+            "observed": 7,
+            "reason": "F01-05 doors still broad but F08-12 rear becomes almost as wide as side, so camera is now trailing. Scene and mild rig bank too late. Right progress confirmed by post and roadside motion; direction alone cannot clear view. No seam tear.",
+            "remedy": "At B5 on straight hold emerging yaw with earlier lateral body guide or ahead-of-car rig shift. Use scene before entering bend to prevent rear chase.",
+            "source": "3236f8502f8a449d8a73b3ebffc781be",
+            "timeline": "f869fff1df103bca9d49a210a26d6559903e665d56b447fe6d5e7b512b12ec46"
+          }
+        }
+      ],
+      "terminal_block": 8,
+      "terminal_assessment": "F01-12 retain B7 rear three-quarter angle, growing into a trailing shot with broad plate and foreshortened doors, failing required side profile. Car nears outer white stripe, though tires remain on asphalt. Pole and road flow still left. Seam smooth.",
+      "decisions": 23
+    },
+    {
+      "run": "69e811b338b448f4a39f1e8bb15cce6f",
+      "seed": 20272,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "pose",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "abort",
+      "restored": [
+        {
+          "verified": [
+            1,
+            2,
+            3
+          ],
+          "packets": 10,
+          "repair": {
+            "restart": 4,
+            "observed": 8,
+            "reason": "F01-12 retain B7 rear three-quarter angle, growing into a trailing shot with broad plate and foreshortened doors, failing required side profile. Car nears outer white stripe, though tires remain on asphalt. Pole and road flow still left. Seam smooth.",
+            "remedy": "Begin B4 with earlier optical change to hold road tangent and parallel viewpoint, apply scene support before wall curves, handle emerging yaw on straight before bend.",
+            "source": "8ac39422c8f3499a8bc5be99e4216e1a",
+            "timeline": "93c0c4ecfa5da27a0b41de5e753ceb29d92d0621e16e6c24ce55135b991b08d6"
+          }
+        },
+        {
+          "verified": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "packets": 12,
+          "repair": {
+            "restart": 5,
+            "observed": 7,
+            "reason": "F01-05 doors still broad but F08-12 rear becomes almost as wide as side, so camera is now trailing. Scene and mild rig bank too late. Right progress confirmed by post and roadside motion; direction alone cannot clear view. No seam tear.",
+            "remedy": "At B5 on straight hold emerging yaw with earlier lateral body guide or ahead-of-car rig shift. Use scene before entering bend to prevent rear chase.",
+            "source": "3236f8502f8a449d8a73b3ebffc781be",
+            "timeline": "f869fff1df103bca9d49a210a26d6559903e665d56b447fe6d5e7b512b12ec46"
+          }
+        }
+      ],
+      "terminal_block": 14,
+      "terminal_assessment": "F01-12 continue the B12-13 drift. By F07-12 the trunk, broad rear plate and taillamps occupy most of the projected car, with foreshortened side and a tiny front wheel close to guardrail. The shot is now a rear chase. Rightward relative motion and good framing cannot clear the failed viewpoint. No remaining rollback. A local warp or incompatible pose cannot recover the hidden side.",
+      "decisions": 34
+    }
+  ],
+  "r1m20": [
+    {
+      "run": "81af652577e84d36b8d9628794c6feb5",
+      "seed": 20274,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "pose",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "finish",
+      "restored": [],
+      "verified": {
+        "schema": 1,
+        "director": {
+          "kind": "mailbox",
+          "guarded": true
+        },
+        "adapter": "self_forcing",
+        "blocks": 32,
+        "frames": 381,
+        "fps": 16,
+        "decisions": 71,
+        "revised_blocks": [],
+        "edited_blocks": [
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          25,
+          26,
+          28,
+          29,
+          31,
+          32
+        ],
+        "history_calls": [
+          {
+            "block": 15,
+            "history": "refresh",
+            "applied": true
+          },
+          {
+            "block": 21,
+            "history": "clean",
+            "applied": true
+          },
+          {
+            "block": 23,
+            "history": "scene",
+            "applied": true
+          },
+          {
+            "block": 27,
+            "history": "refresh",
+            "applied": true
+          }
+        ],
+        "timeline_sha256": "203e126f88db366d44092b50cba00a0ca2afe82df247aba9d649ef4edacbc64c",
+        "receipt_sha256": "ec2188097d9ef5d08f3335b93e6458f5be708e4a5c2afd96489638cc9d015f95",
+        "frames_sha256": "008a5758bd383cf0a434c74cc0451b10fc04d3566445335326d8e60d418eccf4",
+        "video_sha256": "b32f5d451403b6fd24dbe9bc3df7a2078a4b51e38bd356ed9c9c120a9affcade"
+      },
+      "terminal_block": 32,
+      "terminal_assessment": "B32 joins on a reach, F3-8 fore lands and rolls back, F9-12 next fore lowers, with left-moving turf, a small trailing puff and attached shadow. Widening leaves 15% lead and 11% beneath paws. Overview B1-32 holds a single recognizable right profile through repeated strides. Tail fringe is tight initially. There is mild vertical sway, a faster cadence later, more golden grass and brighter reflected water against a less distinct far treeline. Toe curl and overlap sometimes look stiff; contact slip is hard to quantify. The eye glint is subtle in backlight, black interior smoother and warmer, white rim occasionally blown, but ruff, paw shading and bouncing tail fibers remain readable.",
+      "decisions": 71
+    }
+  ],
+  "r2m09": [
+    {
+      "run": "72e31d86029742f0b30e215f6c509e5a",
+      "seed": 20272,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "cabin",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "rollback",
+      "restored": [],
+      "terminal_block": 6,
+      "terminal_assessment": "F01 follows B5, F07-12 rear plate, both lamps and trunk fill nearly half visible car. Side now foreshortened rear three-quarter tracking despite nearly horizontal line. Incompatible with continuous side profile. Road shadows pass left, rims stay on asphalt, doors dark navy.",
+      "decisions": 16
+    },
+    {
+      "run": "ae039f76e9684275b1a528a8f7a15d48",
+      "seed": 20272,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "cabin",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "rollback",
+      "restored": [
+        {
+          "verified": [
+            1,
+            2
+          ],
+          "packets": 6,
+          "repair": {
+            "restart": 3,
+            "observed": 6,
+            "reason": "F01 follows B5, F07-12 rear plate, both lamps and trunk fill nearly half visible car. Side now foreshortened rear three-quarter tracking despite nearly horizontal line. Incompatible with continuous side profile. Road shadows pass left, rims stay on asphalt, doors dark navy.",
+            "remedy": "Restart B3 before rapid yaw. Begin early scene guidance and inhibit tracking lag using a wider, leading rig move with coherent ground while front still visible. Anchor cabin before rear onset if needed.",
+            "source": "72e31d86029742f0b30e215f6c509e5a",
+            "timeline": "2d9490608f58a8494a56e68c5320f29c6893e389b692deb67993a5a90ce641ed"
+          }
+        }
+      ],
+      "terminal_block": 7,
+      "terminal_assessment": "F01 joins B6 but F08-12 both taillamps and plate dominate foreshortened side as vanishing point enters. Continuous side profile lost despite rightward progress, clear wheel contact, moving wall and broad margins.",
+      "decisions": 16
+    },
+    {
+      "run": "c533e4dee641445abc0bd38bc586a53a",
+      "seed": 20272,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "cabin",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "abort",
+      "restored": [
+        {
+          "verified": [
+            1,
+            2,
+            3
+          ],
+          "packets": 8,
+          "repair": {
+            "restart": 4,
+            "observed": 7,
+            "reason": "F01 joins B6 but F08-12 both taillamps and plate dominate foreshortened side as vanishing point enters. Continuous side profile lost despite rightward progress, clear wheel contact, moving wall and broad margins.",
+            "remedy": "Restart B4. Alter approach to bend by using wider coherent tracking and changing history timing before yaw, then correct cabin and road convergence while doors remain broad.",
+            "source": "ae039f76e9684275b1a528a8f7a15d48",
+            "timeline": "26ac124b16ba1f162d5886182e108145f59ccd936f655d71d365180da6ca3d78"
+          }
+        },
+        {
+          "verified": [
+            1,
+            2
+          ],
+          "packets": 6,
+          "repair": {
+            "restart": 3,
+            "observed": 6,
+            "reason": "F01 follows B5, F07-12 rear plate, both lamps and trunk fill nearly half visible car. Side now foreshortened rear three-quarter tracking despite nearly horizontal line. Incompatible with continuous side profile. Road shadows pass left, rims stay on asphalt, doors dark navy.",
+            "remedy": "Restart B3 before rapid yaw. Begin early scene guidance and inhibit tracking lag using a wider, leading rig move with coherent ground while front still visible. Anchor cabin before rear onset if needed.",
+            "source": "72e31d86029742f0b30e215f6c509e5a",
+            "timeline": "2d9490608f58a8494a56e68c5320f29c6893e389b692deb67993a5a90ce641ed"
+          }
+        }
+      ],
+      "terminal_block": 7,
+      "terminal_assessment": "F01 continuous with B6 but F05-12 opens into rear three-quarter tracking. By F09-12 both taillamps, plate and trunk rival the compressed doors, while road and wall converge ahead. This violates continuous profile despite clear rightward progress, wide margins and blue identity. No earlier rollback remains. An upper patch or tilt cannot restore this perspective and both wheel contacts.",
+      "decisions": 19
+    }
+  ],
+  "r2m17": [
+    {
+      "run": "89060f89c8bf439d9abdf048c631a4b7",
+      "seed": 20274,
+      "blocks": 32,
+      "config": {
+        "pixel_tools": [
+          "geometry",
+          "tone",
+          "surface",
+          "memory",
+          "field",
+          "cabin",
+          "layers"
+        ],
+        "edit_steps": [
+          2,
+          3
+        ],
+        "history_tools": [
+          "clean",
+          "refresh",
+          "scene"
+        ],
+        "allow_revision": true,
+        "recent_blocks": 5,
+        "pixel_gain": 1.0,
+        "refresh_strength": 1.0,
+        "refresh_static": 0.85,
+        "color_gain": 0.9,
+        "light_gain": 0.55,
+        "diagnostics": true,
+        "preserve_dynamics": true,
+        "material_feedback": true,
+        "literal_prompt": true,
+        "physics": true,
+        "start_block": 1,
+        "scene_gain": 0.82
+      },
+      "last": "abort",
+      "restored": [],
+      "terminal_block": 1,
+      "terminal_assessment": "B1 F01-09 consistently show a direct rear view with a slight right mirror projection. Neither the left doors nor a left side window appears, and the roof lip is red without a visible black wing. The full hatch remains clear, both verges pass and gravel streaks back, but pale tire dust is indistinct. No visible cut or major image tear. No valid earlier view exists to recover the missing side from the opening.",
+      "decisions": 4
+    }
+  ]
+}

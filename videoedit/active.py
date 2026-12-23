@@ -31,7 +31,12 @@ def validate(reply, block, step):
     if act not in ("edit", "keep", "inspect", "unresolved") or (act == "inspect" and step != 2):
         raise ValueError("Invalid action at this step")
     if act == "edit":
-        parse(reply["program"], min(block - 1, 2))
+        if reply["program"].strip().startswith(("pose:", "cabin:")):
+            from .pose import parameters
+
+            parameters(reply["program"], block)
+        else:
+            parse(reply["program"], min(block - 1, 2))
         if reply["program"].strip().startswith("memory:") and block < 4:
             raise ValueError("Commit the first three blocks before a material recall")
     elif reply["program"]:

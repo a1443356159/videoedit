@@ -61,6 +61,7 @@ def render(task, branch, out, prefix=None, controller=None):
     vae.model.clear_cache()
     history, tail = [], []
     anchors, memories = [], {}
+    pose_cache = {}
     policy = branch.get("history")
     category = task.get("director_category", "none")
     directed = controller is not None and hasattr(controller, "review")
@@ -230,6 +231,7 @@ def render(task, branch, out, prefix=None, controller=None):
             raw = u8(x)
             store(p / f"step{j}", raw, (416, 240))
             diagnostics = {}
+            soft = None
             if material_trace is not None or (
                 request
                 and directed
@@ -259,7 +261,23 @@ def render(task, branch, out, prefix=None, controller=None):
 
                 program = edits[j]["program"]
                 bank = material(program, b)
-                target = apply(program, raw, [u8(f) for f in tail], memory=bank)
+                if program.strip().startswith(("pose:", "cabin:")):
+                    from videoedit.pose import guide, parameters
+                    from videoedit.subject import masks as segment
+
+                    ref, gain, dx, dy = parameters(program, b)
+                    if ref not in pose_cache:
+                        files = sorted((out / f"b{ref:04}" / "frames").glob("*.jpg"))
+                        if len(files) != (9 if ref == 1 else 12):
+                            raise ValueError("Incomplete pose reference")
+                        ref_rgb = np.stack([cv2.imread(str(f))[:, :, ::-1] for f in files])
+                        pose_cache.clear()
+                        pose_cache[ref] = ref_rgb, segment(ref_rgb, "car")
+                    current_mask = soft if category == "car" and soft is not None else segment(raw, "car")
+                    target = guide(raw, current_mask, *pose_cache[ref], gain, dx, dy,
+                                   cabin=program.strip().startswith("cabin:"))
+                else:
+                    target = apply(program, raw, [u8(f) for f in tail], memory=bank)
                 delta = target.astype(np.float32) - raw
                 if not delta.any():
                     raise ValueError(f"Empty edit at {b}/{j}")
