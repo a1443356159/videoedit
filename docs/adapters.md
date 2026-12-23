@@ -1,5 +1,7 @@
 # 模型适配与运行约定
 
+从文本直接生成请先读[在线 Agent 入口与渲染协议](generator.md)。下面列出的是模型资源和研究用低层调用。执行 `videoedit.render` 不会自动启动逐块决策。
+
 ## Self Forcing
 
 参考适配器基于 [Self-Forcing](https://github.com/guandeh17/Self-Forcing) 的 `33593df3`、Wan2.1 T2V 1.3B 和 DMD EMA 权重。遵循上游安装说明、下载方式和各自的使用许可。仓库不附带上游权重。实测环境为 Linux、Python 3.10、PyTorch 2.7.1、CUDA 12.6 和 A100。安装上游依赖后在同一环境安装本仓库。生成模型与 Qwen 服务可以分环境运行。

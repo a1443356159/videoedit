@@ -44,8 +44,9 @@ def decode_messages(doc):
                 parts.append({"type": "image", "image": img.convert("RGB")})
         else:
             raise ValueError("Unexpected content")
-    if not pixels or text_length > 48000:
-        raise ValueError("Need panels and concise text")
+    # A new shot starts with just the user's text. Vision turns add JPEG panels.
+    if not any(p["type"] == "text" and p["text"].strip() for p in parts) or text_length > 48000:
+        raise ValueError("Need a concise user request")
     return [
         {"role": "system", "content": [{"type": "text", "text": system["content"]}]},
         {"role": "user", "content": parts},

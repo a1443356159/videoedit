@@ -1,5 +1,7 @@
 # 用独立的 Qwen3-VL 进程做规划或审片
 
+新版[文生视频入口](generator.md)可以直接连接此服务。第一轮支持纯文本规划，后续轮次附带按时间排列的 JPEG 图。服务端读取 `VIDEOEDIT_KEY`，生成客户端使用相同值的 `VIDEOEDIT_API_KEY`。
+
 参考服务在本机环回地址提供 `GET /health` 和 `POST /v1/chat/completions`。它串行处理非流式的两条消息，按请求重新构造上下文，贪心解码。只接受内嵌 JPEG，不抓取 URL。它是实验用服务，支持本文客户端所需的请求子集。不要直接对公网开放。
 
 在有兼容 CUDA 和 PyTorch 的环境中安装 `python -m pip install -e ".[qwen]"`。准备 [Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct) 的完整本地模型目录。包含权重分片、索引、分词器和多模态预处理器。推理使用 BF16、SDPA 和 Accelerate 的自动设备映射。模型的活跃参数量不代表显存需求，全部专家权重都要装载。

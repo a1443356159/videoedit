@@ -1,0 +1,369 @@
+"""Prompt in, video out. The director owns planning, live control and release."""
+
+import argparse
+import contextlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+from dataclasses import asdict
+from pathlib import Path
+
+from .client import parse_text, request
+from .generation_protocol import (
+    RenderProfile,
+    check,
+    check_events,
+    digest,
+    evidence,
+    histories,
+    inspect_run,
+    read,
+)
+from .media import export
+from .observe import observe, review_panels
+from .render import dispatch, load, save
+
+
+def mailbox(path, timeout=600):
+    target = path.with_suffix(".json")
+    deadline = time.monotonic() + timeout
+    while not target.is_file():
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"No director reply for {path.name}")
+        time.sleep(0.25)
+    return parse_text(load(target))
+
+
+def submit_reply(packet, answer):
+    """Validate a mailbox reply, then publish it atomically without overwriting."""
+    packet = Path(packet)
+    if not (packet / "READY").is_file() or (packet / "reply.json").exists():
+        raise ValueError("Not a pending packet")
+    info = read(packet / "input.json")
+    check(
+        answer,
+        info["phase"],
+        info["block"],
+        info["blocks"],
+        info["plan"].get("category", "none"),
+        info.get("step", 0),
+        RenderProfile(**info["profile"]),
+        info["revision"],
+    )
+    tmp = packet.parent / f".{uuid.uuid4().hex}.tmp"
+    try:
+        save(tmp, answer)
+        os.link(tmp, packet.with_suffix(".json"))
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def agent_from_env():
+    command = os.getenv("VIDEOEDIT_DIRECTOR")
+    if command:
+        args = json.loads(command)
+        if not isinstance(args, list) or not args or not all(isinstance(x, str) for x in args):
+            raise ValueError("VIDEOEDIT_DIRECTOR must be a JSON argv array")
+
+        def call(path):
+            return parse_text(
+                subprocess.run(
+                    [*args, str(path)],
+                    check=True,
+                    timeout=600,
+                    stdout=subprocess.PIPE,
+                    encoding="utf8",
+                ).stdout
+            )
+
+        call.transport = {"kind": "command"}
+        return call
+    model, url = os.getenv("VIDEOEDIT_MODEL"), os.getenv("VIDEOEDIT_URL")
+    if not model or not url:
+        raise ValueError(
+            "Configure a director via VIDEOEDIT_DIRECTOR or VIDEOEDIT_MODEL and VIDEOEDIT_URL, or attach a live mailbox"
+        )
+
+    def call_endpoint(path):
+        info = read(path / "input.json")
+        packet = {"input": info, "images": info["images"]}
+        raw = request(
+            path,
+            packet,
+            load(path / "system.md"),
+            model,
+            url,
+            "VIDEOEDIT_API_KEY" if os.getenv("VIDEOEDIT_API_KEY") else None,
+            2800,
+            600,
+        )
+        return parse_text(raw)
+
+    call_endpoint.transport = {"kind": "chat_completions", "model": model}
+    return call_endpoint
+
+
+class Director:
+    def __init__(self, prompt, folder, agent, blocks, seed, profile):
+        self.folder = Path(folder)
+        self.agent = agent
+        self.blocks = range(1, blocks + 1)
+        self.total = blocks
+        self.seed = seed
+        self.prompt = prompt
+        self.plan = {}
+        self.category = "none"
+        self.profile = profile
+        self.state = {}
+        self.revision = None
+        self.history = "full"
+        self.memory = []
+        self.pending = None
+        self.committed = 0
+        self.log = []
+        self.system = load(Path(__file__).parent / "prompts/director.md")
+
+    def ask(self, phase, b, step=0, extra=None, prepare=None):
+        error = ""
+        for attempt in range(2):
+            key = f"{len(self.log):04}_{phase}_{b:04}_{step}" + ("_retry" if attempt else "")
+            path = self.folder / key
+            if prepare:
+                prepare(path)
+            else:
+                path.mkdir()
+            if self.revision and phase == "predict":
+                shutil.copyfile(self.rejected / "result.jpg", path / "rejected.jpg")
+            old = json.loads(load(path / "input.json")) if (path / "input.json").exists() else {}
+            info = {
+                **old,
+                "phase": phase,
+                "request": self.prompt,
+                "block": b,
+                "blocks": self.total,
+                "fps": self.profile.fps,
+                "profile": asdict(self.profile),
+                "duration_seconds": (
+                    self.profile.frames(1) + (self.total - 1) * self.profile.frames(2)
+                )
+                / self.profile.fps,
+                "plan": self.plan,
+                "state": self.state,
+                "current_history": self.history,
+                "next_history_choices": histories(b, self.total, self.category),
+                "revision": self.revision,
+                "can_revise": self.profile.revision and not self.revision and phase == "review",
+                "images": sorted(x.name for x in path.glob("*.jpg")),
+                **(extra or {}),
+            }
+            if phase == "predict":
+                info["remaining_steps"] = (
+                    self.profile.after_s2 if step == 2 else self.profile.after_s3
+                )
+            if (path / "stats.json").exists():
+                info["stats"] = json.loads(load(path / "stats.json"))
+            if error:
+                info["retry_error"] = error
+            save(path / "input.json", info)
+            system = self.system
+            if phase == "predict":
+                system += "\n\nPrediction tool instructions\n" + load(path / "system.md")
+            (path / "system.md").write_text(system, encoding="utf8")
+            files = evidence(path)
+            (path / "READY").touch()
+            print("DIRECTOR", path.resolve(), file=sys.stderr, flush=True)
+            try:
+                answer = self.agent(path)
+                save(path / "reply.json", answer)
+                check(
+                    answer, phase, b, self.total, self.category, step, self.profile, self.revision
+                )
+            except (ValueError, SyntaxError, TypeError) as exc:
+                if attempt:
+                    raise
+                error = str(exc)[:500]
+                continue
+            self.log.append(
+                {
+                    "key": key,
+                    "phase": phase,
+                    "block": b,
+                    "step": step,
+                    "evidence_files": files,
+                    **answer,
+                }
+            )
+            tmp = self.folder.parent / "timeline.tmp"
+            save(tmp, self.log)
+            tmp.replace(tmp.with_name("timeline.json"))
+            return answer
+        raise RuntimeError("Director did not return a valid decision")
+
+    def start(self):
+        self.plan = self.ask("plan", 0)
+        self.category = self.plan["category"]
+        self.task = {
+            "id": "directed",
+            "director": getattr(
+                self.agent,
+                "transport",
+                {"kind": "mailbox" if self.agent is mailbox else "callback"},
+            ),
+            "goal": self.prompt,
+            "prompt": self.plan["prompt"],
+            "seed": self.seed,
+            "blocks": self.total,
+            "profile": asdict(self.profile),
+            "fps": self.profile.fps,
+            "previews": [2, 3],
+            "director_category": self.category,
+        }
+        return self.task
+
+    def wants(self, b, s):
+        return s == 2 or (s == 3 and self.pending == b)
+
+    def decide(self, run, b, s):
+        if (
+            b not in self.blocks
+            or b != self.committed + 1
+            or not self.wants(b, s)
+            or (self.memory and self.memory[-1]["block"] == b and s == 2)
+        ):
+            raise RuntimeError("Out-of-order prediction request")
+        metrics = Path(run) / f"b{b - 1:04}" / "metrics.json"
+        reply = self.ask(
+            "predict",
+            b,
+            s,
+            extra={"previous_metrics": read(metrics) if metrics.exists() else {}},
+            prepare=lambda path: observe(run, b, s, path, self.memory[-6:], ready=False),
+        )
+        self.pending = b if reply["action"] == "inspect" else None
+        image = self.folder / self.log[-1]["key"] / "contact.jpg"
+        entry = {
+            "block": b,
+            "step": s,
+            **reply,
+            "contact_sha256": digest(image),
+        }
+        self.memory.append(entry)
+        save(Path(run) / f"b{b:04}" / f"decision{s}.json", entry)
+        if self.revision and reply["action"] == "unresolved":
+            raise RuntimeError("Director could not correct the rejected block")
+        return reply["program"] or None
+
+    def review(self, p, b):
+        if (
+            self.pending
+            or b != self.committed + 1
+            or not self.memory
+            or self.memory[-1]["block"] != b
+        ):
+            raise RuntimeError("Missing decision before review")
+        events = read(p / "events.json")
+        count = self.profile.frames(b)
+        check_events(events, b, self.task, self.memory[-1], self.history, count)
+
+        answer = self.ask(
+            "review",
+            b,
+            extra={"decision": self.memory[-1], "events": events},
+            prepare=lambda path: review_panels(p, b, self.total, count, self.memory[-1], path),
+        )
+        save(p / "review.json", answer)
+        if answer["action"] == "abort":
+            raise RuntimeError("Director declined release. See review.json")
+        if answer["action"] == "revise":
+            self.revision = {
+                "decision": self.memory[-1],
+                "assessment": answer["assessment"],
+                "next": answer["state"]["next"],
+            }
+            self.rejected = self.folder / self.log[-1]["key"]
+            self.memory = [m for m in self.memory if m["block"] < b]
+            discarded = p.parent / "discarded"
+            discarded.mkdir(exist_ok=True)
+            p.rename(discarded / p.name)
+            return False
+        self.state, self.history = answer["state"], answer["history"]
+        self.revision = None
+        self.committed = b
+        return True
+
+
+class TextToVideo:
+    """Bind the agent and renderer once. Each call gets independent private state."""
+
+    def __init__(
+        self,
+        agent=None,
+        *,
+        root="runs",
+        blocks=40,
+        seed=91403,
+        renderer=dispatch,
+        profile=None,
+    ):
+        if profile is None:
+            profile = RenderProfile()
+        if type(blocks) is not int or blocks < 1:
+            raise ValueError("Need at least one video block")
+        if type(seed) is not int or seed < 0:
+            raise ValueError("Expected a nonnegative integer seed")
+        if renderer is dispatch and profile != RenderProfile():
+            raise ValueError("The built-in renderer has fixed timing and capabilities")
+        self.profile = profile
+        self.root = Path(root).resolve()
+        self.agent = agent if agent is not None else agent_from_env()
+        self.blocks, self.seed, self.renderer = blocks, seed, renderer
+
+    def generate(self, prompt):
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError("Expected a video prompt")
+        run = self.root / uuid.uuid4().hex
+        folder = run / "requests"
+        folder.mkdir(parents=True)
+        director = Director(prompt, folder, self.agent, self.blocks, self.seed, self.profile)
+        try:
+            task = director.start()
+            self.renderer(task, run / "render", controller=director)
+            if director.committed != self.blocks or director.log[-1]["action"] != "finish":
+                raise RuntimeError("Video was not released by the director")
+            tmp = run / "pending.mp4"
+            export([run / "render"], tmp)
+            manifest = inspect_run(run, tmp)
+            save(run / "manifest.json", manifest)
+            out = run / "video.mp4"
+            tmp.replace(out)
+            return out
+        except Exception as exc:
+            save(run / "failed.json", {"stage": len(director.log), "error": type(exc).__name__})
+            raise
+
+
+def add_arguments(parser):
+    parser.add_argument("prompt")
+    parser.add_argument("--root", default="runs")
+    parser.add_argument("--blocks", type=int, default=40)
+    parser.add_argument("--seed", type=int, default=91403)
+    parser.add_argument(
+        "--mailbox", action="store_true", help="Attach a running independent director"
+    )
+
+
+def run_cli(q):
+    model = TextToVideo(mailbox if q.mailbox else None, root=q.root, blocks=q.blocks, seed=q.seed)
+    with contextlib.redirect_stdout(sys.stderr):
+        out = model.generate(q.prompt)
+    print(out, flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_arguments(parser)
+    run_cli(parser.parse_args())

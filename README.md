@@ -1,5 +1,28 @@
 # videoedit
 
+**一句提示词生成一段视频。** 外部调用者只提供文本。独立的视觉 Agent 负责规划、调用扩散模型、逐块观察干净预测、按需编写像素程序、维护跨块状态和验收成片。扩散模型负责局部渲染。成功时只返回一条 MP4 路径。
+
+在[准备生成模型](docs/adapters.md)并[接入视觉 Agent](docs/generator.md)后即可调用。
+
+```python
+from videoedit import TextToVideo
+
+model = TextToVideo()
+video = model.generate("镜头沿海岸平移，跟拍一只湿毛金毛犬向左奔跑，脚掌踏过浅水。")
+```
+
+也可以让有独立上下文的子 Agent 按[生成工作流](skills/video-generate/SKILL.md)直接接管任务。主 Agent 无需指定错误、干预时刻、程序或历史策略。详见[新入口、时序图、后端协议与验收](docs/generator.md)和[系统提示词](videoedit/prompts/director.md)。
+
+| 入口 | 用途 |
+| --- | --- |
+| `videoedit generate "提示词"` | 实时规划、纠错、验收。缺少 Agent 会报错 |
+| `videoedit generate --mailbox "提示词"` | 由独立子 Agent 用文件接入，配合 `videoedit reply` |
+| `videoedit verify-generation <运行目录>` | 复查决策、实际写回、回退、帧数和文件完整性 |
+
+当前内置在线后端为 Self Forcing。每块最多退回一次未提交的草稿，沿用原噪声，须写新纠错程序。新版闭环用 CPU 替身测试了协议和采样器控制流，真实长视频效果还需验证。以下历史实验使用不同入口，不能据此估计新系统的效果。
+
+## 研究与消融
+
 **选择性遗忘与运动保持**　[多场景配对实验](docs/router.md)比较固定短历史、完整历史、局部 V 过滤、双路预测及历史色偏修正。包含[独立 Agent 工作说明](videoedit/prompts/history_router.md)、[参数和结果](examples/router/)及自动检查。
 
 **历史选择与早期材质记忆**　[规则、实验对照与复现方法](docs/retention.md)。支持仅改变可读历史、按主体区域过滤 KV、将早期毛束映射到当前预测，以及根据主体面积恢复近期历史。附[方案、逐块记录和统计](examples/fur/)。

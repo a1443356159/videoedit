@@ -19,8 +19,53 @@ def stats(img):
     }
 
 
-def observe(run, block, step, dest, memory=None, *, ready=True):
+def tile(path):
+    from PIL import Image, ImageOps
+
+    with Image.open(path) as img:
+        return ImageOps.contain(img.convert("RGB"), (352, 203))
+
+
+def sheet(rows, path):
     from PIL import Image, ImageDraw
+
+    if not rows:
+        return
+    page = Image.new("RGB", (4 * 352, ((len(rows) + 3) // 4) * 223), "#17202a")
+    draw = ImageDraw.Draw(page)
+    for k, (label, img) in enumerate(rows):
+        x, y = k % 4 * 352, k // 4 * 223
+        draw.text((x + 6, y + 3), label, fill="white")
+        page.paste(img, (x + (352 - img.width) // 2, y + 20 + (203 - img.height) // 2))
+    page.save(path, quality=95)
+
+
+def review_panels(p, block, total, count, decision, dest):
+    dest.mkdir()
+
+    def rows(i, kind="frames", label="F", pick=None):
+        files = sorted((p.parent / f"b{i:04}" / kind).glob("*.jpg"))
+        if not files or (i == block and len(files) != count):
+            raise ValueError(f"Incomplete {kind} in block {i}")
+        if pick is not None:
+            files = [files[k] for k in pick]
+        return [(f"B{i} {label}{f.stem}", tile(f)) for f in files]
+
+    current = rows(block)
+    sheet(current, dest / "result.jpg")
+    if block > 1:
+        sheet(rows(1)[-2:] + rows(block - 1)[-4:] + current[:2], dest / "continuity.jpg")
+    if block == total and total > 2:
+        indices = sorted({1 + round(k * (total - 1) / 15) for k in range(16)})
+        sheet([rows(i, pick=[-1])[0] for i in indices], dest / "overview.jpg")
+    if decision["action"] == "edit":
+        s = decision["step"]
+        pick = [round(n * (count - 1) / 3) for n in range(4)]
+        compare = rows(block, f"step{s}", "S", pick) + rows(block, f"draft{s}", "D", pick)
+        sheet(compare + [current[k] for k in pick], dest / "effect.jpg")
+
+
+def observe(run, block, step, dest, memory=None, *, ready=True):
 
     d = Path(dest)
     run = Path(run)
@@ -55,23 +100,11 @@ def observe(run, block, step, dest, memory=None, *, ready=True):
         ans = []
         for k in ns if ns is not None else range(len(images)):
             k = max(-len(images), min(k, len(images) - 1))
-            with Image.open(images[k]) as img:
-                label = f"B{i} {tag} {int(images[k].stem):02}"
-                small = img.convert("RGB").resize((352, 203))
-                data[label] = stats(small)
-                ans.append((label, small))
+            label = f"B{i} {tag} {int(images[k].stem):02}"
+            small = tile(images[k])
+            data[label] = stats(small)
+            ans.append((label, small))
         return ans
-
-    def sheet(rows, name):
-        if not rows:
-            return
-        page = Image.new("RGB", (4 * 352, ((len(rows) + 3) // 4) * 223), "#17202a")
-        draw = ImageDraw.Draw(page)
-        for k, (label, img) in enumerate(rows):
-            x, y = k % 4 * 352, k // 4 * 223
-            draw.text((x + 6, y + 3), label, fill="white")
-            page.paste(img, (x, y + 20))
-        page.save(d / name, quality=95)
 
     ids = sorted(
         {
@@ -94,15 +127,17 @@ def observe(run, block, step, dest, memory=None, *, ready=True):
     for i in ids:
         past.extend(take(i, "frames", [1, -1]))
         anchors.extend(take(i, f"step{step}", [1, -1]))
-    sheet(anchors, "anchors.jpg")
-    sheet(past + take(block, f"step{step}", None), "contact.jpg")
+    sheet(anchors, d / "anchors.jpg")
+    sheet(past + take(block, f"step{step}", None), d / "contact.jpg")
+    if step == 3 and current:
+        sheet(take(block, "step2", None), d / "earlier.jpg")
     # Include realized outcomes only from strictly earlier blocks.
     last = [m for m in prior if m["action"] == "edit"][:2]
     rows = []
     for m in reversed(last):
         for kind in (f"step{m['step']}", f"draft{m['step']}", "frames"):
             rows.extend(take(m["block"], kind, [0, 3, -4, -1]))
-    sheet(rows, "feedback.jpg")
+    sheet(rows, d / "feedback.jpg")
     (d / "stats.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (d / "input.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     shutil.copyfile(Path(__file__).parent / "prompts/active.md", d / "system.md")

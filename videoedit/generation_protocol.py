@@ -1,0 +1,286 @@
+"""Shared rules for live direction and independent release checks."""
+
+import hashlib
+import json
+import math
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+from .active import validate
+from .render import load
+
+STATE = {"identity", "motion", "camera", "material", "risks", "next"}
+
+
+@dataclass(frozen=True)
+class RenderProfile:
+    """Two preview checkpoints are named S2/S3 in the packet protocol."""
+
+    fps: int = 16
+    first_frames: int = 9
+    next_frames: int = 12
+    after_s2: int = 2
+    after_s3: int = 1
+    subject_tools: bool = True
+    revision: bool = True
+
+    def __post_init__(self):
+        for k, v in asdict(self).items():
+            if k in ("subject_tools", "revision"):
+                if type(v) is not bool:
+                    raise ValueError(k)
+            elif type(v) is not int or v < 1:
+                raise ValueError(k)
+        if self.after_s2 <= self.after_s3:
+            raise ValueError("The early preview must precede the late preview")
+
+    def frames(self, b):
+        return self.first_frames if b == 1 else self.next_frames
+
+
+def histories(b, total, category):
+    return ["full", "clean", "refresh"] if 5 <= b < total and category != "none" else ["full"]
+
+
+def text_fields(value, keys):
+    if (
+        not isinstance(value, dict)
+        or set(value) != keys
+        or any(not isinstance(v, str) or not v.strip() or len(v) > 4000 for v in value.values())
+    ):
+        raise ValueError(f"Expected nonempty text fields {sorted(keys)}")
+
+
+def check(value, phase, block, total, category, step, profile, revision=None):
+    if not isinstance(value, dict):
+        raise TypeError("Expected one JSON object")
+    if phase == "plan":
+        text_fields(value, {"action", "prompt", "plan", "category"})
+        choices = ["none", "dog", "horse", "car"] if profile.subject_tools else ["none"]
+        if value["action"] != "render" or value["category"] not in choices:
+            raise ValueError(f"Expected render and one category from {choices}")
+    elif phase == "predict":
+        validate(value, block, step)
+        code = value["program"].strip()
+        if code.startswith(("surface:", "memory:")):
+            if category == "none" or code.split(":")[1] != category:
+                raise ValueError("Use only the planned subject class")
+            if code.startswith("memory:") and category not in ("dog", "horse"):
+                raise ValueError("Coat memory is for dog or horse only")
+        if (
+            revision
+            and value["action"] not in ("inspect", "unresolved")
+            and (
+                not code
+                or "".join(code.split()) == "".join(revision["decision"]["program"].split())
+            )
+        ):
+            raise ValueError("Revision requires a new corrective program")
+    elif phase == "review":
+        text_fields(
+            {k: v for k, v in value.items() if k != "state"}, {"action", "assessment", "history"}
+        )
+        text_fields(value.get("state"), STATE)
+        actions = ["abort", "finish" if block == total else "continue"]
+        if profile.revision and not revision:
+            actions.append("revise")
+        if value["action"] not in actions:
+            raise ValueError(f"Choose one action from {actions}")
+        choices = histories(block, total, category) if value["action"] == "continue" else ["full"]
+        if value["history"] not in choices:
+            raise ValueError(f"History choices: {choices}")
+    else:
+        raise ValueError("Invalid director phase")
+
+
+def check_events(events, b, task, decision, history, count):
+    if (events["block"], events["seed"], events["history"], events["frames"]) != (
+        b,
+        task["seed"],
+        history,
+        count,
+    ):
+        raise ValueError("Renderer did not follow the requested block, seed, history or duration")
+    edits = events["edits"]
+    if not isinstance(edits, list) or len(edits) != int(decision["action"] == "edit"):
+        raise ValueError("Missing or unsolicited pixel edit")
+    for edit in edits:
+        if edit.get("program") != decision["program"]:
+            raise ValueError("Renderer used a different pixel program")
+        if edit["step"] != decision["step"] or not all(
+            math.isfinite(edit[k]) and edit[k] > 0 for k in ("rgb_mae", "latent_rms")
+        ):
+            raise ValueError("Missing writeback or wrong denoise step")
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def evidence(packet):
+    return {
+        p.name: digest(p)
+        for p in sorted(packet.iterdir())
+        if p.name in ("input.json", "system.md", "stats.json") or p.suffix == ".jpg"
+    }
+
+
+def read(path):
+    return json.loads(load(path))
+
+
+def inspect_run(run, video):
+    """Replay the protocol from disk, including discarded attempts. No model or network."""
+    run = Path(run)
+    render = run / "render"
+    receipt = read(render / "receipt.json")
+    task = read(render / "task.json")
+    profile = RenderProfile(**task["profile"])
+    total = task["blocks"]
+    lengths = [profile.frames(b) for b in range(1, total + 1)]
+    if receipt["task"] != task or receipt["lengths"] != lengths or task["fps"] != profile.fps:
+        raise ValueError("Inconsistent render receipt")
+    log = read(run / "timeline.json")
+    cursor = 0
+    state, mode, category, revision = {}, "full", "none", None
+    edits, revised, calls = [], [], []
+    frame_hash = hashlib.sha256()
+
+    def consume(phase, b, step=0):
+        nonlocal cursor
+        if cursor >= len(log):
+            raise ValueError("Incomplete director timeline")
+        row = log[cursor]
+        key = f"{cursor:04}_{phase}_{b:04}_{step}"
+        if row["key"] not in (key, key + "_retry"):
+            raise ValueError("Out-of-order director request")
+        packet = run / "requests" / row["key"]
+        reply = read(packet / "reply.json")
+        info = read(packet / "input.json")
+        expected = {
+            "key": row["key"],
+            "phase": phase,
+            "block": b,
+            "step": step,
+            "evidence_files": evidence(packet),
+            **reply,
+        }
+        if row != expected or not (packet / "READY").is_file():
+            raise ValueError(f"Missing or changed packet {key}")
+        if (info["phase"], info["block"], info.get("step", 0)) != (phase, b, step):
+            raise ValueError("Wrong observation checkpoint")
+        if info["images"] != sorted(p.name for p in packet.glob("*.jpg")):
+            raise ValueError("Wrong observation panels")
+        if (info["request"], info["state"], info["current_history"], info["revision"]) != (
+            task["goal"],
+            state,
+            mode,
+            revision,
+        ):
+            raise ValueError("Incorrect state or revision carried forward")
+        check(reply, phase, b, total, category, step, profile, revision)
+        cursor += 1
+        return reply, info, packet
+
+    plan, _, _ = consume("plan", 0)
+    category = plan["category"]
+    if task["prompt"] != plan["prompt"] or category != task["director_category"]:
+        raise ValueError("Rendered prompt or category differs from the plan")
+    b = 1
+    while b <= total:
+        start = cursor
+        pred, info, _ = consume("predict", b, 2)
+        if pred["action"] == "inspect":
+            pred, info, _ = consume("predict", b, 3)
+        if revision and pred["action"] != "edit":
+            raise ValueError("Revision was not corrected")
+        review, details, packet = consume("review", b)
+        again = review["action"] == "revise"
+        p = (render / "discarded" if again else render) / f"b{b:04}"
+        for row in log[start : cursor - 1]:
+            s = row["step"]
+            source = run / "requests" / row["key"]
+            expected = {
+                "step": s,
+                "block": b,
+                **read(source / "reply.json"),
+                "contact_sha256": digest(source / "contact.jpg"),
+            }
+            if read(p / f"decision{s}.json") != expected:
+                raise ValueError("Decision disagrees with the prediction packet")
+        decision = read(p / f"decision{info['step']}.json")
+        events = read(p / "events.json")
+        check_events(events, b, task, decision, mode, profile.frames(b))
+        if (
+            details["events"] != events
+            or details["decision"] != decision
+            or read(p / "review.json") != review
+        ):
+            raise ValueError("Review disagrees with render")
+        if not (packet / "result.jpg").is_file() or (
+            events["edits"] and not (packet / "effect.jpg").is_file()
+        ):
+            raise ValueError("Missing review evidence")
+        frames = sorted((p / "frames").glob("*.jpg"))
+        if len(frames) != profile.frames(b):
+            raise ValueError("Missing frames")
+        for frame in frames:
+            frame_hash.update(bytes.fromhex(digest(frame)))
+        if again:
+            revision = {
+                "decision": decision,
+                "assessment": review["assessment"],
+                "next": review["state"]["next"],
+            }
+            revised.append(b)
+            continue
+        if review["action"] == "abort":
+            raise ValueError("Director aborted")
+        if events["edits"]:
+            edits.append({"block": b, "step": decision["step"], "program": pred["program"]})
+        if mode != "full":
+            applied = bool(events.get("action", 0))
+            if mode == "refresh":
+                applied = any(events.get(f"delta{s}", 0) > 0 for s in (2, 3))
+            calls.append({"block": b, "history": mode, "applied": applied})
+        state, mode, revision = review["state"], review["history"], None
+        b += 1
+    if cursor != len(log) or not total or receipt["branch"]["edits"] != edits:
+        raise ValueError("Unexpected decisions or receipt mismatch")
+    import imageio_ffmpeg as ff
+
+    stream = ff.read_frames(str(video))
+    try:
+        meta = next(stream)
+        if meta["fps"] != profile.fps or sum(1 for _ in stream) != sum(lengths):
+            raise ValueError("Exported frame count or playback rate mismatch")
+    finally:
+        stream.close()
+    return {
+        "schema": 1,
+        "director": task["director"],
+        "adapter": receipt["adapter"],
+        "blocks": total,
+        "frames": sum(lengths),
+        "fps": profile.fps,
+        "decisions": cursor,
+        "revised_blocks": revised,
+        "edited_blocks": [e["block"] for e in edits],
+        "history_calls": calls,
+        "timeline_sha256": digest(run / "timeline.json"),
+        "receipt_sha256": digest(render / "receipt.json"),
+        "frames_sha256": frame_hash.hexdigest(),
+        "video_sha256": digest(video),
+    }
+
+
+def verify_generation(run):
+    run = Path(run)
+    actual = inspect_run(run, run / "video.mp4")
+    if (run / "failed.json").exists() or actual != read(run / "manifest.json"):
+        raise ValueError("Release manifest mismatch")
+    return actual

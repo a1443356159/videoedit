@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .contracts import validate
@@ -10,8 +11,15 @@ from .render import load, save
 
 
 def main():
+    from .generate import add_arguments, run_cli
+
     cli = argparse.ArgumentParser(description=__doc__)
     cmds = cli.add_subparsers(dest="command", required=True)
+    add_arguments(cmds.add_parser("generate", help="direct diffusion from a single prompt"))
+    verify = cmds.add_parser("verify-generation", help="verify a directed run and its output")
+    verify.add_argument("run", type=Path)
+    reply = cmds.add_parser("reply", help="send one director mailbox decision as JSON on stdin")
+    reply.add_argument("packet", type=Path)
     pack = cmds.add_parser("pack", help="build a standalone agent packet")
     pack.add_argument("dest", type=Path)
     pack.add_argument("runs", nargs="+", type=Path)
@@ -60,7 +68,17 @@ def main():
     )
     metrics.add_argument("run")
     a = cli.parse_args()
-    if a.command == "pack":
+    if a.command == "generate":
+        run_cli(a)
+    elif a.command == "reply":
+        from .generate import submit_reply
+
+        submit_reply(a.packet, json.load(sys.stdin))
+    elif a.command == "verify-generation":
+        from .generation_protocol import verify_generation
+
+        print(json.dumps(verify_generation(a.run), indent=2))
+    elif a.command == "pack":
         packet(
             a.runs,
             a.dest,

@@ -59,6 +59,20 @@ def render(task, branch, out, prefix=None, controller=None):
     history, tail = [], []
     anchors, memories = [], {}
     policy = branch.get("history")
+    category = task.get("director_category", "none")
+    directed = controller is not None and hasattr(controller, "review")
+    tools = {}
+    if directed and category != "none":
+        from videoedit.subject import masks
+
+        from .palette_history import PaletteHistory
+        from .refresh import Refresh
+
+        tools["refresh"] = Refresh({"strength": 1.0, "static": 0.85}, r, vae, category)
+        tools["clean"] = PaletteHistory(
+            {"color_gain": 0.9, "light_gain": 0.55, "color_cap": 14, "light_cap": 22, "blur": 6},
+            vae,
+        )
     recent, measurements, token_masks = {}, {}, {}
 
     def remember(i, frames):
@@ -105,7 +119,8 @@ def render(task, branch, out, prefix=None, controller=None):
         tail = (tail + [decode(z)])[-2:]
         remember(b, tail[-1])
     begin = time.monotonic()
-    for b in range(start, task["blocks"] + 1):
+    b = start
+    while b <= task["blocks"]:
         p = out / f"b{b:04}"
         p.mkdir(parents=True, exist_ok=True)
         admission = {}
@@ -118,6 +133,14 @@ def render(task, branch, out, prefix=None, controller=None):
                 kept = sorted({1} | set(range(max(1, b - 5), b)))
             selected = [recent[i] for i in kept]
             admission = {"context": kept, "scores": scores}
+        refine = None
+        if directed:
+            kept = sorted(({1} if b > 1 else set()) | set(range(max(1, b - 5), b)))
+            admission.update(history=controller.history, kept=kept, b=b)
+            if controller.history != "full":
+                tool = tools[controller.history]
+                selected, _ = tool.apply(r, kept, selected, admission)
+                refine = getattr(tool, "refine", None)
         pos = prefill(r, selected, texts["base"])
         if policy and policy["method"] == "local":
             from videoedit.retention import trim_tokens
@@ -167,14 +190,19 @@ def render(task, branch, out, prefix=None, controller=None):
                 # Align the last three causal latents to the same 1+4k window.
                 X = torch.cat(tail + [x])[-33:].contiguous().float()
                 Y = X.clone()
-                Y[-len(raw) :] = (X[-len(raw) :] + torch.tensor(delta, device="cuda") / 255).clamp(
-                    0, 1
-                )
+                Y[-len(raw) :] = (
+                    X[-len(raw) :] + torch.tensor(delta, device=X.device) / 255
+                ).clamp(0, 1)
                 dz = (encode(vae, Y.to(DT))[:, -F:] - encode(vae, X.to(DT))[:, -F:]).float()
+                previous_z = z
                 z = (z.float() + dz).to(DT)
+                if directed:
+                    # Report the actual change after model-precision rounding.
+                    dz = z.float() - previous_z.float()
                 events.append(
                     {
                         "step": j,
+                        **({"program": program} if directed else {}),
                         "rgb_mae": float(np.abs(delta).mean()),
                         "latent_rms": dz.square().mean().sqrt().item(),
                         **(
@@ -189,15 +217,14 @@ def render(task, branch, out, prefix=None, controller=None):
             vae.model._feat_map = saved
             return z
 
-        z = r.sample(pos, tap, noise_index=b - 1)
-        history.append(z)
-        history = history[:1] + history[-5:] if len(history) > 6 else history
-        torch.save(z.cpu().clone(), p / "latent.pt")
+        z = r.sample(pos, tap, noise_index=b - 1, refine=refine)
+        # A draft cannot update anchors, history, or material estimators before review.
+        if directed:
+            before_decode = [v.clone() if torch.is_tensor(v) else v for v in vae.model._feat_map]
         x = decode(z)
-        tail = (tail + [x])[-2:]
-        remember(b, x)
         assert len(x) == (9 if b == 1 else 12)
-        store(p / "frames", u8(x))
+        rgb = u8(x)
+        store(p / "frames", rgb)
         (p / "events.json").write_text(
             json.dumps(
                 {
@@ -211,4 +238,23 @@ def render(task, branch, out, prefix=None, controller=None):
                 }
             )
         )
+        if directed and not controller.review(p, b):
+            # Rebuild KV from the same prefix on the next pass. Noise is indexed by b.
+            vae.model.clear_cache()
+            vae.model._feat_map = before_decode
+            continue
+        history.append(z)
+        history = history[:1] + history[-5:] if len(history) > 6 else history
+        torch.save(z.cpu().clone(), p / "latent.pt")
+        tail = (tail + [x])[-2:]
+        remember(b, x)
+        if tools:
+            metrics = {}
+            alpha = np.rint(255 * masks(rgb, category)).astype(np.uint8)
+            if b <= 3:
+                tools["refresh"].anchor(b, z)
+            for tool in tools.values():
+                tool.observe(b, rgb, alpha, metrics)
+            (p / "metrics.json").write_text(json.dumps(metrics), encoding="utf8")
         print("block", b, round(time.monotonic() - begin, 1), key, events, flush=True)
+        b += 1
