@@ -20,4 +20,17 @@ python evaluate_official.py "$VB" "$ROOT" "$WORK/batch1" m01 m03
 python summarize_official.py output "$WORK/batch1"
 ```
 
-实际复核时将所有批次目录列在最后一条指令中，增加 `--pairs results/pairs.csv` 以核对完整配对的集合。上游两套评测的总分分别校验至每一批的逐视频平均值。对长片额外检查片段数与融合结果。输出 `vbench_standard.csv` 和 `vbench_long.csv` 包含每个样本、两臂和输入摘要。`vbench_summary.csv` 含原始与 Agent 的均值、配对增量均值及中位数、胜平负，绝对分差不超过 1e-7 视为持平。
+实际复核时将所有批次目录列在最后一条指令中，增加 `--pairs results/pairs.csv` 以核对完整配对的集合。上游两套评测逐维度核对官方汇总值与该批逐视频平均值。对长片额外检查片段数与融合结果。输出 `vbench_standard.csv` 和 `vbench_long.csv` 包含每个样本、两臂和输入摘要。`vbench_summary.csv` 含原始与 Agent 的均值、配对增量均值及中位数、胜平负，绝对分差不超过 1e-7 视为持平。
+
+本次在 A100 上使用 Python 3.10、Torch 2.7.1、torchvision 0.22.1、NumPy 1.26.4、PyAV 12.3、Decord 0.6、PyIQA 0.1.10、DreamSim 0.2.1 和 timm 0.9.16。Torch Hub 使用 [DINO](https://github.com/facebookresearch/dino/tree/7c446df5b9f45747937fb0d72314eb9f7b66930a) 和 [DINOv2](https://github.com/facebookresearch/dinov2/tree/7764ea0f912e53c92e82eb78a2a1631e92725fc8) 本地缓存。首批两项长程一致性最初因在线读取仓库超时，在缓存就绪后只重跑失败的评测，输入文件未变。批次为 M01、M03–09、M10–16、M17–19、M20。
+
+## 运动平滑度的补充分析
+
+在看到首批分数后补充，未用于选择视频。将逐块 `events.json` 中的实际预测改动压缩为 [edits.json](results/edits.json)，仅对 geometry 和 field 的 RGB 平均绝对改动按与两秒片段重叠的帧数加权。片段内未做这两种几何编辑的部分记为 0。该幅度反映像素变化，受图像纹理和主体大小影响，不能直接解释为位移像素数。可用下列命令复算。
+
+```sh
+python smoothness.py output/edits.json --root "$ROOT"
+python smoothness.py output/edits.json --work "$WORK/batch1" "$WORK/batch2" --out output/smoothness.csv
+```
+
+第二条命令需要列出覆盖全部放行样本的批次目录。若使用随视频提供的证据包，可以直接读取已有的 edits.json，将批次位置改成 evidence/suites 下的目录。

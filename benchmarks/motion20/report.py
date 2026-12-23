@@ -105,7 +105,15 @@ def publish(root, dest, results, partial=False):
         write_page(dest / "review.html", entries)
     data = json.dumps(rows, ensure_ascii=False).replace("<", r"\u003c")
     content = (HERE / "gallery.html").read_text(encoding="utf8")
-    (dest / "index.html").write_text(content.replace("_ROWS_", data), encoding="utf8")
+    link = ""
+    if (dest / "preview.mp4").exists():
+        link = '<nav><a href="./preview.mp4">60 秒看完全部结尾</a>'
+        if (dest / "checkpoints.jpg").exists():
+            link += '<a href="./checkpoints.jpg">三个案例的抽帧图</a>'
+        link += "</nav>"
+    (dest / "index.html").write_text(
+        content.replace("_PREVIEW_", link).replace("_ROWS_", data), encoding="utf8"
+    )
     print(len(rows), "requests", len(entries), "verified pairs", len(files), "videos")
     return entries
 

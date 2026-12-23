@@ -1,5 +1,7 @@
 # Motion20 项目内配对测试
 
+[实验结果](report.md) · [VBench 和 VBench-Long 复核](official.md) · [逐对数据](results/pairs.csv) · [官方六维评分](results/vbench_summary.csv)
+
 用固定的 [20 个样本](cases.json) 测试自然语言驱动的完整生成流程。每条提示词有四个种子 20271–20274，五种镜头包括左行金毛、后方追拍赛车、右行马、右行蓝色轿车和右行边牧。部分场景沿用开发时的提示词，主要检验新种子。样本少，属于内部回归测试，不能引用为 VBench 分数。
 
 ## 测试前确定的约定

@@ -1,7 +1,8 @@
+import csv
 import unittest
 from collections import Counter
 
-from benchmarks.motion20 import run, score
+from benchmarks.motion20 import run, score, summarize_official
 from videoedit.generation_protocol import read
 
 
@@ -49,6 +50,72 @@ class MotionTest(unittest.TestCase):
         self.assertEqual(group["agent_joint"], 0)
         self.assertEqual(group["original_joint"], 8)
         self.assertEqual(group["agent_reversed"], 32)
+
+    def test_released_results_match(self):
+        def rows(name):
+            with (score.HERE / "results" / f"{name}.csv").open(encoding="utf8") as f:
+                return list(csv.DictReader(f))
+
+        pairs = rows("pairs")
+        self.assertEqual(
+            [r["id"] for r in pairs], [r["id"] for r in read(score.HERE / "cases.json")["cases"]]
+        )
+        ok = {r["id"] for r in pairs if r["released"] == "1"}
+        self.assertEqual(len(ok), 19)
+        self.assertEqual(len(rows("orientation")), 16 * len(ok))
+        self.assertEqual(len(rows("smoothness")), 12 * len(ok))
+        calls = rows("actions")
+        self.assertEqual(len(calls), 32 * len(ok))
+        edits = read(score.HERE / "results" / "edits.json")
+        for row in calls:
+            actual = edits[row["id"]][int(row["block"]) - 1]
+            self.assertEqual(
+                [e["program"] for e in actual], [row["program"]] if row["edit"] else []
+            )
+        data = []
+        for suite in ("standard", "long"):
+            result = rows(f"vbench_{suite}")
+            self.assertEqual({r["id"] for r in result}, ok)
+            for r in result:
+                data.append(
+                    {
+                        k: (v if k in ("suite", "id", "arm", "sha256") else float(v))
+                        for k, v in r.items()
+                    }
+                )
+        self.assertEqual(
+            {(r["id"], r["arm"], r["sha256"]) for r in data if r["suite"] == "standard"},
+            {(r["id"], r["arm"], r["sha256"]) for r in data if r["suite"] == "long"},
+        )
+        for actual, record in zip(
+            summarize_official.summarize(data), rows("vbench_summary"), strict=True
+        ):
+            for k, v in actual.items():
+                if isinstance(v, float):
+                    self.assertAlmostEqual(v, float(record[k]))
+                else:
+                    self.assertEqual(str(v), record[k])
+
+    def test_official_differences_pair_by_id(self):
+        data = [
+            {"suite": suite, "id": key, "arm": arm, "subject_consistency": value}
+            for suite in ("standard", "long")
+            for key, arm, value in [
+                ("m03", "original", 0.8),
+                ("m01", "agent", 0.6),
+                ("m01", "original", 0.6),
+                ("m03", "agent", 0.9),
+            ]
+        ]
+        summary = summarize_official.summarize(data)
+        self.assertEqual(len(summary), 2)
+        for row in summary:
+            self.assertAlmostEqual(row["delta_pp"], 5.0)
+            self.assertEqual((row["wins"], row["ties"], row["losses"]), (1, 1, 0))
+        with self.assertRaises(ValueError):
+            summarize_official.summarize(data[:-1])
+        with self.assertRaises(ValueError):
+            summarize_official.summarize(data + [data[0]])
 
     def test_color_uses_paired_regions_only(self):
         a = {"core": [55, 3, 1, 1, 1, 0, 0]}
