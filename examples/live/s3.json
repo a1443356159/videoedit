@@ -1,0 +1,431 @@
+{
+  "prompt": "A single athletic chestnut horse with a distinct white facial blaze, black windswept mane and long flowing dark tail gallops fast to the right across a grassy field alongside a wooden rail fence. One continuous smooth side tracking shot, full-body profile in warm daylight. The camera keeps pace at a steady distance with space ahead of the nose, behind the trailing tail and grass below all four visible hooves. Powerful hindquarter push-offs, airborne strides, reaching forelegs and rhythmic hoof landings repeat naturally as fence posts and grass sweep left. Realistic glossy reddish brown coat and fine hair, natural proportions.",
+  "request": "A chestnut horse with a white blaze and black mane gallops to the right across a grassy field beside a wooden fence. A continuous side tracking shot in warm daylight keeps all four hooves and the flowing tail visible.",
+  "seed": 17023,
+  "fps": 16,
+  "lengths": [
+    9,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "settings": {
+    "pixel_tools": [
+      "geometry",
+      "tone",
+      "surface",
+      "memory"
+    ],
+    "edit_steps": [
+      2,
+      3
+    ],
+    "history_tools": [
+      "clean",
+      "refresh"
+    ],
+    "allow_revision": true,
+    "recent_blocks": 5,
+    "pixel_gain": 1.0,
+    "refresh_strength": 1.0,
+    "refresh_static": 0.85,
+    "color_gain": 0.9,
+    "light_gain": 0.55,
+    "diagnostics": true,
+    "preserve_dynamics": true
+  },
+  "baseline_id": "s3",
+  "first_intervention": 1,
+  "first_nonidentical_jpeg": 1,
+  "matched_prefix": 0,
+  "report": {
+    "schema": 1,
+    "director": {
+      "kind": "mailbox"
+    },
+    "adapter": "self_forcing",
+    "blocks": 32,
+    "frames": 381,
+    "fps": 16,
+    "decisions": 71,
+    "revised_blocks": [],
+    "edited_blocks": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "history_calls": [
+      {
+        "block": 8,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 11,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 13,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 15,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 17,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 19,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 21,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 23,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 25,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 28,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 30,
+        "history": "clean",
+        "applied": true
+      }
+    ],
+    "timeline_sha256": "fe8b69f1163a7622dfc901c6af24e020e7ecfdc218936c9b34c05edf29b53c9c",
+    "receipt_sha256": "7b40680b8d15c0f651b4be2e930e0c4628a87f143d1f1867953a046aedc87662",
+    "frames_sha256": "32a89bb5dad02a117eda2cebfb1c1d9480ba7dd939e0977bf2350b268ba4d804",
+    "video_sha256": "a8f390b834f1110a5a5c59c597196a95bc7a8c611ecc7f957518426504cced6a"
+  },
+  "programs": [
+    {
+      "b": 1,
+      "step": 2,
+      "decision": "edit",
+      "program": "x-0.031*ramp(t)*ramp(x/0.065)*ramp((1-x)/0.15),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 2,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 3,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:r+0.16*(1-r)*l,g+0.16*(1-g)*l,b+0.16*(1-b)*l,ramp(t*1.15)",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 4,
+      "step": 2,
+      "decision": "edit",
+      "program": "x-0.017*ramp(t)*ramp(x/0.07)*ramp((1-x)/0.14),y+0.046*ramp(t)*ramp(y/0.12)*ramp((1-y)/0.09),1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 5,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:r+0.057*(1-l)*(1-l)+0.075*l*(1-l),g+0.057*(1-l)*(1-l)+0.075*l*(1-l),b+0.057*(1-l)*(1-l)+0.075*l*(1-l),ramp(t*1.3)",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 6,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.041*ramp(t)*ramp(x/0.095)*ramp((1-x)/0.09),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 7,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.060*(x-0.3)*ramp(t)*ramp(x/0.09)*ramp((1-x)/0.10),y+0.060*(y-0.3)*ramp(t)*ramp(y/0.12)*ramp((1-y)/0.10),1,0",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 8,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.064*t*ramp(x/0.108)*ramp((1-x)/0.112),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 9,
+      "step": 3,
+      "decision": "edit",
+      "program": "tone:r+0.079*(1-l)*(1+0.2*l),g+0.076*(1-l)*(1+0.2*l),b+0.072*(1-l)*(1+0.2*l),ramp(t*1.22)",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 10,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.072*ramp(t)*ramp(x/0.125)*ramp((1-x)/0.123),y,1,0",
+      "review": "continue",
+      "next_history": "clean"
+    },
+    {
+      "b": 11,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.052*t*ramp(x/0.1)*ramp((1-x)/0.10),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 12,
+      "step": 2,
+      "decision": "edit",
+      "program": "surface:horse:ramp(t*1.2)*(4+6*ramp((u-0.5)/0.25))*ramp((66-l)/38),1.4*ramp(t)*ramp(c/25),1.8*ramp(t)*ramp(c/25),0.14*ramp(t)",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 13,
+      "step": 3,
+      "decision": "edit",
+      "program": "surface:horse:ramp(t*1.2)*ramp((71-l)/32)*(4+9*ramp((u-0.52)/0.18)*ramp(v/0.22)*ramp((0.63-v)/0.22)),ramp(t)*ramp((u-0.45)/0.25)*ramp(v/0.23)*ramp((0.62-v)/0.18)*5,ramp(t)*ramp((u-0.45)/0.25)*ramp(v/0.23)*ramp((0.62-v)/0.18)*6,0.12*ramp(t)",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 14,
+      "step": 2,
+      "decision": "edit",
+      "program": "memory:horse:ramp(t)*coat*(0.48*max(-6,min(24,glow))+flat*loss*(0.35*fiber+0.15*tuft)),ramp(t)*coat*0.35*max(-8,min(13,amber)),ramp(t)*coat*0.36*max(-8,min(15,gold)),0.18*coat*ramp(t)",
+      "review": "continue",
+      "next_history": "clean"
+    },
+    {
+      "b": 15,
+      "step": 2,
+      "decision": "edit",
+      "program": "surface:horse:ramp(t*1.25)*ramp((62-l)/35)*(3+10*ramp(v/0.21)*ramp((0.7-v)/0.16)),ramp(t)*ramp(v/0.22)*ramp((0.67-v)/0.2)*ramp((50-l)/24)*6,ramp(t)*ramp(v/0.2)*ramp((0.62-v)/0.17)*ramp((54-l)/30)*7,0.24*ramp(t)*ramp((0.6-v)/0.2)",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 16,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.045*(x-0.68)*ramp(t)*ramp(x/0.09)*ramp((1-x)/0.11),y+0.045*(y-0.3)*ramp(t)*ramp(y/0.11)*ramp((1-y)/0.10),1,0",
+      "review": "continue",
+      "next_history": "clean"
+    },
+    {
+      "b": 17,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 18,
+      "step": 2,
+      "decision": "edit",
+      "program": "surface:horse:ramp(t)*ramp((48-l)/28)*(4+3*ramp((0.6-v)/0.18)),ramp(t)*ramp((45-l)/25)*1.5,ramp(t)*min(13,max(0,0.72*(3-b)))*ramp((48-l)/24),0.09*ramp(t)",
+      "review": "continue",
+      "next_history": "clean"
+    },
+    {
+      "b": 19,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 20,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:r+0.14*l*(1-l)+0.046*(1-l),g+0.13*l*(1-l)+0.036*(1-l),b+0.115*l*(1-l)+0.021*(1-l)-0.33*max(0,b-r)*ramp((0.38-l)/0.2),ramp(t*1.1)",
+      "review": "continue",
+      "next_history": "clean"
+    },
+    {
+      "b": 21,
+      "step": 3,
+      "decision": "edit",
+      "program": "surface:horse:ramp(t)*ramp((40-l)/26)*5,ramp(t)*ramp((40-l)/25)*max(-5,min(2,-0.35*a)),ramp(t)*ramp((45-l)/28)*min(21,max(0,-0.9*b)),0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 22,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.037*ramp(t)*ramp(x/0.105)*ramp((1-x)/0.098),y,1,0",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 23,
+      "step": 2,
+      "decision": "edit",
+      "program": "memory:horse:ramp(t)*(coat*max(-3,min(13,0.56*glow))+8*ramp((51-l)/26)*ramp(v/0.18)*ramp((0.72-v)/0.2)),ramp(t)*(coat*max(-6,min(9,0.51*amber))+5*ramp(v/0.2)*ramp((0.62-v)/0.15)*ramp((47-l)/28)),ramp(t)*(coat*max(-5,min(10,0.48*gold))+6*ramp(v/0.2)*ramp((0.65-v)/0.2)*ramp((48-l)/28)),0.16*coat*ramp(t)",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 24,
+      "step": 3,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "clean"
+    },
+    {
+      "b": 25,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+(0.034+0.054*(x-0.5))*ramp(t)*ramp(x/0.08)*ramp((1-x)/0.105),y+0.054*(y-0.5)*ramp(t)*ramp(y/0.082)*ramp((1-y)/0.082),1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 26,
+      "step": 2,
+      "decision": "edit",
+      "program": "surface:horse:12*ramp(t)*ramp(v/0.19)*ramp((0.73-v)/0.24)*ramp((58-l)/35),6*ramp(t)*ramp(v/0.2)*ramp((0.65-v)/0.25)*ramp((48-l)/29),8*ramp(t)*ramp(v/0.17)*ramp((0.68-v)/0.23)*ramp((50-l)/32),0.19*ramp(t)*ramp((0.7-v)/0.25)",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 27,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.029*ramp(t)*ramp(x/0.11)*ramp((1-x)/0.086),y,1,0",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 28,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+(0.035*(x-0.5)-0.02)*ramp(t)*ramp(x/0.08)*ramp((1-x)/0.08),y+0.035*(y-0.5)*ramp(t)*ramp(y/0.084)*ramp((1-y)/0.084),1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 29,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:r+0.085*(1-l)+0.25*max(0,g-r),g+0.059*(1-l),b+0.048*(1-l)-0.36*max(0,b-r),ramp(t*1.1)*ramp((0.48-l)/0.36)",
+      "review": "continue",
+      "next_history": "clean"
+    },
+    {
+      "b": 30,
+      "step": 3,
+      "decision": "edit",
+      "program": "surface:horse:ramp(t)*ramp((44-l)/30)*(3+3*ramp((v-0.4)/0.23)),ramp(t)*ramp((48-l)/24)*ramp((v-0.42)/0.21)*max(-8,min(5,-0.43*a)),ramp(t)*ramp((49-l)/25)*ramp((v-0.35)/0.25)*min(22,max(0,-0.85*b)),0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 31,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.069*ramp(t)*ramp(x/0.097)*(0.7*clip((1-x)/0.092)+0.3*ramp((1-x)/0.092)),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 32,
+      "step": 3,
+      "decision": "edit",
+      "program": "surface:horse:ramp(t*1.15)*ramp((51-l)/32)*(4+4*ramp(v/0.18)*ramp((0.68-v)/0.21)),4*ramp(t)*ramp(v/0.19)*ramp((0.69-v)/0.21)*ramp((55-l)/33),ramp(t)*ramp((48-l)/29)*(5*ramp(v/0.18)*ramp((0.7-v)/0.26)+min(13,max(0,-0.61*b))*ramp(v/0.45)),0",
+      "review": "finish",
+      "next_history": "full"
+    }
+  ],
+  "recovered_packets": 19
+}

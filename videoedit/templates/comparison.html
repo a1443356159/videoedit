@@ -42,7 +42,7 @@ summary{cursor:pointer}
 </div>
 <div class="row"><small>点击块号查看当时的观测、程序和验收记录</small><small><span style="color:var(--teal)">绿色　像素编辑</span>　<span style="color:#84baff">蓝线　历史工具生效</span>　<span style="color:var(--gold)">橙点　重新生成</span></small></div>
 <div id="timeline"></div>
-<div class="row"><strong id="action"></strong><div class="tools"><a id="base">原始单片</a><a id="corrected">Agent 单片</a></div></div>
+<div class="row"><strong id="action"></strong><div class="tools"><a id="redo" hidden>回退慢放</a><a id="base">原始单片</a><a id="corrected">Agent 单片</a></div></div>
 <div id="info"><section><h2>Agent 在去噪时观察到的现象</h2><p id="evidence"></p></section><section><h2>Agent 在生成后的自评</h2><p id="review"></p></section></div>
 <pre id="code"></pre>
 <details><summary>本块回退记录、扩散提示词与实验配置</summary><pre id="more"></pre></details>
@@ -67,6 +67,7 @@ function loadShot(i) {
   $("error").textContent="";
   v.src=shot.video;v.defaultPlaybackRate=Number($("rate").value);
   $("base").href=shot.original;$("corrected").href=shot.agent;
+  $("redo").hidden=!shot.revisions;if(shot.revisions)$("redo").href=shot.revisions;else $("redo").removeAttribute("href");
   $("meta").textContent="Seed "+shot.seed+"   ·   "+shot.frames+" 帧   ·   "+shot.fps+" fps";
   draw(0);
 }

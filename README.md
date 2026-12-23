@@ -19,7 +19,7 @@ video = model.generate("镜头沿海岸平移，跟拍一只湿毛金毛犬向�
 | `videoedit generate --mailbox "提示词"` | 由独立子 Agent 用文件接入，配合 `videoedit reply` |
 | `videoedit verify-generation <运行目录>` | 复查决策、实际写回、回退、帧数和文件完整性 |
 
-当前内置在线后端为 Self Forcing。每块最多退回一次未提交的草稿，沿用原噪声，须写新纠错程序。真实在线试跑已经覆盖海滩奔犬和林道赛车。下面的历史实验使用不同入口。
+当前内置在线后端为 Self Forcing。每块最多退回一次未提交的草稿，沿用原噪声，须写新纠错程序。[五组独立 Agent 在线实测](docs/live-trials.md)覆盖海滩奔犬、林道赛车与草地奔马，包含[实际程序、回退记录和逐块统计](examples/live/)。下面的历史实验使用不同入口。
 
 ## 配对和消融
 

@@ -1,0 +1,381 @@
+{
+  "prompt": "One uninterrupted photorealistic side tracking shot in clear daylight. A single golden retriever gallops steadily toward screen left across wet beach sand through a thin layer of shallow seawater. Full body seen in left-facing profile throughout, black nose on the left, long feathered tail streaming right, detailed honey-gold fur and floppy ears blowing back. Powerful natural repeated strides, paws plant on wet sand and kick sparkling sprays behind to the right. The camera travels smoothly left alongside at the dog's pace, holding a consistent medium-wide framing with room around all four paws and tail. Silver-blue surf, wet reflective sand and foam slide past to the right. Natural sunlight and realistic athletic motion.",
+  "request": "A continuous side tracking shot of a golden retriever running left along the wet sand of a beach, splashing through shallow water, detailed windblown fur in clear daylight, realistic athletic motion.",
+  "seed": 91403,
+  "fps": 16,
+  "lengths": [
+    9,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "settings": null,
+  "baseline_id": "s1",
+  "first_intervention": 6,
+  "first_nonidentical_jpeg": 58,
+  "matched_prefix": 57,
+  "report": {
+    "schema": 1,
+    "director": {
+      "kind": "mailbox"
+    },
+    "adapter": "self_forcing",
+    "blocks": 32,
+    "frames": 381,
+    "fps": 16,
+    "decisions": 66,
+    "revised_blocks": [],
+    "edited_blocks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      18,
+      21,
+      23,
+      25,
+      26,
+      27,
+      30
+    ],
+    "history_calls": [
+      {
+        "block": 8,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 11,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 14,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 17,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 21,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 23,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 26,
+        "history": "clean",
+        "applied": true
+      },
+      {
+        "block": 28,
+        "history": "refresh",
+        "applied": true
+      }
+    ],
+    "timeline_sha256": "8a56c2eb72f4cdfb250eab20e71cc3439dea334956746f4c798f9f1346b3b658",
+    "receipt_sha256": "09c4a75241d5535bbd38a237e5909775b8817865784154f9e4d586b2947d994e",
+    "frames_sha256": "1e556677668762d4d3fb7d043d86c0b4bd8f0ab8848685cb5f7d12eaea189fc8",
+    "video_sha256": "e242a6d734b6b65932d7c00d8cc1aae150d59a52578918d2cbe64004292c3c1d"
+  },
+  "programs": [
+    {
+      "b": 1,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 2,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 3,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 4,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 5,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 6,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.036*ramp(t)*ramp(x/0.16)*ramp((1-x)/0.092),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 7,
+      "step": 2,
+      "decision": "edit",
+      "program": "memory:dog:ramp(t)*coat*min(7,max(0,0.43*glow)),ramp(t)*coat*0.22*amber,ramp(t)*coat*0.26*gold,0.18*ramp(t)*coat*flat",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 8,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.041*ramp(t)*ramp(x/0.13)*ramp((1-x)/0.087),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 9,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:r+0.061*4*l*(1-l),g+0.061*4*l*(1-l),b+0.052*4*l*(1-l),ramp(t)*ramp((l-0.055)/0.20)*(0.38+0.62*ramp((r-b+0.04)/0.23))",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 10,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+(0.032*ramp(t/0.38)+0.026*ramp(t))*ramp(x/0.14)*ramp((1-x)/0.098),y,1,0",
+      "review": "continue",
+      "next_history": "clean"
+    },
+    {
+      "b": 11,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.062*ramp(t)*ramp(x/0.12)*clip((1-x)/0.071),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 12,
+      "step": 3,
+      "decision": "edit",
+      "program": "x+0.073*(x-0.235)*ramp(t)*ramp(x/0.105)*clip((1-x)/0.079),y+0.073*(y-0.57)*ramp(t)*ramp(y/0.105)*ramp((1-y)/0.09),1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 13,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.057*ramp(t)*ramp(x/0.14)*clip((1-x)/0.095),y,1,0",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 14,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 15,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.048*ramp(t)*ramp(x/0.16)*ramp((1-x)/0.108),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 16,
+      "step": 2,
+      "decision": "edit",
+      "program": "memory:dog:ramp(t)*coat*(min(10,max(0,0.67*glow))+0.25*flat*loss*fiber),ramp(t)*coat*0.28*amber,ramp(t)*coat*0.42*gold,0.37*ramp(t)*coat*flat",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 17,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 18,
+      "step": 2,
+      "decision": "edit",
+      "program": "surface:dog:10*ramp(t)*ramp((l-13)/18)*ramp((79-l)/25),-1.6*ramp(t)*ramp((l-16)/18)*ramp((74-l)/23),4.5*ramp(t)*ramp((l-14)/19)*ramp((74-l)/25),0.14*ramp(t)*ramp((l-19)/20)*ramp((72-l)/22)",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 19,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 20,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "clean"
+    },
+    {
+      "b": 21,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.018*ramp(t)*ramp(x/0.16)*ramp((1-x)/0.10),y+0.062*ramp(t)*ramp(y/0.17)*clip((1-y)/0.121),1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 22,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 23,
+      "step": 2,
+      "decision": "edit",
+      "program": "surface:dog:5.2*ramp(t)*ramp((a-8)/16)*ramp((82-l)/22),-9*ramp(t)*ramp((a-9)/20)*ramp((b-14)/20),0.8*ramp(t)*ramp((a-12)/18),0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 24,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 25,
+      "step": 2,
+      "decision": "edit",
+      "program": "x-0.027*ramp(t)*ramp(x/0.115)*ramp((1-x)/0.095),y+0.078*ramp(t)*ramp(y/0.16)*clip((1-y)/0.112),1,0",
+      "review": "continue",
+      "next_history": "clean"
+    },
+    {
+      "b": 26,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.039*ramp(t)*ramp(x/0.132)*clip((1-x)/0.082),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 27,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:l+0.84*(r-l),l+0.86*(g-l),l+0.82*(b-l),ramp(t)*ramp((r-b-0.18)/0.28)*ramp((l-0.11)/0.22)*ramp((0.99-l)/0.17)",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 28,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 29,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 30,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.034*ramp(t)*ramp(x/0.15)*clip((1-x)/0.084),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 31,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 32,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "finish",
+      "next_history": "full"
+    }
+  ],
+  "recovered_packets": 0
+}

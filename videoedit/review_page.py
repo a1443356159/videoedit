@@ -68,6 +68,15 @@ def item(label, timeline, pair, directory, video, original, agent):
         ):
             raise ValueError(f"Invalid or mismatched video {file}")
         entry[key] = file
+    # Companion reel is optional for existing runs. Only link a sibling file.
+    if info["director_report"]["revised_blocks"]:
+        reel = (
+            "revisions.mp4"
+            if video == "comparison.mp4"
+            else video.removesuffix("-compare.mp4") + "-revisions.mp4"
+        )
+        if (directory / reel).is_file():
+            entry["revisions"] = reel
     return entry
 
 

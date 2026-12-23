@@ -400,5 +400,6 @@ class GenerationTests(unittest.TestCase):
         )
         self.assertEqual(entry["blocks"][1]["start"], 9)
         self.assertTrue(entry["blocks"][1]["revision"])
+        self.assertEqual(entry["revisions"], "revisions.mp4")
         write_page(pair / "index.html", [entry])
         self.assertTrue((pair / "index.html").exists())

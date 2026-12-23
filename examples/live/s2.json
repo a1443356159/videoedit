@@ -1,0 +1,404 @@
+{
+  "prompt": "Continuous realistic motorsport footage in bright natural daylight. A single red rally hatchback with a black rear wing and dark tires races forward away from the camera around flowing bends on a winding light gravel road through a dense pine forest. A smooth low chase camera follows just behind and to the left of the car at matching speed for the whole shot, keeping the full car in clear rear three-quarter view near the center. The spinning tires stay planted on the gravel as the car steers through the curves and kicks up a thin trailing plume of pale dust. Gravel streams back under the car, sunlit pine trees rush past on both sides. One uninterrupted tracking shot.",
+  "request": "A red rally car speeds forward along a winding gravel road through a pine forest. A continuous rear three-quarter chase shot shows the tires gripping the road and a trail of dust, in bright natural daylight.",
+  "seed": 82117,
+  "fps": 16,
+  "lengths": [
+    9,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "settings": null,
+  "baseline_id": "s2",
+  "first_intervention": 2,
+  "first_nonidentical_jpeg": 10,
+  "matched_prefix": 9,
+  "report": {
+    "schema": 1,
+    "director": {
+      "kind": "mailbox"
+    },
+    "adapter": "self_forcing",
+    "blocks": 32,
+    "frames": 381,
+    "fps": 16,
+    "decisions": 77,
+    "revised_blocks": [
+      10,
+      16,
+      25,
+      30
+    ],
+    "edited_blocks": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32
+    ],
+    "history_calls": [
+      {
+        "block": 10,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 12,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 14,
+        "history": "refresh",
+        "applied": true
+      },
+      {
+        "block": 19,
+        "history": "refresh",
+        "applied": true
+      }
+    ],
+    "timeline_sha256": "08eda0c548710137532304110359636732b83c725a5c2bca957a4541c380dabf",
+    "receipt_sha256": "bacc1a5857a3badb2ba03707f0e4c30e3ecb7a9af0ec0e894fbe939830c74c1c",
+    "frames_sha256": "fc66ccb30c9bc49d966ffceb374c05c7711f4bc26ad44b03406dec84c583144e",
+    "video_sha256": "9b50d3fad6b3c2c4066a8d3595624e8aeb42f1f5805d6d561888afe6dcf0dcde"
+  },
+  "programs": [
+    {
+      "b": 1,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 2,
+      "step": 3,
+      "decision": "edit",
+      "program": "tone:0.94,0.86,0.73,ramp(t*1.6)*ramp((y-0.70-0.025*t)/0.095)*ramp((0.91+0.28*t-y)/0.22)*(0.39+0.085*sin(48*y-13*t+22*x)+0.045*cos(90*x+40*y-8*t))*max(ramp(1-abs(x-0.362-0.085*t+0.43*(y-0.75)+0.013*sin(35*y-9*t))/(0.072+0.53*max(y-0.72,0))),ramp(1-abs(x-0.6-0.061*t+0.12*(y-0.75)+0.017*sin(30*y-12*t))/(0.064+0.45*max(y-0.72,0))))",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 3,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:0.98,0.88,0.72,ramp(1.75*t)*ramp((y-0.59+0.03*sin(31*x+6*t)+0.014*sin(66*x+29*y-11*t))/0.17)*ramp((0.85+0.36*t-y)/0.21)*(0.54+0.115*sin(25*y+12*x-9*t)+0.07*cos(50*x+39*y-14*t)+0.034*cos(112*x+84*y-23*t))*max(ramp(1-abs(x-0.454-0.04*sin(2*t)+0.28*(y-0.72)+0.02*sin(46*y-10*t))/(0.15+0.62*max(y-0.68,0))),ramp(1-abs(x-0.679-0.05*sin(2*t)-0.13*(y-0.72)+0.02*cos(27*y-8*t))/(0.146+0.65*max(y-0.69,0))))",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 4,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 5,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.068*ramp(t)*ramp(x/0.25)*ramp((1-x)/0.175),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 6,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:r+0.042+0.28*r,g+0.044+0.28*g,b+0.045+0.28*b,ramp(t*1.3)*ramp((0.42-l)/0.34)*ramp((0.64-y)/0.26)*ramp((0.52-c)/0.26)",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 7,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.081*ramp(t)*ramp(x/0.28)*ramp((1-x)/0.195),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 8,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.115*t*ramp(x/0.21)*ramp((1-x)/0.21)-0.105*t*(x-0.48),y-0.086*t*(y-0.56),ramp(t*4)*ramp((x-0.11)/0.2)*ramp((y-0.21)/0.12)*ramp((0.97-y)/0.12),-1",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 9,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:0.96,0.885,0.765,ramp(t*1.55)*(0.043*ramp((0.24-l)/0.2)*ramp((0.63-y)/0.2)+(0.44+0.09*sin(37*x+18*y+13*t)+0.055*cos(52*y-15*t-18*x))*ramp((0.54+0.06*t-x)/0.142)*ramp(1-abs(y-0.765-0.08*(0.42-x)-0.026*sin(22*x+11*t))/(0.1+0.28*max(0.5-x,0)))*ramp((x+0.67*t-0.32)/0.29))",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 10,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+(-0.108+0.185*t-0.045*sin(3.14*t)+(0.29*t-0.167)*(x-0.52))*ramp(x/0.16)*ramp((1-x)/0.215),y+(0.23*t-0.095)*(y-0.59),ramp(t*6)*ramp((x-0.125)/0.11)*ramp((y-0.18)/0.14)*ramp((1-y)/0.09),1",
+      "review": "revise",
+      "next_history": "full"
+    },
+    {
+      "b": 10,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+(-0.116+0.196*t-0.031*sin(3.14*t)+(0.32*t-0.174)*(x-0.52))*ramp(x/0.21)*ramp((1-x)/0.217),y+(0.246*t-0.105)*(y-0.59)*ramp((1-y)/0.14)*ramp(y/0.24),ramp(t*6.7)*ramp((x-0.10)/0.139)*ramp((y-0.165)/0.147),1",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 11,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.14*ramp(t)*ramp(x/0.226)*ramp((1-x)/0.22),y,1,0",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 12,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+ramp(t)*(0.21*x-0.152)*ramp(x*4.5)*ramp((1-x)*4),y+ramp(t)*(0.185*(x-0.45)+(0.46*x-0.14)*(y-0.56))*ramp((1-y)*4)*ramp(y*4),ramp(t*4.3)*ramp(9*x-0.79)*ramp(7*y-1.4)*ramp(9.8-10*y),-1",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 13,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:r+0.067+0.22*r,g+0.069+0.23*g,b+0.07+0.22*b,ramp(1.35*t)*ramp((0.36-l)/0.31)*ramp((0.55-c)/0.32)",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 14,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+ramp(t)*(0.136*x-0.049)*ramp(x*4)*ramp((1-x)*4),y+ramp(t)*(0.115*(x-0.45)+(0.29*x-0.113)*(y-0.53))*ramp(4*y)*ramp(4-4*y),1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 15,
+      "step": 3,
+      "decision": "edit",
+      "program": "x+t*ramp(x*4)*ramp(4-4*x)*(0.145*ramp((y-0.72)/0.105)+0.109*ramp((0.42-y)/0.12)),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 16,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+t*ramp(x*4)*ramp((1-x)*5)*(0.11*ramp((0.407-y)*8)-0.066*ramp((y-0.295)*8)+0.175*ramp((y-0.732)*10)),y+t*(x-0.44)*(0.18+0.26*(y-0.54))*ramp(y*4)*ramp(4-4*y),1,0",
+      "review": "revise",
+      "next_history": "full"
+    },
+    {
+      "b": 16,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+(0.105-0.25*t)*(x-0.55)-0.022*t,y+(0.018-0.095*t)*(y-0.57)+0.079*t*(x-0.55),ramp(t*4.7)*ramp(10*x-1.86)*ramp(9.7-10*x)*ramp(10*y-2.46)*ramp(9.15-10*y),2",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 17,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.174*ramp(t)*ramp(x*4.8)*clip((1-x)/0.196),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 18,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.056*ramp(t)*ramp(x*4)*ramp((1-x)*4),y+0.093*ramp(1.5*t)*ramp((x-0.69)/0.166)*ramp(y*4)*ramp((0.805-y)/0.27),1,0",
+      "review": "continue",
+      "next_history": "refresh"
+    },
+    {
+      "b": 19,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 20,
+      "step": 2,
+      "decision": "edit",
+      "program": "tone:r+0.044+0.21*r,g+0.045+0.22*g,b+0.046+0.22*b,ramp(1.17*t)*ramp((0.32-l)/0.265)*ramp((0.51-c)/0.27)",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 21,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 22,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 23,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 24,
+      "step": 3,
+      "decision": "edit",
+      "program": "0.51+(x-0.49+0.073*(t-0.64))*(0.91-0.18*(t-0.64))-0.07*(y-0.60),0.60+(y-0.60-0.075*(t-0.64))*(0.95-0.18*(t-0.64)),ramp((t-0.637)/0.09)*ramp((0.235-abs(x-0.484))/0.061)*ramp((0.255-abs(y-0.615))/0.06),-1",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 25,
+      "step": 3,
+      "decision": "edit",
+      "program": "0.541+(1-2*ramp((t-0.46)/0.08))*0.89*(x-0.48-0.053*(t-0.42))+0.022*ramp((0.18-abs(t-0.5))/0.13),0.611+(y-0.619+0.063*(t-0.4))*0.905,ramp((t-0.273)/0.09)*ramp((0.727-t)/0.09)*ramp((0.232-abs(x-0.485))/0.049)*ramp((0.246-abs(y-0.609))/0.058),2",
+      "review": "revise",
+      "next_history": "full"
+    },
+    {
+      "b": 25,
+      "step": 2,
+      "decision": "edit",
+      "program": "0.529-0.034*(t-0.4)+(1-2*ramp((t-0.463)/0.074))*0.753*(x-0.476-0.066*(t-0.41)),0.612+(y-0.61+0.058*(t-0.41))*0.871,ramp((0.24-abs(t-0.5))/0.10)*ramp((0.206-abs(x-0.485-0.053*(t-0.5)))/0.033)*ramp((0.204-abs(y-0.593+0.03*(t-0.5)))/0.051),2",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 26,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 27,
+      "step": 2,
+      "decision": "edit",
+      "program": "x-0.071*ramp((t-0.12)*1.26)*ramp((y-0.824)/0.10)*ramp((x-0.42)/0.22)*ramp((1-x)*4.5),y+0.057*ramp(t*1.12)*ramp((x-0.63)/0.16)*ramp(y*3)*ramp((0.859-y)/0.195),1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 28,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.075*ramp(t)*ramp(x/0.27)*ramp((0.829-x)/0.245)*ramp((y-0.18)/0.24)*ramp((1-y)/0.175),y,1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 29,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 30,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.045*ramp(t)*ramp(x/0.23)*ramp((0.49-x)/0.163),y+ramp(t)*ramp(y/0.36)*ramp((0.939-y)/0.304)*(0.165*ramp((0.363-x)/0.228)+0.081*ramp((x-0.585)/0.203)),1,0",
+      "review": "revise",
+      "next_history": "full"
+    },
+    {
+      "b": 30,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+0.057*ramp(t)*ramp(x/0.239)*clip((0.456-x)/0.155),y+0.13*ramp(t)*clip((0.367-x)/0.367)*ramp(y/0.324)*ramp((1-y)/0.345),1,0",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 31,
+      "step": 2,
+      "decision": "keep",
+      "program": "",
+      "review": "continue",
+      "next_history": "full"
+    },
+    {
+      "b": 32,
+      "step": 2,
+      "decision": "edit",
+      "program": "x+ramp(t)*ramp(x*5)*ramp((1-x)*4)*(-0.055+0.083*ramp((x-0.368)/0.119)-0.066*clip((x-0.58)/0.153)),y+0.017*ramp(t)*ramp((0.533-x)/0.157)*ramp(y*3)*ramp((1-y)*6),1,0",
+      "review": "finish",
+      "next_history": "full"
+    }
+  ],
+  "recovered_packets": 0
+}
