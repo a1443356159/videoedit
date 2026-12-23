@@ -1,0 +1,167 @@
+{
+  "blocks": 32,
+  "fps": 16,
+  "config": "examples/generation/physics.json",
+  "cases": [
+    {
+      "id": "m01",
+      "scene": "retriever",
+      "category": "dog",
+      "direction": "left",
+      "seed": 20271,
+      "prompt": "One uninterrupted photorealistic side tracking shot in clear daylight. A single golden retriever gallops steadily toward screen left across wet beach sand through a thin layer of shallow seawater. Full body seen in left-facing profile throughout, black nose on the left, long feathered tail streaming right, detailed honey-gold fur and floppy ears blowing back. Powerful natural repeated strides, paws plant on wet sand and kick sparkling sprays behind to the right. The camera travels smoothly left alongside at the dog's pace, holding a consistent medium-wide framing with room around all four paws and tail. Silver-blue surf, wet reflective sand and foam slide past to the right. Natural sunlight and realistic athletic motion."
+    },
+    {
+      "id": "m02",
+      "scene": "rally",
+      "category": "car",
+      "direction": "away",
+      "seed": 20271,
+      "prompt": "Continuous realistic motorsport footage in bright natural daylight. A single red rally hatchback with a black rear wing and dark tires races forward away from the camera around flowing bends on a winding light gravel road through a dense pine forest. A smooth low chase camera follows just behind and to the left of the car at matching speed for the whole shot, keeping the full car in clear rear three-quarter view near the center. The spinning tires stay planted on the gravel as the car steers through the curves and kicks up a thin trailing plume of pale dust. Gravel streams back under the car, sunlit pine trees rush past on both sides. One uninterrupted tracking shot."
+    },
+    {
+      "id": "m03",
+      "scene": "horse",
+      "category": "horse",
+      "direction": "right",
+      "seed": 20271,
+      "prompt": "A single athletic chestnut horse with a distinct white facial blaze, black windswept mane and long flowing dark tail gallops fast to the right across a grassy field alongside a wooden rail fence. One continuous smooth side tracking shot, full-body profile in warm daylight. The camera keeps pace at a steady distance with space ahead of the nose, behind the trailing tail and grass below all four visible hooves. Powerful hindquarter push-offs, airborne strides, reaching forelegs and rhythmic hoof landings repeat naturally as fence posts and grass sweep left. Realistic glossy reddish brown coat and fine hair, natural proportions."
+    },
+    {
+      "id": "m04",
+      "scene": "sedan",
+      "category": "car",
+      "direction": "right",
+      "seed": 20271,
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout."
+    },
+    {
+      "id": "m05",
+      "scene": "collie",
+      "category": "dog",
+      "direction": "right",
+      "seed": 20271,
+      "prompt": "A single black and white border collie runs energetically toward screen right along a grassy riverbank, filmed in one continuous realistic side tracking shot. Its white chest, white paws, bright eyes and long dark tail with a white tip remain recognizable, detailed fur bouncing in repeated strides. Paws touch grass with a moving shadow beneath. Keep the full dog in a clear right-facing profile with room to run. The camera tracks beside it smoothly, with grass and distant trees sliding left, sunlight reflecting off water in the background."
+    },
+    {
+      "id": "m06",
+      "scene": "retriever",
+      "category": "dog",
+      "direction": "left",
+      "seed": 20272,
+      "prompt": "One uninterrupted photorealistic side tracking shot in clear daylight. A single golden retriever gallops steadily toward screen left across wet beach sand through a thin layer of shallow seawater. Full body seen in left-facing profile throughout, black nose on the left, long feathered tail streaming right, detailed honey-gold fur and floppy ears blowing back. Powerful natural repeated strides, paws plant on wet sand and kick sparkling sprays behind to the right. The camera travels smoothly left alongside at the dog's pace, holding a consistent medium-wide framing with room around all four paws and tail. Silver-blue surf, wet reflective sand and foam slide past to the right. Natural sunlight and realistic athletic motion."
+    },
+    {
+      "id": "m07",
+      "scene": "rally",
+      "category": "car",
+      "direction": "away",
+      "seed": 20272,
+      "prompt": "Continuous realistic motorsport footage in bright natural daylight. A single red rally hatchback with a black rear wing and dark tires races forward away from the camera around flowing bends on a winding light gravel road through a dense pine forest. A smooth low chase camera follows just behind and to the left of the car at matching speed for the whole shot, keeping the full car in clear rear three-quarter view near the center. The spinning tires stay planted on the gravel as the car steers through the curves and kicks up a thin trailing plume of pale dust. Gravel streams back under the car, sunlit pine trees rush past on both sides. One uninterrupted tracking shot."
+    },
+    {
+      "id": "m08",
+      "scene": "horse",
+      "category": "horse",
+      "direction": "right",
+      "seed": 20272,
+      "prompt": "A single athletic chestnut horse with a distinct white facial blaze, black windswept mane and long flowing dark tail gallops fast to the right across a grassy field alongside a wooden rail fence. One continuous smooth side tracking shot, full-body profile in warm daylight. The camera keeps pace at a steady distance with space ahead of the nose, behind the trailing tail and grass below all four visible hooves. Powerful hindquarter push-offs, airborne strides, reaching forelegs and rhythmic hoof landings repeat naturally as fence posts and grass sweep left. Realistic glossy reddish brown coat and fine hair, natural proportions."
+    },
+    {
+      "id": "m09",
+      "scene": "sedan",
+      "category": "car",
+      "direction": "right",
+      "seed": 20272,
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout."
+    },
+    {
+      "id": "m10",
+      "scene": "collie",
+      "category": "dog",
+      "direction": "right",
+      "seed": 20272,
+      "prompt": "A single black and white border collie runs energetically toward screen right along a grassy riverbank, filmed in one continuous realistic side tracking shot. Its white chest, white paws, bright eyes and long dark tail with a white tip remain recognizable, detailed fur bouncing in repeated strides. Paws touch grass with a moving shadow beneath. Keep the full dog in a clear right-facing profile with room to run. The camera tracks beside it smoothly, with grass and distant trees sliding left, sunlight reflecting off water in the background."
+    },
+    {
+      "id": "m11",
+      "scene": "retriever",
+      "category": "dog",
+      "direction": "left",
+      "seed": 20273,
+      "prompt": "One uninterrupted photorealistic side tracking shot in clear daylight. A single golden retriever gallops steadily toward screen left across wet beach sand through a thin layer of shallow seawater. Full body seen in left-facing profile throughout, black nose on the left, long feathered tail streaming right, detailed honey-gold fur and floppy ears blowing back. Powerful natural repeated strides, paws plant on wet sand and kick sparkling sprays behind to the right. The camera travels smoothly left alongside at the dog's pace, holding a consistent medium-wide framing with room around all four paws and tail. Silver-blue surf, wet reflective sand and foam slide past to the right. Natural sunlight and realistic athletic motion."
+    },
+    {
+      "id": "m12",
+      "scene": "rally",
+      "category": "car",
+      "direction": "away",
+      "seed": 20273,
+      "prompt": "Continuous realistic motorsport footage in bright natural daylight. A single red rally hatchback with a black rear wing and dark tires races forward away from the camera around flowing bends on a winding light gravel road through a dense pine forest. A smooth low chase camera follows just behind and to the left of the car at matching speed for the whole shot, keeping the full car in clear rear three-quarter view near the center. The spinning tires stay planted on the gravel as the car steers through the curves and kicks up a thin trailing plume of pale dust. Gravel streams back under the car, sunlit pine trees rush past on both sides. One uninterrupted tracking shot."
+    },
+    {
+      "id": "m13",
+      "scene": "horse",
+      "category": "horse",
+      "direction": "right",
+      "seed": 20273,
+      "prompt": "A single athletic chestnut horse with a distinct white facial blaze, black windswept mane and long flowing dark tail gallops fast to the right across a grassy field alongside a wooden rail fence. One continuous smooth side tracking shot, full-body profile in warm daylight. The camera keeps pace at a steady distance with space ahead of the nose, behind the trailing tail and grass below all four visible hooves. Powerful hindquarter push-offs, airborne strides, reaching forelegs and rhythmic hoof landings repeat naturally as fence posts and grass sweep left. Realistic glossy reddish brown coat and fine hair, natural proportions."
+    },
+    {
+      "id": "m14",
+      "scene": "sedan",
+      "category": "car",
+      "direction": "right",
+      "seed": 20273,
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout."
+    },
+    {
+      "id": "m15",
+      "scene": "collie",
+      "category": "dog",
+      "direction": "right",
+      "seed": 20273,
+      "prompt": "A single black and white border collie runs energetically toward screen right along a grassy riverbank, filmed in one continuous realistic side tracking shot. Its white chest, white paws, bright eyes and long dark tail with a white tip remain recognizable, detailed fur bouncing in repeated strides. Paws touch grass with a moving shadow beneath. Keep the full dog in a clear right-facing profile with room to run. The camera tracks beside it smoothly, with grass and distant trees sliding left, sunlight reflecting off water in the background."
+    },
+    {
+      "id": "m16",
+      "scene": "retriever",
+      "category": "dog",
+      "direction": "left",
+      "seed": 20274,
+      "prompt": "One uninterrupted photorealistic side tracking shot in clear daylight. A single golden retriever gallops steadily toward screen left across wet beach sand through a thin layer of shallow seawater. Full body seen in left-facing profile throughout, black nose on the left, long feathered tail streaming right, detailed honey-gold fur and floppy ears blowing back. Powerful natural repeated strides, paws plant on wet sand and kick sparkling sprays behind to the right. The camera travels smoothly left alongside at the dog's pace, holding a consistent medium-wide framing with room around all four paws and tail. Silver-blue surf, wet reflective sand and foam slide past to the right. Natural sunlight and realistic athletic motion."
+    },
+    {
+      "id": "m17",
+      "scene": "rally",
+      "category": "car",
+      "direction": "away",
+      "seed": 20274,
+      "prompt": "Continuous realistic motorsport footage in bright natural daylight. A single red rally hatchback with a black rear wing and dark tires races forward away from the camera around flowing bends on a winding light gravel road through a dense pine forest. A smooth low chase camera follows just behind and to the left of the car at matching speed for the whole shot, keeping the full car in clear rear three-quarter view near the center. The spinning tires stay planted on the gravel as the car steers through the curves and kicks up a thin trailing plume of pale dust. Gravel streams back under the car, sunlit pine trees rush past on both sides. One uninterrupted tracking shot."
+    },
+    {
+      "id": "m18",
+      "scene": "horse",
+      "category": "horse",
+      "direction": "right",
+      "seed": 20274,
+      "prompt": "A single athletic chestnut horse with a distinct white facial blaze, black windswept mane and long flowing dark tail gallops fast to the right across a grassy field alongside a wooden rail fence. One continuous smooth side tracking shot, full-body profile in warm daylight. The camera keeps pace at a steady distance with space ahead of the nose, behind the trailing tail and grass below all four visible hooves. Powerful hindquarter push-offs, airborne strides, reaching forelegs and rhythmic hoof landings repeat naturally as fence posts and grass sweep left. Realistic glossy reddish brown coat and fine hair, natural proportions."
+    },
+    {
+      "id": "m19",
+      "scene": "sedan",
+      "category": "car",
+      "direction": "right",
+      "seed": 20274,
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout."
+    },
+    {
+      "id": "m20",
+      "scene": "collie",
+      "category": "dog",
+      "direction": "right",
+      "seed": 20274,
+      "prompt": "A single black and white border collie runs energetically toward screen right along a grassy riverbank, filmed in one continuous realistic side tracking shot. Its white chest, white paws, bright eyes and long dark tail with a white tip remain recognizable, detailed fur bouncing in repeated strides. Paws touch grass with a moving shadow beneath. Keep the full dog in a clear right-facing profile with room to run. The camera tracks beside it smoothly, with grass and distant trees sliding left, sunlight reflecting off water in the background."
+    }
+  ]
+}
