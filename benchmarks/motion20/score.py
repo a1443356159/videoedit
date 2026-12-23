@@ -169,6 +169,12 @@ def row(root, case, labels, actions):
         prefix=p["expected_common_frames"],
         first_difference=p["first_nonidentical_jpeg"],
     )
+    # Secondary check for the potential confound of simply shrinking the subject.
+    for span, values in [("all", common), ("late", common[-60:])]:
+        present = [(x["area"], y["area"]) for x, y in values if x and y]
+        if len(present) >= 20:
+            for arm, areas in zip(ARMS, zip(*present, strict=True), strict=True):
+                out[f"{arm}_{span}_area"] = round(100 * statistics.median(areas), 3)
     out.update(compare_blocks(case, left, right, labels))
     for zone in ["core", "lower"]:
         out.update(appearance(common, zone))

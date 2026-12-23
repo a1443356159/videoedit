@@ -26,6 +26,13 @@ def publish(root, dest, results, partial=False):
     if (results / "pairs.csv").exists():
         with (results / "pairs.csv").open(encoding="utf8") as f:
             scores = {r["id"]: r for r in csv.DictReader(f)}
+    ratings = {}
+    for suite in ("standard", "long"):
+        file = results / f"vbench_{suite}.csv"
+        if file.is_file():
+            with file.open(encoding="utf8") as f:
+                for metrics in csv.DictReader(f):
+                    ratings[metrics["id"], suite, metrics["arm"]] = metrics
     dest.mkdir(parents=True, exist_ok=True)
     for case in spec["cases"]:
         key = case["id"]
@@ -75,6 +82,20 @@ def publish(root, dest, results, partial=False):
                 item(label, run / "timeline.json", pair / "pair.json", dest, comp, raw, direct)
             )
             row.update(index=len(entries))
+            if ratings:
+                table = {}
+                for suite in ("standard", "long"):
+                    table[suite] = {}
+                    for arm, filename in (("original", raw), ("agent", direct)):
+                        data = ratings[key, suite, arm]
+                        if data["sha256"] != digest(dest / filename):
+                            raise ValueError("VBench input checksum mismatch")
+                        table[suite][arm] = {
+                            metric: float(value)
+                            for metric, value in data.items()
+                            if metric not in ("id", "arm", "suite", "sha256")
+                        }
+                row["ratings"] = table
         elif not partial:
             raise ValueError(f"Missing {key}")
         else:

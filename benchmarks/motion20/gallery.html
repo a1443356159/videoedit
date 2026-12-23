@@ -37,6 +37,11 @@ td button{font-family:monospace;font-size:14px}.win{color:var(--accent)}.loss{co
 <video controls muted playsinline id="video" preload="metadata"></video>
 <div class="row"><nav id="links"></nav><div><button id="prev">上一组</button> <button id="next">下一组</button></div></div>
 <p id="why"></p>
+<details id="official" hidden style="margin-top:18px"><summary style="color:var(--accent);cursor:pointer">VBench 与 VBench-Long　·　六项评分与跨段一致性</summary>
+<p>仅含已放行的配对，数值为各维度分数 × 100。每格按原始 → Agent 排列。完整配对均值保持固定，点击下方行可切换当前样本。</p>
+<div style="overflow:auto"><table><thead><tr><th>维度</th><th>VBench 均值</th><th>VBench-Long 均值</th><th>当前 VBench</th><th>当前 VBench-Long</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p>长片按两秒切片，主体与背景分融合了片内和映射后的跨片段得分。下方两行单列跨段原始值。动态程度衡量运动量是否达标。分数不表示物理正确率。</p>
+</details>
 <div class="row" id="browse"><h2>逐组对照</h2><div><select id="scene" aria-label="场景"><option value="">全部场景</option></select> <select id="sort" aria-label="排序"><option value="id">按编号</option><option value="gain">构图改善优先</option><option value="loss">构图退化优先</option><option value="stop">未放行优先</option></select></div></div>
 <p>各列按原始 → Agent 排列。点击行可播放，打开逐块记录可查看预警、程序和返修。</p>
 <div id="wrap"><table><thead><tr><th>播放</th><th>场景</th><th>种子</th><th>检出且未贴边 / 381</th><th>连续可用秒数</th><th>朝向 / 8</th><th>反向块 / 共同可跟踪</th><th>核心色差 ↓</th></tr></thead><tbody id="list"></tbody></table></div>
@@ -59,7 +64,25 @@ stat('平均连续可用时间变化',((sum('usable_delta')/complete.length)>=0?
 }
 function pair(s,k,n=0){if(!s||s['agent_'+k]==null||s['agent_'+k]==='')return '—';return ['original','agent'].map(a=>Number(s[a+'_'+k]).toFixed(n)).join(' → ')}
 function link(label,file){const a=document.createElement('a');a.href=file;a.textContent=label;el('links').append(a)}
+function official(r){
+ const rated=rows.filter(x=>x.ratings);
+ if(!rated.length)return;
+ el("official").hidden=false; el("metrics").replaceChildren();
+ const dims={subject_consistency:'主体一致性',background_consistency:'背景一致性',motion_smoothness:'运动平滑度',dynamic_degree:'动态程度',aesthetic_quality:'美学质量',imaging_quality:'成像质量',subject_consistency_clip2clip_score:'跨段主体 · 原始',background_consistency_clip2clip_score:'跨段背景 · 原始'};
+ for(const [key,title] of Object.entries(dims)){
+  const tr=document.createElement('tr'); tr.insertCell().textContent=title;
+  for(const scope of [rated,r.ratings?[r]:[]]) for(const suite of ['standard','long']){
+   const cell=tr.insertCell();
+   if(!scope.length||!(key in scope[0].ratings[suite].original)){cell.textContent='—';continue}
+   const numbers=['original','agent'].map(arm=>100*scope.reduce((v,x)=>v+x.ratings[suite][arm][key],0)/scope.length);
+   cell.textContent=numbers.map(v=>v.toFixed(2)).join(' → ');
+   if(Math.abs(numbers[0]-numbers[1])>=0.005)cell.className=numbers[1]>numbers[0]?'win':'loss';
+  }
+  el("metrics").append(tr);
+ }
+}
 function choose(r,scroll=false){
+ official(r);
 selected=r;el('title').textContent=r.id.toUpperCase()+'　'+r.name+'　·　种子 '+r.seed+(r.stop?'　·　B'+r.stop+' 未放行':'');
 const file=r.id+(r.index?'-compare.mp4':'-declined.mp4');
 el('video').src=file;el('links').replaceChildren();
