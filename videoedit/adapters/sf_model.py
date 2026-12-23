@@ -92,11 +92,13 @@ class Rollout:
         s = self.sched.sigmas[k].to("cuda", torch.float64)
         return (x.double() - s * v.double()).to(DT)
 
-    def sample(self, i, hook=None, noise_index=None):
+    def sample(self, i, hook=None, noise_index=None, refine=None):
         stream = i if noise_index is None else noise_index
         x = self.noise(stream, 0)
         for j, t in enumerate(self.ts):
             clean = self.predict(x, t, i)
+            if refine is not None:
+                clean = refine(j + 1, x, t, clean)
             if hook is not None:
                 clean = hook(j + 1, clean)
             if j < 3:

@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>视频历史选择实验</title>
+<style>
+*{box-sizing:border-box}body{background:#0e1519;color:#e7efee;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0}main{width:min(1520px,96vw);margin:24px auto}
+h1{font-size:24px;font-weight:600;margin:0 0 8px}h2{font-size:16px;font-weight:600;margin:0 0 14px}p{margin:7px 0 14px;color:#acc0c5}a{color:#8fe7d8}
+.kicker{font:600 11px/1.8 monospace;letter-spacing:2px;color:#79d7bd}nav,header{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+nav{margin:12px 0 16px;padding:13px 0;border-block:1px solid #324044}button,select{background:#1a262d;color:#d4e0e3;border:1px solid #3b5058;border-radius:5px;padding:7px 11px;cursor:pointer;font:inherit;margin:2px}
+button.on,button:hover{color:#081c17;background:#97e1c8;border-color:transparent}section{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(446px,1fr);gap:18px}video{background:#06090c;width:100%;max-height:68vh;display:block}aside{background:#152027;border:1px solid #23343b;padding:17px;border-radius:9px}table{border-collapse:collapse;line-height:1.4;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:8px 4px;text-align:right;border-bottom:1px solid #2b3940;font-weight:400}th{color:#9ab5ba}td:first-child,th:first-child{text-align:left}.desc{color:#98b2b5;font-size:12px;line-height:1.65;margin:10px 0 17px}
+.heat{display:grid;grid-template-columns:75px repeat(40,1fr);align-items:center;margin:7px 0;font-size:12px}.heat button{margin:0 1px 0 0;padding:0;border:none;border-radius:1px;height:22px;position:relative}.heat button[data-active="1"]:after{content:'';position:absolute;bottom:1px;left:20%;width:60%;height:3px;background:white}.heat button.now{outline:2px solid #f7db96;z-index:2}.heat span{font-size:10px;text-align:center}#readout{color:#b1e5d5;font:13px monospace}.err{color:#ffb886}#links{font-size:13px;display:flex;gap:13px;flex-wrap:wrap}#links a{text-decoration:none}summary{cursor:pointer;margin:12px 0}
+@media(max-width:1060px){section{display:block}aside{margin-top:14px}td,th{font-size:12px;padding:6px 2px}}@media(max-width:560px){.heat{grid-template-columns:68px repeat(40,1fr)}aside{padding:8px}td,th{font-size:11px}.scroll{overflow:auto}}
+</style><main>
+<header><div><div class=kicker>ROLLOUT LAB &nbsp; / &nbsp; 03 × 03 × 05</div><h1>选择性遗忘能否保住长镜头？</h1></div><div id=links><a href="data/pairs.csv">逐条指标 ↗</a><a href="data/traces.csv">逐块决策 ↗</a><a href="data/local.csv">局部诊断 ↗</a></div></header>
+<nav><div id=scenes></div><div id=seeds></div><div><select id=layout aria-label="视频布局"><option value=media>四路同步对照</option><option value=paired>短历史与历史去偏</option></select></div></nav>
+<section><div><video id=v controls loop playsinline preload=metadata></video><header style="margin-top:12px"><div id=readout></div><div><button data-b=1>开头</button><button data-b=6>分支</button><button data-b=20>B20</button><button data-b=33>末六秒</button><select id=speed aria-label="速度"><option value=1>原速</option><option value=.5>半速</option><option value=.25>逐段 ×0.25</option></select></div></header><p id=legend></p><p id=hint></p></div>
+<aside><h2>每个生成块的联合通过率</h2><div id=track></div><div class=desc>每格代表一块。绿色越亮，同时满足构图、相对运动、纹理和色度条件的帧越多。白线标记实际干预。点格子跳转。开头 5 块完全相同。</div>
+<h2>从 B6 至 B40 的 420 帧</h2><div id=total class=scroll></div><p class=desc>“首报”指连续两块联合通过率低于一半的起始块。未报仅表示观察期内没达到该条件。<br>位移为相对未干预长历史的主体中心平均偏差，按画幅归一化，仅统计双方均可检测的帧。</p>
+<h2>最后 96 帧的外观漂移</h2><div id=tail class=scroll></div><p class=desc>漂移越小越接近片头。纹理比较两种尺度的梯度，色度比较 Lab 分位数。下部取主体高度的 55%–93%，包含腹部或轮胎。有效帧不足一半时用橙色提示。<br>外观漂移只在可测帧上计算。检测失败、贴边、身份变化和方向错误需要回看视频。</p></aside></section>
+<details><summary>实验口径与局限</summary><p>同场景同种子的五路结果共用前 57 帧，噪声按块与去噪步配对。短历史看首块和上一块，完整历史看首块与最近五块。V 过滤只削弱共同前景的空间残差。局部重读在两个中间去噪步让受损区域参考首两块和上一块。历史去偏只修改重新读取的潜变量副本。每路独立向后生成。</p><p>构图要求检测成功、不贴边、主体面积为开头的 0.55–1.8 倍、中心偏移不超过 0.18。运动用主体相对背景的水平光流方向或赛车背景的径向光流方向，匹配片头方向，背景速度在片头的 0.33–3 倍。联合通过还要求纹理偏差 ≤ 0.45、色度偏差 ≤ 15。帧间光流无法判定四足步态、车是否在路上或转弯是否合理。指标用于筛查，抽帧与视频优先。</p></details>
+<details open><summary>跑犬补充实验</summary><p>在同样的长历史主路上，局部辅助预测能否连上一块也不看？以下每条对照左边读取 B1、B2 和上一块，右边只读 B1–3。<br><a href="probe/beach-91401.mp4">91401 对照</a>　<a href="probe/beach-91402.mp4">91402 对照</a>　<a href="probe/beach-91403.mp4">91403 对照</a></p><p><a href="extended/beach-91403.mp4">91403 延长至 B60 · 44.8 秒</a>　从左至右依次为固定短历史、完整历史和局部重读。根据前 40 块的表现选择此例。补充实验不计入 9 组比较。</p></details>
+</main><script>
+const data=/*DATA*/, get=id=>document.getElementById(id),v=get("v");
+const names={short:"固定短",long:"完整历史",value:"V 过滤",refresh:"局部重读",clean:"历史去偏"};
+let scene="beach", seed="91401", block=0;
+const pct=x=>Math.round(x*100)+"%",num=x=>x===""||x==null?"—":Number(x).toFixed(2);
+function buttons(id,items,active,click){get(id).replaceChildren(...Object.entries(items).map(([k,n])=>{let b=document.createElement("button");b.textContent=n;b.className=k===active?"on":"";b.onclick=()=>{click(k);load(false)};return b}))}
+function seek(b){v.currentTime=(b===1?0:12*(b-1)-3)/16+.002}
+function load(keep){
+ const time=keep?v.currentTime:0,play=!v.paused;
+ buttons("scenes",{beach:"海滩跑犬",prairie:"草地奔马",rally:"林道赛车"},scene,k=>scene=k);
+ buttons("seeds",{"91401":"91401","91402":"91402","91403":"91403"},seed,k=>seed=k);
+ const clip=get("layout").value;
+ v.src=clip+"/"+scene+"-"+seed+".mp4";v.onloadedmetadata=()=>{v.currentTime=time;v.playbackRate=Number(get("speed").value);if(play)v.play()};
+ get("legend").textContent=clip==="media"?"左上固定短历史，右上完整历史，左下 V 过滤，右下局部重读。":"左侧固定短历史，右侧只修正供未来读取的历史副本。";
+ get("hint").textContent=scene==="rally"?"重点看转弯时的朝向、车轮与路面，还有尾翼和尾灯的变化。":scene==="prairie"?"重点看马腿与腹部的偏色，以及镜头是否逐渐推成特写。部分种子在片头已经朝左。":"重点看后腿阴影、背部毛束、腾空与落地，以及运动方向和背景是否一致。";
+ let subset=data.filter(r=>r.scene===scene&&r.seed===seed);
+ let table=(heads,row)=>"<table><thead><tr>"+["方法",...heads].map(v=>"<th>"+v+"</th>").join("")+"</tr></thead><tbody>"+subset.map(r=>"<tr><td>"+names[r.method]+"</td>"+row(r).map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+ get("total").innerHTML=table(["构图","运动","联合","首报","位移"],r=>[pct(r.post_framed),pct(r.post_active),pct(r.post_pass),r.alarm==="41"?"未报":"B"+r.alarm,(r.center_error*100).toFixed(1)+"%"]);
+ get("tail").innerHTML=table(["有效帧","纹理","色度","下部色度","触边帧"],r=>[(r.late_n<48?"<span class=err>"+r.late_n+"</span>":r.late_n),num(r.tex),num(r.color),num(r.lower_chroma),r.late_edge_n]);
+ get("track").innerHTML=subset.map(r=>'<div class=heat>'+names[r.method]+r.timeline.map(([p,a],i)=>'<button aria-label="B'+(i+1)+'" title="B'+(i+1)+'  '+pct(p)+'" data-active="'+a+'" data-b="'+(i+1)+'" style="background:rgb('+Math.round(82-38*p)+' '+Math.round(63+139*p)+' '+Math.round(57+105*p)+')"></button>').join("")+"</div>").join("");
+ block=0;paint()
+}
+function paint(){let f=Math.floor(v.currentTime*16+.0001),b=Math.min(40,Math.floor((f+3)/12)+1);get("readout").textContent="B"+String(b).padStart(2,"0")+"   "+v.currentTime.toFixed(2)+" s / 29.81 s";if(b!==block){block=b;document.querySelectorAll(".heat button").forEach(x=>x.classList.toggle("now",Number(x.dataset.b)===b))}}
+document.addEventListener("click",e=>{if(e.target.dataset.b)seek(+e.target.dataset.b)});
+get("speed").onchange=e=>v.playbackRate=+e.target.value;
+get("layout").onchange=()=>load(true);v.ontimeupdate=paint;load(false);
+</script></html>

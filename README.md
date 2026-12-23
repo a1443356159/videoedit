@@ -1,5 +1,7 @@
 # videoedit
 
+**选择性遗忘与运动保持**　[多场景配对实验](docs/router.md)比较固定短历史、完整历史、局部 V 过滤、双路预测及历史色偏修正。包含[独立 Agent 工作说明](videoedit/prompts/history_router.md)、[参数和结果](examples/router/)及自动检查。
+
 **历史选择与早期材质记忆**　[规则、实验对照与复现方法](docs/retention.md)。支持仅改变可读历史、按主体区域过滤 KV、将早期毛束映射到当前预测，以及根据主体面积恢复近期历史。附[方案、逐块记录和统计](examples/fur/)。
 
 **毛色和纹理实验**　[海滩奔跑的逐块测量、同频率对照和复现方法](docs/material.md)。新增主体分割、Lab 局部纠色、受限多尺度细节增强和上一块成片反馈。[可重放方案与测量结果](examples/material/)。

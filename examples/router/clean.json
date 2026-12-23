@@ -1,0 +1,8 @@
+{
+  "mode": "clean",
+  "color_gain": 0.9,
+  "light_gain": 0.55,
+  "color_cap": 14,
+  "light_cap": 22,
+  "blur": 6
+}

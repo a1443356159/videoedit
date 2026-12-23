@@ -1,0 +1,10 @@
+{
+  "mode": "value",
+  "after_step": 2,
+  "strength": 0.8,
+  "protect_recent": 1,
+  "start": 0.18,
+  "full": 0.55,
+  "weights": [0.40, 0.25, 0.25, 0.10],
+  "persistence": 2
+}

@@ -1,0 +1,12 @@
+{
+  "id": "prairie",
+  "seed": 91401,
+  "blocks": 40,
+  "fps": 16,
+  "prompt": "A continuous live-action tracking shot of one chestnut horse with a long flowing black mane, a black tail and white socks galloping at speed from left to right across a sunlit green meadow. The camera tracks smoothly alongside the horse from the side. Its whole body is centered and visible, hooves kicking up grass, legs extending and pushing off with every stride. The mane and tail stream behind, distant rolling hills pass smoothly in the background. Photorealistic cinematic wildlife footage, natural daylight.",
+  "goal": "Maintain a natural rightward gallop and a full-body tracking shot.",
+  "previews": [
+    2,
+    3
+  ]
+}
