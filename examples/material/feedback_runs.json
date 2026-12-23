@@ -1,0 +1,85 @@
+{
+  "action": "repair",
+  "diagnosis": "Quantify lower-coat colour drift and loss of distributed fine detail in the beach shot. Each branch is a separate intervention experiment.",
+  "state": "Keep the original prompt, seed and prefix of examples/beach.json. Evaluate all the way to block 40.",
+  "branches": [
+    {
+      "id": "adaptive",
+      "start": 12,
+      "edits": [
+        {
+          "program": "surface:dog: 1.65*ramp((26.8-shade)/5.8)*ramp((l-3)/10)*ramp((49-l)/25)*ramp((0.84-v)/0.25)*ramp((c-4)/13)-0.55*ramp((l-57)/24)*ramp((fhigh-11.7)/3.4)*ramp((c-6)/14), (0.61+0.22*ramp((5.8-legred)/4)+0.19*ramp(bad/3))*ramp((l-2)/9)*ramp((98-l)/12)*ramp((b-2)/12)*max(0,min(19,1.7+0.36*b)-a)*ramp((min(19,1.7+0.36*b)-a)/8)*(0.25*ramp((3-a)/9)+(1-0.25*ramp((3-a)/9))*ramp((v-0.49)/0.18)), -(0.22+0.23*ramp((legc-36)/12)+0.12*ramp(bad/4))*max(0,b-29)*ramp((0.31*b+1-a)/12)*ramp((v-0.50)/0.17)*ramp((l-2)/10)*ramp((98-l)/12), ramp((l-4)/12)*ramp((71-l)/34)*ramp((c-3)/15)*ramp((0.80-v)/0.25)*(0.42+0.58*ramp((u-0.06)/0.23)*ramp((0.98-u)/0.20))*(1.02*ramp((1.62-fmed)/0.75)+0.31*ramp((0.405-spread)/0.14)+0.18*ramp((11.6-fhigh)/3))*ramp((1.85-fmed)/0.43)*(1-0.62*ramp((fhigh-12.4)/3.9))-0.25*ramp((l-38)/27)*ramp((96-l)/14)*ramp((c-5)/14)*ramp((fhigh-12.5)/3.6)*ramp((0.80-v)/0.21)",
+          "block": 12,
+          "through": 36,
+          "every": 1,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "palette",
+      "start": 12,
+      "edits": [
+        {
+          "program": "surface:dog: 1.25*ramp((27-shade)/6)*ramp((l-4)/12)*ramp((46-l)/22)*ramp((c-4)/14)*ramp((0.8-v)/0.26)-0.65*ramp((l-62)/26)*ramp((99-l)/9)*ramp((c-10)/22)*ramp((fhigh-11)/5), ramp((l-2)/10)*ramp((99-l)/9)*(ramp((v-0.47)/0.18)*(0.73+0.22*ramp((6-legred)/5)+0.14*ramp(bad/5))*ramp((b+2)/11)*max(0,5.7+0.16*min(36,b)-2.5*ramp((l-32)/51)-a)+ramp((0.65-v)/0.18)*ramp((b-2)/16)*(0.31+0.28*ramp((5-a)/11))*max(0,min(19,2.1+4*ramp((53-l)/35)+b*(0.43-0.26*ramp((l-42)/49)))-a)), ramp((l-3)/11)*ramp((99-l)/10)*(ramp((v-0.47)/0.18)*(0.24*ramp((c-3)/10)*ramp((b+2)/9)*ramp((52-l)/25)*max(0,15-b)-(0.35+0.21*ramp((legc-35)/15)+0.11*ramp(bad/5))*ramp((0.32*b+4-a)/11)*max(0,b-32+9*ramp((l-25)/39)))+ramp((0.65-v)/0.18)*(0.17*ramp((a-2)/9)*ramp((b-4)/14)*max(0,20+0.28*l+6*ramp((l-48)/24)-b)*ramp((94-l)/18)-0.25*ramp((5-a)/11)*max(0,b-46))), ramp((l-5)/13)*ramp((66-l)/32)*ramp((c-6)/15)*ramp((0.77-v)/0.22)*(0.25+0.75*ramp((u-0.09)/0.21)*ramp((0.94-u)/0.23))*(0.89*ramp((1.69-fmed)/0.78)+0.26*ramp((0.4-spread)/0.15)+0.13*ramp((11.8-fhigh)/3))*ramp((1.89-fmed)/0.51)*(1-0.67*ramp((fhigh-12)/4.5))-0.24*ramp((l-35)/31)*ramp((98-l)/14)*ramp((fhigh-12.3)/4)*ramp((c-4)/13)*ramp((0.78-v)/0.24)",
+          "block": 12,
+          "through": 36,
+          "every": 1,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "balance",
+      "start": 12,
+      "edits": [
+        {
+          "program": "surface:dog: (1.7+1.8*ramp((27-shade)/6))*ramp((50-l)/32)*ramp((l-1)/10)-3.0*ramp((l-60)/34), 0.95*ramp((b+3)/13)*max(0,min(16,4+0.34*b)-a)*ramp((16-a)/15)-0.36*max(a-21,0)+0.28*max(0,0.47*b-a)*ramp((b-13)/10), -(0.32+0.32*ramp((v-0.44)/0.19))*max(0,b-26)-0.30*max(b-8,0)*ramp((11-a)/13)+0.20*max(0,17-b)*ramp((a-4)/10), (0.29+0.72*ramp((1.58-fmed)/0.80)+0.2*ramp((0.35-spread)/0.12))*ramp((2.1-fmed)/0.58)*ramp((l-3)/10)*ramp((80-l)/31)*(1-0.65*ramp((fhigh-11)/4))",
+          "block": 12,
+          "through": 36,
+          "every": 1,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "maintain",
+      "start": 12,
+      "edits": [
+        {
+          "program": "surface:dog: (1.7+1.8*ramp((27-shade)/6))*ramp((50-l)/32)*ramp((l-1)/10)-3.0*ramp((l-60)/34), 0.95*ramp((b+3)/13)*max(0,min(16,4+0.34*b)-a)*ramp((16-a)/15)-0.36*max(a-21,0)+0.28*max(0,0.47*b-a)*ramp((b-13)/10), -(0.32+0.32*ramp((v-0.44)/0.19))*max(0,b-26)-0.30*max(b-8,0)*ramp((11-a)/13)+0.20*max(0,17-b)*ramp((a-4)/10), (0.29+0.72*ramp((1.58-fmed)/0.80)+0.2*ramp((0.35-spread)/0.12))*ramp((2.1-fmed)/0.58)*ramp((l-3)/10)*ramp((80-l)/31)*(1-0.65*ramp((fhigh-11)/4))",
+          "block": 12,
+          "through": 40,
+          "every": 1,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "sparse",
+      "start": 15,
+      "edits": [
+        {
+          "program": "surface:dog: (1.7+1.8*ramp((27-shade)/6))*ramp((50-l)/32)*ramp((l-1)/10)-3.0*ramp((l-60)/34), 0.95*ramp((b+3)/13)*max(0,min(16,4+0.34*b)-a)*ramp((16-a)/15)-0.36*max(a-21,0)+0.28*max(0,0.47*b-a)*ramp((b-13)/10), -(0.32+0.32*ramp((v-0.44)/0.19))*max(0,b-26)-0.30*max(b-8,0)*ramp((11-a)/13)+0.20*max(0,17-b)*ramp((a-4)/10), (0.29+0.72*ramp((1.58-fmed)/0.80)+0.2*ramp((0.35-spread)/0.12))*ramp((2.1-fmed)/0.58)*ramp((l-3)/10)*ramp((80-l)/31)*(1-0.65*ramp((fhigh-11)/4))",
+          "block": 15,
+          "step": 3
+        },
+        {
+          "program": "surface:dog: (1.7+1.8*ramp((27-shade)/6))*ramp((50-l)/32)*ramp((l-1)/10)-3.0*ramp((l-60)/34), 0.95*ramp((b+3)/13)*max(0,min(16,4+0.34*b)-a)*ramp((16-a)/15)-0.36*max(a-21,0)+0.28*max(0,0.47*b-a)*ramp((b-13)/10), -(0.32+0.32*ramp((v-0.44)/0.19))*max(0,b-26)-0.30*max(b-8,0)*ramp((11-a)/13)+0.20*max(0,17-b)*ramp((a-4)/10), (0.29+0.72*ramp((1.58-fmed)/0.80)+0.2*ramp((0.35-spread)/0.12))*ramp((2.1-fmed)/0.58)*ramp((l-3)/10)*ramp((80-l)/31)*(1-0.65*ramp((fhigh-11)/4))",
+          "block": 21,
+          "step": 3
+        },
+        {
+          "program": "surface:dog: (1.7+1.8*ramp((27-shade)/6))*ramp((50-l)/32)*ramp((l-1)/10)-3.0*ramp((l-60)/34), 0.95*ramp((b+3)/13)*max(0,min(16,4+0.34*b)-a)*ramp((16-a)/15)-0.36*max(a-21,0)+0.28*max(0,0.47*b-a)*ramp((b-13)/10), -(0.32+0.32*ramp((v-0.44)/0.19))*max(0,b-26)-0.30*max(b-8,0)*ramp((11-a)/13)+0.20*max(0,17-b)*ramp((a-4)/10), (0.29+0.72*ramp((1.58-fmed)/0.80)+0.2*ramp((0.35-spread)/0.12))*ramp((2.1-fmed)/0.58)*ramp((l-3)/10)*ramp((80-l)/31)*(1-0.65*ramp((fhigh-11)/4))",
+          "block": 28,
+          "step": 3
+        },
+        {
+          "program": "surface:dog: (1.7+1.8*ramp((27-shade)/6))*ramp((50-l)/32)*ramp((l-1)/10)-3.0*ramp((l-60)/34), 0.95*ramp((b+3)/13)*max(0,min(16,4+0.34*b)-a)*ramp((16-a)/15)-0.36*max(a-21,0)+0.28*max(0,0.47*b-a)*ramp((b-13)/10), -(0.32+0.32*ramp((v-0.44)/0.19))*max(0,b-26)-0.30*max(b-8,0)*ramp((11-a)/13)+0.20*max(0,17-b)*ramp((a-4)/10), (0.29+0.72*ramp((1.58-fmed)/0.80)+0.2*ramp((0.35-spread)/0.12))*ramp((2.1-fmed)/0.58)*ramp((l-3)/10)*ramp((80-l)/31)*(1-0.65*ramp((fhigh-11)/4))",
+          "block": 35,
+          "step": 3
+        }
+      ]
+    }
+  ]
+}

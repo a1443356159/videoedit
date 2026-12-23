@@ -19,7 +19,7 @@ def stats(img):
     }
 
 
-def observe(run, block, step, dest, memory=None):
+def observe(run, block, step, dest, memory=None, *, ready=True):
     from PIL import Image, ImageDraw
 
     d = Path(dest)
@@ -106,7 +106,8 @@ def observe(run, block, step, dest, memory=None):
     (d / "stats.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (d / "input.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     shutil.copyfile(Path(__file__).parent / "prompts/active.md", d / "system.md")
-    (d / "READY").touch()
+    if ready:
+        (d / "READY").touch()
 
 
 if __name__ == "__main__":

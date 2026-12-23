@@ -10,13 +10,21 @@ BINARY = {
     ast.Div: operator.truediv,
 }
 FUNCS = {"clip": 1, "abs": 1, "ramp": 1, "sin": 1, "cos": 1, "min": 2, "max": 2}
+FEEDBACK = {"fmed", "fhigh", "spread", "shade", "legred", "legc", "bad"}
 
 
 def parse(program, available):
-    if type(program) != str or len(program) > 1500:
+    if type(program) != str or len(program) > (
+        2500 if program.strip().startswith("surface:") else 1500
+    ):
         raise ValueError("Expected a short pixel program")
     program = program.strip()
     tone = program.startswith("tone:")
+    category = None
+    if program.startswith("surface:"):
+        _, category, program = program.split(":", 2)
+        if not 1 <= len(category) <= 32 or not category.replace(" ", "").isalpha():
+            raise ValueError("Invalid category")
     try:
         node = ast.parse(program.removeprefix("tone:").strip(), mode="eval").body
     except (SyntaxError, RecursionError) as exc:
@@ -24,16 +32,25 @@ def parse(program, available):
     if not isinstance(node, ast.Tuple) or len(node.elts) != 4:
         raise ValueError("Expected four bounded expressions")
     count = sum(1 for _ in ast.walk(node))
-    limit = 480 if tone else 160
+    limit = 950 if category else (480 if tone else 160)
     if count > limit:
-        raise ValueError(f"Program uses {count} AST nodes, maximum {limit}. Simplify the expressions.")
-    src = 0 if tone else ast.literal_eval(node.elts[-1])
+        raise ValueError(
+            f"Program uses {count} AST nodes, maximum {limit}. Simplify the expressions."
+        )
+    src = 0 if tone or category else ast.literal_eval(node.elts[-1])
     if type(src) != int or src not in (0, 1, 2, -1) or abs(src) > available:
         raise ValueError("Invalid source offset")
 
     def valid(n):
         if isinstance(n, ast.Name):
-            return n.id in ("x", "y", "t") or (tone and n.id in ("r", "g", "b", "l", "c"))
+            return (
+                n.id in ("x", "y", "t")
+                or (tone and n.id in ("r", "g", "b", "l", "c"))
+                or (
+                    category is not None
+                    and (n.id in ("l", "a", "b", "c", "u", "v") or n.id in FEEDBACK)
+                )
+            )
         if isinstance(n, ast.Constant):
             return type(n.value) in (float, int) and abs(n.value) <= 10000
         if isinstance(n, ast.UnaryOp):
@@ -48,10 +65,16 @@ def parse(program, available):
             and all(valid(c) for c in n.args)
         )
 
-    if tone:
+    if tone or category:
+        if (
+            category
+            and available == 0
+            and any(isinstance(n, ast.Name) and n.id in FEEDBACK for n in ast.walk(node))
+        ):
+            raise ValueError("Material feedback requires a previous block")
         if not all(valid(e) for e in node.elts):
             raise ValueError("Unsupported tone operation")
-        return node.elts, None
+        return node.elts, category
     if not all(valid(e) for e in node.elts[:3]):
         raise ValueError(
             "Unsupported pixel operation. Use only x, y, t and the listed functions. No assignment, u, v, powers or comparisons."
@@ -64,17 +87,39 @@ def parse(program, available):
     return node.elts[:3], src
 
 
-def apply(program, frames, history):
+def apply(program, frames, history, *, subject_masks=None, previous_masks=None):
     import cv2
     import numpy as np
 
     exprs, src = parse(program, len(history))
+    surface = isinstance(src, str)
+    if surface:
+        from .subject import masks
+        from .surface import context, correct
+
+        if subject_masks is None:
+            subject_masks = masks(frames, src)
+        if subject_masks.shape != frames.shape[:3]:
+            raise ValueError("Expected one subject probability map per frame")
     count, h, w, _ = frames.shape
     y, x = np.ogrid[0:h, 0:w]
     env = {
         "x": x.astype("float32") / max(w - 1, 1),
         "y": y.astype("float32") / max(h - 1, 1),
     }
+    if surface and any(
+        isinstance(n, ast.Name) and n.id in FEEDBACK for e in exprs for n in ast.walk(e)
+    ):
+        from .surface import feedback
+
+        if not history:
+            raise ValueError("Material feedback requires a previous block")
+        past = history[-1]
+        if previous_masks is None:
+            previous_masks = masks(past, src)
+        if previous_masks.shape != past.shape[:3]:
+            raise ValueError("Expected masks matching the previous block")
+        env.update(feedback(past, previous_masks))
 
     def clip(v):
         return np.clip(v, 0, 1)
@@ -104,6 +149,11 @@ def apply(program, frames, history):
     for j, img in enumerate(frames):
         t = j / max(1, count - 1)
         env["t"] = t
+        if surface:
+            ctx = context(img, subject_masks[j])
+            if ctx is None:
+                continue
+            env.update(ctx)
         if src is None:
             rgb = img.astype("float32") / 255
             r, g, b = np.moveaxis(rgb, -1, 0)
@@ -118,6 +168,9 @@ def apply(program, frames, history):
             fields = [np.broadcast_to(val(e), (h, w)).astype("float32") for e in exprs]
         if any(not np.isfinite(q).all() or np.max(np.abs(q)) > 1e5 for q in fields):
             raise ValueError("Nonfinite or excessive field")
+        if surface:
+            out[j] = correct(img, subject_masks[j], ctx, fields)
+            continue
         if src is None:
             alpha = clip(fields[3])[..., None]
             target = clip(np.stack(fields[:3], axis=-1))

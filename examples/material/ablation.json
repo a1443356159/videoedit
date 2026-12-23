@@ -1,0 +1,72 @@
+{
+  "action": "repair",
+  "diagnosis": "Quantify lower-coat colour drift and loss of distributed fine detail in the beach shot. Each branch is a separate intervention experiment.",
+  "state": "Keep the original prompt, seed and prefix of examples/beach.json. Evaluate all the way to block 40.",
+  "branches": [
+    {
+      "id": "hue",
+      "start": 12,
+      "edits": [
+        {
+          "program": "surface:dog: 3 * ramp((56 - l) / 30) - 4 * ramp((l - 65) / 25), 0.7 * (min(18, 0.36 * max(0, b) + 2) - a) * ramp((14 - a) / 18) * ramp((b + 4) / 17) + 0.22 * (10 - a) * ramp((a - 14) / 15), -0.52 * max(b - 26, 0) * ramp((b - 12) / 18) - 0.25 * max(b - 6, 0) * ramp((9 - a) / 13), 0",
+          "block": 12,
+          "through": 36,
+          "every": 1,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "fine",
+      "start": 12,
+      "edits": [
+        {
+          "program": "surface:dog: 0,0,0,2.0 * ramp((l - 4) / 12) * ramp((90 - l) / 30)",
+          "block": 12,
+          "through": 36,
+          "every": 1,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "start": 12,
+      "edits": [
+        {
+          "program": "surface:dog: 3*ramp((56-l)/30)-4*ramp((l-65)/25), 0.70*(min(18,0.36*max(0,b)+2)-a)*ramp((14-a)/18)*ramp((b+4)/17)+0.22*(10-a)*ramp((a-14)/15), -0.52*max(b-26,0)*ramp((b-12)/18)-0.25*max(b-6,0)*ramp((9-a)/13), 2.0*ramp((l-4)/12)*ramp((90-l)/30)",
+          "block": 12,
+          "through": 36,
+          "every": 1,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "labA",
+      "start": 12,
+      "edits": [
+        {
+          "program": "surface:dog: 3.3*ramp((u-0.22)/0.18)*ramp((0.82-u)/0.14)*ramp((v-0.11)/0.16)*ramp((0.69-v)/0.15)*ramp((l-6)/12)*ramp((38-l)/17)*ramp((a-2)/9)*ramp((b-6)/12)-4.4*ramp((v-0.46)/0.19)*ramp((b-9)/14)*ramp((0.32*b-a)/10)*ramp((l+0.27*b-93)/12), ramp((v-0.46)/0.19)*ramp((b-6)/12)*ramp((l-4)/13)*min(24,0.96*max(0,min(0.35*b,min(14,2+0.65*(100-l)))-a)), -ramp((v-0.46)/0.19)*ramp((b-7)/12)*ramp((l-4)/13)*min(31,ramp((0.39*b-a)/10)*(0.77*max(0,b-min(17+0.4*l,min(39,14+1.3*(100-l))))+0.27*max(0,0.32*b-a))+0.23*max(0,b-48)), 2.25*ramp((u-0.2)/0.17)*ramp((0.82-u)/0.15)*ramp((v-0.12)/0.15)*ramp((0.68-v)/0.16)*ramp((l-6)/11)*ramp((53-l)/24)*ramp((a-1)/9)*ramp((b-4)/12)*ramp((56-c)/19)",
+          "block": 12,
+          "through": 36,
+          "every": 1,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "labB",
+      "start": 12,
+      "edits": [
+        {
+          "program": "surface:dog: 3.8*ramp((u-0.18)/0.17)*ramp((0.86-u)/0.16)*ramp((0.76-v)/0.22)*ramp((b-3)/12)*ramp((l-6)/22)*ramp((65-l)/33), 0.94*ramp((v-0.43)/0.24)*ramp((b-5)/11)*ramp((l-4)/10)*ramp((99-l)/11)*max(0,min(13,0.40*b)-a), -ramp((v-0.43)/0.24)*ramp((b-6)/10)*ramp((l-3)/9)*ramp((99-l)/11)*max(0.78*max(0,b-min(36,0.79*l+4)),0.92*max(0,b-min(32,0.72*l+3))*ramp((0.46*b-a)/10)+0.26*max(0,min(b,30)-10)*ramp((0.27*b-a)/9)), 2.15*ramp((u-0.17)/0.16)*ramp((0.86-u)/0.15)*ramp((v-0.05)/0.14)*ramp((0.74-v)/0.19)*ramp((b-2)/10)*ramp((a+5)/9)*ramp((l-6)/12)*ramp((54-l)/25)*ramp((57-c)/20)",
+          "block": 12,
+          "through": 36,
+          "every": 1,
+          "step": 3
+        }
+      ]
+    }
+  ]
+}
