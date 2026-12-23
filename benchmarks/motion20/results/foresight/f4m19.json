@@ -1,0 +1,387 @@
+{
+  "verified_prefix_blocks": [
+    0
+  ],
+  "branches": [
+    {
+      "blocks": 4,
+      "seed": 20274,
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+      "sha256": "7b630e04ad73735c87083774fab131b3ab2ca90ea8983b5bf8feea8e68dc3e64",
+      "review": [
+        {
+          "block": 1,
+          "seen_after_rollback": false,
+          "due": [],
+          "through": 5,
+          "executed": [
+            {
+              "step": 3,
+              "program": "layers:car:17,1,-24,-1.5",
+              "rgb_mae": 20.451711654663086,
+              "latent_rms": 0.39578917622566223
+            }
+          ],
+          "used": "full",
+          "action": "revise",
+          "history": "full",
+          "assessment": "B1 D and F retain the rightward car displacement and some left drift of the rocky bank, with broad doors, nose right, no obvious blue texture collapse or torn shadow. But the white line almost transverse to the heading moves right F01-09 and flanking ground still overtakes the body (+2.98/+2.91 vs +2.31). A bend can distort speeds but the lane orientation and rightward paint are visibly wrong. The compact has a very short rear deck.",
+          "checks": {
+            "view": "pass",
+            "identity": "watch",
+            "action": "fail",
+            "physics": "watch",
+            "scene": "fail",
+            "material": "pass",
+            "artifact": "pass"
+          }
+        },
+        {
+          "block": 1,
+          "seen_after_rollback": false,
+          "due": [],
+          "through": 5,
+          "executed": [
+            {
+              "step": 2,
+              "program": "x+(1-x)*(0.754+0.204*t)*ramp((y-0.765)/0.224)+t*min(0.131,0.795*(1-x))*(1-ramp((y-0.765)/0.224))*max(ramp((x-0.765)/0.056),max(ramp((0.375-y)/0.17),ramp((0.256-x)/0.165))),y,1,0",
+              "rgb_mae": 19.76137351989746,
+              "latent_rms": 0.3711604177951813
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B1 F01-09 retained the revised D foreground curve and leftward tree parallax. Both ground strips now move left (-0.39/-0.79) against body +0.10. The nose approaches the apex but both contact points stay inside the paint. The line curves sharply around the nose, a plausible hairpin only if the car follows it. Broad side remains visible. Short rear deck reads ambiguously, and a few silver spoke changes do not establish exact rolling speed.",
+          "checks": {
+            "view": "pass",
+            "identity": "watch",
+            "action": "pass",
+            "physics": "watch",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 45,
+              "motion": 73,
+              "framing": 9
+            },
+            "present": [],
+            "target": "motion",
+            "onset": 2,
+            "act": 2,
+            "last": 2,
+            "fallback": 1,
+            "evidence": "F01 to F09 the flank remains broad and edges safe, but the nearest stripe curls up immediately beyond the nose instead of receding along the wheel axis, opposite flank flow weaker than the distant bank. The next turn may cross the car.",
+            "trigger": "If front tire crosses the curving outer line while the nose points across it, or ground overtakes both tires rightward, restart before this bend."
+          }
+        },
+        {
+          "block": 2,
+          "seen_after_rollback": false,
+          "due": [
+            1
+          ],
+          "through": 6,
+          "executed": [
+            {
+              "step": 3,
+              "program": "layers:car:-2,0,-17*ramp((y-0.42)/0.31),0",
+              "rgb_mae": 3.99570894241333,
+              "latent_rms": 0.1622321903705597
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B1 tail to B2 F01 smooth. Paint reaches beneath the front overhang by F12 and continues onto asphalt beside parallel white lines. Both tires remain inside. D to F retains left motion of paint and pine bank, broad blue flank and attached shadow. Spokes vary subtly. The bend looks like a marked junction, with exposed rock on one side and guardrail opposite. Verify wall and marking continuity.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "watch",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 34,
+              "motion": 57,
+              "framing": 13
+            },
+            "present": [],
+            "target": "motion",
+            "onset": 4,
+            "act": 3,
+            "last": 3,
+            "fallback": 1,
+            "evidence": "The nearest stripe moved from beyond the bumper to under its tip while the far double markings remain almost parallel to the wheel axis. With front clearance steady near 20% and doors dominant, tire behavior over paint is the main uncertainty.",
+            "trigger": "Restart if the front wheels leave the asphalt, the angular line hooks onto a wheel and slides with it, or wheel contact drifts opposite the direction of travel."
+          },
+          "followup": "B1 concern partly emerged as paint reached the bumper. S3 ground displacement addressed near-stationary paint and survived. No actual shoulder crossing observed, and the turn opens onto pavement."
+        },
+        {
+          "block": 3,
+          "seen_after_rollback": false,
+          "due": [
+            2
+          ],
+          "through": 7,
+          "executed": [
+            {
+              "step": 2,
+              "program": "layers:car:-1,0,-22*ramp((y-0.49)/0.27),-2*ramp((y-0.63)/0.22)",
+              "rgb_mae": 2.8262338638305664,
+              "latent_rms": 0.1391628533601761
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B3 seam smooth, short trunk and broad doors stable. D and F show the closest marking moving from beyond the front wheel F01 to the contact at F12. The sharper white corner is unusual. The left flank counterflow +0.43 lies at the turning lines and moving shadow, with pines and right strip moving left. Darker blue remains textured. Check multiple merging stripes and whether the low barrier is stone.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 37,
+              "motion": 54,
+              "framing": 18
+            },
+            "present": [],
+            "target": "motion",
+            "onset": 5,
+            "act": 4,
+            "last": 4,
+            "fallback": 2,
+            "evidence": "The angled mark turned from upright to diagonal by F12 and approaches the wheel more slowly than pines pass left. Doors widen steadily vs B1 and both edges lose only 1-2 points. Local motion may stall before framing fails.",
+            "trigger": "If the white corner rides the moving tire or the car slides across far lane boundaries, reorient the ground before contact."
+          },
+          "followup": "B2 concern of a stripe sticking near the front prompted a depth-adjusted S2 ground shift. It survived modestly, bringing paint to tire level without leaving pavement. The unedited result is unknown."
+        },
+        {
+          "block": 4,
+          "seen_after_rollback": false,
+          "due": [
+            2,
+            3
+          ],
+          "through": 8,
+          "executed": [
+            {
+              "step": 2,
+              "program": "x+0.177*t*ramp((y-0.756)/0.114)*ramp(x/0.24)*min(1,(1-x)/0.25),y,1,0",
+              "rgb_mae": 2.239381790161133,
+              "latent_rms": 0.19261974096298218
+            }
+          ],
+          "used": "full",
+          "action": "rollback",
+          "history": "full",
+          "assessment": "B4 F01-12 retain the near-profile sedan, wheel contact and leftward background. The D foreground shift survived, but paint now bends unnaturally as a ragged stripe under the wheel. The B1-3 stripe became a confusing multi-line junction. There is a rocky bank on the inside but the clear far barrier by B4 is an open guardrail. The prescribed stone wall and stable lane geometry cannot be verified through the hold interval.",
+          "restart": 1,
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "fail",
+            "material": "pass",
+            "artifact": "watch"
+          }
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "seed": 20274,
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+      "sha256": "7fcb755d606d43376b60e24def727d0267d1e5d070172c931d104e0a200accab",
+      "review": [
+        {
+          "block": 1,
+          "seen_after_rollback": true,
+          "due": [],
+          "through": 5,
+          "executed": [
+            {
+              "step": 2,
+              "program": "x+(0.15*t*(1-x)-0.2*sin(3.1416*x))*max(ramp((0.35-y)/0.12),ramp((0.248-x)/0.115))+ (0.117*t-0.105)*ramp((x-0.777)/0.157)*ramp((0.92-y)/0.165)+(0.849+0.108*t-0.965*x)*ramp((y-0.726-0.058*x)/0.16),y,1,0",
+              "rgb_mae": 23.3293514251709,
+              "latent_rms": 0.40970858931541443
+            }
+          ],
+          "used": "full",
+          "action": "revise",
+          "history": "full",
+          "assessment": "B1 F01-09 retains the D stone face with leftward bank motion, broad blue doors and stable wheels. But F01-06 a broad white smudge in the lower left slides right and the right stripe has an angular corner moving away (+2.52), visibly inconsistent with the wall. The upper shift reached too far down.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "fail",
+            "physics": "watch",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "fail"
+          }
+        },
+        {
+          "block": 1,
+          "seen_after_rollback": true,
+          "due": [],
+          "through": 5,
+          "executed": [
+            {
+              "step": 2,
+              "program": "x+(0.15*t*(1-x)-0.19*sin(3.14*x))*max(ramp((0.35-y)/0.12),ramp((0.25-x)/0.11)*ramp((0.75-y)/0.16))+(0.16*t-0.046)*ramp((x-0.77)/0.075)*ramp((0.94-y)/0.17)+(0.845+0.13*t-0.98*x)*ramp((y-0.75)/0.195),y,1,0",
+              "rgb_mae": 21.25436782836914,
+              "latent_rms": 0.38705477118492126
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "Revised B1 F01-09 retains a textured stone face behind the sedan and left-moving gap in front stripe. Right flow -3.01 and background -6.64 vs body +0.15. No lower-left smudge. D corner softened but a tight kink remains just ahead of nose. Body and shadow consistently visible.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 40,
+              "motion": 64,
+              "framing": 8
+            },
+            "present": [],
+            "target": "motion",
+            "onset": 3,
+            "act": 2,
+            "last": 2,
+            "fallback": 1,
+            "evidence": "Front paint moves from a clear gap to just past nose, pines pass left. Door size and margins steady.",
+            "trigger": "If the car straddles the verge or the nose carries the turn with it, repair before contact."
+          }
+        },
+        {
+          "block": 2,
+          "seen_after_rollback": true,
+          "due": [
+            1
+          ],
+          "through": 6,
+          "executed": [
+            {
+              "step": 2,
+              "program": "layers:car:-3,-2,0,21*ramp((y-0.60)/0.16)*ramp((x-0.31)/0.35)",
+              "rgb_mae": 5.0042724609375,
+              "latent_rms": 0.23415102064609528
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B1–2 seam clean. F01-12 the revised foreground line flows left, smooth under the nose and still below both tires. D smudge disappears on polish. Distant wall recedes to upper left, right shoulder now close to projected heading. Stable blue body and shadow.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 32,
+              "motion": 74,
+              "framing": 8
+            },
+            "present": [],
+            "target": "motion",
+            "onset": 3,
+            "act": 3,
+            "last": 3,
+            "fallback": 1,
+            "evidence": "F01-12 near stripe swings under the nose and the far shoulder is now one wheel distance ahead. Car scale near constant.",
+            "trigger": "Repair if front approaches outer verge and paint diverges away from the wheel axis."
+          },
+          "followup": "The tight bend reached the bumper. S2 near-ground correction held tire clearance and allowed leftward travel. Keep checking the far boundary."
+        },
+        {
+          "block": 3,
+          "seen_after_rollback": true,
+          "due": [
+            1,
+            2
+          ],
+          "through": 7,
+          "executed": [
+            {
+              "step": 2,
+              "program": "layers:car:-21,5,23*ramp((x-0.38)/0.22),-23*ramp((x-0.43)/0.23)",
+              "rgb_mae": 20.18111801147461,
+              "latent_rms": 0.5673589110374451
+            }
+          ],
+          "used": "full",
+          "action": "revise",
+          "history": "full",
+          "assessment": "The B3 S2 layer shift retained margin but D and F by 08-12 show an obvious blurred smear at the rail and front tire reaches the white edge with grass immediately ahead. Leftward flow persists, but the car points out of the lane.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "fail",
+            "physics": "fail",
+            "scene": "watch",
+            "material": "pass",
+            "artifact": "fail"
+          }
+        },
+        {
+          "block": 3,
+          "seen_after_rollback": true,
+          "due": [
+            1,
+            2
+          ],
+          "through": 7,
+          "executed": [
+            {
+              "step": 2,
+              "program": "x-0.455*t*ramp((x-0.202)/0.83)*max(ramp((y-0.763)/0.054),ramp((x-0.79)/0.146)*ramp((y-0.58)/0.146)),y+0.24*t*ramp((x-0.78)/0.124)*ramp((y-0.09)/0.46)*min(1,(1-y)/0.27),1,0",
+              "rgb_mae": 8.877708435058594,
+              "latent_rms": 0.3259704113006592
+            }
+          ],
+          "used": "full",
+          "action": "abort",
+          "history": "full",
+          "assessment": "B3 F01-02 joins the prior turn, but F04-08 the right stripe breaks into a short stub and the rail develops a sharp moving kink. F09-12 the near stripe crosses beneath the car while its nose points toward a grass wedge between divergent road edges. D to F restores asphalt under the front tire but does not restore a coherent road following the car. Despite continued leftward background motion, stable broad profile, blue paint and attached shadow, this is a visible lane and scene failure. Revision and restart exhausted.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "fail",
+            "physics": "watch",
+            "scene": "fail",
+            "material": "pass",
+            "artifact": "fail"
+          }
+        }
+      ]
+    }
+  ]
+}

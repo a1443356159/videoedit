@@ -1,0 +1,928 @@
+{
+  "03": {
+    "plan": {
+      "act": 5,
+      "actions": [
+        {
+          "block": 5,
+          "program": "x+0.055*(x-0.32)*t*min(1,14*min(x,1-x)),y+0.055*(y-0.38)*t*min(1,14*min(y,1-y)),1,0",
+          "scene": false
+        },
+        {
+          "block": 6,
+          "program": "x+0.05*(x-0.32)*t*min(1,14*min(x,1-x)),y+0.05*(y-0.38)*t*min(1,14*min(y,1-y)),1,0",
+          "scene": false
+        },
+        {
+          "block": 7,
+          "program": "x+0.045*(x-0.32)*t*min(1,14*min(x,1-x)),y+0.045*(y-0.38)*t*min(1,14*min(y,1-y)),1,0",
+          "scene": false
+        },
+        {
+          "block": 8,
+          "program": "x+0.035*(x-0.32)*t*min(1,14*min(x,1-x)),y+0.035*(y-0.38)*t*min(1,14*min(y,1-y)),1,0",
+          "scene": false
+        }
+      ],
+      "evidence": "B2 ends with 19.5% ahead of the muzzle and 17.5% below the hooves. At the end of B4 these are 12.3% and 8.8%, with even less grass on the extended stride midway through B4. Further growth and rightward drift put a hoof or the muzzle at risk.",
+      "fallback": 4,
+      "last": 6,
+      "onset": 7,
+      "present": [],
+      "risk": {
+        "framing": 73,
+        "motion": 31,
+        "view": 9
+      },
+      "target": "framing",
+      "trigger": "Roll back if the bottom edge cuts a landing hoof or the right edge interrupts the muzzle, even for one stride."
+    },
+    "plan6": {
+      "act": 7,
+      "actions": [
+        {
+          "block": 7,
+          "program": "x+0.04*(x-0.2)*t*min(1,15*min(x,1-x)),y+0.04*(y-0.45)*t*min(1,15*min(y,1-y)),1,0",
+          "scene": false
+        },
+        {
+          "block": 8,
+          "program": "x+0.035*(x-0.2)*t*min(1,15*min(x,1-x)),y+0.035*(y-0.45)*t*min(1,15*min(y,1-y)),1,0",
+          "scene": false
+        },
+        {
+          "block": 9,
+          "program": "x+0.03*(x-0.2)*t*min(1,15*min(x,1-x)),y+0.03*(y-0.45)*t*min(1,15*min(y,1-y)),1,0",
+          "scene": false
+        }
+      ],
+      "evidence": "In early B5 the nose has about 47 pixels of space. Near mid B6 a reaching forehoof passes the muzzle with only about 30 pixels left, while the tail has moved farther from the left edge. Further right drift risks clipping that extended stride first. Grass below the landing is still visible.",
+      "fallback": 6,
+      "last": 9,
+      "onset": 10,
+      "present": [],
+      "risk": {
+        "framing": 57,
+        "motion": 28,
+        "view": 9
+      },
+      "target": "framing",
+      "trigger": "Restart if the leading hoof disappears through the right or lower edge at full extension or the muzzle touches the edge before landing."
+    },
+    "rollback": {
+      "actions": [],
+      "evidence": "The muzzle stops drifting right in B8 and the extended front hoof stays behind it. Every landing in B7 and B8 retains a strip of grass below the hoof, and the full tail stays in view. Leftward movement of the fence continues through alternating strides. The earlier extrapolation overestimated the rate of growth.",
+      "restart": null
+    }
+  },
+  "04": {
+    "plan": {
+      "act": null,
+      "actions": [],
+      "evidence": "From the end of B2 to the end of B4 the wheel spacing opens up and the grille narrows as the bend straightens. Both doors now dominate. The wall sweeps left while the nose holds roughly 16% right clearance. I expect a more nearly parallel side view through B5-B8.",
+      "fallback": 4,
+      "last": null,
+      "onset": null,
+      "present": [],
+      "risk": {
+        "framing": 10,
+        "motion": 12,
+        "view": 21
+      },
+      "target": "view",
+      "trigger": "Restart if the car rotates past profile and the tail takes up more of the projected width than the two doors combined for half a block."
+    },
+    "plan6": {
+      "act": 7,
+      "actions": [
+        {
+          "block": 7,
+          "program": "field:car:-20,0,-20,0",
+          "scene": false
+        },
+        {
+          "block": 8,
+          "program": "field:car:-16,0,-16,0",
+          "scene": false
+        },
+        {
+          "block": 9,
+          "program": "field:car:-10,0,-10,0",
+          "scene": false
+        },
+        {
+          "block": 10,
+          "program": "field:car:-6,0,-6,0",
+          "scene": false
+        }
+      ],
+      "evidence": "The nose advances from about 84% of frame width at the end of B4 to 90% in B5 and 95% in B6. The rear also drifts right while the car broadens into profile. Even if widening slows, the front bumper may cross the right edge by B8.",
+      "fallback": 5,
+      "last": 7,
+      "onset": 8,
+      "present": [],
+      "risk": {
+        "framing": 68,
+        "motion": 8,
+        "view": 18
+      },
+      "target": "framing",
+      "trigger": "Restart if the front bumper touches the right boundary or on two successive frames its clearance falls below 2% and is still shrinking."
+    },
+    "rollback": {
+      "actions": [],
+      "evidence": "The forecast extrapolated B5-B6 widening past the point of full profile. The nose holds inside the frame throughout B7 and the right margin grows from about 5% to 14% by the end of B8. Both wheels and the shadow remain visible as the wall passes left. The front tire approaches the white edge on the bend but remains on asphalt, with no confirmed slip or obstruction.",
+      "restart": null
+    }
+  },
+  "05": {
+    "plan": {
+      "act": null,
+      "actions": [],
+      "evidence": "The tail brushes the left edge early in B2 but clears it by B3 end. B4's extended hind paw still has a gap, and nose clearance holds near 16% through the stride. I expect the next extension to fit while the grass keeps passing left.",
+      "fallback": 4,
+      "last": null,
+      "onset": null,
+      "present": [],
+      "risk": {
+        "framing": 20,
+        "motion": 16,
+        "view": 7
+      },
+      "target": "framing",
+      "trigger": "Restart if the white tail tip or an extended paw is visibly cut by the frame in successive strides."
+    },
+    "plan6": {
+      "act": 7,
+      "actions": [
+        {
+          "block": 7,
+          "program": "field:dog:20-16*x,5-10*y,20-16*x,5-10*y",
+          "scene": false
+        },
+        {
+          "block": 8,
+          "program": "field:dog:13-14*x,3-7*y,13-14*x,3-7*y",
+          "scene": false
+        },
+        {
+          "block": 9,
+          "program": "field:dog:6-7*x,1-3*y,6-7*x,1-3*y",
+          "scene": false
+        }
+      ],
+      "evidence": "The white plume goes from about 38 pixels inside the frame at B5 start to flush with the left edge by early B6. It barely clears that edge again at B6 end, with the nose still about 60 pixels inside. A renewed tail extension could clip the tip immediately.",
+      "fallback": 5,
+      "last": 7,
+      "onset": 7,
+      "present": [],
+      "risk": {
+        "framing": 81,
+        "motion": 17,
+        "view": 8
+      },
+      "target": "framing",
+      "trigger": "Restart if a flat cut across the white plume persists at the left border for at least two successive frames."
+    },
+    "rollback": {
+      "actions": [
+        {
+          "block": 1,
+          "program": "field:dog:16-14*x,4-8*y,16-14*x,4-8*y",
+          "scene": false
+        },
+        {
+          "block": 2,
+          "program": "field:dog:9-10*x,3-6*y,9-10*x,3-6*y",
+          "scene": false
+        },
+        {
+          "block": 4,
+          "program": "field:dog:9-11*x,3-6*y,9-11*x,3-6*y",
+          "scene": false
+        },
+        {
+          "block": 5,
+          "program": "field:dog:13-15*x,4-9*y,13-15*x,4-9*y",
+          "scene": false
+        },
+        {
+          "block": 6,
+          "program": "field:dog:5-7*x,1-4*y,5-7*x,1-4*y",
+          "scene": false
+        }
+      ],
+      "axis": "framing",
+      "evidence": "The white plume is already cut at the left border as it rises early in B2. It recovers in B3 but extends back into the edge in B6 frames 2 through 5. My first forecast underestimated the tail swing, and the second missed how soon the gap would reopen by B8. Begin a gentle widening in B1 while there is still room in front, then widen again before the second extension. Move grass, paws and shadow together to preserve the rightward run.",
+      "observed": 2,
+      "restart": 1
+    },
+    "second": {
+      "actions": [
+        {
+          "block": 2,
+          "program": "field:dog:5-23*x,6-13*y,5-23*x,6-13*y",
+          "scene": false
+        },
+        {
+          "block": 3,
+          "program": "field:dog:-2-18*x,4-10*y,-2-18*x,4-10*y",
+          "scene": false
+        },
+        {
+          "block": 4,
+          "program": "field:dog:-5-9*x,2-5*y,-5-9*x,2-5*y",
+          "scene": false
+        },
+        {
+          "block": 5,
+          "program": "field:dog:-6-4*x,1-3*y,-6-4*x,1-3*y",
+          "scene": false
+        },
+        {
+          "block": 6,
+          "program": "field:dog:-6,-1,-6,-1",
+          "scene": false
+        },
+        {
+          "block": 7,
+          "program": "field:dog:-3,0,-3,0",
+          "scene": false
+        }
+      ],
+      "axis": "framing",
+      "evidence": "The muzzle advances from about 60 pixels inside the frame at B2 start to the edge in late B3. The nose is cut in B4, then the extended forepaw and much of the face disappear in B6 and B7. The tail still brushes the left edge early in B2. Start a pullback anchored near the left edge during B2, then lead the dog with the camera as the tail clears. Match the grass and shadow shifts to the paws and taper as the stride settles.",
+      "observed": 4,
+      "restart": 2
+    }
+  },
+  "07": {
+    "plan": {
+      "act": 5,
+      "actions": [
+        {
+          "block": 5,
+          "program": "layers:car:8,0,-4,0",
+          "scene": false
+        },
+        {
+          "block": 6,
+          "program": "layers:car:7,0,-3,0",
+          "scene": false
+        },
+        {
+          "block": 7,
+          "program": "layers:car:3,0,-2,0",
+          "scene": false
+        }
+      ],
+      "evidence": "From late B3 to late B4 more of the left doors and front wheel appear as the nose points left, yet the road bends right. The left edge stripe is closing on that front wheel while the right stripe pulls away from the rear tire. I expect the outside tires to run wide toward the left rail in B6.",
+      "fallback": 4,
+      "last": 5,
+      "onset": 6,
+      "present": [],
+      "risk": {
+        "framing": 5,
+        "motion": 71,
+        "view": 24
+      },
+      "target": "motion",
+      "trigger": "Restart if the left front tire runs beyond the left stripe onto the tan verge for three consecutive frames or the flank touches the guardrail."
+    },
+    "plan6": {
+      "act": 7,
+      "actions": [
+        {
+          "block": 7,
+          "program": "",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "",
+          "scene": true
+        }
+      ],
+      "evidence": "The rear hatch is prominent at the start of B5 but narrows rapidly by its end. By mid-B6 the camera is alongside both doors, and the last frames show only a sliver of tail. I expect profile to persist into B7 or rotate toward a front angle. The left tires remained on the road through the turn.",
+      "fallback": 5,
+      "last": null,
+      "onset": 7,
+      "present": [
+        "view"
+      ],
+      "risk": {
+        "framing": 7,
+        "motion": 39,
+        "view": 99
+      },
+      "target": "view",
+      "trigger": "The rollback threshold is already met. Both left wheels are in profile and the rear plate recess has disappeared for the final six frames of B6."
+    },
+    "rollback": {
+      "actions": [
+        {
+          "block": 5,
+          "program": "cabin:car:4,0.58,0,0",
+          "scene": true
+        },
+        {
+          "block": 6,
+          "program": "cabin:car:4,0.55,0,0",
+          "scene": true
+        },
+        {
+          "block": 7,
+          "program": "cabin:car:4,0.4,0,0",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "",
+          "scene": true
+        }
+      ],
+      "axis": "view",
+      "evidence": "I mistook the widening left flank for a line toward the left rail. The rear window instead shrinks rapidly in B5, both wheels are in profile by mid-B6, the grille faces us in B7 and the car reaches the opposite gravel shoulder in B8. B4 retains a clear left rear chase view. Start at the first accelerating swing in B5, using that rear window and wing with early scene guidance for the whole bend. Leave the wheels and lateral position free to follow the road.",
+      "observed": 6,
+      "restart": 5
+    },
+    "second": {
+      "actions": [
+        {
+          "block": 5,
+          "program": "field:car:2,0,16-14*min(1,max(0,(y-0.46)*3.5)),0",
+          "scene": true
+        },
+        {
+          "block": 6,
+          "program": "field:car:0,0,23-23*min(1,max(0,(y-0.46)*3.5)),0",
+          "scene": true
+        },
+        {
+          "block": 7,
+          "program": "field:car:0,0,17-17*min(1,max(0,(y-0.46)*3.5)),0",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "field:car:0,0,8-8*min(1,max(0,(y-0.46)*3.5)),0",
+          "scene": true
+        }
+      ],
+      "axis": "motion",
+      "evidence": "The B5 hatch and wing look coherent, but the road ahead sweeps from right to far left by the last row. In late B6 a second set of taillights appears on the doors. By B7 the car faces away across a nearly horizontal guardrail while its shadow slides sideways. Start in B5 before the vanishing point exits. Remove the cabin overlays, pan the distant road and trees right to follow the left bend, and taper the shift down to match the wheel contacts on the near gravel. Keep early chase guidance through B8.",
+      "observed": 6,
+      "restart": 5
+    }
+  },
+  "09": {
+    "plan": {
+      "act": null,
+      "actions": [],
+      "evidence": "From the last frame of B2 to the end of B4 the grille narrows and the wheel heights level with the lane lines. The car should pass through full profile before a mild rear angle. The wall still sweeps left and both bumpers have room.",
+      "fallback": 4,
+      "last": null,
+      "onset": null,
+      "present": [],
+      "risk": {
+        "framing": 11,
+        "motion": 18,
+        "view": 24
+      },
+      "target": "view",
+      "trigger": "Restart from the side view if the rear face grows dominant and hides the far end of the side windows for six consecutive frames."
+    },
+    "plan6": {
+      "act": 7,
+      "actions": [
+        {
+          "block": 7,
+          "program": "cabin:car:5,0.3,0,0",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "field:car:-3,0,-10,1",
+          "scene": true
+        },
+        {
+          "block": 9,
+          "program": "",
+          "scene": true
+        }
+      ],
+      "evidence": "At the end of B5 the doors fill almost the entire body length. By the end of B6 the rear plate is fully visible and projected wheel spacing has contracted sharply. The nose is turning away into a much tighter curve, likely switching the shot to a chase view.",
+      "fallback": 5,
+      "last": 7,
+      "onset": 7,
+      "present": [],
+      "risk": {
+        "framing": 8,
+        "motion": 35,
+        "view": 94
+      },
+      "target": "view",
+      "trigger": "Restart at B5 if the rear panel exceeds half the visible car width and the nose stays hidden behind the cabin for four frames."
+    },
+    "rollback": {
+      "actions": [
+        {
+          "block": 5,
+          "program": "field:car:-5,16*(x-0.53),-5,16*(x-0.53)",
+          "scene": true
+        },
+        {
+          "block": 6,
+          "program": "field:car:-6,22*(x-0.53),-6,22*(x-0.53)",
+          "scene": true
+        },
+        {
+          "block": 7,
+          "program": "field:car:-4,18*(x-0.53),-4,18*(x-0.53)",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "field:car:-3,10*(x-0.53),-3,10*(x-0.53)",
+          "scene": true
+        }
+      ],
+      "axis": "view",
+      "evidence": "B4 ends nearly level. During B5 the lane starts tilting up to the right. By late B7 the trunk dominates both doors, then in B8 the car faces straight away and runs beyond the white edge toward the wall. The first forecast underestimated how quickly the camera would fall behind on this bend. Start as the lane tilts, before foreshortening in B6. Ease that tilt in the whole image and continue the leftward pan, keeping tire contact, shadow and road together.",
+      "observed": 7,
+      "restart": 5
+    },
+    "second": {
+      "actions": [
+        {
+          "block": 6,
+          "program": "field:car:-10+min(8,max(-8,58*(x-0.55))),9*(x-0.55),-10+min(8,max(-8,58*(x-0.55))),9*(x-0.55)",
+          "scene": true
+        },
+        {
+          "block": 7,
+          "program": "field:car:-9+min(9,max(-9,72*(x-0.54))),8*(x-0.54),-9+min(9,max(-9,72*(x-0.54))),8*(x-0.54)",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "field:car:-6+min(7,max(-7,56*(x-0.53))),5*(x-0.53),-6+min(7,max(-7,56*(x-0.53))),5*(x-0.53)",
+          "scene": true
+        }
+      ],
+      "axis": "view",
+      "evidence": "The returned B5 holds a clean side view. By late B6 the rear panel opens up and the front wheel moves closer to the rear one. In B8 the trunk fills over half the projected width despite a nearly level road, and a second plate appears. Keep B5. Trade most of the vertical shear for a forward tracking pan with mild horizontal expansion through the center of the frame. Taper the expansion before the wheels and move the road, shadows and car together as the road bends.",
+      "observed": 8,
+      "restart": 6
+    }
+  },
+  "12": {
+    "plan": {
+      "act": 5,
+      "actions": [
+        {
+          "block": 5,
+          "program": "cabin:car:2,0.4,-7,2",
+          "scene": true
+        },
+        {
+          "block": 6,
+          "program": "cabin:car:2,0.35,-5,1",
+          "scene": true
+        },
+        {
+          "block": 7,
+          "program": "cabin:car:2,0.25,0,0",
+          "scene": false
+        }
+      ],
+      "evidence": "In the last B2 frame both left wheels are distinct. By late B4 the left front wheel nearly disappears behind the rear one and dust rises at the right verge. Expect a straight rear view and then the opposite flank as the bend tightens, with little room for the right tires.",
+      "fallback": 3,
+      "last": 5,
+      "onset": 5,
+      "present": [],
+      "risk": {
+        "framing": 4,
+        "motion": 59,
+        "view": 81
+      },
+      "target": "view",
+      "trigger": "Roll back if the right side replaces the left side for six frames, or if the right rear contact patch runs entirely on the brown verge for four frames."
+    },
+    "plan6": {
+      "act": 7,
+      "actions": [
+        {
+          "block": 7,
+          "program": "layers:car:0,7,0,0",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "layers:car:0,4,0,0",
+          "scene": true
+        },
+        {
+          "block": 9,
+          "program": "",
+          "scene": true
+        }
+      ],
+      "evidence": "The left flank reappears late in B5, then expands until only a sliver of hatch is visible across the last B6 frames. A broadside pass is already under way. The left tires skim the border of white gravel and tan dirt, with the far contacts hidden in dust. Expect further rotation toward the nose and possible shoulder travel.",
+      "fallback": 5,
+      "last": null,
+      "onset": 7,
+      "present": [
+        "view"
+      ],
+      "risk": {
+        "framing": 17,
+        "motion": 81,
+        "view": 99
+      },
+      "target": "view",
+      "trigger": "Restart from B5 if the side still dominates through the first four frames of B7, the grille appears, or either visible tire reaches the brown strip."
+    },
+    "rollback": {
+      "actions": [
+        {
+          "block": 4,
+          "program": "cabin:car:2,0.38,-6,2",
+          "scene": false
+        },
+        {
+          "block": 5,
+          "program": "x+0.085*(x-0.41)*t*min(1,11*min(x,1-x)),y+0.085*(y-0.6)*t*min(1,11*min(y,1-y)),1,0",
+          "scene": true
+        },
+        {
+          "block": 6,
+          "program": "x+0.075*(x-0.45)*t*min(1,11*min(x,1-x)),y+0.075*(y-0.6)*t*min(1,11*min(y,1-y)),1,0",
+          "scene": true
+        },
+        {
+          "block": 7,
+          "program": "x+0.04*(x-0.48)*t*min(1,11*min(x,1-x)),y+0.04*(y-0.6)*t*min(1,11*min(y,1-y)),1,0",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "",
+          "scene": true
+        }
+      ],
+      "axis": "view",
+      "evidence": "In B4 the camera comes directly behind the car as it nears the gravel edge. It closes rapidly in B5, reaches broadside in B6, then sees headlights turn into tail lamps across B7 and B8 without a corresponding turn. I anticipated the wrong direction of camera rotation initially. Restore the slight rear-left offset from B2 before the left wheels overlap, then ease the camera back with the gravel and trees to discourage overtaking and reversal.",
+      "observed": 6,
+      "restart": 4
+    },
+    "second": {
+      "actions": [
+        {
+          "block": 6,
+          "program": "field:car:3-46*(x-0.48)-10*(y-0.6),17*(x-0.48)-12*(y-0.6),3-46*(x-0.48)-10*(y-0.6),17*(x-0.48)-12*(y-0.6)",
+          "scene": true
+        },
+        {
+          "block": 7,
+          "program": "field:car:4-42*(x-0.49)-12*(y-0.6),21*(x-0.49)-10*(y-0.6),4-42*(x-0.49)-12*(y-0.6),21*(x-0.49)-10*(y-0.6)",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "field:car:2-25*(x-0.5)-7*(y-0.6),12*(x-0.5)-6*(y-0.6),2-25*(x-0.5)-7*(y-0.6),12*(x-0.5)-6*(y-0.6)",
+          "scene": true
+        }
+      ],
+      "axis": "view",
+      "evidence": "Returned B5 has the correct wing, left rear angle and planted tires. During B6 the front wheel separates rapidly from the rear one as the road flattens across the picture. B7 exposes the grille and in B8 the headlights turn into taillights without a matching physical turn. Keep B5. From B6 slow the camera pass by compressing the lateral spread around the car and guiding the road diagonal toward the upper left, preserving continuous motion with the shadow and gravel.",
+      "observed": 7,
+      "restart": 6
+    }
+  },
+  "14": {
+    "plan": {
+      "act": 5,
+      "actions": [
+        {
+          "block": 5,
+          "program": "field:car:-13-28*(abs(u)-abs(u-0.25))+12*u,7*u-6,-11,-2",
+          "scene": true
+        },
+        {
+          "block": 6,
+          "program": "field:car:-11-28*(abs(u)-abs(u-0.25))+12*u,7*u-5,-9,-2",
+          "scene": true
+        },
+        {
+          "block": 7,
+          "program": "field:car:-7-20*(abs(u)-abs(u-0.25))+10*u,5*u-3,-5,-1",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "",
+          "scene": true
+        }
+      ],
+      "evidence": "At B2 end the rear plate is a sliver. From B4 first to last the plate and trunk broaden rapidly as the near lane curves away, while nose clearance drops from 15.6% to 13.2%. I expect the rear to displace the side as the dominant surface through the bend.",
+      "fallback": 4,
+      "last": 5,
+      "onset": 6,
+      "present": [],
+      "risk": {
+        "framing": 23,
+        "motion": 32,
+        "view": 85
+      },
+      "target": "view",
+      "trigger": "Restart if the rear panel becomes at least as wide as the visible door pair for four frames, or if the nose reaches the guardrail."
+    },
+    "plan6": {
+      "act": 7,
+      "actions": [
+        {
+          "block": 7,
+          "program": "field:car:-6-19*(u-abs(u-0.45)+0.45)+22*(u+abs(u-0.45)-0.45),9*u-2,-9,1",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "field:car:-5-18*(u-abs(u-0.42)+0.42)+17*(u+abs(u-0.42)-0.42),8*u-3,-8,1",
+          "scene": true
+        },
+        {
+          "block": 9,
+          "program": "field:car:-3-14*(u-abs(u-0.4)+0.4)+12*(u+abs(u-0.4)-0.4),6*u-3,-6,0",
+          "scene": true
+        },
+        {
+          "block": 10,
+          "program": "",
+          "scene": true
+        }
+      ],
+      "evidence": "At the start of B5 the doors span much more than the trunk. By late B6 the tail panel occupies roughly half the car and the front wheel and doors are foreshortened. The rear view is already taking over as the white line runs under the car and the rail draws closer.",
+      "fallback": 4,
+      "last": null,
+      "onset": 7,
+      "present": [
+        "view"
+      ],
+      "risk": {
+        "framing": 12,
+        "motion": 58,
+        "view": 99
+      },
+      "target": "view",
+      "trigger": "Restart before the bend if the trunk continues to span half the car for four more frames, or if a tire reaches the gravel strip below the rail."
+    },
+    "rollback": {
+      "actions": [
+        {
+          "block": 3,
+          "program": "field:car:-9-18*(x-0.31)+31*abs(x-0.31),7*x-5,-9-18*(x-0.31)+31*abs(x-0.31),7*x-5",
+          "scene": false
+        },
+        {
+          "block": 4,
+          "program": "field:car:-14-26*(x-0.32)+47*abs(x-0.32),11*x-7,-14-26*(x-0.32)+47*abs(x-0.32),11*x-7",
+          "scene": false
+        },
+        {
+          "block": 5,
+          "program": "field:car:-17-22*(x-0.33)+50*abs(x-0.33),12*x-7,-17-22*(x-0.33)+50*abs(x-0.33),12*x-7",
+          "scene": true
+        },
+        {
+          "block": 6,
+          "program": "field:car:-15-18*(x-0.34)+47*abs(x-0.34),11*x-6,-15-18*(x-0.34)+47*abs(x-0.34),11*x-6",
+          "scene": true
+        },
+        {
+          "block": 7,
+          "program": "field:car:-12-15*(x-0.35)+39*abs(x-0.35),9*x-5,-12-15*(x-0.35)+39*abs(x-0.35),9*x-5",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "field:car:-9-11*(x-0.35)+30*abs(x-0.35),7*x-4,-9-11*(x-0.35)+30*abs(x-0.35),7*x-4",
+          "scene": true
+        }
+      ],
+      "axis": "view",
+      "evidence": "B6 already shows a tail panel as wide as the visible flank. B7 and B8 then lose almost the entire side, while the predicted rail contact never becomes clear. The tracking angle starts changing as the wall opens onto the bend in B3. Start there, before the B4 plate expansion. Advance the camera through the curve, compressing the growing rear projection and opening the flank with a shared road and body field so the tires keep their line.",
+      "observed": 6,
+      "restart": 3
+    },
+    "second": {
+      "actions": [
+        {
+          "block": 4,
+          "program": "field:car:-17-34*(x-0.32)+47*abs(x-0.32),11*x-5-5*y,-17-34*(x-0.32)+47*abs(x-0.32),11*x-5-5*y",
+          "scene": false
+        },
+        {
+          "block": 5,
+          "program": "field:car:-20-31*(x-0.33)+50*abs(x-0.33),12*x-5-6*y,-20-31*(x-0.33)+50*abs(x-0.33),12*x-5-6*y",
+          "scene": true
+        },
+        {
+          "block": 6,
+          "program": "field:car:-19-29*(x-0.34)+47*abs(x-0.34),11*x-4-7*y,-19-29*(x-0.34)+47*abs(x-0.34),11*x-4-7*y",
+          "scene": true
+        },
+        {
+          "block": 7,
+          "program": "field:car:-15-24*(x-0.35)+39*abs(x-0.35),9*x-3-6*y,-15-24*(x-0.35)+39*abs(x-0.35),9*x-3-6*y",
+          "scene": true
+        },
+        {
+          "block": 8,
+          "program": "field:car:-11-17*(x-0.35)+30*abs(x-0.35),7*x-3-4*y,-11-17*(x-0.35)+30*abs(x-0.35),7*x-3-4*y",
+          "scene": true
+        }
+      ],
+      "axis": "framing",
+      "evidence": "The returned B3 holds both wheels in profile and the wall passes left. In B4 the gap ahead of the nose halves, by B6 it is only a few pixels, and B7 cuts off the bumper at the right edge. The rear tire also approaches the bottom. Retain B3 and add a progressive pullback and leftward shift of the full image starting in B4, preserving the earlier side-view correction across the bend without moving the sedan independently of its lane.",
+      "observed": 7,
+      "restart": 4
+    }
+  },
+  "19": {
+    "plan": {
+      "act": 5,
+      "actions": [
+        {
+          "block": 5,
+          "program": "layers:car:4,0,-23,-1",
+          "scene": false
+        },
+        {
+          "block": 6,
+          "program": "layers:car:3,0,-23,-1",
+          "scene": false
+        },
+        {
+          "block": 7,
+          "program": "layers:car:2,0,-22,-1",
+          "scene": false
+        },
+        {
+          "block": 8,
+          "program": "layers:car:1,0,-20,-1",
+          "scene": false
+        }
+      ],
+      "evidence": "The near white dash advances from the lower left late in B3 to beyond the front tire in B4's last frame. The front tire itself moves slightly left. Despite the receding distant wall, the car appears to slide backward against the pavement and this looks likely to persist.",
+      "fallback": 1,
+      "last": null,
+      "onset": 5,
+      "present": [
+        "motion"
+      ],
+      "risk": {
+        "framing": 14,
+        "motion": 93,
+        "view": 19
+      },
+      "target": "motion",
+      "trigger": "Restart if another near-lane dash passes from behind the rear tire to ahead of the front tire as the nose still points right."
+    },
+    "plan6": {
+      "act": 7,
+      "actions": [
+        {
+          "block": 7,
+          "program": "layers:car:7,5,-22,-3",
+          "scene": false
+        },
+        {
+          "block": 8,
+          "program": "layers:car:5,3,-22,-2",
+          "scene": false
+        },
+        {
+          "block": 9,
+          "program": "layers:car:3,1,-18,-1",
+          "scene": false
+        },
+        {
+          "block": 10,
+          "program": "layers:car:1,0,-15,0",
+          "scene": false
+        }
+      ],
+      "evidence": "The stripe moves right past the nose in early B5. In B6 the end of the inside stone wall advances from about 70 pixels behind the rear bumper to roughly 30 while the car scarcely shifts. The apparent reverse slide now threatens to put the rear tire onto the gravel.",
+      "fallback": 3,
+      "last": null,
+      "onset": 7,
+      "present": [
+        "motion"
+      ],
+      "risk": {
+        "framing": 12,
+        "motion": 93,
+        "view": 30
+      },
+      "target": "motion",
+      "trigger": "Restart if the rear tire rolls past the asphalt edge or the moving wall reaches the rear bumper before the gap reopens."
+    },
+    "rollback": {
+      "actions": [
+        {
+          "block": 1,
+          "program": "layers:car:-7,0,-23,0",
+          "scene": false
+        },
+        {
+          "block": 2,
+          "program": "layers:car:1,0,-23,-1",
+          "scene": false
+        },
+        {
+          "block": 3,
+          "program": "layers:car:4,0,-23,-1",
+          "scene": false
+        },
+        {
+          "block": 4,
+          "program": "layers:car:4,1,-23,-2",
+          "scene": false
+        },
+        {
+          "block": 5,
+          "program": "layers:car:3,2,-23,-3",
+          "scene": false
+        },
+        {
+          "block": 6,
+          "program": "layers:car:3,3,-22,-4",
+          "scene": false
+        },
+        {
+          "block": 7,
+          "program": "layers:car:2,3,-21,-4",
+          "scene": false
+        },
+        {
+          "block": 8,
+          "program": "layers:car:1,2,-20,-3",
+          "scene": false
+        }
+      ],
+      "axis": "motion",
+      "evidence": "By mid B7 the wall end has closed the gap to the rear bumper. In B8 the shoulder stripe runs under the rear half as stonework continues passing right. That confirms backward travel and a shoulder conflict, though actual bumper contact remains uncertain. The B6 warning came after the direction was established. Start at B1, where the near paint already drifts right with the car, and impart leftward road motion before the first long stripe passes the nose. Carry the shadow with the sedan and gradually increase its clearance from the inside edge.",
+      "observed": 7,
+      "restart": 1
+    },
+    "second": {
+      "actions": [
+        {
+          "block": 1,
+          "program": "layers:car:13-6*x,3-5*y,4-36*y,3-5*y",
+          "scene": false
+        },
+        {
+          "block": 2,
+          "program": "layers:car:10-8*x,3-5*y,5-37*y,3-5*y",
+          "scene": false
+        },
+        {
+          "block": 3,
+          "program": "layers:car:6-10*x,3-6*y,4-36*y,3-6*y",
+          "scene": false
+        },
+        {
+          "block": 4,
+          "program": "layers:car:4-12*x,3-6*y,3-35*y,3-6*y",
+          "scene": false
+        },
+        {
+          "block": 5,
+          "program": "layers:car:5-11*x,3-5*y,2-35*y,3-5*y",
+          "scene": false
+        },
+        {
+          "block": 6,
+          "program": "layers:car:4-10*x,2-4*y,2-34*y,2-4*y",
+          "scene": false
+        },
+        {
+          "block": 7,
+          "program": "layers:car:3-7*x,1-3*y,2-34*y,1-3*y",
+          "scene": false
+        },
+        {
+          "block": 8,
+          "program": "layers:car:2-4*x,1-2*y,3-33*y,1-2*y",
+          "scene": false
+        }
+      ],
+      "axis": "motion",
+      "evidence": "The wall no longer crowds the car, but the angular paint mark drifts farther ahead of the nose through B1 and B2. In B5 and B6 a second stripe approaches from behind, passes the rear tire and moves between the axles as the mountains move left. The car still slides backward across the bend. Change the initial camera path with a depth-dependent pan, giving nearby pavement more leftward travel than the skyline. Let the sedan and shadow advance together at first, then widen and match their speed before the nose crowds the right edge.",
+      "observed": 6,
+      "restart": 1
+    }
+  }
+}

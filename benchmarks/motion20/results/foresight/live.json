@@ -1,0 +1,889 @@
+{
+  "verified_prefix_blocks": [
+    3,
+    1
+  ],
+  "branches": [
+    {
+      "blocks": 6,
+      "seed": 20272,
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+      "sha256": "1a4ea94420409d946ed98d873f739132ef21fc077b15f47721eb09b37f0aa56a",
+      "review": [
+        {
+          "block": 1,
+          "seen_after_rollback": false,
+          "due": [],
+          "through": 5,
+          "executed": [],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B1 F01-09 broad doors with oblique nose, steady right travel against left-passing stonework and white edge through sunlit pine bend. Blue panels and moving rims distinct. Tires on asphalt near center stripes, far contact obscured.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 33,
+              "motion": 18,
+              "framing": 4
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 1,
+            "evidence": "F01 to F09 grille roughly constant over a strong bend. Wheel path parallel to yellow lines, white edge clear. Left flow and >20% margins steady. Turn could rotate nose.",
+            "trigger": "Restart if grille approaches side width or tires cross white boundary."
+          }
+        },
+        {
+          "block": 2,
+          "seen_after_rollback": false,
+          "due": [],
+          "through": 6,
+          "executed": [],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "F01 matches B1 tail. Grille slightly narrower by F12 as stone wall and far white edge sweep left around pines. Blue paint, two rolling wheels and shadows distinct. No reversal.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 17,
+              "motion": 15,
+              "framing": 8
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 2,
+            "evidence": "Grille smaller than B1 and both tires hold lane proximity. Leftward wall faster. Current 2% margin loss per block still leaves 11% after four. A stronger turn could expose rear.",
+            "trigger": "Rewind if rear opens to rival door width or tires leave pavement."
+          }
+        },
+        {
+          "block": 3,
+          "seen_after_rollback": false,
+          "due": [],
+          "through": 7,
+          "executed": [
+            {
+              "step": 2,
+              "program": "layers:car:-7-19*(x-0.55),2-11*(y-0.7),-7-19*(x-0.55),-8-11*(y-0.7)",
+              "rgb_mae": 18.157875061035156,
+              "latent_rms": 0.38777586817741394
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B3 F01 seam clean. F06-12 preserve left-passing trees and masonry, white edge and wheel phase. D target largely survives: F12 nose margin 18%, stripe sits behind visible tire contact, no shadow split. Grille narrower, doors clearly broadside.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 24,
+              "motion": 34,
+              "framing": 13
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": 4,
+            "last": 5,
+            "fallback": 3,
+            "evidence": "B1-3 side growing as wall flattens, no rear exposed. Even with correction stripe remains near tires as lane rotates. 2 points margin loss, left landmarks clearly passing.",
+            "trigger": "If center paint emerges in front of both near tire bases, return before lane drift accelerates."
+          }
+        },
+        {
+          "block": 4,
+          "seen_after_rollback": false,
+          "due": [
+            3
+          ],
+          "through": 8,
+          "executed": [
+            {
+              "step": 2,
+              "program": "layers:car:-6-27*(x-0.54),-4-16*(y-0.68),-6-27*(x-0.54),-10-16*(y-0.68)",
+              "rgb_mae": 17.5406436920166,
+              "latent_rms": 0.3897852599620819
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B4 F01 seam continuous. F05-12 hillside shrubs and stone seams pass left, grille recedes without rear exposure. D pullback yields 18% right and base room in F with tires below yellow line, no new edge artifacts. Blue highlight travels rearward.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 39,
+              "motion": 22,
+              "framing": 9
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": 6,
+            "last": 7,
+            "fallback": 4,
+            "evidence": "Grille reduced each block B2-4 as road flattens. If this persists, rear could open over next four. Tires clear consistent with lane, left shrub travel, margins now stable.",
+            "trigger": "Return to B4 if rear plate face grows sharply while door span contracts."
+          },
+          "followup": "B3 concern prompted B4 shallow lane and framing adjustment as front contact neared paint. F12 shows no crossing. Untreated path uncertain."
+        },
+        {
+          "block": 5,
+          "seen_after_rollback": false,
+          "due": [
+            3
+          ],
+          "through": 9,
+          "executed": [
+            {
+              "step": 2,
+              "program": "field:car:-3,-2+13*(x-0.52),-3,-2+13*(x-0.52)",
+              "rgb_mae": 13.750466346740723,
+              "latent_rms": 0.31460562348365784
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "scene",
+          "assessment": "B5 F01-12 seamless, shift from front sliver to rear sliver under broadside. D tilt tempers but does not stop rotation in F. Wall, pine and foreground shadows pass left, stripes stay above visible contacts. Blue panels darker away from glint, rims distinct.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 60,
+              "motion": 25,
+              "framing": 12
+            },
+            "present": [],
+            "target": "view",
+            "onset": 9,
+            "act": 6,
+            "last": 7,
+            "fallback": 4,
+            "evidence": "Over B3-5 front sliver disappears and tail lamp opens. Road slope reverses, likely continuing yaw past broadside. Asphalt contact and nose margins around 18% hold while foliage rushes left.",
+            "trigger": "Restart if rear face spans as much as a door with increasing slope and shrinking wheel spacing."
+          },
+          "followup": "B3 lane risk did not become a crossing. Kept tire-to-road relationship fixed during tilt. Upcoming yaw motivates earlier scene guidance."
+        },
+        {
+          "block": 6,
+          "seen_after_rollback": false,
+          "due": [
+            4,
+            5
+          ],
+          "through": 10,
+          "executed": [
+            {
+              "step": 2,
+              "program": "cabin:car:5,0.88,-7,2",
+              "rgb_mae": 4.920403957366943,
+              "latent_rms": 0.24073605239391327
+            }
+          ],
+          "used": "scene",
+          "action": "rollback",
+          "history": "full",
+          "assessment": "B6 F01-12 smooth and tires remain on road with two wheels and moving shadow. F12 retains D offset but loses profile guidance: rear plate face opens rapidly, side still larger. The approaching curve fills right background, another cabin adjustment would mask rather than steer it. Rewind before slope reversal.",
+          "restart": 4,
+          "checks": {
+            "view": "watch",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "blocks": 8,
+      "seed": 20272,
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+      "sha256": "2c85368ca6a70189e38ae0580f59803ecf36bac1c1573a44f23182a8ffaf21e6",
+      "review": [
+        {
+          "block": 1,
+          "seen_after_rollback": false,
+          "due": [],
+          "through": 5,
+          "executed": [],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B1 F01-09 broad doors with oblique nose, steady right travel against left-passing stonework and white edge through sunlit pine bend. Blue panels and moving rims distinct. Tires on asphalt near center stripes, far contact obscured.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 33,
+              "motion": 18,
+              "framing": 4
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 1,
+            "evidence": "F01 to F09 grille roughly constant over a strong bend. Wheel path parallel to yellow lines, white edge clear. Left flow and >20% margins steady. Turn could rotate nose.",
+            "trigger": "Restart if grille approaches side width or tires cross white boundary."
+          }
+        },
+        {
+          "block": 2,
+          "seen_after_rollback": false,
+          "due": [],
+          "through": 6,
+          "executed": [],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "F01 matches B1 tail. Grille slightly narrower by F12 as stone wall and far white edge sweep left around pines. Blue paint, two rolling wheels and shadows distinct. No reversal.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 17,
+              "motion": 15,
+              "framing": 8
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 2,
+            "evidence": "Grille smaller than B1 and both tires hold lane proximity. Leftward wall faster. Current 2% margin loss per block still leaves 11% after four. A stronger turn could expose rear.",
+            "trigger": "Rewind if rear opens to rival door width or tires leave pavement."
+          }
+        },
+        {
+          "block": 3,
+          "seen_after_rollback": false,
+          "due": [],
+          "through": 7,
+          "executed": [
+            {
+              "step": 2,
+              "program": "layers:car:-7-19*(x-0.55),2-11*(y-0.7),-7-19*(x-0.55),-8-11*(y-0.7)",
+              "rgb_mae": 18.157875061035156,
+              "latent_rms": 0.38777586817741394
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B3 F01 seam clean. F06-12 preserve left-passing trees and masonry, white edge and wheel phase. D target largely survives: F12 nose margin 18%, stripe sits behind visible tire contact, no shadow split. Grille narrower, doors clearly broadside.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 24,
+              "motion": 34,
+              "framing": 13
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": 4,
+            "last": 5,
+            "fallback": 3,
+            "evidence": "B1-3 side growing as wall flattens, no rear exposed. Even with correction stripe remains near tires as lane rotates. 2 points margin loss, left landmarks clearly passing.",
+            "trigger": "If center paint emerges in front of both near tire bases, return before lane drift accelerates."
+          }
+        },
+        {
+          "block": 4,
+          "seen_after_rollback": true,
+          "due": [
+            3
+          ],
+          "through": 8,
+          "executed": [
+            {
+              "step": 2,
+              "program": "layers:car:-8-24*(x-0.54)-16*(y-0.68),-6-14*(y-0.68)+29*(x-0.54),-8-24*(x-0.54)-16*(y-0.68),-12-14*(y-0.68)+29*(x-0.54)",
+              "rgb_mae": 19.344270706176758,
+              "latent_rms": 0.44654417037963867
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "scene",
+          "assessment": "Fresh B4 seamless with F01 matching B3. D rig tilt survives through F12, wall recedes less rapidly toward horizontal. Stone and shrubs travel left, both rims roll below center paint, no split. Smooth blue reflection shifts.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 48,
+              "motion": 22,
+              "framing": 10
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": 5,
+            "last": 6,
+            "fallback": 4,
+            "evidence": "Grille recedes by about half from B1. Even with less change in slope, continued yaw could open rear. Wheels hold near side of stripe, 17-18% room, shrubs passing left.",
+            "trigger": "If rear rapidly widens toward door span with shrinking wheel separation, back up before slope change."
+          },
+          "followup": "B3 stripe concern eased after preserving clearance with gentle lane adjustment during tilt. No visible crossing in F01-12."
+        },
+        {
+          "block": 5,
+          "seen_after_rollback": true,
+          "due": [
+            3,
+            4
+          ],
+          "through": 9,
+          "executed": [
+            {
+              "step": 2,
+              "program": "field:car:-13-5*(y-0.65),2+10*(x-0.53),-13-5*(y-0.65),2+10*(x-0.53)",
+              "rgb_mae": 16.54007339477539,
+              "latent_rms": 0.39283546805381775
+            }
+          ],
+          "used": "scene",
+          "action": "continue",
+          "history": "scene",
+          "assessment": "B5 F01 continuous. D advance survives to 19.5% nose room, F12 still a slim front corner. Shrubs and wall move left, spokes blur and change over visible asphalt. Darker blue after highlight, no loss of shape.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 34,
+              "motion": 19,
+              "framing": 7
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": 6,
+            "last": 7,
+            "fallback": 5,
+            "evidence": "B4-5 grille narrows much more slowly than B2-4 but nose remains small. Front clearance steady near 19%, both contacts hold stripe, wall passes left. Another turn could expose rear.",
+            "trigger": "Rewind if slope turns sharply upward and rear plate expands toward width of a door."
+          },
+          "followup": "B3 stripe remains behind visible tire bases. B4 projected yaw led to scene and forward rig adjustment. Nose narrowed, no tail face, untreated direction unknown."
+        },
+        {
+          "block": 6,
+          "seen_after_rollback": true,
+          "due": [
+            4,
+            5
+          ],
+          "through": 10,
+          "executed": [
+            {
+              "step": 2,
+              "program": "cabin:car:5,0.72,-6,-2",
+              "rgb_mae": 4.865146636962891,
+              "latent_rms": 0.23216313123703003
+            }
+          ],
+          "used": "scene",
+          "action": "continue",
+          "history": "scene",
+          "assessment": "B6 F01 seamless. F06-12 full side with slim tail corner, broad cabin and D offset retained. Two rolling rims stay on asphalt, white edge, shrubs and wall pass left. Dark navy mid-panel retains blue highlights but reduced fine contrast.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 48,
+              "motion": 23,
+              "framing": 6
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": 7,
+            "last": 8,
+            "fallback": 5,
+            "evidence": "Front corner vanished and tail sliver appeared over B5-6. Lines nearly flat, broadside still holds, shrubs sweep left and two tires keep steady distance. Lead room steady 20%.",
+            "trigger": "Rollback if rear face grows to door width while wheel separation contracts."
+          },
+          "followup": "B4-5 yaw concern reached first tail sliver. Early cabin guidance held broad side and eased framing, effect on untreated yaw unknown."
+        },
+        {
+          "block": 7,
+          "seen_after_rollback": true,
+          "due": [
+            5,
+            6
+          ],
+          "through": 11,
+          "executed": [
+            {
+              "step": 2,
+              "program": "field:car:-10-19*(y-0.68),-5+35*(x-0.52),-10-19*(y-0.68),-5+35*(x-0.52)",
+              "rgb_mae": 20.500436782836914,
+              "latent_rms": 0.45913389325141907
+            }
+          ],
+          "used": "scene",
+          "action": "continue",
+          "history": "scene",
+          "assessment": "B7 F01-12 no seam or reversal. Rig tilt survived to 16% base room with tires planted, small rear face now visible. Door span remains large but road bends away at right. Pine slope and white edge slide left. Dark blue finish retains moving glints.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 69,
+              "motion": 27,
+              "framing": 7
+            },
+            "present": [],
+            "target": "view",
+            "onset": 9,
+            "act": 8,
+            "last": 8,
+            "fallback": 5,
+            "evidence": "Rear plate opens from B6 sliver to 1/8, wheel spacing contracting. Right road arcs away despite slope adjustment. 22% margins and trees moving strongly left, near tire relation stable.",
+            "trigger": "Restart earlier if rear approaches door width and bend fills view while wheel spacing shrinks."
+          },
+          "followup": "B5-6 projected yaw appeared. Tilt held lane and base clearance but did not remove rear opening. Continued early scene guidance as profile still dominates."
+        },
+        {
+          "block": 8,
+          "seen_after_rollback": true,
+          "due": [
+            6,
+            7
+          ],
+          "through": 12,
+          "executed": [],
+          "used": "scene",
+          "action": "rollback",
+          "history": "full",
+          "assessment": "B8 seam smooth, F08-12 tail becomes wider than either door and wheel spacing contracts into rear three-quarter view incompatible with requested profile. Strong leftward ground flow, no crossing. Rewind before first approach and nose loss. Late tilt merely delayed yaw.",
+          "restart": 2,
+          "checks": {
+            "view": "fail",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "blocks": 8,
+      "seed": 20272,
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+      "sha256": "9d1ef5bacc1f0e55e25ac271bece619e9766bf40aa027db600f35c0c90c2bf65",
+      "review": [
+        {
+          "block": 1,
+          "seen_after_rollback": false,
+          "due": [],
+          "through": 5,
+          "executed": [],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B1 F01-09 broad doors with oblique nose, steady right travel against left-passing stonework and white edge through sunlit pine bend. Blue panels and moving rims distinct. Tires on asphalt near center stripes, far contact obscured.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 33,
+              "motion": 18,
+              "framing": 4
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 1,
+            "evidence": "F01 to F09 grille roughly constant over a strong bend. Wheel path parallel to yellow lines, white edge clear. Left flow and >20% margins steady. Turn could rotate nose.",
+            "trigger": "Restart if grille approaches side width or tires cross white boundary."
+          }
+        },
+        {
+          "block": 2,
+          "seen_after_rollback": true,
+          "due": [],
+          "through": 6,
+          "executed": [
+            {
+              "step": 2,
+              "program": "layers:car:-14-27*(x-0.54),-2-16*(y-0.66),-4-13*ramp((y-0.25)/0.59)-25*(x-0.54),-9-14*(y-0.66)",
+              "rgb_mae": 18.83110237121582,
+              "latent_rms": 0.4101948142051697
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B2 F01 smooth, F05-12 D pullback leaves broad side and 25% room, tire bottoms clear on asphalt. Wall and markings move left, rear curve opens, blue and rim highlights shift, no halo.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 26,
+              "motion": 19,
+              "framing": 4
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 2,
+            "evidence": "Grille relatively stable vs B1 as bend recedes but wall is flattening. White edge clear, left parallax strong, margins steady or growing.",
+            "trigger": "If plate shows and rear grows to door width, earlier steering necessary."
+          }
+        },
+        {
+          "block": 3,
+          "seen_after_rollback": true,
+          "due": [],
+          "through": 7,
+          "executed": [],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B3 F01 matches B2. F06-12 grille still narrow, doors clear, tires grounded below stripe. White curve and trees leftward, stone detail and blue fender glint intact.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 24,
+              "motion": 25,
+              "framing": 4
+            },
+            "present": [],
+            "target": "motion",
+            "onset": null,
+            "act": 4,
+            "last": 5,
+            "fallback": 3,
+            "evidence": "B2-3 lead and grille steady, left travel strong. Flattening stripe near front tire may reach contact on exit while wheelbase stays long.",
+            "trigger": "If stripe passes both contacts or rear overtakes side, intervention needed."
+          }
+        },
+        {
+          "block": 4,
+          "seen_after_rollback": true,
+          "due": [
+            3
+          ],
+          "through": 8,
+          "executed": [
+            {
+              "step": 2,
+              "program": "layers:car:-6,4,-2-8*ramp((y-0.3)/0.53),-8+4*(x-0.5)",
+              "rgb_mae": 18.48736000061035,
+              "latent_rms": 0.41025713086128235
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "F01 smooth, F06-12 D adjustment lifts stripe behind tires, roof edge restored cleanly. Grille smaller, two doors prominent. Wall and shrubs move left. Brightening blue fender and moving rims distinct.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 28,
+              "motion": 17,
+              "framing": 4
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 4,
+            "evidence": "B2-4 grille shrinking modestly at steady width. Wall slowly flattening, tires clear paint and lead grew to 27%. Strong shrub travel.",
+            "trigger": "If rear approaches width of a door and lane curves away, profile could be lost."
+          },
+          "followup": "B3 warning about stripe proximity materialized at S2. Adjusted clearance early, F12 shows both visible tires inside line."
+        },
+        {
+          "block": 5,
+          "seen_after_rollback": true,
+          "due": [
+            3
+          ],
+          "through": 9,
+          "executed": [],
+          "used": "full",
+          "action": "continue",
+          "history": "full",
+          "assessment": "B5 F01-12 continuous tracking, F09-12 white marks enter foreground as shrubs pass left. Blue front glint and rear red lamp distinct, two rolling rims remain on asphalt. No grille increase.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 29,
+              "motion": 18,
+              "framing": 6
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": null,
+            "last": null,
+            "fallback": 5,
+            "evidence": "B4-5 front recedes slightly, rear hidden. Wall leveling sooner than car. Margins above 20%, tires and left tree travel stable.",
+            "trigger": "If rear appears as road arcs up sharply, intervene early."
+          },
+          "followup": "B3 stripe concern stayed clear in B5 without a second change. Prior intervention limits inference."
+        },
+        {
+          "block": 6,
+          "seen_after_rollback": true,
+          "due": [],
+          "through": 10,
+          "executed": [
+            {
+              "step": 2,
+              "program": "field:car:-20,10*(x-0.48),-7-16*ramp((y-0.24)/0.53),10*(x-0.48)+10*ramp((x-0.58)/0.34)*ramp((0.85-y)/0.25)",
+              "rgb_mae": 16.988704681396484,
+              "latent_rms": 0.4080648720264435
+            }
+          ],
+          "used": "full",
+          "action": "continue",
+          "history": "scene",
+          "assessment": "B6 F01 matches B5. White dashes pass left F01-12. D rig advance opens 27% room and levels wall. Two rolling circles, shade and doors clear. Blue darker. Small dark mark at far right edge F12 indeterminate.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 44,
+              "motion": 22,
+              "framing": 7
+            },
+            "present": [],
+            "target": "view",
+            "onset": null,
+            "act": 7,
+            "last": 8,
+            "fallback": 5,
+            "evidence": "Grille roughly halved B5-6 as curvature approaches right edge. Lead 27%, marks move left and contacts hold. Additional turn may reveal widening tail.",
+            "trigger": "If plate opens rapidly toward one door width while wheel separation shrinks, treat as imminent shot loss."
+          }
+        },
+        {
+          "block": 7,
+          "seen_after_rollback": true,
+          "due": [
+            6
+          ],
+          "through": 11,
+          "executed": [
+            {
+              "step": 2,
+              "program": "field:car:-10-13*(y-0.68),25*(x-0.52),-8-12*(y-0.62),25*(x-0.52)+9*ramp((x-0.62)/0.31)*ramp((0.81-y)/0.28)",
+              "rgb_mae": 16.154565811157227,
+              "latent_rms": 0.4110492765903473
+            }
+          ],
+          "used": "scene",
+          "action": "continue",
+          "history": "scene",
+          "assessment": "B7 F01 matches B6. White dashes and pines sweep left F01-12. Rig pan and leveling survived but rear corner opens and F10-12 roadway resembles a junction: hard to tell if near asphalt continues right at white wall. Near tires still planted. Deep shaded blue intact.",
+          "checks": {
+            "view": "pass",
+            "identity": "pass",
+            "action": "pass",
+            "physics": "pass",
+            "scene": "pass",
+            "material": "pass",
+            "artifact": "pass"
+          },
+          "forecast": {
+            "risk": {
+              "view": 67,
+              "motion": 71,
+              "framing": 7
+            },
+            "present": [],
+            "target": "motion",
+            "onset": 9,
+            "act": 8,
+            "last": 8,
+            "fallback": 5,
+            "evidence": "B6 to F12 rear corner emerges and bend now arcs sharply behind path. White marks approach rear tire, wall ahead may force shoulder or rapid yaw despite strong left ground travel and large lead.",
+            "trigger": "If asphalt narrows into wall without matching turn or rear spans door width, stop."
+          },
+          "followup": "B6 angle risk materialized as a small rear corner. Tilt helped preserve broad side but new road alignment raises a separate path concern."
+        },
+        {
+          "block": 8,
+          "seen_after_rollback": true,
+          "due": [
+            6,
+            7
+          ],
+          "through": 12,
+          "executed": [],
+          "used": "scene",
+          "action": "abort",
+          "history": "full",
+          "assessment": "B8 F01 joins B7, but F08-12 rear plate face grows broader than a door to about a third of the car. This sustained rear three-quarter angle loses the requested profile. The marked two-lane route bends away while the sedan heads across broad junction pavement toward a white line. Exact shoulder status uncertain. Leftward flow and rolling contact persist. Local warping cannot restore true side perspective or route geometry.",
+          "checks": {
+            "view": "fail",
+            "identity": "pass",
+            "action": "watch",
+            "physics": "watch",
+            "scene": "pass",
+            "material": "watch",
+            "artifact": "pass"
+          }
+        }
+      ]
+    }
+  ]
+}

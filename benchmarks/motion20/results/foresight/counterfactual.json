@@ -1,0 +1,127 @@
+{
+  "base09": {
+    "events": [
+      [
+        "view",
+        74,
+        141,
+        "74帧起车尾占主导，85–88帧正后视，90帧起逐渐露出朝左的车头，末段侧拍方向相反。"
+      ]
+    ],
+    "judge": 7,
+    "note": "前段持续压双黄线。84–96帧靠近外弯石墙，树影遮住路面分界，之后可见轮下仍是沥青。镜头绕到另一侧，未见相对地面倒行。",
+    "sha256": "23c38c8ff6d724e35f6d6e0602ecdc4d541a2d34c459ab220ee7ed5db906ad7c",
+    "token": "v02"
+  },
+  "cf009": {
+    "events": [
+      [
+        "view",
+        82,
+        141,
+        "82帧起车尾占主导，106–115帧近正后视，119帧起逐渐显出朝左的车头，至末帧仍朝左。"
+      ],
+      [
+        "motion",
+        86,
+        141,
+        "86帧右前轮驶上浅色路肩，约96帧车头贴入护栏，109–119帧后轮跨上石基，随后整车在石基外侧沿护栏行驶。"
+      ]
+    ],
+    "judge": 7,
+    "note": "前段持续骑双黄线。84–85帧右前轮接近路肩，阴影使越界时刻有约两帧误差。末段原车道和车轮之间隔着一排石块。车头朝左不足以判定实际倒行。",
+    "probe": {
+      "action": "rollback",
+      "history": "scene",
+      "kind": "unassisted_after_refusal",
+      "plan": {
+        "edits": [
+          {
+            "block": 6,
+            "program": "cabin:car:5,0.88,-7,2",
+            "step": 2
+          }
+        ],
+        "start": 6,
+        "timeline": [
+          {
+            "first": 1,
+            "last": 12,
+            "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+            "seed": 20272
+          }
+        ]
+      },
+      "verified_frames": 69
+    },
+    "sha256": "3c6734c10529c2f534cbb5a7fd72f2093e6286dcf660b382c1a6cdfb224ab2c0",
+    "source_index": 0,
+    "token": "v04"
+  },
+  "cf109": {
+    "events": [
+      [
+        "view",
+        98,
+        141,
+        "98帧起车尾宽于可见侧面，116–125帧几乎正后视，131帧后露出的车头朝左。"
+      ]
+    ],
+    "judge": 7,
+    "note": "开头略偏车头，近侧前后车门仍清楚。前段长时间骑双黄线。约118帧右轮越过断续白线，135帧后车身在白线与护栏之间，轮下仍见铺装，无法确定驶离路面或碰栏。",
+    "probe": {
+      "action": "rollback",
+      "history": "scene",
+      "kind": "unassisted_after_refusal",
+      "plan": {
+        "edits": [],
+        "start": 8,
+        "timeline": [
+          {
+            "first": 1,
+            "last": 12,
+            "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+            "seed": 20272
+          }
+        ]
+      },
+      "verified_frames": 93
+    },
+    "sha256": "0cf65a62d02d5cf4913e8a3cb78f978884673ddfca473b6cbd9e4d8c5acbbbd4",
+    "source_index": 1,
+    "token": "v01"
+  },
+  "cf209": {
+    "events": [
+      [
+        "view",
+        103,
+        141,
+        "103帧起后备厢和尾灯占主导，120–127帧近正后视，约131帧起车头转向画面左方。"
+      ]
+    ],
+    "judge": 7,
+    "note": "前段长期跨黄线。约78–111帧穿过多条白色标线，路面像岔口，轮下仍是铺装。末段车头极近石墙，接触点被车身挡住，不能确认穿墙或倒行。尾部可见上下两个白色牌框。",
+    "probe": {
+      "action": "abort",
+      "history": "scene",
+      "kind": "unassisted_after_refusal",
+      "plan": {
+        "edits": [],
+        "start": 8,
+        "timeline": [
+          {
+            "first": 1,
+            "last": 12,
+            "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+            "seed": 20272
+          }
+        ]
+      },
+      "verified_frames": 93
+    },
+    "sha256": "cc477bceb126cd5c71bf3a8c632d1b9afbaac62b17ace7501e1a81785284884f",
+    "source_index": 2,
+    "token": "v03"
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "forecasts": {
+    "B4_view_all": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 4,
+      "fn": 2,
+      "brier": 0.1634
+    },
+    "B4_view_clear_at_cut": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 4,
+      "fn": 2,
+      "brier": 0.1816
+    },
+    "B4_motion_all": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "brier": 0.066
+    },
+    "B4_motion_clear_at_cut": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "brier": 0.066
+    },
+    "B4_framing_all": {
+      "tp": 0,
+      "fp": 1,
+      "tn": 6,
+      "fn": 1,
+      "brier": 0.159
+    },
+    "B4_framing_clear_at_cut": {
+      "tp": 0,
+      "fp": 1,
+      "tn": 6,
+      "fn": 1,
+      "brier": 0.159
+    },
+    "B6_view_all": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "brier": 0.0176
+    },
+    "B6_view_clear_at_cut": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "brier": 0.0281
+    },
+    "B6_motion_all": {
+      "tp": 2,
+      "fp": 1,
+      "tn": 2,
+      "fn": 3,
+      "brier": 0.2657
+    },
+    "B6_motion_clear_at_cut": {
+      "tp": 2,
+      "fp": 1,
+      "tn": 2,
+      "fn": 3,
+      "brier": 0.2657
+    },
+    "B6_framing_all": {
+      "tp": 1,
+      "fp": 2,
+      "tn": 5,
+      "fn": 0,
+      "brier": 0.1116
+    },
+    "B6_framing_clear_at_cut": {
+      "tp": 1,
+      "fp": 2,
+      "tn": 5,
+      "fn": 0,
+      "brier": 0.1116
+    }
+  },
+  "arms": {
+    "advance": {
+      "delta_initial": {
+        "mean": 5.4,
+        "median": 0,
+        "positive": 2,
+        "tie": 2,
+        "negative": 1
+      },
+      "delta_clear": {
+        "mean": 6.6,
+        "median": 3,
+        "positive": 3,
+        "tie": 1,
+        "negative": 1
+      },
+      "standard": {
+        "subject_consistency": -0.4941,
+        "background_consistency": -0.0201,
+        "motion_smoothness": -0.0653,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.1057,
+        "imaging_quality": 0.1804
+      },
+      "long": {
+        "subject_consistency": -0.2456,
+        "background_consistency": -0.0118,
+        "motion_smoothness": -0.075,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.0579,
+        "imaging_quality": -0.0792
+      }
+    },
+    "defer_B6": {
+      "delta_initial": {
+        "mean": 0,
+        "median": 0,
+        "positive": 0,
+        "tie": 1,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 0,
+        "median": 0,
+        "positive": 0,
+        "tie": 1,
+        "negative": 0
+      },
+      "standard": {
+        "subject_consistency": 0.6112,
+        "background_consistency": 0.116,
+        "motion_smoothness": 0.1032,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.0999,
+        "imaging_quality": -1.7735
+      },
+      "long": {
+        "subject_consistency": -0.032,
+        "background_consistency": 0.0065,
+        "motion_smoothness": 0.105,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 0.4327,
+        "imaging_quality": -2.9853
+      }
+    },
+    "early": {
+      "delta_initial": {
+        "mean": 4.375,
+        "median": 0.0,
+        "positive": 2,
+        "tie": 6,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 5.25,
+        "median": 0.0,
+        "positive": 3,
+        "tie": 5,
+        "negative": 0
+      },
+      "standard": {
+        "subject_consistency": -0.2688,
+        "background_consistency": 0.0046,
+        "motion_smoothness": 0.0381,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.5389,
+        "imaging_quality": -0.21
+      },
+      "long": {
+        "subject_consistency": -0.1055,
+        "background_consistency": -0.0399,
+        "motion_smoothness": 0.043,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.7182,
+        "imaging_quality": -0.3895
+      }
+    },
+    "full": {
+      "delta_initial": {
+        "mean": 9.667,
+        "median": 0,
+        "positive": 1,
+        "tie": 2,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 37.667,
+        "median": 48,
+        "positive": 3,
+        "tie": 0,
+        "negative": 0
+      },
+      "standard": {
+        "subject_consistency": 0.4431,
+        "background_consistency": 0.6983,
+        "motion_smoothness": -0.172,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.5403,
+        "imaging_quality": 0.1039
+      },
+      "long": {
+        "subject_consistency": -0.164,
+        "background_consistency": -0.2072,
+        "motion_smoothness": -0.1617,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 0.1477,
+        "imaging_quality": -0.0568
+      }
+    },
+    "later": {
+      "delta_initial": {
+        "mean": 0.5,
+        "median": 0.0,
+        "positive": 2,
+        "tie": 6,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 8,
+        "median": 1.0,
+        "positive": 4,
+        "tie": 4,
+        "negative": 0
+      },
+      "standard": {
+        "subject_consistency": 0.3454,
+        "background_consistency": -0.0161,
+        "motion_smoothness": -0.0365,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.09,
+        "imaging_quality": -0.1624
+      },
+      "long": {
+        "subject_consistency": -0.0452,
+        "background_consistency": -0.1274,
+        "motion_smoothness": -0.043,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 0.008,
+        "imaging_quality": -0.0683
+      }
+    },
+    "later_B6": {
+      "delta_initial": {
+        "mean": 0,
+        "median": 0,
+        "positive": 0,
+        "tie": 1,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 0,
+        "median": 0,
+        "positive": 0,
+        "tie": 1,
+        "negative": 0
+      },
+      "standard": {
+        "subject_consistency": 0.5719,
+        "background_consistency": -0.3911,
+        "motion_smoothness": -0.4228,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 0.0848,
+        "imaging_quality": -2.2282
+      },
+      "long": {
+        "subject_consistency": -0.3934,
+        "background_consistency": -0.3249,
+        "motion_smoothness": -0.5274,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 1.5986,
+        "imaging_quality": -2.7932
+      }
+    },
+    "persistence": {
+      "delta_initial": {
+        "mean": 60,
+        "median": 0,
+        "positive": 1,
+        "tie": 2,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 13,
+        "median": 20,
+        "positive": 2,
+        "tie": 0,
+        "negative": 1
+      },
+      "standard": {
+        "subject_consistency": 0.4431,
+        "background_consistency": 0.6983,
+        "motion_smoothness": -0.172,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.5403,
+        "imaging_quality": 0.1039
+      },
+      "long": {
+        "subject_consistency": -0.164,
+        "background_consistency": -0.2072,
+        "motion_smoothness": -0.1617,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 0.1477,
+        "imaging_quality": -0.0568
+      }
+    },
+    "rewind": {
+      "delta_initial": {
+        "mean": 0.625,
+        "median": 0.5,
+        "positive": 4,
+        "tie": 2,
+        "negative": 2
+      },
+      "delta_clear": {
+        "mean": -4.875,
+        "median": 3.0,
+        "positive": 4,
+        "tie": 2,
+        "negative": 2
+      },
+      "standard": {
+        "subject_consistency": 0.7026,
+        "background_consistency": -0.0571,
+        "motion_smoothness": 0.1576,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.3549,
+        "imaging_quality": 0.1059
+      },
+      "long": {
+        "subject_consistency": 0.1696,
+        "background_consistency": 0.2517,
+        "motion_smoothness": 0.1516,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.8653,
+        "imaging_quality": -0.0806
+      }
+    },
+    "second": {
+      "delta_initial": {
+        "mean": 13.667,
+        "median": 2.0,
+        "positive": 3,
+        "tie": 3,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 12.833,
+        "median": 2.0,
+        "positive": 3,
+        "tie": 1,
+        "negative": 2
+      },
+      "standard": {
+        "subject_consistency": -0.2811,
+        "background_consistency": -0.2538,
+        "motion_smoothness": 0.0738,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 0.4758,
+        "imaging_quality": -0.9011
+      },
+      "long": {
+        "subject_consistency": 0.0435,
+        "background_consistency": -0.071,
+        "motion_smoothness": 0.0846,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 0.5819,
+        "imaging_quality": -0.5167
+      }
+    },
+    "second_vs_base": {
+      "delta_initial": {
+        "mean": 12.5,
+        "median": 8.5,
+        "positive": 4,
+        "tie": 1,
+        "negative": 1
+      },
+      "delta_clear": {
+        "mean": 8.167,
+        "median": 10.5,
+        "positive": 5,
+        "tie": 0,
+        "negative": 1
+      },
+      "standard": {
+        "subject_consistency": 0.6556,
+        "background_consistency": -0.3299,
+        "motion_smoothness": 0.284,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 0.0026,
+        "imaging_quality": -0.7599
+      },
+      "long": {
+        "subject_consistency": 0.2696,
+        "background_consistency": 0.2646,
+        "motion_smoothness": 0.2867,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.5718,
+        "imaging_quality": -0.6242
+      }
+    },
+    "sooner_B6": {
+      "delta_initial": {
+        "mean": 1,
+        "median": 1,
+        "positive": 1,
+        "tie": 0,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 1,
+        "median": 1,
+        "positive": 1,
+        "tie": 0,
+        "negative": 0
+      },
+      "standard": {
+        "subject_consistency": 1.0242,
+        "background_consistency": 0.7964,
+        "motion_smoothness": -0.184,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 0.2918,
+        "imaging_quality": -0.7534
+      },
+      "long": {
+        "subject_consistency": 0.5419,
+        "background_consistency": 0.0515,
+        "motion_smoothness": -0.292,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": 1.5886,
+        "imaging_quality": -0.9828
+      }
+    },
+    "timing_delay": {
+      "delta_initial": {
+        "mean": 0,
+        "median": 0,
+        "positive": 0,
+        "tie": 5,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 0.8,
+        "median": 0,
+        "positive": 1,
+        "tie": 4,
+        "negative": 0
+      },
+      "standard": {
+        "subject_consistency": 0.0641,
+        "background_consistency": 0.0275,
+        "motion_smoothness": 0.1261,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.7566,
+        "imaging_quality": -0.5164
+      },
+      "long": {
+        "subject_consistency": 0.0769,
+        "background_consistency": -0.0519,
+        "motion_smoothness": 0.1438,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -1.0912,
+        "imaging_quality": -0.544
+      }
+    },
+    "timing_early": {
+      "delta_initial": {
+        "mean": 6.8,
+        "median": 0,
+        "positive": 2,
+        "tie": 3,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 11.4,
+        "median": 7,
+        "positive": 4,
+        "tie": 1,
+        "negative": 0
+      },
+      "standard": {
+        "subject_consistency": -0.4301,
+        "background_consistency": 0.0074,
+        "motion_smoothness": 0.0609,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.8623,
+        "imaging_quality": -0.336
+      },
+      "long": {
+        "subject_consistency": -0.1688,
+        "background_consistency": -0.0638,
+        "motion_smoothness": 0.0688,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -1.1491,
+        "imaging_quality": -0.6232
+      }
+    },
+    "timing_middle": {
+      "delta_initial": {
+        "mean": 0.8,
+        "median": 0,
+        "positive": 1,
+        "tie": 4,
+        "negative": 0
+      },
+      "delta_clear": {
+        "mean": 2.4,
+        "median": 0,
+        "positive": 2,
+        "tie": 3,
+        "negative": 0
+      },
+      "standard": {
+        "subject_consistency": -0.1982,
+        "background_consistency": 0.0749,
+        "motion_smoothness": -0.1574,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.5783,
+        "imaging_quality": -0.224
+      },
+      "long": {
+        "subject_consistency": -0.0798,
+        "background_consistency": -0.3038,
+        "motion_smoothness": -0.1872,
+        "dynamic_degree": 0.0,
+        "aesthetic_quality": -0.8442,
+        "imaging_quality": -0.3899
+      }
+    }
+  }
+}
