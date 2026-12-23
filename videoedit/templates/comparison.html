@@ -105,6 +105,12 @@ $("jump").onclick=()=>{let targets=shot.blocks.filter(b=>b.program);seek((target
 $("rate").onchange=e=>v.playbackRate=Number(e.target.value);
 v.onseeked=()=>draw(frame());v.onerror=()=>$("error").textContent="无法读取视频，请确认 HTML 和视频文件在同一目录。";
 function update(){if(!v.paused){draw(frame());requestAnimationFrame(update)}}v.onplaying=update;v.onpause=()=>draw(frame());
-data.forEach((item,i)=>button(item.label,()=>loadShot(i),"tabs"));loadShot(0);
+data.forEach((item,i)=>button(item.label,()=>loadShot(i),"tabs"));
+function openFromLink(){
+  const index=Number(location.hash.slice(1))-1;
+  loadShot(Number.isInteger(index)&&index>=0&&index<data.length?index:0);
+}
+addEventListener("hashchange",openFromLink);
+openFromLink();
 </script>
 </html>

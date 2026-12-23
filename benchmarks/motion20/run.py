@@ -19,19 +19,19 @@ def make_task(spec, case, config):
     exp = Experiment.parse(config)
     if not exp.literal_prompt or profile.fps != spec["fps"]:
         raise ValueError("Requires the literal prompt and native frame rate")
-    return dict(
-        id="directed",
-        experiment=exp.data(),
-        director={"kind": "mailbox"},
-        goal=case["prompt"],
-        prompt=case["prompt"],
-        seed=case["seed"],
-        blocks=spec["blocks"],
-        profile=asdict(profile),
-        fps=profile.fps,
-        previews=[2, 3],
-        director_category=case["category"],
-    )
+    return {
+        "id": "directed",
+        "experiment": exp.data(),
+        "director": {"kind": "mailbox"},
+        "goal": case["prompt"],
+        "prompt": case["prompt"],
+        "seed": case["seed"],
+        "blocks": spec["blocks"],
+        "profile": asdict(profile),
+        "fps": profile.fps,
+        "previews": [2, 3],
+        "director_category": case["category"],
+    }
 
 
 def main():

@@ -29,3 +29,28 @@ python -m videoedit.compare_generation "$ROOT/runs/$id/"*/ "$ROOT/raw/$id" "$ROO
 ```
 
 `run.py` 也读取 Slurm 的 `SLURM_ARRAY_TASK_ID`。已存在的原始对照必须具有完整回执且任务严格一致，否则中止。
+
+## 主动拒绝放行与复核
+
+首次遇到 B6 拒绝放行后，补充了以下记账规则。记录每次主动拒绝，拒绝后不再尝试同一请求。拒绝时用以下命令代替 Agent 跑分与完整对照导出，生成截至被拒块末尾的对照草稿及完整原始片。草稿禁止计入完成数。
+
+```sh
+python benchmarks/motion20/declined.py "$ROOT/runs/$id/"*/ "$ROOT/raw/$id" "$ROOT/pairs/$id"
+```
+
+同时报告全请求的交付率、按完整交付计算的有效构图帧数（未交付为 0）及仅已交付对的质量。未生成的帧没有可测物理属性。仅成功样本上的比较存在选择偏差。区分系统主动终止和基础设施异常。
+
+## 汇总和离线浏览
+
+按下述步骤导出盲审图、方向记录、逐样本成绩、干预记录，以及可在本地打开的 `index.html` 和逐帧查看的 `review.html`。同一随机排列用 JPEG 文件摘要去重。方向文件按图中编号依次填 L 左、R 右、B 后视、F 正面、U 不清楚，可用空格或换行隔开。标注前不读分组映射。诊断性标注来自单个模型，未做多人一致性验证。
+
+```sh
+cd benchmarks/motion20
+python orientation.py "$ROOT" panels
+mkdir -p output
+python orientation.py "$ROOT" output/orientation.csv --codes labels.txt
+python score.py "$ROOT" output --labels output/orientation.csv
+python report.py "$ROOT" gallery --results output
+```
+
+运行前请把仓库根目录加入 Python 路径。可使用 `python -m unittest discover -s tests` 在仓库根目录执行测试。

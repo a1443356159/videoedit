@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion20 · 动态场景测试</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c131c;--line:#273544;--ink:#eef3f6;--dim:#afc1d1;--accent:#78e5c9;--gold:#ffb984}
+body{margin:0 auto;background:var(--bg);width:min(1400px,94vw);color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;padding:28px 0 56px}
+header,nav,.row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+code,small,p{color:var(--dim)} code{font:14px monospace} .kicker{letter-spacing:.18em;color:var(--accent);font:600 14px monospace}
+h1{margin:3px 0;font-size:clamp(20px,3vw,30px)} h2{font-size:18px;margin:5px 0 0}
+p{margin:5px 0;font-size:14px}
+aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:16px 0}
+section{background:#142030;border-radius:9px;padding:12px 16px}section strong{display:block;font:600 22px/1.6 system-ui}
+video{width:100%;aspect-ratio:1664/518;display:block;background:#04070b;margin:10px 0;border-radius:8px}
+a,button,select{font:inherit;padding:6px 11px;border-radius:6px;background:#162331;border:1px solid #344559;color:inherit;cursor:pointer;text-decoration:none}
+a:hover,button:hover,select:hover,button:focus-visible{border-color:var(--accent)}
+nav{justify-content:flex-start;gap:7px}
+nav a:first-child{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+#why{white-space:pre-wrap;overflow-wrap:anywhere}
+#browse{margin-top:24px}#wrap{overflow:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+th{color:var(--dim);font-weight:500;font-size:13px}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line)}
+tr.active{background:#18323a}tbody tr{cursor:pointer}tbody tr:hover{background:#1c2b3c}
+td button{font-family:monospace;font-size:14px}.win{color:var(--accent)}.loss{color:var(--gold)}
+@media(max-width:600px){body{font-size:13px}aside{gap:5px;grid-template-columns:1fr 1fr} section{padding:8px}section strong{font-size:16px}td,th{padding:8px}nav{gap:4px}header{gap:2px}}
+</style>
+</head>
+<body>
+<header><div><div class="kicker">VIDEOEDIT / MOTION20</div><h1>长视频动态场景配对测试</h1></div><code>Self Forcing · 832 × 480 · 16 fps · 32 blocks</code></header>
+<aside id="stats"></aside>
+<div class="row"><h2 id="title"></h2><small>左侧原始生成　右侧 Agent 干预</small></div>
+<video controls muted playsinline id="video" preload="metadata"></video>
+<div class="row"><nav id="links"></nav><div><button id="prev">上一组</button> <button id="next">下一组</button></div></div>
+<p id="why"></p>
+<div class="row" id="browse"><h2>逐组对照</h2><div><select id="scene" aria-label="场景"><option value="">全部场景</option></select> <select id="sort" aria-label="排序"><option value="id">按编号</option><option value="gain">构图改善优先</option><option value="loss">构图退化优先</option><option value="stop">未放行优先</option></select></div></div>
+<p>各列按原始 → Agent 排列。点击行可播放，打开逐块记录可查看预警、程序和返修。</p>
+<div id="wrap"><table><thead><tr><th>播放</th><th>场景</th><th>种子</th><th>检出且未贴边 / 381</th><th>连续可用秒数</th><th>朝向 / 8</th><th>反向块 / 共同可跟踪</th><th>核心色差 ↓</th></tr></thead><tbody id="list"></tbody></table></div>
+<p>连续可用时长截至首次连续三帧贴边或缺检之前，片尾截断于 23.81 秒。贴边阈值为相应画边的 2%。</p>
+<p>朝向按每四块末帧抽查，无法判断不给分。反向按主体相对背景的水平运动判读，排除后方追拍。核心色差取首末五块的 Lab 距离。以上指标均不能独立判定物理正确性。</p>
+<p>未放行的样本保留原始片和停止时的对照草稿，完整配对统计不含这些样本。本页为项目内部测评。</p>
+<script id="data" type="application/json">_ROWS_</script>
+<script>
+const el=x=>document.getElementById(x),rows=JSON.parse(el('data').textContent);
+const complete=rows.filter(x=>x.index&&x.score),released=rows.filter(x=>x.index).length;
+const sum=k=>complete.reduce((s,r)=>s+Number(r.score[k]),0);
+const pct=k=>(100*sum(k)/(381*complete.length)).toFixed(1)+'%';
+let selected,visible;
+function stat(label,value){const s=document.createElement('section');s.innerHTML='<small>'+label+'</small><strong>'+value+'</strong>';el('stats').append(s)}
+stat('已放行 / 测试',released+' / '+rows.length);
+if(complete.length){
+stat('完整配对 · 有效构图',pct('original_clear')+' → '+pct('agent_clear'));
+stat('有效帧数 · 胜 / 平 / 负',[1,0,-1].map(v=>complete.filter(r=>Math.sign(+r.score.clear_delta)===v).length).join(' / '));
+stat('平均连续可用时间变化',((sum('usable_delta')/complete.length)>=0?'+':'')+(sum('usable_delta')/complete.length).toFixed(2)+' 秒');
+}
+function pair(s,k,n=0){if(!s||s['agent_'+k]==null||s['agent_'+k]==='')return '—';return ['original','agent'].map(a=>Number(s[a+'_'+k]).toFixed(n)).join(' → ')}
+function link(label,file){const a=document.createElement('a');a.href=file;a.textContent=label;el('links').append(a)}
+function choose(r,scroll=false){
+selected=r;el('title').textContent=r.id.toUpperCase()+'　'+r.name+'　·　种子 '+r.seed+(r.stop?'　·　B'+r.stop+' 未放行':'');
+const file=r.id+(r.index?'-compare.mp4':'-declined.mp4');
+el('video').src=file;el('links').replaceChildren();
+if(r.index)link('逐块记录','review.html#'+r.index);
+link(r.index?'同步对照':'未放行草稿',file);link('原始单片',r.id+'-original.mp4');if(r.index)link('Agent 单片',r.id+'-agent.mp4');
+el('why').textContent=r.reason||'';
+for(const tr of el('list').children)tr.classList.toggle('active',tr.dataset.key===r.id);
+if(scroll)el('title').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function show(){
+visible=rows.filter(r=>!el('scene').value||r.name===el('scene').value);
+const sort=el('sort').value;
+if(sort==='stop')visible.sort((a,b)=>!!b.stop-!!a.stop);
+if(sort==='gain'||sort==='loss')visible.sort((a,b)=>!!a.stop-!!b.stop||((+a.score?.clear_delta||0)-(+b.score?.clear_delta||0))*(sort==='gain'?-1:1));
+el('list').replaceChildren();
+for(const r of visible){
+ const tr=document.createElement('tr'),s=r.score;
+ tr.dataset.key=r.id;tr.onclick=()=>choose(r,true);
+ const tag=r.stop?'loss':s?.clear_delta>0?'win':s?.clear_delta<0?'loss':'';
+ tr.innerHTML='<td><button>'+r.id.toUpperCase()+'</button></td><td>'+r.name+'</td><td>'+r.seed+'</td><td class="'+tag+'">'+(r.stop?'B'+r.stop+' 未放行':pair(s,'clear'))+'</td><td>'+pair(s,'usable_s',2)+'</td><td>'+pair(s,'facing')+'</td><td>'+pair(s,'reversed')+(s?.tracked?' / '+s.tracked:'')+'</td><td>'+pair(s,'core_drift',1)+'</td>';
+ el('list').append(tr);
+}
+choose(visible.includes(selected)?selected:visible[0]);
+}
+for(const scene of new Set(rows.map(r=>r.name)))el('scene').add(new Option(scene,scene));
+el('prev').onclick=()=>choose(visible[(visible.indexOf(selected)+visible.length-1)%visible.length]);
+el('next').onclick=()=>choose(visible[(visible.indexOf(selected)+1)%visible.length]);
+el('scene').onchange=el('sort').onchange=show;
+selected=rows.find(r=>r.id===location.hash.slice(1));show();
+</script></body></html>
