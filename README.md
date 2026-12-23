@@ -2,6 +2,8 @@
 
 **一句提示词生成一段视频。** 外部调用者只提供文本。独立的视觉 Agent 负责规划、调用扩散模型、逐块观察干净预测、按需编写像素程序、维护跨块状态和验收成片。扩散模型负责局部渲染。成功时只返回一条 MP4 路径。
 
+[在线方法详解](docs/methods.md) · [Motion20 配对测试](benchmarks/motion20/README.md)
+
 在[准备生成模型](docs/adapters.md)并[接入视觉 Agent](docs/generator.md)后即可调用。
 
 ```python
