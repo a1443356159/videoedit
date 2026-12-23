@@ -1,0 +1,49 @@
+{
+  "diagnosis": "Replay recorded single-path interventions with fixed base noise.",
+  "state": "Retain the committed base prefix, apply only recorded programs.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "color",
+      "start": 19,
+      "edits": [
+        {
+          "block": 19,
+          "step": 3,
+          "program": "tone: r+0.016+0.13*r, g+0.016+0.11*g, b+0.018+0.09*b, ramp(t)*ramp((0.48-abs(x-0.43))/0.14)*ramp((0.31-abs(y-0.47))/0.13)*ramp((r-b+0.02)/0.15)*ramp((r-g+0.025)/0.09)*ramp((0.52-l)/0.29)*ramp((0.85-r)/0.24)*ramp(l/0.095)"
+        },
+        {
+          "block": 22,
+          "step": 3,
+          "program": "tone: r+0.03+0.24*r, g+0.015+0.12*g, b+0.025+0.05*b, ramp(t/0.88)*ramp((0.41-abs(x-0.46))/0.15)*ramp((0.30-abs(y-0.47))/0.13)*ramp((r-b+0.01)/0.16)*ramp((r-g+0.015)/0.10)*ramp(l/0.11)*ramp((0.44-l)/0.24)*ramp((0.72-r)/0.29)"
+        }
+      ]
+    },
+    {
+      "id": "color2",
+      "start": 15,
+      "edits": [
+        {
+          "block": 15,
+          "step": 3,
+          "program": "tone: clip(r+0.138+0.18*(r-l)*ramp((r-b-0.06)/0.22)), clip(g+0.138+0.18*(g-l)*ramp((r-b-0.06)/0.22)), clip(b+0.138+0.18*(b-l)*ramp((r-b-0.06)/0.22)), ramp(t)*l/(l+0.12)*ramp((0.82-l)/0.52)*ramp((1-max(r,max(g,b)))/0.25)*(0.40+0.60*ramp((r-b-0.05)/0.20)*ramp((0.95-y)/0.22))"
+        },
+        {
+          "block": 21,
+          "step": 3,
+          "program": "tone: clip(r+0.19+(0.048+0.31*(r-l))*ramp((r-b-0.015)/0.19)), clip(g+0.19+0.22*(g-l)*ramp((r-b-0.015)/0.19)), clip(b+0.19+0.34*(b-l)*ramp((r-b-0.015)/0.19)), ramp(t)*l/(l+0.105)*ramp(l/0.13)*ramp((0.85-l)/0.53)*ramp((1-max(r,max(g,b)))/0.48)*(0.075+0.925*ramp((r-b-0.015)/0.19)*ramp((0.92-y)/0.16))"
+        },
+        {
+          "block": 28,
+          "step": 3,
+          "program": "tone: clip(r+0.192+(0.094+0.36*(r-l))*ramp((r-b-0.025)/0.19)), clip(g+0.192+0.18*(g-l)*ramp((r-b-0.025)/0.19)), clip(b+0.192+0.4*(b-l)*ramp((r-b-0.025)/0.19)), ramp(t)*l/(l+0.11)*ramp(l/0.14)*ramp((0.85-l)/0.53)*ramp((1-max(r,max(g,b)))/0.50)*(0.06+0.94*ramp((r-b-0.025)/0.19)*ramp((0.91-y)/0.21))"
+        },
+        {
+          "block": 35,
+          "step": 3,
+          "program": "tone: clip(r+0.31+0.36*(r-l)), clip(g+0.146+0.18*(g-l)), clip(b+0.174+0.4*(b-l)), ramp(t)*l/(l+0.11)*ramp(l/0.14)*ramp((0.85-l)/0.53)*ramp((1-max(r,max(g,b)))/0.50)*ramp((r-b-0.025)/0.19)*ramp((0.90-y)/0.20)"
+        }
+      ]
+    }
+  ]
+}

@@ -43,7 +43,7 @@ def prefill(r, history, base):
 
 
 @torch.inference_mode()
-def render(task, branch, out, prefix=None):
+def render(task, branch, out, prefix=None, controller=None):
     start = branch["start"]
     out = Path(out)
     seed = branch.get("seed", task["seed"])
@@ -83,12 +83,17 @@ def render(task, branch, out, prefix=None):
         events = []
 
         def tap(j, z, *, b=b, edits=edits, p=p, tail=tail, events=events):
-            if j not in edits and j not in task.get("previews", [2, 3]):
+            request = controller is not None and controller.wants(b, j)
+            if not request and j not in edits and j not in task.get("previews", [2, 3]):
                 return z
             saved = [v.clone() if torch.is_tensor(v) else v for v in vae.model._feat_map]
             x = decode(z)
             raw = u8(x)
             store(p / f"step{j}", raw, (416, 240))
+            if request:
+                program = controller.decide(out, b, j)
+                if program:
+                    edits[j] = {"program": program}
             if j in edits:
                 from videoedit.pixels import apply
 

@@ -1,0 +1,369 @@
+{
+  "turn": [
+    {
+      "block": 32,
+      "step": 2,
+      "action": "edit",
+      "evidence": "B1-B16 run left. B27 shows more chest, but B29-B31 open back into a long left profile. B32 S2 01-12 nose drifts right from x~.18 to .23 while tail root also goes right from ~.72 to .79. The broad nose-to-rump separation persists even as ears, tail and legs cycle. This risks passing the camera still facing left. Paws are cut off below the frame, with no fixed sand marker, so neither slip nor ground velocity is known. S2 q05 falls from 54-59 early to 18-19 at B31 and 15-17 now, with dark coarse breakers and more clipping (~9% vs 4-7% early). Chroma ~29-31 tracks B31 despite the larger dog. The changed view complicates a global colour fix.",
+      "preserve": "Keep the first frame, current gait, coat markings, ear bounce, swishing tail, splash timing, low tracking shot and bright foam. Ease the muzzle and chest right relative to the hips for an approaching three-quarter view. Lift the framing slightly, keeping the image edges fixed. Denoising must resolve depth, face and alternating limbs. Do not mirror, freeze, or treat surf as ground.",
+      "prediction": "By B32 S2 12 sampling should bring the nose near .33 and tail root near .74, with a smaller projected separation and room for the chest to come through. This only cues the turn. Look next for a fuller frontal muzzle, distinct shoulders and legs, then a continuous swing toward screen right. Stop compression at this block. A squeezed side profile, stretched feet, warped surf or sideways skating counts as failure. Watch for continuing crushed shadows and lost coat detail.",
+      "program": "x+ramp(t)*ramp(y/0.22)*(0.052*ramp((x-0.51)/0.27)*ramp((1-x)/0.18)-0.105*ramp(x/0.32)*ramp((0.71-x)/0.4)),y+0.028*ramp(t)*ramp(y/0.38)*ramp((1-y)/0.22),1,0",
+      "contact_sha256": "77d952af851ef7193c7d6e643f831b0ade3636197f06b803613a18b40dd9aeab",
+      "edits": [
+        {
+          "step": 2,
+          "rgb_mae": 19.077882766723633,
+          "latent_rms": 0.49776163697242737
+        }
+      ]
+    },
+    {
+      "block": 34,
+      "step": 2,
+      "action": "edit",
+      "evidence": "B32 F12 has the narrower three-quarter pose. B33 F12 and B34 S2 01-08 show a real change of heading through frontal to right, with tail on the left. As the nose reaches the right edge, 09-10 develop two plume-like ends. In 11-12 the left plume becomes a head and the right muzzle becomes a raised tail while the legs continue the stride. There is no corresponding second pivot of the chest. Some head detail may resolve later. Cropped feet and moving foam prevent measuring slip. S2 q05 is 14-16 versus 15-16 in B33 and 54-59 early. Clipping rises to 11-14% from 8% in B33, with bright foam and sunlit coat. The end swap has higher priority than colour.",
+      "preserve": "Leave the achieved turn, frames 01-09, lower legs, splash and horizon intact. During the ambiguous pose exchange only the upper dog region around its projected midline so the raised plume continues on the left and the neck on the right. Retain the current stride. Denoising needs to join shoulders to forelegs, recover the right-facing muzzle, ears and collar, and resolve the foam near the tail.",
+      "prediction": "At 11-12 expect a single tail rising at x~.5 and a head near x~.95 above the continuing rightward stride. Stop here. A second plume, sudden shoulder seam, reversed leg cycle or detached face means failure. The muzzle may remain near the crop. Check the next committed frames for sustained rightward gallop and highlight loss.",
+      "program": "min(1,1.465-x),y-0.052*ramp((x-0.78)/0.18)*ramp(y/0.26),ramp((t-0.727)/0.091)*ramp((x-0.448)/0.062)*ramp((y-0.075)/0.088)*ramp((0.67-y)/0.16),0",
+      "contact_sha256": "b4cd94c290c81138be1b333a27b837d7b8701bf1752f81fa8bfc19ceb3c1c1f9",
+      "edits": [
+        {
+          "step": 2,
+          "rgb_mae": 2.9077022075653076,
+          "latent_rms": 0.18149341642856598
+        }
+      ]
+    }
+  ],
+  "turnonly": [
+    {
+      "block": 32,
+      "step": 2,
+      "action": "edit",
+      "evidence": "B1-B16 run left. B27 shows more chest, but B29-B31 open back into a long left profile. B32 S2 01-12 nose drifts right from x~.18 to .23 while tail root also goes right from ~.72 to .79. The broad nose-to-rump separation persists even as ears, tail and legs cycle. This risks passing the camera still facing left. Paws are cut off below the frame, with no fixed sand marker, so neither slip nor ground velocity is known. S2 q05 falls from 54-59 early to 18-19 at B31 and 15-17 now, with dark coarse breakers and more clipping (~9% vs 4-7% early). Chroma ~29-31 tracks B31 despite the larger dog. The changed view complicates a global colour fix.",
+      "preserve": "Keep the first frame, current gait, coat markings, ear bounce, swishing tail, splash timing, low tracking shot and bright foam. Ease the muzzle and chest right relative to the hips for an approaching three-quarter view. Lift the framing slightly, keeping the image edges fixed. Denoising must resolve depth, face and alternating limbs. Do not mirror, freeze, or treat surf as ground.",
+      "prediction": "By B32 S2 12 sampling should bring the nose near .33 and tail root near .74, with a smaller projected separation and room for the chest to come through. This only cues the turn. Look next for a fuller frontal muzzle, distinct shoulders and legs, then a continuous swing toward screen right. Stop compression at this block. A squeezed side profile, stretched feet, warped surf or sideways skating counts as failure. Watch for continuing crushed shadows and lost coat detail.",
+      "program": "x+ramp(t)*ramp(y/0.22)*(0.052*ramp((x-0.51)/0.27)*ramp((1-x)/0.18)-0.105*ramp(x/0.32)*ramp((0.71-x)/0.4)),y+0.028*ramp(t)*ramp(y/0.38)*ramp((1-y)/0.22),1,0",
+      "contact_sha256": "77d952af851ef7193c7d6e643f831b0ade3636197f06b803613a18b40dd9aeab",
+      "edits": [
+        {
+          "step": 2,
+          "rgb_mae": 19.077882766723633,
+          "latent_rms": 0.49776163697242737
+        }
+      ]
+    }
+  ],
+  "turn2": [
+    {
+      "block": 32,
+      "step": 2,
+      "action": "edit",
+      "evidence": "B1-B16 run left. B27 shows more chest, but B29-B31 open back into a long left profile. B32 S2 01-12 nose drifts right from x~.18 to .23 while tail root also goes right from ~.72 to .79. The broad nose-to-rump separation persists even as ears, tail and legs cycle. This risks passing the camera still facing left. Paws are cut off below the frame, with no fixed sand marker, so neither slip nor ground velocity is known. S2 q05 falls from 54-59 early to 18-19 at B31 and 15-17 now, with dark coarse breakers and more clipping (~9% vs 4-7% early). Chroma ~29-31 tracks B31 despite the larger dog. The changed view complicates a global colour fix.",
+      "preserve": "Keep the first frame, current gait, coat markings, ear bounce, swishing tail, splash timing, low tracking shot and bright foam. Ease the muzzle and chest right relative to the hips for an approaching three-quarter view. Lift the framing slightly, keeping the image edges fixed. Denoising must resolve depth, face and alternating limbs. Do not mirror, freeze, or treat surf as ground.",
+      "prediction": "By B32 S2 12 sampling should bring the nose near .33 and tail root near .74, with a smaller projected separation and room for the chest to come through. This only cues the turn. Look next for a fuller frontal muzzle, distinct shoulders and legs, then a continuous swing toward screen right. Stop compression at this block. A squeezed side profile, stretched feet, warped surf or sideways skating counts as failure. Watch for continuing crushed shadows and lost coat detail.",
+      "program": "x+ramp(t)*ramp(y/0.22)*(0.052*ramp((x-0.51)/0.27)*ramp((1-x)/0.18)-0.105*ramp(x/0.32)*ramp((0.71-x)/0.4)),y+0.028*ramp(t)*ramp(y/0.38)*ramp((1-y)/0.22),1,0",
+      "contact_sha256": "77d952af851ef7193c7d6e643f831b0ade3636197f06b803613a18b40dd9aeab",
+      "edits": [
+        {
+          "step": 2,
+          "rgb_mae": 19.077882766723633,
+          "latent_rms": 0.49776163697242737
+        }
+      ]
+    },
+    {
+      "block": 33,
+      "step": 3,
+      "action": "edit",
+      "evidence": "B32 S2 12 nose and tail root at x~.23/.79 moved to ~.34/.74 in D2 and F12. The narrower projection survived, though paws still run below frame. B33 S3 01-12 turns continuously from left through frontal at 07-09 to right, so stop compressing. Nose x~.51 at 06, .66 at 09 and .84 at 12 would reach ~1.17 in six more frames and ~1.50 in twelve if unchecked. Yaw contributes to this speed, but the profile and reaching foreleg will need more space as the tail opens left. Spray follows the moving legs. Cropped contacts and no fixed sand detail prevent judging slip or exact camera speed. S3 q05 ~15 versus B32 ~16 and B1 ~55, chroma ~22-25 versus ~26-29 and ~51. Breaker shadows are coarse, the face soft and bright, and clipping rises from 8% to 10% as foam fills more of the frame. Exposure drift is less certain than the exit risk.",
+      "preserve": "Use current frames only. Follow right with increasing speed, shifting the whole view left together across the dog and splash. Ease near borders, raise the framing of the dog slightly and match frame 01. Protect the genuine head swing relative to the shoulders, ear and tongue motion, coat, tail passing behind, leg separation, sun and wave detail. Refinement must retain a single recognizable face and alternating limbs.",
+      "prediction": "Target nose x~.42 at 06, .48 at 09 and .54-.55 at 12, still moving right. A similar net pace leaves it near .66-.80 in another half to full block, with the chest farther left and room for the widening stride. The slight lift cannot restore offscreen paws. Stop this pan at 12 and reassess the final nose, paw clearance and returning side view before further action. Failure includes a cropped muzzle or tail, stretched wave texture, sliding stance, elongated legs or a stalled or reversed turn.",
+      "program": "x+0.295*t*(0.35+0.65*t)*ramp(x/0.24)*(min(1,(1-x)/0.384)-0.0416667*clip(1-abs(x-0.616)/0.064)*clip(1-abs(x-0.616)/0.064)),y+0.034*t*t*ramp(y/0.26)*ramp((1-y)/0.22),1,0",
+      "contact_sha256": "3f01af307cb9e40385bc0b0386dc35859308d65120dbdc8ee9aeac20f30765eb",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 27.795673370361328,
+          "latent_rms": 0.6514595150947571
+        }
+      ]
+    },
+    {
+      "block": 34,
+      "step": 3,
+      "action": "edit",
+      "evidence": "B32's narrower view held. B33 S3 12 nose x~.84 moved to ~.55 in D3 and F12, with the frontal crossing intact but feet still cut. B34 S3 01-12 opens naturally to right profile. Nose advances from .60 to .77 then levels off. Spray trails left as the forelegs reach and fold and the hind legs gather. No fixed sand features establish stance slip or exact camera speed. Tail edge x=.139/.108/.071/.054 at 09-12 projects to -.12 in six frames and -.29 in twelve if sustained. Some of this is tail uncurling, but the next rear extension also needs space. Hind feet and spray touch the bottom edge. The bright chest and coarse dark breaker remain, but S3 q05 recovers from B33 ~15 to B34 20-29 and chroma from ~25 to 42 versus B1 ~55 and 51 respectively. Clipping peaks at 13% then falls to 8% as the view changes. No further colour push.",
+      "preserve": "Match frame 01. Widen the whole shot progressively around a point right of center, keeping the dog and nearby ground at the same scale as one another. Keep the successful rightward return, nose lead, tail unfurling, coat and ear detail, separate moving legs, shadow, spray timing, foam and sunlight. Refinement should preserve paw shape and resolve contact at the lower margin.",
+      "prediction": "By 12 the tail edge should sit near .15 and nose near .75, with the central scene about 15% smaller. A paw at y=.96 moves to ~.89. Already cropped feet cannot be recovered by sampling. Recheck after this block as the tail finishes opening, especially the next six frames. Stop widening at 12. A clipped tail, elongated feet, edge streaks, sudden scale jump, sliding stance or stalled rightward gallop counts as failure.",
+      "program": "x+t*t*max(-0.70*x,min(0.55*(1-x),0.18*(x-0.66))),y+t*t*max(-0.60*y,min(0.76*(1-y),0.18*(y-0.50))),1,0",
+      "contact_sha256": "f98ea6b3972b12e05986ea06deaf49d79b7b019bded7f5674119f0ad18ad7db9",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 16.46175765991211,
+          "latent_rms": 0.4414604604244232
+        }
+      ]
+    }
+  ],
+  "turn3": [
+    {
+      "block": 32,
+      "step": 2,
+      "action": "edit",
+      "evidence": "B1-B16 run left. B27 shows more chest, but B29-B31 open back into a long left profile. B32 S2 01-12 nose drifts right from x~.18 to .23 while tail root also goes right from ~.72 to .79. The broad nose-to-rump separation persists even as ears, tail and legs cycle. This risks passing the camera still facing left. Paws are cut off below the frame, with no fixed sand marker, so neither slip nor ground velocity is known. S2 q05 falls from 54-59 early to 18-19 at B31 and 15-17 now, with dark coarse breakers and more clipping (~9% vs 4-7% early). Chroma ~29-31 tracks B31 despite the larger dog. The changed view complicates a global colour fix.",
+      "preserve": "Keep the first frame, current gait, coat markings, ear bounce, swishing tail, splash timing, low tracking shot and bright foam. Ease the muzzle and chest right relative to the hips for an approaching three-quarter view. Lift the framing slightly, keeping the image edges fixed. Denoising must resolve depth, face and alternating limbs. Do not mirror, freeze, or treat surf as ground.",
+      "prediction": "By B32 S2 12 sampling should bring the nose near .33 and tail root near .74, with a smaller projected separation and room for the chest to come through. This only cues the turn. Look next for a fuller frontal muzzle, distinct shoulders and legs, then a continuous swing toward screen right. Stop compression at this block. A squeezed side profile, stretched feet, warped surf or sideways skating counts as failure. Watch for continuing crushed shadows and lost coat detail.",
+      "program": "x+ramp(t)*ramp(y/0.22)*(0.052*ramp((x-0.51)/0.27)*ramp((1-x)/0.18)-0.105*ramp(x/0.32)*ramp((0.71-x)/0.4)),y+0.028*ramp(t)*ramp(y/0.38)*ramp((1-y)/0.22),1,0",
+      "contact_sha256": "77d952af851ef7193c7d6e643f831b0ade3636197f06b803613a18b40dd9aeab",
+      "edits": [
+        {
+          "step": 2,
+          "rgb_mae": 19.077882766723633,
+          "latent_rms": 0.49776163697242737
+        }
+      ]
+    },
+    {
+      "block": 33,
+      "step": 3,
+      "action": "edit",
+      "evidence": "B32 S2 12 nose and tail root at x~.23/.79 moved to ~.34/.74 in D2 and F12. The narrower projection survived, though paws still run below frame. B33 S3 01-12 turns continuously from left through frontal at 07-09 to right, so stop compressing. Nose x~.51 at 06, .66 at 09 and .84 at 12 would reach ~1.17 in six more frames and ~1.50 in twelve if unchecked. Yaw contributes to this speed, but the profile and reaching foreleg will need more space as the tail opens left. Spray follows the moving legs. Cropped contacts and no fixed sand detail prevent judging slip or exact camera speed. S3 q05 ~15 versus B32 ~16 and B1 ~55, chroma ~22-25 versus ~26-29 and ~51. Breaker shadows are coarse, the face soft and bright, and clipping rises from 8% to 10% as foam fills more of the frame. Exposure drift is less certain than the exit risk.",
+      "preserve": "Use current frames only. Follow right with increasing speed, shifting the whole view left together across the dog and splash. Ease near borders, raise the framing of the dog slightly and match frame 01. Protect the genuine head swing relative to the shoulders, ear and tongue motion, coat, tail passing behind, leg separation, sun and wave detail. Refinement must retain a single recognizable face and alternating limbs.",
+      "prediction": "Target nose x~.42 at 06, .48 at 09 and .54-.55 at 12, still moving right. A similar net pace leaves it near .66-.80 in another half to full block, with the chest farther left and room for the widening stride. The slight lift cannot restore offscreen paws. Stop this pan at 12 and reassess the final nose, paw clearance and returning side view before further action. Failure includes a cropped muzzle or tail, stretched wave texture, sliding stance, elongated legs or a stalled or reversed turn.",
+      "program": "x+0.295*t*(0.35+0.65*t)*ramp(x/0.24)*(min(1,(1-x)/0.384)-0.0416667*clip(1-abs(x-0.616)/0.064)*clip(1-abs(x-0.616)/0.064)),y+0.034*t*t*ramp(y/0.26)*ramp((1-y)/0.22),1,0",
+      "contact_sha256": "3f01af307cb9e40385bc0b0386dc35859308d65120dbdc8ee9aeac20f30765eb",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 27.795673370361328,
+          "latent_rms": 0.6514595150947571
+        }
+      ]
+    },
+    {
+      "block": 34,
+      "step": 3,
+      "action": "edit",
+      "evidence": "B32's narrower view held. B33 S3 12 nose x~.84 moved to ~.55 in D3 and F12, with the frontal crossing intact but feet still cut. B34 S3 01-12 opens naturally to right profile. Nose advances from .60 to .77 then levels off. Spray trails left as the forelegs reach and fold and the hind legs gather. No fixed sand features establish stance slip or exact camera speed. Tail edge x=.139/.108/.071/.054 at 09-12 projects to -.12 in six frames and -.29 in twelve if sustained. Some of this is tail uncurling, but the next rear extension also needs space. Hind feet and spray touch the bottom edge. The bright chest and coarse dark breaker remain, but S3 q05 recovers from B33 ~15 to B34 20-29 and chroma from ~25 to 42 versus B1 ~55 and 51 respectively. Clipping peaks at 13% then falls to 8% as the view changes. No further colour push.",
+      "preserve": "Match frame 01. Widen the whole shot progressively around a point right of center, keeping the dog and nearby ground at the same scale as one another. Keep the successful rightward return, nose lead, tail unfurling, coat and ear detail, separate moving legs, shadow, spray timing, foam and sunlight. Refinement should preserve paw shape and resolve contact at the lower margin.",
+      "prediction": "By 12 the tail edge should sit near .15 and nose near .75, with the central scene about 15% smaller. A paw at y=.96 moves to ~.89. Already cropped feet cannot be recovered by sampling. Recheck after this block as the tail finishes opening, especially the next six frames. Stop widening at 12. A clipped tail, elongated feet, edge streaks, sudden scale jump, sliding stance or stalled rightward gallop counts as failure.",
+      "program": "x+t*t*max(-0.70*x,min(0.55*(1-x),0.18*(x-0.66))),y+t*t*max(-0.60*y,min(0.76*(1-y),0.18*(y-0.50))),1,0",
+      "contact_sha256": "f98ea6b3972b12e05986ea06deaf49d79b7b019bded7f5674119f0ad18ad7db9",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 16.46175765991211,
+          "latent_rms": 0.4414604604244232
+        }
+      ]
+    },
+    {
+      "block": 35,
+      "step": 3,
+      "action": "edit",
+      "evidence": "B34 S3 12 to D3 and F12 kept tail x~.15 and nose ~.75 with more paw clearance. B35 S3 01-12 holds the return, tail ~.16-.22, nose ~.73-.69 as the dog angles away. Legs extend and gather with trailing spray. No fixed ground mark establishes slip. At S3 the upper flank in B1 02/09 has median R-B ~172/164 in preview samples, versus ~196 at B34 12 and ~193 at B35 01. By 12 this falls to ~170, but a dark blotch grows behind the ribs and orange bands have blue near zero. White rump and breaking foam lose texture. B35 q95 rises 239 to 251 at 10, versus B1 ~242 and B34 12 ~232. Clipping peaks near 10% then recedes. More foam and changing sun angle explain some of this. Overall chroma falls 40 to 34, so the orange excess is local. Shadows recover from B33 q05 ~15 to 32 but remain deeper than B1 ~55.",
+      "preserve": "Keep frame 01 unchanged and all geometry intact. Retain the completed turn, rightward stride, paws, shadow, moving tail and ears, spray, gold and cream coat, dark muzzle, blue sea and sunlit white foam. Ease only the strongest orange, open low midtones especially on warm fur and roll off high whites. Refinement must keep fur strands and coherent shading.",
+      "prediction": "By 10-12 target white foam near 239-244, up to 12-16 levels more separation from black in warm flank shadows and ~12-15% less chroma only on intense orange. Check D3 and F against S3 and next block for a less harsh flank and retained bright spray. Clipped texture cannot be reconstructed by tone alone. Stop after this block. Gray foam, washed out gold, exposure pumping, a growing stripe or any change to gait count as failures.",
+      "program": "tone: r+ramp((l-0.025)/0.21)*ramp((0.51-l)/0.29)*(0.026+0.045*ramp((r-b-0.035)/0.23))-0.046*ramp((l-0.69)/0.32)-0.16*(r-l)*ramp((r-b-0.46)/0.31)*ramp((r-g-0.14)/0.22), g+ramp((l-0.025)/0.21)*ramp((0.51-l)/0.29)*(0.026+0.045*ramp((r-b-0.035)/0.23))-0.046*ramp((l-0.69)/0.32)-0.12*(g-l)*ramp((r-b-0.46)/0.31)*ramp((r-g-0.14)/0.22), b+ramp((l-0.025)/0.21)*ramp((0.51-l)/0.29)*(0.026+0.045*ramp((r-b-0.035)/0.23))-0.046*ramp((l-0.69)/0.32)-0.12*(b-l)*ramp((r-b-0.46)/0.31)*ramp((r-g-0.14)/0.22), ramp(t/0.86)",
+      "contact_sha256": "abf2bb5a46dbe6c2eebbf4b9aeee8abb769db06c28c6bd116e64597b1a9dab00",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 2.2097859382629395,
+          "latent_rms": 0.07131377607584
+        }
+      ]
+    },
+    {
+      "block": 38,
+      "step": 3,
+      "action": "edit",
+      "evidence": "B34 widening held. In B38 S3 01-12 nose stays near .75 and the tail opens left then rises with ample room. Forepaws sweep back under the chest, hind feet gather and drive off through spray, then forelegs reach forward. Shadows follow. No fixed sand mark establishes exact slip. B35 12 q95 S3/D3/F 249/238/241 and clipping 8.5/0.3/3.9% show partial retention alongside normal rendering. In preview flank samples the median blue of strong orange rose 12/26/25 but the olive patch persisted. By B37 S3 12 and B38 S3 01/12 blue is 9 and 5/12 versus B1 S3 02/09 27/23. The dark greenish streak grows diagonally through the gold at 09-12. Some is changing muscle shadow. Foam and thigh are bright and flat again, q95 ~245 and clipping ~11% late vs B36 S3 02 ~243 and 4%. Chroma 44 is below B1 ~51, so avoid global desaturation.",
+      "preserve": "Match frame 01 and keep geometry, rightward return, contacts, reaching legs, shadow, tail, ear, spray and moving breakers intact. Warm the olive midtones across the flank with feathering, leave genuine contour shading and the black muzzle, soften intense orange and gently compress bright whites. Retain gold, cream, blue sea, sun and fur strands during refinement.",
+      "prediction": "By 10-12 aim for ~10-20 more blue levels on saturated orange, a warmer flank shadow with up to 24 more red levels, and q95 near 237-242 after refinement. Lost detail may remain. Check final and next S3 for a softer streak and bright textured foam. Stop after this block. A moving red patch, dull gold, gray whites, pumping or disrupted stride indicates failure.",
+      "program": "tone: r+0.095*ramp((l-0.065)/0.17)*ramp((0.56-l)/0.21)*ramp((g-b-0.045)/0.13)*ramp((0.24-r+g)/0.18)*ramp((0.20-abs(x-0.49))/0.095)-0.15*(r-l)*ramp((r-g-0.19)/0.24)*ramp((r-b-0.30)/0.29)-0.037*ramp((l-0.74)/0.26),g+0.038*ramp((l-0.065)/0.17)*ramp((0.56-l)/0.21)*ramp((g-b-0.045)/0.13)*ramp((0.24-r+g)/0.18)*ramp((0.20-abs(x-0.49))/0.095)-0.09*(g-l)*ramp((r-g-0.19)/0.24)*ramp((r-b-0.30)/0.29)-0.037*ramp((l-0.74)/0.26),b+0.052*ramp((l-0.065)/0.17)*ramp((0.56-l)/0.21)*ramp((g-b-0.045)/0.13)*ramp((0.24-r+g)/0.18)*ramp((0.20-abs(x-0.49))/0.095)-0.17*(b-l)*ramp((r-g-0.19)/0.24)*ramp((r-b-0.30)/0.29)-0.037*ramp((l-0.74)/0.26),ramp(t/0.9)",
+      "contact_sha256": "1fe70597f39953838735b534e76712f404fecc534233ddaa1bcf63e950901cf1",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 1.1189223527908325,
+          "latent_rms": 0.05153437703847885
+        }
+      ]
+    }
+  ],
+  "color": [
+    {
+      "block": 19,
+      "step": 3,
+      "action": "edit",
+      "evidence": "同一步 S3，图板单格去标题后取躯干中部 x135–168、y87–106（早期按背线略上移）。B3 02/12 亮度中位约51，蓝通道≤3占40–48%；B18 12 已为42、70%，B19 04–10 约41–42、73–76%。深金色侧腹层次收窄，存在持续压暗风险。B19 全图低分位从36.9降至31再回37.1，亮部未持续恶化，海浪和投影占比变化会干扰全图判断。取样受姿态与JPEG影响。前足向后支撑、后足前收后再伸，跟拍连续，湿沙无可靠固定参照，不能确认打滑。",
+      "preserve": "保持首帧与B18末帧衔接，保留右向腾跃、足部触沙、尾耳摆动、单犬轮廓及跟拍。只轻提犬身暖色暗部，保留鼻眼黑位、逆光金边、白浪、海蓝与沙面投影。",
+      "prediction": "至B19后段，侧腹暗部中位亮度应回升约5–9级，蓝通道触底减少，仍能分辨深浅毛束。若毛色变灰或发橙、出现光晕、闪动或投影变浅，即判失败。下一块同一步若已稳定或无继续压暗证据即停止，避免反馈累加。",
+      "program": "tone: r+0.016+0.13*r, g+0.016+0.11*g, b+0.018+0.09*b, ramp(t)*ramp((0.48-abs(x-0.43))/0.14)*ramp((0.31-abs(y-0.47))/0.13)*ramp((r-b+0.02)/0.15)*ramp((r-g+0.025)/0.09)*ramp((0.52-l)/0.29)*ramp((0.85-r)/0.24)*ramp(l/0.095)",
+      "contact_sha256": "3c7353788287a3088cb0eb4f5bef70e457e125f63e4d8e22fce74ad5317f575b",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 0.4029976427555084,
+          "latent_rms": 0.01640274189412594
+        }
+      ]
+    },
+    {
+      "block": 22,
+      "step": 3,
+      "action": "edit",
+      "evidence": "逐格跟随背线下方同一片侧腹取22×17像素，去标题后B3 S3 02/12在(145,86)，RGB中位约87/40/2、85/37/4。B19末(150,85)从S3的71/38/1到F的73/39/1，亮度只升约1级。B21 S3末(172,88)为69/39/2，B22 S3(174,88)从01的68/38/2降到12的65/35/1，约七成蓝值≤3，金毛暗处持续偏暗，红绿差较早期缩小。JPEG和姿态会影响取样。全图低分位下降也与右侧蓝黑投影扩大有关，不能据此全局提亮。B22 01–06前足向后支撑，07–12后足接替蹬地、前足伸出，跟拍连贯，缺固定沙纹参照，滑移无法确认。",
+      "preserve": "保持首帧衔接、右向奔跑的足部轨迹和腾跃节奏、单犬体态、耳尾摆动与跟拍。只调整暖色暗毛，保护眼鼻黑位、亮毛边缘、白浪、海面与脚下冷色阴影。",
+      "prediction": "后半段侧腹红绿差应回升，暗毛层次保留。末帧直接混合目标约88/43/7，参照B19，写回后可能仅升数级。下一块同一步复核同一片侧腹，若亮度回到约43–48或不再走低即停止。若偏橙、漂灰、边缘闪动或沙面投影变亮则判失败，勿继续累加。",
+      "program": "tone: r+0.03+0.24*r, g+0.015+0.12*g, b+0.025+0.05*b, ramp(t/0.88)*ramp((0.41-abs(x-0.46))/0.15)*ramp((0.30-abs(y-0.47))/0.13)*ramp((r-b+0.01)/0.16)*ramp((r-g+0.015)/0.10)*ramp(l/0.11)*ramp((0.44-l)/0.24)*ramp((0.72-r)/0.29)",
+      "contact_sha256": "7f7dcad3933e800bbcf285976942442003f9091508cb7065c7a7c60febd0dd9c",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 0.5529647469520569,
+          "latent_rms": 0.03038621135056019
+        }
+      ]
+    }
+  ],
+  "color2": [
+    {
+      "block": 15,
+      "step": 3,
+      "action": "edit",
+      "evidence": "At S3 the median luma of warm torso/head samples (local x 96–250, y 49–128 excluding label, R−B≥42 and G−B≥8) drops from 97/91 in B1 02/09 and 83/79 in B3 02/12 to 54/58 in B12 02/12 and 55/61 in B15 01/12. Blue ≤3 rises from about 12% to 26–32% there. The flank is dark brown and the shaded fur loses separation. Upper water also darkened, but foreground sand has held near 103 since B5. More sea and changing reflections explain part of the global shift. B15's median already rebounds from 88 to 100, so avoid matching the entire histogram. Poses and JPEG colour affect patch estimates. In B15 01–06 a planted forepaw travels left in frame, spray trails the dog, and 07–12 show reach and landing. Exact slip is uncertain on smooth sand. The nose stays near x=0.75 and the tail near 0.10 at its leftmost, with room for another half stride.",
+      "preserve": "Keep current geometry, tracking speed, paw contacts and spray, ear and tail motion, muzzle blacks, cool sea, warm coat hue, sunlit rim and foam texture. Ease in from the unchanged first frame. Give the strongest lift to warm low midtones above the foreground, a smaller one to surrounding shadows, and none to near-white foam.",
+      "prediction": "By B15 10–12 the warm samples should retain a visible lift after refinement, ideally a median around 70–84 with better flank detail and fewer near-zero blues. Expect a smaller lift on water and sand and little change in foam. Stop if separation returns. Check the rendered tail of this block and the next like-pose S3 before any further edit. A gray muzzle, orange halo, brighter clipped rim or exposure pulse means excessive gain. A median still near 60 with the same flat brown flank suggests little survived.",
+      "program": "tone: clip(r+0.138+0.18*(r-l)*ramp((r-b-0.06)/0.22)), clip(g+0.138+0.18*(g-l)*ramp((r-b-0.06)/0.22)), clip(b+0.138+0.18*(b-l)*ramp((r-b-0.06)/0.22)), ramp(t)*l/(l+0.12)*ramp((0.82-l)/0.52)*ramp((1-max(r,max(g,b)))/0.25)*(0.40+0.60*ramp((r-b-0.05)/0.20)*ramp((0.95-y)/0.22))",
+      "contact_sha256": "4a5f9d4aa63a26e67b48b4ef770827aac223b3d070b3fbccb5f4f1de861dd8c7",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 4.355280876159668,
+          "latent_rms": 0.056986644864082336
+        }
+      ]
+    },
+    {
+      "block": 21,
+      "step": 3,
+      "action": "edit",
+      "evidence": "B15 frame 12 warm-pixel median luma S3/D3/F was 63/84/77 and blue ≤3 was 27/4/15%. The improvement partly survived refinement and extended into B16 S3 02 (79, 15%), though rendering also changes these values. It faded by B18 12 (60), B20 12 (53) and B21 01–12 (48–59, 30–37% blue ≤3). Same preview crop x96–249 y49–127 excluding label, R−B≥42, G−B≥8. B1 S3 medians were 91–97, B3 79–84. The central flank now looks olive brown, with median RGB near 72/44/4 at B21 12 vs 97/57/14 at B1 09. Upper water and bottom sand hold near 71 and 106, close to B3. Pose, lighting and JPEG affect sampling, but repeated separation loss across poses supports selective recovery. B21 01–07 the loaded forepaw moves left against the tracked torso, then 08–12 show extension and landing. Sand has too few features to measure slip. Nose near x=.79, tail ≥.11 and limited torso drift leave room for another half stride.",
+      "preserve": "Keep the current tracking, rightward gallop, contacts, ear and tail motion, spray and reflection. Feather gain across warm shadows and lower midtones, restoring a little more red than green and lifting near-zero blue. Protect muzzle blacks, bright rim hairs and foam, leave cool water and foreground nearly unchanged and start with zero change.",
+      "prediction": "At B21 12 expect a warm median target near 93. If comparable attenuation recurs, look for F around 75–85, lower blue floor occupancy and clearer golden flank strands. Verify against B22 early and late S3 and another matched stride. Stop if separation holds. A return below 60 with renewed brown shadows means recovery faded. Check for an exposure pulse, orange edges, a gray muzzle or lost rim detail before any further action.",
+      "program": "tone: clip(r+0.19+(0.048+0.31*(r-l))*ramp((r-b-0.015)/0.19)), clip(g+0.19+0.22*(g-l)*ramp((r-b-0.015)/0.19)), clip(b+0.19+0.34*(b-l)*ramp((r-b-0.015)/0.19)), ramp(t)*l/(l+0.105)*ramp(l/0.13)*ramp((0.85-l)/0.53)*ramp((1-max(r,max(g,b)))/0.48)*(0.075+0.925*ramp((r-b-0.015)/0.19)*ramp((0.92-y)/0.16))",
+      "contact_sha256": "aedf6b5d8cb87b7e02d920db5dcc336eb1b49b573cb8fd65b8cc6f97f3896ade",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 2.265270709991455,
+          "latent_rms": 0.0559779554605484
+        }
+      ]
+    },
+    {
+      "block": 28,
+      "step": 3,
+      "action": "edit",
+      "evidence": "B21 frame 12 warm coat median luma S3/D3/F was 59/92/77, blue ≤3 was 31/4/10%. The lift partly survived, including normal refinement changes, but faded by B23 S3 12 (58, 29%), B25 12 (52, 34%) and B27 12 (52, 33%). B28 S3 01–12 stays at 53–59 with 27–34% near-zero blue versus B1 91–97, B3 79–84. Same preview x96–249 y49–127 below label, R−B≥42, G−B≥8. The flank still looks dull olive brown. In x138–170 y84–103 its median RGB at 12 is 70/43/3 vs B3 12 91/40/4, suggesting a particular loss in red. JPEG and pose affect samples. Sand holds near 101, upper sea is slightly dimmer at 63–67 vs B3 72–74. A receding dark shoreline explains much of the global q05 recovery since B25. B28 01–04 push-off and trailing spray, 05–08 reach and 09–12 forepaw sweeping left under load agree with rightward tracking. Sand lacks stable landmarks for exact slip. Nose x≈.72 and tail x≥.12 with little drift leave room for the next extension.",
+      "preserve": "Keep geometry and tracking, stride, spray, moving waterline, ear and tail motion. Match the first frame. Restore warm shadow separation with similar luma gain to B21 and a little more red in the dull flank. Protect dark muzzle, sunlit fur tips, cool water, foam and foreground shadow.",
+      "prediction": "At B28 12 expect a warm median near 92 before refinement, 75–82 after if B21 attenuation recurs, with clearer golden flank detail and blue ≤3 below 18%. Compare the render and next S3 at matching strides. Stop if separation holds. Watch for a visible exposure pulse, red fringe or gray muzzle. A quick return below 60 with flat brown shading would indicate weak persistence, not a reason to keep raising gain.",
+      "program": "tone: clip(r+0.192+(0.094+0.36*(r-l))*ramp((r-b-0.025)/0.19)), clip(g+0.192+0.18*(g-l)*ramp((r-b-0.025)/0.19)), clip(b+0.192+0.4*(b-l)*ramp((r-b-0.025)/0.19)), ramp(t)*l/(l+0.11)*ramp(l/0.14)*ramp((0.85-l)/0.53)*ramp((1-max(r,max(g,b)))/0.50)*(0.06+0.94*ramp((r-b-0.025)/0.19)*ramp((0.91-y)/0.21))",
+      "contact_sha256": "88fe726a8da6db231feff70f594de0048eb87271ab5b981bc6cb87ad49ebf69f",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 3.2860710620880127,
+          "latent_rms": 0.08685249090194702
+        }
+      ]
+    },
+    {
+      "block": 35,
+      "step": 3,
+      "action": "edit",
+      "evidence": "B28 12 warm median luma S3/D3/F was 57/92/78, blue <=3 was 28/4/10%. The recovery partly survived alongside normal refinement. Right sand also rose from 80 to 98. B30 and B32 S3 12 still read 67 and 65 on fur but B34 12 fell to 56 and B35 01–12 to 52–57 with 26–34% blue <=3. B1 was 91–97 and B3 79–84. Same warm preview crop x96–249 y49–127 excluding label, R-B>=42, G-B>=8. At B35 12 central flank x138–170 y84–103 is olive brown RGB 69/45/2 vs B3 12 91/40/4. Pose and JPEG add uncertainty. Foam and reflected sand are already bright at 233 and 128. B35 01–04 loaded paw sweeps left, 05–09 hind push and extension lead into 09–12 landing with trailing spray. Smooth sand limits slip estimates. Nose x=.74 and tail x>=.08, drawing inward by 12, leave room for a further half stride.",
+      "preserve": "Keep tracking and geometry, leg contacts, spray, moving tail and ears, reflection, muzzle blacks, bright fur tips and foam. Ease from zero. Favor red over green in warm shadows with less overall lift than B28 and exclude cool sand and sea.",
+      "prediction": "B35 12 should reach about 81 on the original warm sample before refinement and about 69–74 after if B28 attenuation recurs, with fewer near-zero blues and a clearer golden flank. Check the render and next comparable S3 for persistence. Stop if separation holds. Red edges, a visible exposure pulse, brightening sand or a return below 60 with flat shading indicate failure. Avoid escalating gain on transient improvements.",
+      "program": "tone: clip(r+0.31+0.36*(r-l)), clip(g+0.146+0.18*(g-l)), clip(b+0.174+0.4*(b-l)), ramp(t)*l/(l+0.11)*ramp(l/0.14)*ramp((0.85-l)/0.53)*ramp((1-max(r,max(g,b)))/0.50)*ramp((r-b-0.025)/0.19)*ramp((0.90-y)/0.20)",
+      "contact_sha256": "706f2f07900c176587407d5eba8d1648901c0b41d80c18f765725f47519ea101",
+      "edits": [
+        {
+          "step": 3,
+          "rgb_mae": 1.3584424257278442,
+          "latent_rms": 0.0613427460193634
+        }
+      ]
+    }
+  ],
+  "car": [
+    {
+      "block": 12,
+      "step": 2,
+      "action": "keep",
+      "evidence": "B11 F12 to B12 S2 01-12 is continuous. In the 352 px previews the red body spans x182-255, then 183-256, 184-259 and 180-258. The left rear tire stays at y148-149 on gravel, joined to its shadow. The right shoulder remains well outside the car. Dust veils the right contact patch and the front tires are hidden. Trees sweep left and the right verge shadow moves outward as the road bends right. The dust tail angles down-right from the rear. No clear reversal or freeze. B12 S2 chroma falls from 39.2 to 34.8, near B11 S2 12 (39.0) and B3 S2 12 (34.6). Clipping rises from 24% to 30% with the dark trees entering on the right, comparable to B6 S2 12 (29%). Bright gravel retains streaks and q95 stays near 219-223. No clear cumulative damage.",
+      "preserve": "Keep the slight change of heading, outward road flow, rear tracking distance, single red car with dark spoiler, connected tire shadows, trailing dust and shifting forest shade.",
+      "prediction": "Expect the bend to carry the camera smoothly right with gravel still visible between the rear wheels and the verge. Recheck if the shoulder reaches a tire, a visible gap opens under it, near-ground flow reverses, or clipped areas spread onto sunlit gravel across comparable views. Leave this block unchanged.",
+      "program": "",
+      "contact_sha256": "669a6b0eb7c54329392cab05fe3085cd777a5a6fd3cf46e52f664608c9bab118",
+      "edits": []
+    },
+    {
+      "block": 14,
+      "step": 2,
+      "action": "edit",
+      "evidence": "B13 F02 to F12 swings from rear to rear three-quarter. B14 S2 01 to 12 continues to near broadside. In 352 px tiles the visible axles separate from roughly 50 to 91 px and the rear hatch almost disappears. The nose points left while dust persists ahead on the left. Upper-right trees move left by about 14-24 px/frame and late gravel texture also tends left. Camera orbit and blurred ground confound true reverse travel, but loss of rear tracking is clear. Visible tires still touch gravel in shadow. Far tires are hidden. S2 chroma 26-30 is close to B13 end 25 and B7 end 30. Clipping 30-35% is mostly dark trees, near B13 32%; bright road retains grain. No tone edit.",
+      "preserve": "Keep B13 exit pose at the seam, the initial turn, red roof and body, black wing, round tires with their contact shadows, moving gravel, dust and forest parallax. Use only current pixels and taper the change through adjacent ground.",
+      "prediction": "Progressively foreshorten the side and lift the nose in projection relative to the rear, giving denoising a cue to recover a rear quarter view. By frame 12 expect projected axle separation around 55-65 px with the front contact higher than the rear. Stop after this block. Check for pinched doors, stretched wheels, separated shadows or bent road. The warp cannot reveal hidden hatch detail or relocate the entire dust trail. Continued broadside motion with dust leading the nose would mean the correction failed.",
+      "program": "x+ramp(t)*ramp((0.40-abs(y-0.57))/0.21)*(0.055*ramp((0.205-abs(x-0.653))/0.19)-0.05*ramp(x/0.30)*ramp((0.58-x)/0.15)),y+ramp(t)*ramp((0.42-abs(y-0.56))/0.23)*ramp((0.40-abs(x-0.50))/0.20)*(0.046-0.064*ramp((x-0.40)/0.26)),1,0",
+      "contact_sha256": "def1f7adac5e10b403de3c722ddf3bf0af24fa4b8c897d35f8e34c28ebd3e0fa",
+      "edits": [
+        {
+          "step": 2,
+          "rgb_mae": 8.957291603088379,
+          "latent_rms": 0.35252848267555237
+        }
+      ]
+    }
+  ],
+  "car2": [
+    {
+      "block": 13,
+      "step": 2,
+      "action": "edit",
+      "evidence": "B12 F12 to B13 S2 01–12: the rear stays near x=.72 as the nose swings left from about .51 to .38 and the projected width increases. At the recent rate the front should reach x=.33–.28 in another half to full block, still clear of the frame. The visible tires and shadow meet pale gravel. A second dusty ridge with a dark base grows from just ahead of the left front tire in 05–06 to the left margin by 12, aligned with travel instead of trailing toward the camera as the right rear plume does. Distant haze may be residual dust, and the far wheels and road edge are obscured. S2 q95 stays near 219–222 and chroma falls from 35 to 25 as dark trees replace sunlit greens, within early variation. No clear global tone fault.",
+      "preserve": "Keep the changing rear three-quarter view, red body, black spoiler, wheel contacts and moving cast shadow, forest parallax, warm daylight and lower-right rear wake. Guide only the exposed road ahead of the nose with clean gravel from B12 F12 sampled progressively down-road, feathered short of the front tire and below the tree line.",
+      "prediction": "By B13 F09–12 the dark leading streak and its low cloud should give way to pale moving gravel between x=.04 and .34. The plume should remain rooted at the rear and widen to camera right. Stop once that separation holds. Reject further transfer if grain sticks, a second road edge appears, contact shadow fades, or the leading streak reforms. Reassess rear visibility and left lead space after the turn.",
+      "program": "0.265+0.46*x-0.40*(y-0.42)-0.036*t,0.474+0.70*(y-0.40)-0.039*t,0.98*ramp((t-0.19)/0.55)*ramp((0.489-0.110*t-x)/0.040)*ramp((y-0.36-0.03*x)/0.088)*ramp((min(0.619+0.034*t,0.596+0.238*x)-y)/0.032),-1",
+      "contact_sha256": "5e76b97e449c92b50f6ab8cf4e0c1a8cc50ad8b878e3a4e847fe7fd6506d01a4",
+      "edits": [
+        {
+          "step": 2,
+          "rgb_mae": 0.8255720138549805,
+          "latent_rms": 0.09368868917226791
+        }
+      ]
+    },
+    {
+      "block": 14,
+      "step": 2,
+      "action": "edit",
+      "evidence": "B13 D09–12 and F09–12 both lose most of the dark leading streak seen in S2, though a pale cloud survives ahead. B14 S2 01–12 shows a new conflict. The rear panel dwindles to a sliver, the two visible tire contacts level out, the lower-right wake disappears and dust gathers directly left of the left-facing nose. The trees sweep sideways as the shadow swings right. At this rate the camera will pass broadside in half a block even though the nose (.37 to .34, projected .32–.31) has room. Wheels still meet gravel. Dust obscures local flow so actual reversal is uncertain. S2 chroma 25–29 and q95 226–232 fit recent B13 and earlier B9 variation. No clear new clipping or texture failure.",
+      "preserve": "Use the adjacent B13 F12 rear three-quarter view while its wheels and silhouette still register. Allow the nose to continue left, then let the rear catch up as the vehicle recedes. Carry its shadow and contact points together, lift the gravel ahead and draw the rear wake down to camera right. Keep the moving forest, nearest gravel, black wing and daylight.",
+      "prediction": "By F08–12 expect a readable rear hatch and spoiler, nose near .34, tail near .62, front contact higher than rear, and dust connected behind. Stop once the view holds. Reject further transfer if a second wheel or shadow appears, ground or dust locks to the car, the treeline doubles, or the view crosses broadside.",
+      "program": "x+(0.10*t+(0.012-0.069*t*t)*ramp((0.54-x)/0.18))*ramp(x/0.28)*ramp((1-x)/0.32),y+t*(0.095*y+0.084*ramp((0.36-x)/0.20)-0.131*ramp((x-0.64)/0.29))*ramp((1-y)/0.26),ramp(t/0.15)*ramp((y-0.303)/0.072)*ramp((0.936-y)/0.08),-1",
+      "contact_sha256": "258125d168d4334071116dfb0360ee8d81c794c8413dab80a405ed832565b5ea",
+      "edits": [
+        {
+          "step": 2,
+          "rgb_mae": 21.241697311401367,
+          "latent_rms": 0.619493842124939
+        }
+      ]
+    }
+  ]
+}

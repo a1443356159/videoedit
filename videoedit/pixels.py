@@ -15,23 +15,25 @@ FUNCS = {"clip": 1, "abs": 1, "ramp": 1, "sin": 1, "cos": 1, "min": 2, "max": 2}
 def parse(program, available):
     if type(program) != str or len(program) > 1500:
         raise ValueError("Expected a short pixel program")
+    program = program.strip()
+    tone = program.startswith("tone:")
     try:
-        node = ast.parse(program.strip(), mode="eval").body
+        node = ast.parse(program.removeprefix("tone:").strip(), mode="eval").body
     except (SyntaxError, RecursionError) as exc:
         raise ValueError("Malformed expression") from exc
-    if (
-        not isinstance(node, ast.Tuple)
-        or len(node.elts) != 4
-        or sum(1 for _ in ast.walk(node)) > 160
-    ):
+    if not isinstance(node, ast.Tuple) or len(node.elts) != 4:
         raise ValueError("Expected four bounded expressions")
-    src = ast.literal_eval(node.elts[-1])
+    count = sum(1 for _ in ast.walk(node))
+    limit = 480 if tone else 160
+    if count > limit:
+        raise ValueError(f"Program uses {count} AST nodes, maximum {limit}. Simplify the expressions.")
+    src = 0 if tone else ast.literal_eval(node.elts[-1])
     if type(src) != int or src not in (0, 1, 2, -1) or abs(src) > available:
         raise ValueError("Invalid source offset")
 
     def valid(n):
         if isinstance(n, ast.Name):
-            return n.id in ("x", "y", "t")
+            return n.id in ("x", "y", "t") or (tone and n.id in ("r", "g", "b", "l", "c"))
         if isinstance(n, ast.Constant):
             return type(n.value) in (float, int) and abs(n.value) <= 10000
         if isinstance(n, ast.UnaryOp):
@@ -46,6 +48,10 @@ def parse(program, available):
             and all(valid(c) for c in n.args)
         )
 
+    if tone:
+        if not all(valid(e) for e in node.elts):
+            raise ValueError("Unsupported tone operation")
+        return node.elts, None
     if not all(valid(e) for e in node.elts[:3]):
         raise ValueError(
             "Unsupported pixel operation. Use only x, y, t and the listed functions. No assignment, u, v, powers or comparisons."
@@ -65,7 +71,10 @@ def apply(program, frames, history):
     exprs, src = parse(program, len(history))
     count, h, w, _ = frames.shape
     y, x = np.ogrid[0:h, 0:w]
-    env = {"x": x.astype("float32") / max(w - 1, 1), "y": y.astype("float32") / max(h - 1, 1)}
+    env = {
+        "x": x.astype("float32") / max(w - 1, 1),
+        "y": y.astype("float32") / max(h - 1, 1),
+    }
 
     def clip(v):
         return np.clip(v, 0, 1)
@@ -95,10 +104,26 @@ def apply(program, frames, history):
     for j, img in enumerate(frames):
         t = j / max(1, count - 1)
         env["t"] = t
+        if src is None:
+            rgb = img.astype("float32") / 255
+            r, g, b = np.moveaxis(rgb, -1, 0)
+            env.update(
+                r=r,
+                g=g,
+                b=b,
+                l=0.2126 * r + 0.7152 * g + 0.0722 * b,
+                c=np.ptp(rgb, axis=2),
+            )
         with np.errstate(all="raise"):
-            u, v, a = [np.broadcast_to(val(e), (h, w)).astype("float32") for e in exprs]
-        if any(not np.isfinite(q).all() or np.max(np.abs(q)) > 1e5 for q in (u, v, a)):
+            fields = [np.broadcast_to(val(e), (h, w)).astype("float32") for e in exprs]
+        if any(not np.isfinite(q).all() or np.max(np.abs(q)) > 1e5 for q in fields):
             raise ValueError("Nonfinite or excessive field")
+        if src is None:
+            alpha = clip(fields[3])[..., None]
+            target = clip(np.stack(fields[:3], axis=-1))
+            out[j] = np.rint(255 * (rgb + alpha * (target - rgb))).astype("uint8")
+            continue
+        u, v, a = fields
         if min(w, h) > 1 and (np.ptp(u) < 1e-4 or np.ptp(v) < 1e-4):
             raise ValueError("Warp collapses an entire spatial dimension")
         ref = img
@@ -106,7 +131,11 @@ def apply(program, frames, history):
             block = history[-abs(src)]
             ref = block[-1 if src < 0 else round(t * (len(block) - 1))]
         sample = cv2.remap(
-            ref, u * (w - 1), v * (h - 1), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101
+            ref,
+            u * (w - 1),
+            v * (h - 1),
+            cv2.INTER_CUBIC,
+            borderMode=cv2.BORDER_REFLECT_101,
         )
         alpha = clip(a)[..., None]
         out[j] = np.rint(alpha * sample + (1 - alpha) * img).astype("uint8")

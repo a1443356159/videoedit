@@ -17,7 +17,15 @@ def load(path):
     return Path(path).read_text(encoding="utf-8-sig")
 
 
-def dispatch(task, out, adapter="self_forcing", parent=None, plan=None, branch_id=None):
+def dispatch(
+    task,
+    out,
+    adapter="self_forcing",
+    parent=None,
+    plan=None,
+    branch_id=None,
+    controller=None,
+):
     out = Path(out).resolve()
     if adapter == "self_forcing":
         module = importlib.import_module("videoedit.adapters.self_forcing")
@@ -25,7 +33,23 @@ def dispatch(task, out, adapter="self_forcing", parent=None, plan=None, branch_i
         module = importlib.import_module(adapter)
     branch = {"id": "baseline", "start": 1}
     prior = None
-    if parent:
+    if controller is not None:
+        if plan or branch_id or adapter != "self_forcing":
+            raise ValueError("Active mode requires a native adapter without candidate branches")
+        branch = {"id": "active", "start": min(controller.blocks) if parent else 1}
+        if parent:
+            parent = Path(parent).resolve()
+            prior = json.loads(load(parent / "receipt.json"))
+            if prior["task"] != task or prior["adapter"] != adapter:
+                raise ValueError("Parent backend or task mismatch")
+            from .timeline import from_receipt
+
+            if any(
+                p["seed"] != task["seed"] or p["prompt"] != task["prompt"]
+                for p in from_receipt(prior)
+            ):
+                raise ValueError("Active mode requires unchanged base seed and prompt")
+    elif parent:
         from .contracts import check_plan, expand
 
         parent = Path(parent).resolve()
@@ -62,7 +86,14 @@ def dispatch(task, out, adapter="self_forcing", parent=None, plan=None, branch_i
         from .timeline import from_receipt, resolve
 
         timeline = resolve(task, branch, from_receipt(prior) if prior else None)
-        module.render(task, dict(branch, timeline=timeline), out, parent)
+        module.render(task, dict(branch, timeline=timeline), out, parent, controller=controller)
+        if controller is not None:
+            branch["edits"] = [
+                {k: item[k] for k in ("block", "step", "program")}
+                for item in controller.memory
+                if item["action"] == "edit"
+            ]
+            save(out / "branch.json", branch)
     else:
         module.render(task, branch, out, parent)
     lengths = []

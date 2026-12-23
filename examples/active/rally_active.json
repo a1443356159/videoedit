@@ -1,0 +1,34 @@
+{
+  "diagnosis": "Replay recorded single-path interventions with fixed base noise.",
+  "state": "Retain the committed base prefix, apply only recorded programs.",
+  "action": "repair",
+  "branches": [
+    {
+      "id": "car",
+      "start": 12,
+      "edits": [
+        {
+          "block": 14,
+          "step": 2,
+          "program": "x+ramp(t)*ramp((0.40-abs(y-0.57))/0.21)*(0.055*ramp((0.205-abs(x-0.653))/0.19)-0.05*ramp(x/0.30)*ramp((0.58-x)/0.15)),y+ramp(t)*ramp((0.42-abs(y-0.56))/0.23)*ramp((0.40-abs(x-0.50))/0.20)*(0.046-0.064*ramp((x-0.40)/0.26)),1,0"
+        }
+      ]
+    },
+    {
+      "id": "car2",
+      "start": 13,
+      "edits": [
+        {
+          "block": 13,
+          "step": 2,
+          "program": "0.265+0.46*x-0.40*(y-0.42)-0.036*t,0.474+0.70*(y-0.40)-0.039*t,0.98*ramp((t-0.19)/0.55)*ramp((0.489-0.110*t-x)/0.040)*ramp((y-0.36-0.03*x)/0.088)*ramp((min(0.619+0.034*t,0.596+0.238*x)-y)/0.032),-1"
+        },
+        {
+          "block": 14,
+          "step": 2,
+          "program": "x+(0.10*t+(0.012-0.069*t*t)*ramp((0.54-x)/0.18))*ramp(x/0.28)*ramp((1-x)/0.32),y+t*(0.095*y+0.084*ramp((0.36-x)/0.20)-0.131*ramp((x-0.64)/0.29))*ramp((1-y)/0.26),ramp(t/0.15)*ramp((y-0.303)/0.072)*ramp((0.936-y)/0.08),-1"
+        }
+      ]
+    }
+  ]
+}
