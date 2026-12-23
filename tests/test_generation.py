@@ -366,3 +366,39 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(report["frames"], 33)
         self.assertEqual(report["edited_blocks"], [2])
         self.assertTrue((video.parent / "render/b0002/latent.pt").exists())
+
+        from videoedit.compare_generation import compare
+        from videoedit.render import dispatch
+        from videoedit.review_page import item, write_page
+
+        with patch.dict(sys.modules, {"videoedit.adapters.sf_model": mock}):
+            sys.modules.pop("videoedit.adapters.self_forcing", None)
+            task = read(video.parent / "render/task.json")
+            baseline = self.root / "raw"
+            dispatch(task, baseline)
+            config = {"recent_blocks": 1, "pixel_gain": 0.5}
+            other = TextToVideo(self.agent, root=self.root, blocks=4, config=config).generate(
+                "native"
+            )
+            self.assertEqual(read(other.parent / "render/b0004/events.json")["kept"], [1, 3])
+            before = read(video.parent / "render/b0002/events.json")["edits"][0]["latent_rms"]
+            after = read(other.parent / "render/b0002/events.json")["edits"][0]["latent_rms"]
+            self.assertAlmostEqual(after / before, 0.5, places=4)
+        pair = video.parent / "pair"
+        compare(video.parent, baseline, pair)
+        self.assertTrue((pair / "revisions.mp4").exists())
+        self.assertTrue(read(pair / "pair.json")["prefix_matches"])
+        (pair / "agent.mp4").write_bytes(video.read_bytes())
+        entry = item(
+            "test",
+            video.parent / "timeline.json",
+            pair / "pair.json",
+            pair,
+            "comparison.mp4",
+            "original.mp4",
+            "agent.mp4",
+        )
+        self.assertEqual(entry["blocks"][1]["start"], 9)
+        self.assertTrue(entry["blocks"][1]["revision"])
+        write_page(pair / "index.html", [entry])
+        self.assertTrue((pair / "index.html").exists())

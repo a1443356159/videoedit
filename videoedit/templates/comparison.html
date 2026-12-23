@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VideoEdit · 同种子对照</title>
+<style>
+:root{color-scheme:dark;--bg:#0d141d;--line:#2c3948;--f:#ecf0f7;--dim:#a4b4c8;--teal:#74e4c6;--gold:#ffb462}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--f);font:15px/1.56 system-ui,"Microsoft Yahei",sans-serif;margin:0 auto;width:min(96vw,1540px);padding:18px 0 52px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:21px;margin:0;font-weight:600} header span{letter-spacing:.14em;color:var(--teal);font:600 14px monospace;margin-right:12px}
+small,summary,.muted{font-size:13px;color:var(--dim)}
+button,select,a{border:1px solid var(--line);color:inherit;background:#172230;padding:6px 13px;font:inherit;border-radius:6px;cursor:pointer;text-decoration:none}
+button:focus-visible,select:focus-visible,button:hover,a:hover{outline:1px solid var(--teal)}
+button[aria-selected="true"]{background:var(--teal);color:#082622}
+nav{justify-content:flex-start;margin:14px 0;gap:6px}
+video{display:block;width:100%;background:black;aspect-ratio:1664/518;border-radius:8px;object-fit:contain}
+.row{margin:12px 0} .tools{display:flex;flex-wrap:wrap;gap:6px}
+#timeline{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin:12px 0}
+#timeline button{padding:0;height:32px;font:13px monospace;background:#243445;color:#e0e8f3;position:relative;min-width:0}
+#timeline .edit{background:#165b50}
+#timeline .history{border-bottom:4px solid #84baff}
+#timeline .revise:before{position:absolute;top:-5px;left:40%;background:var(--gold);width:8px;height:8px;border-radius:50%;content:""}
+#timeline button.active{outline:2px solid white;outline-offset:1px}
+#loc{color:var(--teal);font:600 16px monospace}
+#info{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+h2{font-size:14px;color:var(--dim);margin:0 0 6px;font-weight:500}
+p{margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace;background:#15202c;padding:12px 16px;color:var(--teal);border-radius:8px}
+summary{cursor:pointer}
+@media(max-width:760px){#timeline{grid-template-columns:repeat(8,minmax(0,1fr))}#info{grid-template-columns:1fr}body{font-size:14px}button,a,select{padding:5px 9px}}
+</style>
+<header><h1><span>VIDEOEDIT</span>同种子视频对照</h1><small>左侧为原始生成　右侧为独立 Agent 实时纠错</small></header>
+<nav id="tabs"></nav>
+<video id="player" controls playsinline muted preload="metadata"></video>
+<div class="row">
+<div class="tools">
+<button id="prev">上一帧</button><button id="next">下一帧</button><button id="jump">下次编辑 ↗</button>
+<select aria-label="播放速度" id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select>
+</div>
+<span id="loc"></span><small id="meta"></small>
+</div>
+<div class="row"><small>点击块号查看当时的观测、程序和验收记录</small><small><span style="color:var(--teal)">绿色　像素编辑</span>　<span style="color:#84baff">蓝线　历史工具生效</span>　<span style="color:var(--gold)">橙点　重新生成</span></small></div>
+<div id="timeline"></div>
+<div class="row"><strong id="action"></strong><div class="tools"><a id="base">原始单片</a><a id="corrected">Agent 单片</a></div></div>
+<div id="info"><section><h2>Agent 在去噪时观察到的现象</h2><p id="evidence"></p></section><section><h2>Agent 在生成后的自评</h2><p id="review"></p></section></div>
+<pre id="code"></pre>
+<details><summary>本块回退记录、扩散提示词与实验配置</summary><pre id="more"></pre></details>
+<p id="error" role="alert"></p>
+<script id="series" type="application/json">_DATA_</script>
+<script>
+const $=s=>document.getElementById(s), data=JSON.parse($("series").textContent), v=$("player");
+let shot,cur=-1;
+function button(label,fn,box){
+  let b=document.createElement("button"); b.textContent=label; b.onclick=fn; $(box).append(b);return b
+}
+function loadShot(i) {
+  shot=data[i];cur=-1;
+  [...$("tabs").children].forEach((b,j)=>b.setAttribute("aria-selected",String(i===j)));
+  $("timeline").replaceChildren();$("timeline").style.setProperty("--n",shot.blocks.length);
+  for(const [j,b] of shot.blocks.entries()){
+    const bt=button(j+1,()=>seek(b.start),"timeline");
+    bt.classList.toggle("edit",Boolean(b.program));
+    bt.classList.toggle("revise",Boolean(b.revision));
+    bt.classList.toggle("history",Boolean(b.history?.applied));
+  }
+  $("error").textContent="";
+  v.src=shot.video;v.defaultPlaybackRate=Number($("rate").value);
+  $("base").href=shot.original;$("corrected").href=shot.agent;
+  $("meta").textContent="Seed "+shot.seed+"   ·   "+shot.frames+" 帧   ·   "+shot.fps+" fps";
+  draw(0);
+}
+function draw(n){
+  let i=shot.blocks.findIndex(b=>n<b.end);if(i<0)i=shot.blocks.length-1;
+  $("loc").textContent="B"+(i+1)+"    F"+(n+1)+"    "+(n/shot.fps).toFixed(2)+" s";
+  if(i===cur)return;cur=i;
+  [...$("timeline").children].forEach((x,j)=>x.classList.toggle("active",i===j));
+  let b=shot.blocks[i],h=b.history;
+  $("action").textContent="B"+(i+1)+"   ·   S"+b.step+"   ·   "+(b.program?"像素编辑":b.action==="keep"?"保留预测":"问题未解")+
+    (h?"   ·   "+h.history+(h.applied?" 已生效":" 未生效"):"")+(b.revision?"   ·   已回退一次":"");
+  $("evidence").textContent=b.evidence;$("review").textContent=b.review;
+  $("code").textContent=b.program||"本块未执行像素程序";
+  $("more").textContent=[b.revision||"",shot.prompt,JSON.stringify(shot.settings||"原始默认配置",null,2)].join("\n\n").trim();
+}
+function frame(){return Math.min(shot.frames-1,Math.floor(v.currentTime*shot.fps+1e-4))}
+function seek(n){
+  v.pause();n=Math.min(shot.frames-1,Math.max(0,n));v.currentTime=(n+.02)/shot.fps;draw(n)
+}
+$("prev").onclick=()=>seek(frame()-1);$("next").onclick=()=>seek(frame()+1);
+$("jump").onclick=()=>{let targets=shot.blocks.filter(b=>b.program);seek((targets.find(b=>b.start>frame())||targets[0]||{start:0}).start)};
+$("rate").onchange=e=>v.playbackRate=Number(e.target.value);
+v.onseeked=()=>draw(frame());v.onerror=()=>$("error").textContent="无法读取视频，请确认 HTML 和视频文件在同一目录。";
+function update(){if(!v.paused){draw(frame());requestAnimationFrame(update)}}v.onplaying=update;v.onpause=()=>draw(frame());
+data.forEach((item,i)=>button(item.label,()=>loadShot(i),"tabs"));loadShot(0);
+</script>
+</html>

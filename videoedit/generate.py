@@ -13,13 +13,13 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .client import parse_text, request
+from .experiment import Experiment
 from .generation_protocol import (
     RenderProfile,
     check,
     check_events,
     digest,
     evidence,
-    histories,
     inspect_run,
     read,
 )
@@ -53,6 +53,8 @@ def submit_reply(packet, answer):
         info.get("step", 0),
         RenderProfile(**info["profile"]),
         info["revision"],
+        info.get("experiment"),
+        info["request"],
     )
     tmp = packet.parent / f".{uuid.uuid4().hex}.tmp"
     try:
@@ -108,7 +110,7 @@ def agent_from_env():
 
 
 class Director:
-    def __init__(self, prompt, folder, agent, blocks, seed, profile):
+    def __init__(self, prompt, folder, agent, blocks, seed, profile, experiment):
         self.folder = Path(folder)
         self.agent = agent
         self.blocks = range(1, blocks + 1)
@@ -118,6 +120,7 @@ class Director:
         self.plan = {}
         self.category = "none"
         self.profile = profile
+        self.experiment = experiment
         self.state = {}
         self.revision = None
         self.history = "full"
@@ -154,9 +157,14 @@ class Director:
                 "plan": self.plan,
                 "state": self.state,
                 "current_history": self.history,
-                "next_history_choices": histories(b, self.total, self.category),
+                "next_history_choices": self.experiment.history(b, self.total, self.category),
+                "experiment": self.experiment.data(),
+                "available_pixel_tools": self.experiment.available(self.category, b),
                 "revision": self.revision,
-                "can_revise": self.profile.revision and not self.revision and phase == "review",
+                "can_revise": self.profile.revision
+                and not self.revision
+                and phase == "review"
+                and self.experiment.can_revise(self.category, b),
                 "images": sorted(x.name for x in path.glob("*.jpg")),
                 **(extra or {}),
             }
@@ -172,7 +180,9 @@ class Director:
             system = self.system
             if phase == "predict":
                 system += "\n\nPrediction tool instructions\n" + load(path / "system.md")
-            (path / "system.md").write_text(system, encoding="utf8")
+            (path / "system.md").write_text(
+                system + "\n" + self.experiment.instruction(), encoding="utf8"
+            )
             files = evidence(path)
             (path / "READY").touch()
             print("DIRECTOR", path.resolve(), file=sys.stderr, flush=True)
@@ -180,7 +190,16 @@ class Director:
                 answer = self.agent(path)
                 save(path / "reply.json", answer)
                 check(
-                    answer, phase, b, self.total, self.category, step, self.profile, self.revision
+                    answer,
+                    phase,
+                    b,
+                    self.total,
+                    self.category,
+                    step,
+                    self.profile,
+                    self.revision,
+                    self.experiment,
+                    self.prompt,
                 )
             except (ValueError, SyntaxError, TypeError) as exc:
                 if attempt:
@@ -208,6 +227,7 @@ class Director:
         self.category = self.plan["category"]
         self.task = {
             "id": "directed",
+            "experiment": self.experiment.data(),
             "director": getattr(
                 self.agent,
                 "transport",
@@ -227,7 +247,7 @@ class Director:
     def wants(self, b, s):
         return s == 2 or (s == 3 and self.pending == b)
 
-    def decide(self, run, b, s):
+    def decide(self, run, b, s, *, diagnostics=None):
         if (
             b not in self.blocks
             or b != self.committed + 1
@@ -240,7 +260,10 @@ class Director:
             "predict",
             b,
             s,
-            extra={"previous_metrics": read(metrics) if metrics.exists() else {}},
+            extra={
+                "previous_metrics": read(metrics) if metrics.exists() else {},
+                **(diagnostics or {}),
+            },
             prepare=lambda path: observe(run, b, s, path, self.memory[-6:], ready=False),
         )
         self.pending = b if reply["action"] == "inspect" else None
@@ -308,6 +331,7 @@ class TextToVideo:
         seed=91403,
         renderer=dispatch,
         profile=None,
+        config=None,
     ):
         if profile is None:
             profile = RenderProfile()
@@ -318,6 +342,7 @@ class TextToVideo:
         if renderer is dispatch and profile != RenderProfile():
             raise ValueError("The built-in renderer has fixed timing and capabilities")
         self.profile = profile
+        self.experiment = Experiment.parse(config)
         self.root = Path(root).resolve()
         self.agent = agent if agent is not None else agent_from_env()
         self.blocks, self.seed, self.renderer = blocks, seed, renderer
@@ -328,7 +353,9 @@ class TextToVideo:
         run = self.root / uuid.uuid4().hex
         folder = run / "requests"
         folder.mkdir(parents=True)
-        director = Director(prompt, folder, self.agent, self.blocks, self.seed, self.profile)
+        director = Director(
+            prompt, folder, self.agent, self.blocks, self.seed, self.profile, self.experiment
+        )
         try:
             task = director.start()
             self.renderer(task, run / "render", controller=director)
@@ -351,13 +378,16 @@ def add_arguments(parser):
     parser.add_argument("--root", default="runs")
     parser.add_argument("--blocks", type=int, default=40)
     parser.add_argument("--seed", type=int, default=91403)
+    parser.add_argument("--config", type=Path, help="JSON experiment settings")
     parser.add_argument(
         "--mailbox", action="store_true", help="Attach a running independent director"
     )
 
 
 def run_cli(q):
-    model = TextToVideo(mailbox if q.mailbox else None, root=q.root, blocks=q.blocks, seed=q.seed)
+    model = TextToVideo(
+        mailbox if q.mailbox else None, root=q.root, blocks=q.blocks, seed=q.seed, config=q.config
+    )
     with contextlib.redirect_stdout(sys.stderr):
         out = model.generate(q.prompt)
     print(out, flush=True)

@@ -57,38 +57,63 @@ def ordered(run, lengths):
         yield from files
 
 
-def export(runs, path):
-    import imageio_ffmpeg as ff
-
-    if Path(path).exists():
-        raise FileExistsError(path)
+def export(runs, path, *, labels=None):
     receipts = [json.loads(load(Path(d) / "receipt.json")) for d in runs]
     first = receipts[0]
+    if labels is not None and len(labels) != len(runs):
+        raise ValueError("One caption per stream is required")
     if any(
         r["lengths"] != first["lengths"] or r["task"]["fps"] != first["task"]["fps"]
         for r in receipts
     ):
         raise ValueError("Unaligned runs")
     streams = [ordered(d, first["lengths"]) for d in runs]
+    write_streams(streams, path, first["task"]["fps"], labels)
+
+
+def write_streams(streams, path, fps, labels):
+    import imageio_ffmpeg as ff
+
+    if Path(path).exists():
+        raise FileExistsError(path)
     out = None
     try:
-        for row in zip(*streams, strict=True):
+        for n, row in enumerate(zip(*streams, strict=True)):
             images = []
             for p in row:
                 with Image.open(p) as pic:
                     images.append(pic.convert("RGB"))
             size = sum(i.width for i in images), max(i.height for i in images)
-            canvas = Image.new("RGB", (size[0] + size[0] % 2, size[1] + size[1] % 2))
+            bar = 38 if labels else 0
+            canvas = Image.new(
+                "RGB",
+                (size[0] + size[0] % 2, size[1] + size[1] % 2 + bar),
+                "#131b29" if labels else "black",
+            )
             x = 0
-            for i in images:
-                canvas.paste(i, (x, 0))
+            for k, i in enumerate(images):
+                canvas.paste(i, (x, bar))
+                if labels:
+                    from PIL import ImageDraw
+
+                    draw = ImageDraw.Draw(canvas)
+                    color = "#67e1cd" if k else "#dbe4f4"
+                    draw.rectangle((x + 14, 12, x + 18, 26), fill=color)
+                    draw.text((x + 28, 8), labels[k], fill=color, font_size=18)
+                    draw.text(
+                        (x + i.width - 14, 19),
+                        f"{row[k].parent.parent.name.upper()}    {n / fps:.2f}s",
+                        anchor="rm",
+                        fill="#b7c6db",
+                        font_size=16,
+                    )
                 x += i.width
             if out is None:
                 dims = canvas.size
                 out = ff.write_frames(
                     str(path),
                     dims,
-                    fps=first["task"]["fps"],
+                    fps=fps,
                     codec="libx264",
                     quality=None,
                     macro_block_size=1,

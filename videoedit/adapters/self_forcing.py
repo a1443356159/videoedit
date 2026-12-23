@@ -8,6 +8,9 @@ import cv2
 import numpy as np
 import torch
 
+from videoedit.experiment import Experiment
+from videoedit.motion import motion
+
 from .sf_model import DT, F, Rollout, encode, encode_prompts, load_net, load_vae
 
 
@@ -61,18 +64,38 @@ def render(task, branch, out, prefix=None, controller=None):
     policy = branch.get("history")
     category = task.get("director_category", "none")
     directed = controller is not None and hasattr(controller, "review")
+    settings = Experiment.parse(task.get("experiment")) if directed else Experiment()
     tools = {}
+    material_trace = None
     if directed and category != "none":
         from videoedit.subject import masks
 
         from .palette_history import PaletteHistory
         from .refresh import Refresh
 
-        tools["refresh"] = Refresh({"strength": 1.0, "static": 0.85}, r, vae, category)
-        tools["clean"] = PaletteHistory(
-            {"color_gain": 0.9, "light_gain": 0.55, "color_cap": 14, "light_cap": 22, "blur": 6},
-            vae,
-        )
+        if settings.material_feedback:
+            from videoedit.shot_metrics import MaterialTrace
+
+            material_trace = MaterialTrace()
+
+        if "refresh" in settings.history_tools:
+            tools["refresh"] = Refresh(
+                {"strength": settings.refresh_strength, "static": settings.refresh_static},
+                r,
+                vae,
+                category,
+            )
+        if "clean" in settings.history_tools:
+            tools["clean"] = PaletteHistory(
+                {
+                    "color_gain": settings.color_gain,
+                    "light_gain": settings.light_gain,
+                    "color_cap": 14,
+                    "light_cap": 22,
+                    "blur": 6,
+                },
+                vae,
+            )
     recent, measurements, token_masks = {}, {}, {}
 
     def remember(i, frames):
@@ -135,7 +158,13 @@ def render(task, branch, out, prefix=None, controller=None):
             admission = {"context": kept, "scores": scores}
         refine = None
         if directed:
-            kept = sorted(({1} if b > 1 else set()) | set(range(max(1, b - 5), b)))
+            if material_trace is not None:
+                admission["material"] = {}
+            kept = sorted(
+                ({1} if b > 1 else set()) | set(range(max(1, b - settings.recent_blocks), b))
+            )
+            if len(history) > len(kept):
+                selected = history[:1] + history[-settings.recent_blocks :]
             admission.update(history=controller.history, kept=kept, b=b)
             if controller.history != "full":
                 tool = tools[controller.history]
@@ -166,7 +195,7 @@ def render(task, branch, out, prefix=None, controller=None):
         edits = {e["step"]: e for e in branch.get("edits", []) if e["block"] == b}
         events = []
 
-        def tap(j, z, *, b=b, edits=edits, p=p, tail=tail, events=events):
+        def tap(j, z, *, b=b, edits=edits, p=p, tail=tail, events=events, admission=admission):
             request = controller is not None and controller.wants(b, j)
             if not request and j not in edits and j not in task.get("previews", [2, 3]):
                 return z
@@ -174,8 +203,24 @@ def render(task, branch, out, prefix=None, controller=None):
             x = decode(z)
             raw = u8(x)
             store(p / f"step{j}", raw, (416, 240))
+            diagnostics = {}
+            if material_trace is not None or (
+                request and directed and settings.diagnostics and category != "none"
+            ):
+                soft = masks(raw, category)
+                if material_trace is not None:
+                    stage = f"S{j}"
+                    record = material_trace.measure(stage, raw, soft)
+                    admission["material"][stage] = record
+                    diagnostics["material"] = record
+                if request and settings.diagnostics:
+                    diagnostics["motion"] = motion(raw, soft)
             if request:
-                program = controller.decide(out, b, j)
+                program = (
+                    controller.decide(out, b, j, diagnostics=diagnostics)
+                    if diagnostics
+                    else controller.decide(out, b, j)
+                )
                 if program:
                     edits[j] = {"program": program}
             if j in edits:
@@ -194,6 +239,8 @@ def render(task, branch, out, prefix=None, controller=None):
                     X[-len(raw) :] + torch.tensor(delta, device=X.device) / 255
                 ).clamp(0, 1)
                 dz = (encode(vae, Y.to(DT))[:, -F:] - encode(vae, X.to(DT))[:, -F:]).float()
+                if directed:
+                    dz *= settings.pixel_gain
                 previous_z = z
                 z = (z.float() + dz).to(DT)
                 if directed:
@@ -225,6 +272,14 @@ def render(task, branch, out, prefix=None, controller=None):
         assert len(x) == (9 if b == 1 else 12)
         rgb = u8(x)
         store(p / "frames", rgb)
+        alpha = None
+        if directed and (settings.diagnostics or material_trace is not None) and category != "none":
+            soft = masks(rgb, category)
+            if settings.diagnostics:
+                admission["motion"] = motion(rgb, soft)
+            if material_trace is not None:
+                admission["material"]["final"] = material_trace.measure("final", rgb, soft)
+            alpha = np.rint(255 * soft).astype(np.uint8)
         (p / "events.json").write_text(
             json.dumps(
                 {
@@ -243,6 +298,8 @@ def render(task, branch, out, prefix=None, controller=None):
             vae.model.clear_cache()
             vae.model._feat_map = before_decode
             continue
+        if material_trace is not None:
+            material_trace.commit(b, admission["material"])
         history.append(z)
         history = history[:1] + history[-5:] if len(history) > 6 else history
         torch.save(z.cpu().clone(), p / "latent.pt")
@@ -250,8 +307,9 @@ def render(task, branch, out, prefix=None, controller=None):
         remember(b, x)
         if tools:
             metrics = {}
-            alpha = np.rint(255 * masks(rgb, category)).astype(np.uint8)
-            if b <= 3:
+            if alpha is None:
+                alpha = np.rint(255 * masks(rgb, category)).astype(np.uint8)
+            if b <= 3 and "refresh" in tools:
                 tools["refresh"].anchor(b, z)
             for tool in tools.values():
                 tool.observe(b, rgb, alpha, metrics)

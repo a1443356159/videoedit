@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .active import validate
+from .experiment import Experiment
 from .render import load
 
 STATE = {"identity", "motion", "camera", "material", "risks", "next"}
@@ -38,10 +39,6 @@ class RenderProfile:
         return self.first_frames if b == 1 else self.next_frames
 
 
-def histories(b, total, category):
-    return ["full", "clean", "refresh"] if 5 <= b < total and category != "none" else ["full"]
-
-
 def text_fields(value, keys):
     if (
         not isinstance(value, dict)
@@ -51,17 +48,38 @@ def text_fields(value, keys):
         raise ValueError(f"Expected nonempty text fields {sorted(keys)}")
 
 
-def check(value, phase, block, total, category, step, profile, revision=None):
+def check(
+    value,
+    phase,
+    block,
+    total,
+    category,
+    step,
+    profile,
+    revision=None,
+    experiment=None,
+    request=None,
+):
+    experiment = Experiment.parse(experiment)
     if not isinstance(value, dict):
         raise TypeError("Expected one JSON object")
     if phase == "plan":
         text_fields(value, {"action", "prompt", "plan", "category"})
+        if experiment.literal_prompt and value["prompt"] != request:
+            raise ValueError("Copy request verbatim into prompt")
         choices = ["none", "dog", "horse", "car"] if profile.subject_tools else ["none"]
         if value["action"] != "render" or value["category"] not in choices:
             raise ValueError(f"Expected render and one category from {choices}")
     elif phase == "predict":
         validate(value, block, step)
         code = value["program"].strip()
+        if value["action"] == "edit":
+            kind = code.split(":", 1)[0] if ":" in code else "geometry"
+            if (
+                kind not in experiment.available(category, block)
+                or step not in experiment.edit_steps
+            ):
+                raise ValueError("Tool or edit step disabled by experiment")
         if code.startswith(("surface:", "memory:")):
             if category == "none" or code.split(":")[1] != category:
                 raise ValueError("Use only the planned subject class")
@@ -82,11 +100,15 @@ def check(value, phase, block, total, category, step, profile, revision=None):
         )
         text_fields(value.get("state"), STATE)
         actions = ["abort", "finish" if block == total else "continue"]
-        if profile.revision and not revision:
+        if profile.revision and not revision and experiment.can_revise(category, block):
             actions.append("revise")
         if value["action"] not in actions:
             raise ValueError(f"Choose one action from {actions}")
-        choices = histories(block, total, category) if value["action"] == "continue" else ["full"]
+        choices = (
+            experiment.history(block, total, category)
+            if value["action"] == "continue"
+            else ["full"]
+        )
         if value["history"] not in choices:
             raise ValueError(f"History choices: {choices}")
     else:
@@ -101,6 +123,11 @@ def check_events(events, b, task, decision, history, count):
         count,
     ):
         raise ValueError("Renderer did not follow the requested block, seed, history or duration")
+    if "kept" in events:
+        window = Experiment.parse(task.get("experiment")).recent_blocks
+        expected = sorted(({1} if b > 1 else set()) | set(range(max(1, b - window), b)))
+        if events["kept"] != expected:
+            raise ValueError("Renderer did not use the configured history window")
     edits = events["edits"]
     if not isinstance(edits, list) or len(edits) != int(decision["action"] == "edit"):
         raise ValueError("Missing or unsolicited pixel edit")
@@ -140,6 +167,7 @@ def inspect_run(run, video):
     receipt = read(render / "receipt.json")
     task = read(render / "task.json")
     profile = RenderProfile(**task["profile"])
+    experiment = Experiment.parse(task.get("experiment"))
     total = task["blocks"]
     lengths = [profile.frames(b) for b in range(1, total + 1)]
     if receipt["task"] != task or receipt["lengths"] != lengths or task["fps"] != profile.fps:
@@ -182,7 +210,9 @@ def inspect_run(run, video):
             revision,
         ):
             raise ValueError("Incorrect state or revision carried forward")
-        check(reply, phase, b, total, category, step, profile, revision)
+        if info.get("experiment") != task.get("experiment"):
+            raise ValueError("Experiment changed mid-run")
+        check(reply, phase, b, total, category, step, profile, revision, experiment, task["goal"])
         cursor += 1
         return reply, info, packet
 

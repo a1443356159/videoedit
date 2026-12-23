@@ -1,0 +1,6 @@
+{
+  "literal_prompt": true,
+  "diagnostics": true,
+  "preserve_dynamics": true,
+  "material_feedback": true
+}

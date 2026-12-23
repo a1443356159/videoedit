@@ -19,7 +19,18 @@ video = model.generate("镜头沿海岸平移，跟拍一只湿毛金毛犬向�
 | `videoedit generate --mailbox "提示词"` | 由独立子 Agent 用文件接入，配合 `videoedit reply` |
 | `videoedit verify-generation <运行目录>` | 复查决策、实际写回、回退、帧数和文件完整性 |
 
-当前内置在线后端为 Self Forcing。每块最多退回一次未提交的草稿，沿用原噪声，须写新纠错程序。新版闭环用 CPU 替身测试了协议和采样器控制流，真实长视频效果还需验证。以下历史实验使用不同入口，不能据此估计新系统的效果。
+当前内置在线后端为 Self Forcing。每块最多退回一次未提交的草稿，沿用原噪声，须写新纠错程序。真实在线试跑已经覆盖海滩奔犬和林道赛车。下面的历史实验使用不同入口。
+
+## 配对和消融
+
+每次运行可用 `--config` 选择[实验设置](examples/generation/)，也可传 `TextToVideo(config={"recent_blocks": 2, "history_tools": []})`。所有设置都写入证据包并在验收时复核。参见[配对、超参数、网络恢复与逐帧审片](docs/ablations.md)。
+
+```bash
+python -m videoedit.compare_generation "$RUN" "$RUN/raw"
+python -m videoedit.compare_generation "$RUN" "$RUN/raw" "$RUN/pair"
+```
+
+第一条生成同扩散文本、同种子的原始对照。第二条校验并导出左原始、右 Agent 的同步视频，发生回退时附上草稿和重做结果的慢放。请保留完整运行目录以便核验。
 
 ## 研究与消融
 
