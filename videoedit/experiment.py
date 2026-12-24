@@ -34,8 +34,13 @@ class Experiment:
     lookahead: int = 0
     scan_stride: int = 0
     segment_frames: int = 0
+    writeback: str = "base"
 
     def __post_init__(self):
+        if self.writeback not in ("base", "spatial", "feedback", "bounded"):
+            raise ValueError("Unknown pixel writeback method")
+        if self.writeback in ("feedback", "bounded") and self.pixel_gain != 1:
+            raise ValueError("Feedback is calibrated for unit pixel_gain")
         for value in (self.scan_stride, self.segment_frames):
             if type(value) is not int or not 0 <= value <= 6:
                 raise ValueError("Expected 0 (disabled) or 1..6 frames")
@@ -117,7 +122,8 @@ class Experiment:
         return {
             k: list(v) if isinstance(v, tuple) else v
             for k, v in asdict(self).items()
-            if v or k not in ("scan_stride", "segment_frames")
+            if (v or k not in ("scan_stride", "segment_frames"))
+            and (k != "writeback" or v != "base")
         }
 
     def available(self, category, b, missing_masks=None):

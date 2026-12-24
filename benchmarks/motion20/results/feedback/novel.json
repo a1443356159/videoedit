@@ -1,0 +1,109 @@
+{
+  "ice": {
+    "seed": 31519,
+    "prompt": "A single speed skater in a deep red racing suit and a white helmet glides fast toward screen right around an outdoor ice oval, pushing alternately with long smooth strides. A continuous true side tracking shot keeps the entire athlete, both skates and a little clear ice ahead in view. Fence posts slide left and a soft reflection tracks the blades. Cold natural light.",
+    "p1": {
+      "program": "x+(.029*ramp(t*3)-.069*ramp((t-.33)*1.62))*ramp((y-.62)*5)*ramp((.56-x)*12)*ramp((x-.20)*6),y+.024*ramp((y-.65)*5)*ramp((.56-x)*12)*ramp((x-.24)*6)*ramp((1-y)*9)*ramp((t-.24)*3.1)*ramp((1-t)*2.8),1,0",
+      "why": "围栏已向左掠过，但两只冰刀连续平放且间距几乎不变。随摆臂让后脚先向后蹬，再略提起收向支撑脚，落冰时保留两刀间距。保留原有上身摆动和冰面滑行。"
+    },
+    "independent": {
+      "program": "x+(.055*ramp(t*2.35)-.083*ramp((t-.44)*1.82))*ramp((y-.60)*4.5)*ramp((.56-x)*11)*ramp((x-.20)*6),y+(.196-.33*x)*ramp((y-.61)*6)*ramp((.557-x)*11)*ramp((x-.18)*6)*ramp((1-y)*6)*ramp(1-abs(t-.665)*3.1),1,0",
+      "why": "后脚随摆臂向后蹬远，回收时先抬脚跟，再让冰刀落回冰面。支撑脚继续贴冰滑行，保留上身和围栏原有运动。"
+    },
+    "feedback": {
+      "program": "x+(.024*ramp(t*3.4)-.054*ramp((t-.29)*1.55))*ramp((y-.60)*5)*ramp((.581-x)*11)*ramp((x-.20)*6),y+.023*ramp((y-.63)*5)*ramp((.58-x)*11)*ramp((x-.24)*6)*ramp((1-y)*9)*ramp((t-.18)*3.1)*ramp((1-t)*2.7),1,0",
+      "why": "首版让后脚在下一段继续蹬伸，但收腿落冰时后刀变短，靠支撑脚太近。减小蹬出和收回幅度，让提脚稍早开始，位移从膝下渐增并覆盖更多刀尖，留出两刀之间的空隙。"
+    },
+    "judge": {
+      "rank": [
+        [
+          "independent"
+        ],
+        [
+          "p1",
+          "feedback"
+        ],
+        [
+          "off"
+        ]
+      ],
+      "passed": [
+        "independent",
+        "p1",
+        "feedback"
+      ],
+      "reason": "独立重写的蹬伸和回收最明显。原始的双脚长时间贴冰。",
+      "sha256": "6d58526ac64b9824ccc8a71f3239253f5f5dce4e5a0e6ac778e8fd65cd235e51"
+    },
+    "audit": {
+      "rank": [
+        [
+          "independent",
+          "feedback"
+        ],
+        [
+          "p1"
+        ],
+        [
+          "off"
+        ]
+      ],
+      "passed": [
+        "independent",
+        "feedback"
+      ],
+      "reason": "独立与反馈重写的蹬伸、摆臂连贯。首版后刀突然立起。",
+      "sha256": "057a20f6c3c22301bdc108bdaff252fd7f7c066ad793999f57b75864a5fe1c6f"
+    }
+  },
+  "kayak": {
+    "seed": 31520,
+    "prompt": "One paddler in a bright yellow jacket and a single red kayak paddles steadily to the left along a calm tree-lined canal, alternating sides with a double-ended paddle. A continuous low parallel tracking shot keeps the entire hull visible from the side, with space ahead of the bow. Gentle ripples spread behind the stern, the wooded bank slides right. Natural morning light.",
+    "p1": {
+      "program": "x+(.044*ramp((y-.18)*5)*ramp((x-.10)*4)-.009)*ramp(t)*ramp(6*x)*ramp(12-12*x),y+.040*(x-.60)*ramp(t)*ramp((y-.38)*6)*ramp((1-y)*9)*ramp((x-.12)*4),1,0",
+      "why": "艇尾和桨叶逐渐逼近右边缘，艇身斜向纵深。将艇、桨和近水倒影缓慢向左带回，略抬艇尾、降低艇首以减小画面倾斜。让远岸继续向右滑，保留原有划桨和水波。"
+    },
+    "independent": {
+      "program": "x+(.074*ramp((y-.12)*4)*ramp((x-.10)*4.6)-.016)*(.35*t+.65*ramp(t))*ramp(x*8)*ramp((1-x)*9),y+.118*(x+.054*t-.612)*ramp(t)*ramp((y-.37)*6)*ramp((1-y)*9)*ramp((x-.08)*4),1,0",
+      "why": "艇尾和右桨靠近画面边缘，艇首逐渐远离镜头。把整艇、划手和近处水纹一起缓缓左移，略抬艇尾、压低艇首，让船身更接近侧面。远岸向右滑动，桨叶保留原有起落。"
+    },
+    "feedback": {
+      "program": "x+(.064*ramp(5*y-.92)*ramp(4*x-.4)-.009)*ramp(t)*ramp(min(6*x,12-12*x)),y+(.053*(x-.62)*t+.043*ramp(5*x-3.3)*ramp(2*t-1)*ramp(6.2-8*y))*ramp(min(6*y-2.2,9-9*y))*ramp(2.5*x),1,0",
+      "why": "首版艇尾余量在后两段又缩小，回桨时右桨叶多次贴近红色艇缘。略加大艇与近水的左移，保持远岸右移。在原有出水阶段顺势抬高右桨叶，给下一次划水留出空间。"
+    },
+    "judge": {
+      "rank": [
+        [
+          "feedback",
+          "independent"
+        ],
+        [
+          "p1",
+          "off"
+        ]
+      ],
+      "passed": [],
+      "reason": "两种重写更接近侧面，均难确认双侧交替入水。",
+      "sha256": "191e0eb2150b25212ca1347b9ade9d055773c542cc96fecd694474877b45cce4"
+    },
+    "audit": {
+      "rank": [
+        [
+          "off"
+        ],
+        [
+          "p1"
+        ],
+        [
+          "feedback"
+        ],
+        [
+          "independent"
+        ]
+      ],
+      "passed": [],
+      "reason": "原始船身完整。两种重写的船尾逐渐出画，独立版持续更久。均缺可信的交替划桨。",
+      "sha256": "fc161611c1b04ba80cd4021caee8bfdb9333c6a7f21d1436ec427a106a9a785b"
+    }
+  }
+}

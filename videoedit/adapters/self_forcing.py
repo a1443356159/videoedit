@@ -99,7 +99,7 @@ def speculate(r, base, seed, history, vae, decode, b, count, path, recent):
 
 
 @torch.inference_mode()
-def render(task, branch, out, prefix=None, controller=None):
+def render(task, branch, out, prefix=None, controller=None, *, weights=None, probe=None):
     start = branch["start"]
     out = Path(out)
     seed = branch.get("seed", task["seed"])
@@ -108,9 +108,15 @@ def render(task, branch, out, prefix=None, controller=None):
     for i, d in enumerate(periods):
         if d["prompt"] != task["prompt"]:
             prompts[str(i)] = d["prompt"]
-    texts = encode_prompts(prompts)
-    r = Rollout(load_net(), texts["base"], seed)
-    vae = load_vae()
+    if weights is None:
+        texts = encode_prompts(prompts)
+        r = Rollout(load_net(), texts["base"], seed)
+        vae = load_vae()
+    else:
+        # Share only frozen parameters and text. Always rebuild KV, scheduler and decoder state.
+        net, vae, embeddings = weights
+        texts = {k: embeddings[v] for k, v in prompts.items()}
+        r = Rollout(net, texts["base"], seed)
     vae.model.clear_cache()
     history, tail = [], []
     anchors, memories = [], {}
@@ -386,17 +392,39 @@ def render(task, branch, out, prefix=None, controller=None):
                 Y[-len(raw) :] = (
                     X[-len(raw) :] + torch.tensor(delta, device=X.device) / 255
                 ).clamp(0, 1)
-                dz = (encode(vae, Y.to(DT))[:, -F:] - encode(vae, X.to(DT))[:, -F:]).float()
+                ycode = encode(vae, Y.to(DT))[:, -F:]
+                dz = (ycode - encode(vae, X.to(DT))[:, -F:]).float()
                 if directed:
                     dz *= settings.pixel_gain
                 previous_z = z
                 z = (z.float() + dz).to(DT)
-                if directed:
+                mode = settings.writeback if directed else branch.get("writeback", "base")
+                if probe is not None or mode != "base":
+                    from .writeback import refine as adjust
+
+                    def inspect(candidate):
+                        vae.model.clear_cache()
+                        vae.model._feat_map = [
+                            v.clone() if torch.is_tensor(v) else v for v in saved
+                        ]
+                        return decode(candidate)
+
+                    started = time.monotonic()
+                    z = adjust(
+                        mode, previous_z, z, X, Y, len(raw), ycode, inspect,
+                        lambda pixels: encode(vae, pixels.to(DT))[:, -F:],
+                    )
+                    if probe is not None:
+                        probe.writeback(
+                            b, j, previous_z, z, x.float(), Y[-len(raw):], inspect(z), started
+                        )
+                if directed or mode != "base":
                     # Report the actual change after model-precision rounding.
                     dz = z.float() - previous_z.float()
                 events.append(
                     {
                         "step": j,
+                        **({"writeback": mode} if mode != "base" else {}),
                         **({"program": program} if directed else {}),
                         "rgb_mae": float(np.abs(delta).mean()),
                         "latent_rms": dz.square().mean().sqrt().item(),
@@ -428,6 +456,8 @@ def render(task, branch, out, prefix=None, controller=None):
         if directed:
             before_decode = [v.clone() if torch.is_tensor(v) else v for v in vae.model._feat_map]
         x = decode(z)
+        if probe is not None:
+            probe.final(b, x)
         assert len(x) == (9 if b == 1 else 12)
         rgb = u8(x)
         store(p / "frames", rgb)
