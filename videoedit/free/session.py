@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import time
 from pathlib import Path
 
 import numpy as np
@@ -92,7 +93,35 @@ class Session:
     def latent(self, name, b):
         return self.backend.load(self._path(name, b)).float().cpu().numpy()[0].copy()
 
-    def render(self, name, end, source=None, start=None, hook=None, steps=(1, 2, 3, 4)):
+    def _event(self, kind, **fields):
+        with (self.root / "events.jsonl").open("a", encoding="utf8") as f:
+            print(json.dumps(dict(at=time.time(), kind=kind, **fields)), file=f)
+
+    def detail(self, rgb, mask, strength=1.0):
+        from .methods import edit
+
+        out = edit(rgb, mask, strength)
+        self._event("detail", **getattr(self, "_active", {}))
+        return out
+
+    def transfer(self, rgb, aligned, mask, strength=1.0):
+        from .methods import edit
+
+        out = edit(rgb, mask, strength, aligned)
+        self._event("transfer", **getattr(self, "_active", {}))
+        return out
+
+    def render(
+        self,
+        name,
+        end,
+        source=None,
+        start=None,
+        hook=None,
+        steps=(1, 2, 3, 4),
+        *,
+        history=None,
+    ):
         if (self.root / "final.json").exists():
             raise RuntimeError("Selection closed")
         name = name_of(name)
@@ -110,6 +139,10 @@ class Session:
             raise ValueError("Unknown denoising step")
         if end - start + 1 > self.remaining:
             raise ValueError(f"Need {end - start + 1} blocks but {self.remaining} left")
+        if history is not None and (
+            not callable(history) or not hasattr(self.backend, "plan")
+        ):
+            raise ValueError("This backend needs a supported history callback")
         p = self.root / name
         p.mkdir(exist_ok=False)
         owners = prior[: start - 1]
@@ -123,13 +156,32 @@ class Session:
         }
         put(p / "branch.json", data)
         parents = [self._path(source, b) for b in range(1, start)]
+        timer = time.perf_counter()
         self.backend.restore(parents, self.seed)
+        self._event("restore", branch=name, seconds=time.perf_counter() - timer)
         for b in range(start, end + 1):
+            if history is not None:
+                ids = tuple(sorted({1, *range(max(1, b - 5), b)})) if b > 1 else ()
+                self.backend.plan(b, ids, history(b, ids), parents)
             self._used += 1
             put(self._usage, self._used)
             path = p / f"b{b:04}"
             path.mkdir()
-            self.backend.block(path, b, hook, steps)
+            self._active = {"branch": name, "block": b}
+            timer = time.perf_counter()
+            ok = False
+            try:
+                self.backend.block(path, b, hook, steps)
+                ok = True
+            finally:
+                self._event(
+                    "compute",
+                    **self._active,
+                    ok=ok,
+                    seconds=time.perf_counter() - timer,
+                )
+                self._active = {}
+            parents.append(path)
             owners.append(name)
             data["end"] = b
             put(p / "branch.json", data)
@@ -196,3 +248,4 @@ class Session:
             raise FileExistsError("Already finished")
         self.export(name, self.root / "final.mp4")
         put(self.root / "final.json", {"name": name, "used": self._used})
+        self._event("submitted", branch=name, used=self._used)

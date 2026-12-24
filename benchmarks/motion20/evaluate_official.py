@@ -23,7 +23,21 @@ def sha(path):
 
 
 def prepare(root, work, ids):
-    files = {}
+    if root.is_file():
+        manifest = json.loads(root.read_text(encoding="utf8"))
+        if set(manifest) != set(ids) or len(ids) != len(set(ids)):
+            raise ValueError("Expected every file in the manifest exactly once")
+        videos = {}
+        for key in ids:
+            entry = manifest[key]
+            if not key.isalnum() or not key.isascii():
+                raise ValueError("Use distinct alphanumeric video IDs")
+            path = (root.parent / entry["path"]).resolve(strict=True)
+            if path.suffix != ".mp4" or sha(path) != entry["sha256"]:
+                raise ValueError(f"File checksum mismatch for {key}")
+            videos[f"{key}.mp4"] = path
+        return link_inputs(work, videos)
+    videos = {}
     for key in ids:
         pair = root / "pairs" / key
         p = json.loads((pair / "pair.json").read_text())
@@ -42,13 +56,22 @@ def prepare(root, work, ids):
             if sha(path) != expected:
                 raise ValueError(f"Mismatch {path}")
             name = f"{key}-{i}.mp4"
-            files[name] = expected
-            for sub in ("whole", "filtered_clips"):
-                link = work / sub / name
-                link.parent.mkdir(exist_ok=True, parents=True)
-                if link.is_symlink() and link.resolve() == path.resolve():
-                    continue
-                link.symlink_to(path.resolve())
+            videos[name] = path
+    return link_inputs(work, videos)
+
+
+def link_inputs(work, videos):
+    files = {name: sha(path) for name, path in videos.items()}
+    previous = work / "videos.json"
+    if previous.is_file() and json.loads(previous.read_text()) != files:
+        raise ValueError("Changed batch inputs. Use a fresh work directory.")
+    for name, path in videos.items():
+        for sub in ("whole", "filtered_clips"):
+            link = work / sub / name
+            link.parent.mkdir(exist_ok=True, parents=True)
+            if link.is_symlink() and link.resolve() == path.resolve():
+                continue
+            link.symlink_to(path.resolve())
     for sub in ("whole", "filtered_clips"):
         if {p.name for p in (work / sub).glob("*.mp4")} != set(files):
             raise ValueError("Unexpected batch membership. Use a fresh work directory.")

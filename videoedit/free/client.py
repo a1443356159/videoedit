@@ -33,6 +33,28 @@ def call(args):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("--methods", "--example"):
+        items = json.loads((HOME / "methods.json").read_text(encoding="utf8"))
+        key = sys.argv[2] if len(sys.argv) >= 3 else None
+        field = "example" if sys.argv[1] == "--example" else "method"
+        if key is None:
+            for label, item in items.items():
+                print(label, item["symptom"], "(code)" if "example" in item else "")
+        else:
+            print(items.get(key, {}).get(field, "No matching entry"))
+        with (HOME / "access.jsonl").open("a", encoding="utf8") as f:
+            print(
+                json.dumps(
+                    {
+                        "at": time.time(),
+                        "key": key,
+                        "field": field if key else "index",
+                        "hit": key is None or field in items.get(key, {}),
+                    }
+                ),
+                file=f,
+            )
+        return
     cfg = json.loads((HOME / "connection.json").read_text(encoding="utf-8-sig"))
     host, path = cfg["host"], cfg["path"]
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", host) or not re.fullmatch(

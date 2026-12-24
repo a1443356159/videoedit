@@ -7,6 +7,7 @@ import torch
 from ..adapters.self_forcing import prefill, store, u8
 from ..adapters.sf_model import (
     DT,
+    TOKENS,
     F,
     Rollout,
     encode,
@@ -14,6 +15,7 @@ from ..adapters.sf_model import (
     load_net,
     load_vae,
 )
+from .methods import selection
 from .session import change, digest, put
 
 
@@ -30,6 +32,7 @@ class Wan:
         self.emb = encode_prompts({"p": prompt})["p"]
         self.r = Rollout(load_net(), self.emb, 0)
         self.vae = load_vae()
+        self.aux = None
 
     def load(self, folder):
         return torch.load(folder / "latent.pt", map_location="cuda", weights_only=True)
@@ -58,6 +61,7 @@ class Wan:
 
     @torch.inference_mode()
     def restore(self, folders, seed):
+        self.pending = None
         self.r.seed = seed
         self.vae.model.clear_cache()
         self.history = []
@@ -65,6 +69,43 @@ class Wan:
         for f in folders:
             z = self.load(f)
             self._append(z, self._decode(z))
+
+    def plan(self, b, ids, request, parents):
+        from .history import prepare
+
+        self.pending = None
+        if request:
+            selected = selection(request, b, ids)
+            self.pending = prepare(
+                request, selected, tuple(parents), self.load, self.r.kv, (F, TOKENS), DT
+            )
+        elif request is not None and request != {}:
+            raise ValueError("History callback must return a dict or None")
+
+    def _context(self):
+        from .history import install
+
+        plan, self.pending = self.pending, None
+        if plan is None:
+            return self.history, prefill(self.r, self.history, self.emb), None, {}
+        reads, patch, alt, trace = plan
+        pos = install(self.r, self.emb, reads, patch, prefill, F * TOKENS)
+        if not alt:
+            return reads, pos, None, trace
+        refs, alpha, steps = alt
+        if self.aux is None:
+            self.aux = Rollout(self.r.net, self.emb, self.r.seed)
+        aux_pos = prefill(self.aux, refs, self.emb)
+        trace["extra_predictions"] = 0
+
+        def refine(s, x, t, clean):
+            if s not in steps:
+                return clean
+            other = self.aux.predict(x, t, aux_pos)
+            trace["extra_predictions"] += 1
+            return torch.lerp(clean.float(), other.float(), alpha).to(clean.dtype)
+
+        return reads, pos, refine, trace
 
     def _write_rgb(self, z, x, raw, goal):
         before = torch.cat(self.tail + [x])[-33:].float()
@@ -84,9 +125,9 @@ class Wan:
 
     @torch.inference_mode()
     def block(self, path, b, hook, steps):
-        seen = [identify(z) for z in self.history]
         r = self.r
-        pos = prefill(r, self.history, self.emb)
+        reads, pos, refine, intervention = self._context()
+        seen = [identify(z) for z in reads]
         edits = []
 
         def tap(s, z):
@@ -129,7 +170,7 @@ class Wan:
             )
             return new
 
-        z = r.sample(pos, tap, noise_index=b - 1)
+        z = r.sample(pos, tap, noise_index=b - 1, refine=refine)
         if not torch.isfinite(z).all():
             raise ValueError("Non-finite final latent")
         x = self._decode(z)
@@ -145,6 +186,7 @@ class Wan:
                 "block": b,
                 "seed": r.seed,
                 "history": seen,
+                "intervention": intervention,
                 "edits": edits,
                 "latent": identify(z),
                 "rgb": digest(rgb),

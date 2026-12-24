@@ -61,7 +61,7 @@ def main(path):
         put(folder / "done.json", {"ok": ok, "remaining": api.remaining})
         print(key, ok, api.remaining, flush=True)
         activity = time.monotonic()
-    if (root / "data" / "final.json").is_file():
+    if task.get("audit", 0) and (root / "data" / "final.json").is_file():
         name = read(root / "data" / "final.json")["name"]
         # Never expose audit frames through the generation API.
         target = root / "audit"
