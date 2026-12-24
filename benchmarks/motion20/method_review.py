@@ -15,6 +15,22 @@ def read(p):
     return json.loads(p.read_text(encoding="utf8"))
 
 
+def save_sheet(path, pixels):
+    # OpenCV's narrow Windows pathname API can silently fail in Unicode directories.
+    ok, data = cv.imencode(".jpg", pixels, [cv.IMWRITE_JPEG_QUALITY, 95])
+    if not ok:
+        raise OSError(f"Could not encode {path.name}")
+    path.write_bytes(data.tobytes())
+
+
+def complete(folder):
+    expected = [folder / f"blocks-{b:02}-{b + 3:02}.jpg" for b in range(1, 33, 4)]
+    return all(
+        p.is_file() and p.stat().st_size
+        for p in [*expected, folder / "comparison.mp4", folder / "prompt.txt"]
+    )
+
+
 def panel(ims, frame, width=544, labels="WXYZ"):
     h = round(width * 480 / 832)
     h += h % 2
@@ -128,10 +144,9 @@ def prepare(root, key, *, publish=False):
                         1,
                         cv.LINE_AA,
                     )
-                cv.imwrite(
-                    str(packet / f"blocks-{b - 2:02}-{b + 1:02}.jpg"),
+                save_sheet(
+                    packet / f"blocks-{b - 2:02}-{b + 1:02}.jpg",
                     np.vstack([header, *sheets]),
-                    [cv.IMWRITE_JPEG_QUALITY, 95],
                 )
                 sheets.clear()
     finally:
@@ -139,6 +154,8 @@ def prepare(root, key, *, publish=False):
             enc.close()
         for cap in handles:
             cap.release()
+    if not complete(packet):
+        raise OSError("Incomplete review packet")
     return packet
 
 

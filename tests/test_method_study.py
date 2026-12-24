@@ -11,9 +11,10 @@ import numpy as np
 STUDY = Path(__file__).resolve().parents[1] / "benchmarks" / "motion20"
 sys.path.insert(0, str(STUDY))
 import method_suite as suite
-from method_calibration import calibrate, reference
+from method_calibration import calibrate, reference, rolloff, tail_pressure
 from method_judge import unblind, verdict
 from method_report import aggregate, clean_frames, pairs, scores
+from method_review import complete, save_sheet
 from method_run import cases, put
 
 
@@ -31,6 +32,21 @@ def ratings():
 
 
 class StudyTests(unittest.TestCase):
+    def test_unicode_packet_is_complete(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "长视频"
+            dest.mkdir()
+            (dest / "prompt.txt").write_text("a video")
+            (dest / "comparison.mp4").write_bytes(b"fixture")
+            self.assertFalse(complete(dest))
+            for b in range(1, 33, 4):
+                path = dest / f"blocks-{b:02}-{b + 3:02}.jpg"
+                save_sheet(path, np.full((13, 19, 3), 127, np.uint8))
+                self.assertTrue(path.read_bytes().startswith(b"\xff\xd8"))
+            self.assertTrue(complete(dest))
+            path.write_bytes(b"")
+            self.assertFalse(complete(dest))
+
     def test_counts(self):
         self.assertEqual(len(cases()), 24)
         self.assertEqual(
@@ -126,6 +142,24 @@ class StudyTests(unittest.TestCase):
             suite.evaluate(args, "m01")
             self.assertEqual(judge.call_count, 2)
             judge.assert_called_with(args.out, "m01", False, n=2)
+
+    def test_range_control(self):
+        neutral = np.full((4, 48, 72, 3), 130, np.uint8)
+        mask = np.zeros(neutral.shape[:-1], dtype="float32")
+        mask[:, :, 12:58] = 1.0
+        target = tail_pressure(neutral, mask)
+        image = neutral.copy()
+        image[..., 0] = 3
+        image[..., 2] = 255
+        self.assertTrue(
+            np.array_equal(rolloff(image, mask, tail_pressure(image, mask)), image)
+        )
+        corrected = rolloff(image, mask, target)
+        self.assertTrue(np.array_equal(image[mask == 0], corrected[mask == 0]))
+        self.assertTrue(np.array_equal(image[..., 1], corrected[..., 1]))
+        self.assertGreater(corrected[..., 0].mean(), 3)
+        self.assertLess(corrected[..., 2].mean(), 255)
+        self.assertTrue(np.array_equal(rolloff(neutral, mask, target), neutral))
 
     def test_material_bounds(self):
         rng = np.random.default_rng(147)

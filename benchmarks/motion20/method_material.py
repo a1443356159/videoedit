@@ -6,7 +6,7 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 import torch
-from method_calibration import calibrate, diagnostics, reference
+from method_calibration import calibrate, diagnostics, reference, rolloff, tail_pressure
 
 from videoedit.adapters.self_forcing import u8
 from videoedit.free.session import Session, put, read
@@ -66,7 +66,7 @@ def measure(rgb, prob):
     ]
 
 
-def test(raw, folder, cat, start, length, calibrating=False):
+def test(raw, folder, cat, start, length, calibrating=False, tails=False):
     cfg = read(raw / "task.json")
     task = {
         "prompt": cfg.get("goal", cfg.get("prompt")),
@@ -114,8 +114,12 @@ def test(raw, folder, cat, start, length, calibrating=False):
     jpeg = read_frames(raw / "b0002")
     output["jpeg_check"] = score(jpeg, masks(jpeg, cat))
     variants = ["raw", "detail", "transfer", "reread", "kv"]
+    steps = {"twostep": (2, 3), "S2": (2,), "S3": (3,), "S4": (4,), "S23": (2, 3)}
     if calibrating:
         variants = ["raw", "tone", "bands", "twostep", "dual"]
+    if tails:
+        limits = tail_pressure(anchors, source)
+        variants = ["raw", "S2", "S3", "S4", "S23"]
     for mode in variants:
 
         def current(b, mode=mode):
@@ -123,6 +127,8 @@ def test(raw, folder, cat, start, length, calibrating=False):
 
         def hook(b, step, rgb, z, mode=mode):
             targets = masks(rgb, cat)
+            if tails:
+                return rolloff(rgb, targets, limits, 0.6 if mode == "S23" else 1.0)
             if calibrating:
                 return calibrate(
                     rgb,
@@ -192,10 +198,8 @@ def test(raw, folder, cat, start, length, calibrating=False):
             mode,
             s.blocks,
             "base",
-            hook=hook
-            if mode in ("detail", "transfer") or (calibrating and mode != "raw")
-            else None,
-            steps=(2, 3) if mode == "twostep" else (3,),
+            hook=hook if mode not in ("raw", "reread", "kv") else None,
+            steps=steps.get(mode, (3,)),
             history=history,
         )
         if mode == "raw":
@@ -266,6 +270,8 @@ if __name__ == "__main__":
     ap.add_argument("category")
     ap.add_argument("--at", type=int, default=22)
     ap.add_argument("--length", type=int, default=4)
-    ap.add_argument("--calibrate", action="store_true")
+    treatment = ap.add_mutually_exclusive_group()
+    treatment.add_argument("--calibrate", action="store_true")
+    treatment.add_argument("--tails", action="store_true")
     a = ap.parse_args()
-    test(a.raw, a.folder, a.category, a.at, a.length, a.calibrate)
+    test(a.raw, a.folder, a.category, a.at, a.length, a.calibrate, a.tails)

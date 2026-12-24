@@ -86,6 +86,40 @@ def calibrate(images, masks, ref, texture=False, gain=1.0):
     return output
 
 
+def tail_pressure(images, masks):
+    """Soft occupancy near either end of each channel inside a tracked surface."""
+    records = []
+    for rgb, mask in zip(images, masks, strict=True):
+        interior = cv.erode((mask > 0.7).astype("uint8"), np.ones((7, 7), "uint8")) > 0
+        if interior.sum() < 300:
+            continue
+        x = rgb[interior].astype("float32")
+        records.append(
+            np.mean(np.maximum(1 - np.stack([x, 255 - x]) / 32, 0) ** 2, axis=1)
+        )
+    if not records or 2 * len(records) < len(images):
+        return None
+    return np.median(records, axis=0)
+
+
+def rolloff(images, masks, ref, gain=1.0):
+    """Compress only an excess shoulder or toe. Keep the midrange exactly unchanged."""
+    now = tail_pressure(images, masks)
+    if ref is None or now is None:
+        return images.copy()
+    # One control vector per block. Monotone curves meet the identity with unit slope.
+    amount = np.clip(3 * (now - ref) / (now + 0.06), 0, 1) * min(1.0, max(0.0, gain))
+    out = images.copy()
+    for i, (rgb, mask) in enumerate(zip(images, masks, strict=True)):
+        x = rgb.astype("float32")
+        low = np.maximum(1 - x / 64, 0) ** 2
+        high = np.maximum(1 - (255 - x) / 64, 0) ** 2
+        weight = cv.GaussianBlur(mask.astype("float32"), (0, 0), 1.6) * mask
+        delta = 18 * weight[..., None] * (low * amount[0] - high * amount[1])
+        out[i] = np.rint(x + delta).clip(0, 255).astype("uint8")
+    return out
+
+
 def diagnostics(frames, masks, paired=None):
     rows = []
     previous = None

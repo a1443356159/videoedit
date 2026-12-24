@@ -5,7 +5,7 @@ import json
 import shutil
 from pathlib import Path
 
-from method_review import prepare, read
+from method_review import complete, prepare, read
 from method_run import command_agent, put
 
 PROMPT = """You are an independent video verifier. Work only in this directory.
@@ -73,17 +73,17 @@ def judge(root, key, trusted=False, n=1):
     folder = target / f"independent{n}"
     if (folder / "sealed.json").is_file():
         return read(folder / "sealed.json")
-    packet = (
-        prepare(root, key)
-        if not (target / "blind" / "frames.py").exists()
-        else target / "blind"
-    )
+    packet = target / "blind"
+    if not complete(packet):
+        packet = prepare(root, key)
     (packet / "frames.py").write_text(EXTRACT, encoding="utf8")
     folder.mkdir(exist_ok=True)
     # Each assessor gets a fresh copy without previous crop, grade or mapping.
     local = folder / "sample"
     if not local.exists():
         shutil.copytree(packet, local, ignore=shutil.ignore_patterns("interval.jpg"))
+    if not complete(local):
+        raise ValueError("Verifier has incomplete media")
     log = folder / "turn.jsonl"
     if not log.exists():
         usage = command_agent(local, PROMPT, log, trusted)
