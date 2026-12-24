@@ -35,6 +35,9 @@ def prepare(dest, host, path, task):
         [
             "ssh",
             "-oBatchMode=yes",
+            "-oConnectTimeout=35",
+            "-oServerAliveInterval=8",
+            "-oServerAliveCountMax=3",
             host,
             f"umask 077 && mkdir -p -- {shlex.quote(str(PurePosixPath(path).parent))} && mkdir -- {path} && cat >{path}/task.json",
         ],

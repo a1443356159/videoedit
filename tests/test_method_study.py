@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -16,7 +17,7 @@ from method_judge import unblind, verdict
 from method_recurrence import correlation, occupancy_gain
 from method_report import aggregate, clean_frames, pairs, scores
 from method_review import complete, save_sheet
-from method_run import cases, put
+from method_run import cases, checked, put, run
 
 
 def ratings():
@@ -33,6 +34,41 @@ def ratings():
 
 
 class StudyTests(unittest.TestCase):
+    def test_disconnected_fetch_does_not_restart_the_agent(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch("method_run.command_agent") as agent,
+            patch("method_run.retrieve") as copy,
+        ):
+            out = Path(tmp)
+            folder = out / "m01D"
+            folder.mkdir()
+            state = {"arm": "D", "case": "m01", "version": "v1", "agent": {"exit": 0}}
+            put(folder / "state.json", state)
+            (folder / "turn.jsonl").write_text("complete")
+            args = SimpleNamespace(out=out, recover=True, version="v1", host="host")
+            run("m01", "D", args)
+            copy.assert_called_once_with(folder, state, "host")
+            agent.assert_not_called()
+            args.version = "v2"
+            self.assertRaises(ValueError, run, "m01", "D", args)
+
+    def test_retry_timed_out_connection(self):
+        with (
+            patch(
+                "method_run.subprocess.run",
+                side_effect=[
+                    subprocess.TimeoutExpired("ssh", 75),
+                    subprocess.CompletedProcess("ssh", 0, "ok", ""),
+                ],
+            ) as remote,
+            patch("method_run.time.sleep"),
+        ):
+            self.assertEqual(checked("ssh", "host", "pwd"), "ok")
+            self.assertEqual(remote.call_count, 2)
+            self.assertIn("-oServerAliveInterval=8", remote.call_args.args[0])
+            self.assertGreater(remote.call_args.kwargs["timeout"], 0)
+
     def test_intermittent_support_and_recurrence(self):
         p = np.zeros((12, 96, 160), np.float32)
         p[:, :, :50] = 1

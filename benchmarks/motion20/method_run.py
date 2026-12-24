@@ -38,15 +38,31 @@ def cases():
 
 
 def checked(*args):
-    for attempt in range(6):
-        r = subprocess.run(
-            args,
-            text=True,
-            capture_output=True,
-            encoding="utf8",
-            errors="replace",
-            check=False,
+    if args[0] in ("ssh", "scp"):
+        args = (
+            args[0],
+            "-oServerAliveInterval=8",
+            "-oServerAliveCountMax=3",
+            "-oBatchMode=yes",
+            "-oConnectTimeout=35",
+            *args[1:],
         )
+    for attempt in range(6):
+        try:
+            r = subprocess.run(
+                args,
+                text=True,
+                capture_output=True,
+                encoding="utf8",
+                errors="replace",
+                check=False,
+                timeout=240 if args[0] == "scp" else 75,
+            )
+        except subprocess.TimeoutExpired:
+            if attempt == 5:
+                raise
+            time.sleep(2 * (attempt + 1))
+            continue
         if not r.returncode:
             return r.stdout.strip()
         if r.returncode not in (255, 1) or attempt == 5:
@@ -98,6 +114,16 @@ def run(key, arm, args):
     if (dest / "receipt.json").is_file():
         return
     previous = read(dest / "state.json") if (dest / "state.json").is_file() else {}
+    if args.recover and previous.get("agent", {}).get("exit") == 0:
+        if (previous["case"], previous["arm"], previous["version"]) != (
+            key,
+            arm,
+            args.version,
+        ):
+            raise ValueError("Changed task identity")
+        # A completed turn is immutable. Resume retrieval after a broken connection.
+        retrieve(dest, previous, args.host)
+        return
     if dest.exists() and (
         not args.recover or not previous or (dest / "turn.jsonl").exists()
     ):
