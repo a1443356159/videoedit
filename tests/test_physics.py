@@ -143,6 +143,10 @@ class PhysicsTests(unittest.TestCase):
             "delta3": 0.05,
         }
         check_events(e, 7, {"seed": 1}, {"action": "keep"}, "scene", 12)
+        cfg = {"seed": 1, "experiment": {"scene_anchor": 4}}
+        check_events(dict(e, aux=[1, 2, 4]), 7, cfg, {"action":"keep"}, "scene", 12)
+        with self.assertRaises(ValueError):
+            check_events(e, 7, cfg, {"action":"keep"}, "scene", 12)
         for bad in (
             dict(e, aux=[1, 2, 3]),
             dict(e, delta2=0),

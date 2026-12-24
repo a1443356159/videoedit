@@ -28,6 +28,7 @@ class Experiment:
     physics: bool = False
     start_block: int = 1
     scene_gain: float = 0.72
+    scene_anchor: int = 0
 
     def __post_init__(self):
         for name, allowed in (
@@ -53,6 +54,8 @@ class Experiment:
         ):
             if type(getattr(self, key)) is not bool:
                 raise ValueError(f"Expected a boolean for {key}")
+        if type(self.scene_anchor) is not int or self.scene_anchor not in (0, 3, 4):
+            raise ValueError("scene_anchor selects latest (0), B3 or B4")
         if type(self.start_block) is not int or self.start_block < 1:
             raise ValueError("start_block must be a positive integer")
         if type(self.recent_blocks) is not int or not 1 <= self.recent_blocks <= 5:
@@ -144,10 +147,11 @@ When layers is listed, "layers:car:sx,sy,bx,by" uses the same syntax and units a
             msg += """
 For a visible upcoming path conflict consider an early S2 nonlinear reconstruction of the surrounding scene. Use scenery:car:dx,dy,weight,feather (substitute the actual subject class). Write a spatial velocity field in FORWARD pixels at width 416 (+right,+down, clamped to +/-96 and +/-60), spatial weight in [0,1] and a constant subject falloff width 10..64 in the same units. Variables x,y,t are normalized, u,v are box relative, extending outside. Same numeric functions, 480 nodes. The renderer multiplies by ramp(t), pins borders, detected subject and estimated attached shadow, integrates an inverse map and reduces strength across the block if local area distortion is extreme. Fields describe motion of background features, not sampling offsets. Use only with reliable masks. Keep required turns and parallax. Move pavement, markings, wall and distant terrain coherently. Do not flatten a winding road, rotate the shot, move markings through wheels or reverse landmark flow. Compare draft, polished output, and following blocks for all of these. If already lost, rewind before the drift."""
             msg += """
-Optionally append a fifth numeric literal pan_x (-24..24 preview pixels) for a horizontal framing correction applied to ALL surfaces after the background warp, linearly introduced across this block. Leave it zero unless lead room or tracking is at risk. Scenery metrics describe the background warp before this pan. A sixth integer 1 lets pixels slide along the boundary while preventing motion across it, e.g. to adjust a lane up to the right edge. Default 0 fixes the entire border. Check the tangent of the near lane and its clearance from contact points separately from the distant bend."""
+Optionally append a fifth numeric literal pan_x (-24..24 preview pixels) for a horizontal framing correction applied to ALL surfaces after the background warp, linearly introduced across this block. Leave it zero unless lead room or tracking is at risk. Scenery metrics describe the background warp before this pan. A sixth integer 1 lets pixels slide along the boundary while preventing motion across it, e.g. to adjust a lane up to the right edge. Default 0 fixes the entire border. Append two more numeric constants subject_x,subject_y (both -16..16 at width 416) after pan and edge to also steer the subject with its contact shadow relative to the frame before pan. Example syntax scenery:car:dx,dy,weight,feather,pan,edge,subject_x,subject_y. All share one map. Use gentle offsets, avoid dragging lines near wheels. Check the tangent of the near lane and its clearance from contact points separately from the distant bend."""
         if "scene" in self.history_tools:
-            msg += """
-Review may choose scene when listed. Use before a predicted loss of shot direction, contact rhythm or motion when B1/B2 exemplify the intended action. For the NEXT block only the renderer guides the whole scene toward a second prediction using accepted B1, B2 and the latest block on the SAME noisy input as long history. Influence increases away from the seam, stops before final polish. This may recover a tracking viewpoint or reintroduce outdated motion. Check turn, ground parallax and seam before repeating. It cannot reliably undo an established reversal. Prefer full when motion and view are healthy."""
+            ref = f"fixed B{self.scene_anchor}" if self.scene_anchor else "the latest block"
+            msg += f"""
+Review may choose scene when listed. Use before a predicted loss of shot direction, contact rhythm or motion when B1/B2 exemplify the intended action. For the NEXT block only the renderer guides the whole scene toward a second prediction using accepted B1, B2 and {ref} on the SAME noisy input as long history. Influence increases away from the seam, stops before final polish. This may recover a tracking viewpoint or reintroduce outdated motion. Check turn, ground parallax and seam before repeating. It cannot reliably undo an established reversal. Prefer full when motion and view are healthy."""
         if "cabin" in self.pixel_tools:
             msg += """
 When cabin is available use cabin:car:reference_block,gain,dx,dy for early unwanted yaw in a steady tracking shot. Use only if the last frame of that earlier block clearly shows the intended angle. Gain in (0,1], offsets within +/-24 preview pixels. It borrows upper body structure, fades on incompatible silhouettes and moves the current subject with attached shadows. Never use a stable camera angle to justify sliding across lanes. Inspect wheels and occlusion at full contact. Do not apply to an already lost viewpoint."""

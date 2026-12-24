@@ -235,6 +235,8 @@ class Director:
                 system += "\n" + load(Path(__file__).parent / "prompts/guard.md")
                 if "outlook" in info["guard"]:
                     system += "\n" + load(Path(__file__).parent / "prompts/forecast.md")
+                    if info["guard"]["outlook"].get("rolling"):
+                        system += "\n" + load(Path(__file__).parent / "prompts/rolling.md")
             if self.track:
                 system += "\n" + load(Path(__file__).parent / "prompts/tracking.md")
             if phase == "review" and "contact_detail.jpg" in info["images"]:

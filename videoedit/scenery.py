@@ -1,4 +1,4 @@
-"""Background-only velocity programs on clean predictions, before VAE writeback."""
+"""Coupled scene and subject velocity programs on clean predictions, before VAE writeback."""
 
 import cv2 as cv
 import numpy as np
@@ -12,15 +12,16 @@ def smooth(x):
 
 
 def velocity(img, mask, fields, env, tangent=False):
-    """A zero velocity collar keeps both subject and contact pixels fixed."""
+    """Move the subject and contact collar together in a single field."""
     w = mask.shape[1]
     if (mask > 0.55).sum() < 100:
         raise ValueError("Scenery requires reliable subject masks throughout the block")
-    dx, dy, weight, feather = fields
+    dx, dy, weight, feather = fields[:4]
     scale = w / 416
     solid = attached_shadow(img, mask, env) | (mask > 0.25)
     distance = cv.distanceTransform((~solid).astype(np.uint8), cv.DIST_L2, 5)
     free = smooth((distance / scale - 2) / feather)
+    collar = 1 - free if len(fields) == 8 else None
     x, y = env["x"], env["y"]
     xx = smooth(np.minimum(x, 1 - x) * 7)
     yy = smooth(np.minimum(y, 1 - y) * 5)
@@ -34,6 +35,12 @@ def velocity(img, mask, fields, env, tangent=False):
         free *= xx
         free *= yy
     v *= (free * scale * smooth(env["t"]))[..., None]
+    if collar is not None:
+        # Feather into the scene velocity, following the same boundary conditions.
+        unit = scale * smooth(env["t"])
+        for i, edge in enumerate((xx, yy)):
+            limit = edge if tangent else xx * yy
+            v[..., i] += fields[6 + i] * collar * limit * unit
     return v
 
 

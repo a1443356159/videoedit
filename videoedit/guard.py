@@ -81,6 +81,7 @@ class Guard:
         repair=None,
         *,
         forecast=0,
+        rolling=False,
         total=40,
         track=False,
         replan=False,
@@ -106,6 +107,14 @@ class Guard:
                 self.transport["replan"] = True
         self.pending = {}
         self.horizon, self.total = forecast, total
+        if type(rolling) is not bool:
+            raise ValueError("Expected a boolean for rolling")
+        if rolling:
+            if not forecast or not track:
+                raise ValueError(
+                    "Rolling plans require tracking and a forecast horizon"
+                )
+            self.transport["rolling"] = True
         self.ledger = []
         if forecast:
             self.transport["forecast"] = forecast
@@ -178,7 +187,12 @@ class Guard:
             result["tracking"] = tracking
         if self.horizon:
             result["outlook"] = outlook_packet(
-                self.ledger, b, self.horizon, self.total, self.repair is not None
+                self.ledger,
+                b,
+                self.horizon,
+                self.total,
+                self.repair is not None,
+                self.transport.get("rolling", False),
             )
         return result
 
@@ -327,6 +341,7 @@ def generate(
     hold=3,
     retries=2,
     forecast=0,
+    rolling=False,
     track=False,
     replan=False,
     **model_args,
@@ -348,6 +363,7 @@ def generate(
             previous,
             repair,
             forecast=forecast,
+            rolling=rolling,
             total=model_args.get("blocks", 40),
             track=track,
             replan=replan,
@@ -371,6 +387,7 @@ def main():
     add_arguments(parser)
     parser.add_argument("--hold", type=int, default=3)
     parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--rolling", action="store_true")
     parser.add_argument("--forecast", type=int, default=0)
     parser.add_argument("--track", action="store_true")
     parser.add_argument("--replan", action="store_true")
@@ -385,6 +402,7 @@ def run_guarded(a):
             hold=3 if a.hold is None else a.hold,
             retries=2 if a.retries is None else a.retries,
             forecast=a.forecast,
+            rolling=a.rolling,
             track=a.track or a.replan,
             replan=a.replan,
             root=a.root,

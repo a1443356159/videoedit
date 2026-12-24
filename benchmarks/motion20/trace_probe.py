@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+from videoedit.experiment import Experiment
 from videoedit.generation_protocol import read
 from videoedit.media import ordered, write_streams
 from videoedit.render import save
@@ -32,6 +33,12 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--stop", type=int, required=True)
     ablation = p.add_mutually_exclusive_group()
+    ablation.add_argument(
+        "--continue-after",
+        type=int,
+        metavar="BLOCK",
+        help="Keep the rendered prefix, disable all actions from the next block",
+    )
     ablation.add_argument("--drop-edit", type=int, nargs="+")
     ablation.add_argument("--drop-history", choices=["scene", "clean", "refresh"])
     ablation.add_argument(
@@ -54,11 +61,21 @@ def main():
             "Scene requires unique target blocks from 5 through stop and an enabled tool"
         )
     task.update(blocks=q.stop)
+    cut = q.continue_after
+    if cut is not None and not 0 <= cut < q.stop:
+        p.error("The prefix must end before stop")
     modes, edits, changed = {}, [], []
     for b in range(1, q.stop + 1):
+        if cut is not None and b > cut:
+            modes[b] = "full"
+            continue
         event = read(src / f"b{b:04}" / "events.json")
         if event["seed"] != task["seed"] or event["prompt_key"] != "base":
             raise ValueError("Expected the same prompt and seed throughout")
+        if cut is not None:
+            if not (src / f"b{b:04}" / "latent.pt").is_file():
+                p.error("The prefix can only include committed blocks")
+            continue
         modes[b] = event["history"]
         if q.scene_at:
             if modes[b] not in ("full", "scene"):
@@ -79,7 +96,7 @@ def main():
     ):
         p.error("Ablation did not match an action")
     plan = {
-        "start": 1,
+        "start": (cut or 0) + 1,
         "timeline": [
             {"first": 1, "last": q.stop, "prompt": task["prompt"], "seed": task["seed"]}
         ],
@@ -87,19 +104,39 @@ def main():
     }
     out = q.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
+    if cut is not None:
+        for b in range(1, cut + 1):
+            name = f"b{b:04}"
+            (out / name).symlink_to(
+                (src / name).resolve(strict=True), target_is_directory=True
+            )
+        # Auxiliary history tools have no role after this point.
+        task["experiment"] = {
+            "recent_blocks": Experiment.parse(task.get("experiment")).recent_blocks
+        }
+        task["previews"] = []
     save(
         out / "probe.json",
         {
-            "kind": "action_ablation",
+            "kind": "action_ablation" if cut is None else "uncontrolled_suffix",
             "source": str(src),
             "plan": plan,
             "changed": changed,
             "history": modes,
         },
     )
-    render(task, plan, out, controller=Schedule(modes))
+    render(
+        task,
+        plan,
+        out,
+        prefix=src if cut else None,
+        controller=Schedule({1: "full", **modes}),
+    )
     verified = confirm_blocks(
-        src, out, min(changed, default=q.stop + 1), render_dirs=True
+        src,
+        out,
+        cut + 1 if cut is not None else min(changed, default=q.stop + 1),
+        render_dirs=True,
     )
     save(out / "common.json", {"verified": verified})
     write_streams(

@@ -1,0 +1,49 @@
+{
+  "seed": 20272,
+  "start": 6,
+  "end": 12,
+  "verified": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "s2": [
+    "4599901c77f5ab401cce33f0d8d36ff5cc1bea26c19de9cd824e8bd107f26a02",
+    "a0eeb5f6162fc565f9d824d4fc7eead4e1045039558481eabf7b1923d9c4f4f9",
+    "7df2aeb44b829bd830bee2e45d2685f0bc7ad0ff6a4568fafcc57aed50fb28a5",
+    "2642efab53abd3c5da2987f1dbbf6058008d87843c75d25c7d141d9020383d48",
+    "25ee1dc906b3e8d5ca336e1ef430b622406e7dd9528d84fd9b0f077ce32153f5",
+    "57cba8e9b49f1185b76ff09475b5ee48fda1f83ba4975552dd7d193241853eac",
+    "974416fe4484175d87a2f351643e70e7bd38a160dfd63cc549b4cbd3ffac3c96",
+    "f9b3be6be5880c43605465510f4918fa9fbe8bf4ef3953d91ff531ee85f351ab",
+    "6e127274bb31b0e5275664e9e02132f7b996c6747df667bdc1ff844a59006957",
+    "66838ae452587d5996cbe77237d3c1faa9ffc886916026fb5108dc1890dc8fb2",
+    "f5d2239ef79b87fec60c8fd98c494c093c736c01758a1f52231133b55940d4e6",
+    "1608171962bbe4ed157ebe4878dbaf603c6038ca4b3833d81dbb515394c8d23d"
+  ],
+  "reply": {
+    "action": "edit",
+    "alarm": "warning",
+    "evidence": "B5 ends with the outer rail rising more than the near paint ahead. In B6 S2 the road doubles back above the hood, front paint rises steeply around x=390 while tires are still pointed along a shallow tangent. The visible left barrier recedes abruptly.",
+    "preserve": "Keep the accepted prefix, car, shadow and wheel contacts, retain one continuous moving wall, roadway and a moderate turn. No pan or change of viewpoint.",
+    "prediction": "Extend the stone wall to the right and lower the far return of the road and forward stripe as a unit. Let paint behind the car ease down as well. Check for less steep curvature toward the right and a longer visible wall, then inspect subsequent continuity.",
+    "program": "scenery:car:82*(1-ramp((y-0.36)/0.38))*ramp(y/0.32),30*ramp((x-0.69)/0.30)*ramp(y/0.38)+13*(1-ramp((x-0.04)/0.31))*ramp((y-0.51)/0.26),1,38,0,1"
+  },
+  "actual": {
+    "step": 2,
+    "program": "scenery:car:82*(1-ramp((y-0.36)/0.38))*ramp(y/0.32),30*ramp((x-0.69)/0.30)*ramp(y/0.38)+13*(1-ramp((x-0.04)/0.31))*ramp((y-0.51)/0.26),1,38,0,1",
+    "rgb_mae": 11.498541831970215,
+    "latent_rms": 0.3469747304916382,
+    "scenery": {
+      "gain": 1.0,
+      "min_det": 0.14067840576171875,
+      "max_det": 8.802749633789062,
+      "peak_px416": 81.89970397949219,
+      "fraction_ge_2px416": 0.6253605769230769
+    }
+  },
+  "control": "185d07fe918d487c4efb4eaab1ad1a4a817ca5e7c80e106a3074cbae755e29b5",
+  "sha256": "520c14f83eba182cbdc7f705807ba0b643e0d03d281db961358fd5e37dfebad2"
+}

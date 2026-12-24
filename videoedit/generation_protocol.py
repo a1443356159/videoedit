@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .active import validate
 from .experiment import Experiment
+from .forecast import ForecastAudit
 from .render import load
 
 STATE = {"identity", "motion", "camera", "material", "risks", "next"}
@@ -175,15 +176,15 @@ def check_events(events, b, task, decision, history, count):
         raise ValueError(
             "Renderer did not follow the requested block, seed, history or duration"
         )
+    config = Experiment.parse(task.get("experiment"))
     if "kept" in events:
-        window = Experiment.parse(task.get("experiment")).recent_blocks
+        window = config.recent_blocks
         expected = sorted(({1} if b > 1 else set()) | set(range(max(1, b - window), b)))
         if events["kept"] != expected:
             raise ValueError("Renderer did not use the configured history window")
     if history == "scene" and (
-        events.get("aux") != [1, 2, b - 1]
-        or events.get("scene_gain")
-        != Experiment.parse(task.get("experiment")).scene_gain
+        events.get("aux") != [1, 2, config.scene_anchor or b - 1]
+        or events.get("scene_gain") != config.scene_gain
         or "delta4" in events
         or not all(
             math.isfinite(events.get(f"delta{s}", 0)) and events.get(f"delta{s}", 0) > 0
@@ -248,18 +249,10 @@ def inspect_run(run, video):
     pending = {}
     risks = {}
     tracked = task["director"].get("tracking") == 1
-    horizon = task["director"].get("forecast", 0)
-    if (
-        type(horizon) is not int
-        or not 0 <= horizon <= 8
-        or (horizon and not task["director"].get("guarded"))
-    ):
-        raise ValueError("Invalid guarded forecast configuration")
-    forecasts = []
-    retrospective = False
+    forecasts = ForecastAudit(task)
 
     def consume(phase, b, step=0):
-        nonlocal cursor, retrospective
+        nonlocal cursor
         if cursor >= len(log):
             raise ValueError("Incomplete director timeline")
         row = log[cursor]
@@ -313,16 +306,7 @@ def inspect_run(run, video):
                 raise ValueError("Invalid risk state or frame count")
             if phase == "review" and tracking["actual"] != intervention(info["events"]):
                 raise ValueError("Incorrect intervention record")
-        if horizon:
-            from .forecast import packet as outlook_packet
-
-            retrospective = retrospective or bool(info["guard"].get("repair"))
-            if info["guard"].get("outlook") != outlook_packet(
-                forecasts, b, horizon, total, retrospective
-            ):
-                raise ValueError("Forecast origin or active ledger changed")
-        elif "outlook" in info.get("guard", {}):
-            raise ValueError("Unexpected forecast")
+        forecasts.observe(info, reply)
         check(
             reply,
             phase,
@@ -427,21 +411,6 @@ def inspect_run(run, video):
                 from .tracking import transition
 
                 risks = transition(details["guard"]["tracking"], review, b)
-            if horizon and review["action"] == "continue":
-                from .forecast import ledger_entry
-
-                forecasts.append(
-                    ledger_entry(
-                        b,
-                        horizon,
-                        total,
-                        review["forecast"],
-                        retrospective,
-                        events
-                        if task["director"].get("forecast_observations")
-                        else None,
-                    )
-                )
         if events["edits"]:
             edits.append(
                 {"block": b, "step": decision["step"], "program": pred["program"]}

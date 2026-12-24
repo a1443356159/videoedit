@@ -18,6 +18,8 @@ def main():
     parser.add_argument("--blocks", type=int, default=source["blocks"])
     parser.add_argument("--replan", action="store_true")
     parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--rolling", action="store_true")
+    parser.add_argument("--profile", choices=("cabin", "scenery"), default="cabin")
     parser.add_argument("--forecast", type=int, default=4)
     args = parser.parse_args()
     case = next(c for c in source["cases"] if c["id"] == args.case)
@@ -29,10 +31,11 @@ def main():
         blocks=args.blocks,
         seed=case["seed"],
         forecast=args.forecast,
+        rolling=args.rolling,
         track=True,
         replan=args.replan,
         retries=args.retries,
-        config=here.parents[1] / "examples/generation/cabin.json",
+        config=here.parents[1] / f"examples/generation/{args.profile}.json",
     )
     verify_generation(result.parent)
     verify_lineage(result.parent)

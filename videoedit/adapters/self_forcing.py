@@ -82,7 +82,7 @@ def render(task, branch, out, prefix=None, controller=None):
         if "scene" in settings.history_tools:
             from .scene import Scene
 
-            scene = Scene(Rollout(r.net, texts["base"], seed), settings.scene_gain)
+            scene = Scene(Rollout(r.net, texts["base"], seed), settings.scene_gain, settings.scene_anchor)
 
         if settings.material_feedback:
             from videoedit.shot_metrics import MaterialTrace

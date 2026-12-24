@@ -144,7 +144,7 @@ def ledger_entry(block, horizon, total, f, retrospective, events=None):
     return entry
 
 
-def packet(ledger, b, horizon, total, retrospective):
+def packet(ledger, b, horizon, total, retrospective, rolling=False):
     active = [row for row in ledger if row["issued"] < b <= row["through"]]
     due = [
         row["issued"]
@@ -152,7 +152,18 @@ def packet(ledger, b, horizon, total, retrospective):
         if b
         in (row["forecast"]["act"], row["forecast"]["last"], row["forecast"]["onset"])
     ]
+    if rolling:
+        # Only the newest plan can steer. Earlier risk deadlines remain in force.
+        active = [
+            dict(
+                row, forecast={k: v for k, v in row["forecast"].items() if k != "path"}
+            )
+            for row in active[:-1]
+        ] + active[-1:]
+        if active and active[-1]["issued"] not in due:
+            due.append(active[-1]["issued"])
     return {
+        **({"rolling": True} if rolling else {}),
         "through": min(total, b + horizon),
         "post_rollback": retrospective,
         "active": active,
@@ -162,7 +173,26 @@ def packet(ledger, b, horizon, total, retrospective):
 
 def check_outlook(reply, info, block):
     if reply.get("action") == "continue":
-        check_forecast(reply.get("forecast"), block, info["through"])
+        forecast = reply.get("forecast")
+        if info.get("rolling"):
+            if not isinstance(forecast, dict):
+                raise ValueError("Expected rolling forecast")
+            forecast = forecast.copy()
+            path = forecast.pop("path", None)
+            if not isinstance(path, list) or len(path) != info["through"] - block:
+                raise ValueError("Plan all remaining steps in the forecast horizon")
+            for step in path:
+                if (
+                    not isinstance(step, list)
+                    or len(step) != 3
+                    or not all(
+                        isinstance(s, str) and s.strip() and len(s) <= 200 for s in step
+                    )
+                ):
+                    raise ValueError(
+                        "Each step needs three short goals for scene, subject, camera"
+                    )
+        check_forecast(forecast, block, info["through"])
     elif "forecast" in reply:
         raise ValueError("Only a continuing branch issues a new forecast")
     if reply.get("action") in ("continue", "finish") and info["due"]:
@@ -173,3 +203,50 @@ def check_outlook(reply, info, block):
             )
     elif "followup" in reply:
         raise ValueError("Followup only belongs on a due continue/finish review")
+
+
+class ForecastAudit:
+    """Reconstruct exactly the information available before each decision."""
+
+    def __init__(self, task):
+        director = task["director"]
+        self.total = task["blocks"]
+        self.horizon = director.get("forecast", 0)
+        self.rolling = director.get("rolling", False)
+        if (
+            type(self.rolling) is not bool
+            or (self.rolling and not (director.get("tracking") == 1 and self.horizon))
+            or type(self.horizon) is not int
+            or not 0 <= self.horizon <= 8
+            or (self.horizon and not director.get("guarded"))
+        ):
+            raise ValueError("Invalid guarded forecast configuration")
+        self.measured = director.get("forecast_observations")
+        self.retrospective = False
+        self.ledger = []
+
+    def observe(self, info, reply):
+        guard = info.get("guard", {})
+        if not self.horizon:
+            if "outlook" in guard:
+                raise ValueError("Unexpected forecast")
+            return
+        b = info["block"]
+        self.retrospective |= bool(guard.get("repair"))
+        if guard.get("outlook") != packet(
+            self.ledger, b, self.horizon, self.total, self.retrospective, self.rolling
+        ):
+            raise ValueError("Forecast origin or active ledger changed")
+        if info["phase"] == "review" and reply.get("action") == "continue":
+            if "forecast" not in reply:
+                raise ValueError("Continuing review lacks forecast")
+            self.ledger.append(
+                ledger_entry(
+                    b,
+                    self.horizon,
+                    self.total,
+                    reply["forecast"],
+                    self.retrospective,
+                    info["events"] if self.measured else None,
+                )
+            )

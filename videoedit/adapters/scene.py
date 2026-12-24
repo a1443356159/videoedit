@@ -4,21 +4,23 @@ import torch
 
 
 class Scene:
-    def __init__(self, rollout, gain):
+    def __init__(self, rollout, gain, anchor=0):
+        self.fixed = anchor
         self.alt = rollout
         self.gain = gain
         self.anchors = []
 
     def anchor(self, b, z):
-        if b <= 2:
+        if b <= 2 or b == self.fixed:
             self.anchors.append(z)
 
     def apply(self, kept, selected, event):
         from .self_forcing import prefill
 
         self.event = event
-        event.update(aux=[1, 2, kept[-1]], scene_gain=self.gain)
-        self.pos = prefill(self.alt, [*self.anchors, selected[-1]], self.alt.condition)
+        event.update(aux=[1, 2, self.fixed or kept[-1]], scene_gain=self.gain)
+        inputs = self.anchors if self.fixed else [*self.anchors, selected[-1]]
+        self.pos = prefill(self.alt, inputs, self.alt.condition)
 
     def refine(self, j, x, t, clean):
         if j > 3:

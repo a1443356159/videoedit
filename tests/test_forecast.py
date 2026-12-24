@@ -108,7 +108,74 @@ class ForecastTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_plan(r, "car", 4, 4)
 
+    def test_only_latest_path_steers(self):
+        from videoedit.forecast import ledger_entry, packet
+
+        ledger = []
+        triple = ["continuous edge", "two clear tires", "parallel"]
+        for b in (1, 2, 3):
+            info = packet(ledger, b, 2, 4, False, rolling=True)
+            f = dict(forecast(b), act=None, last=None, onset=None)
+            r = {"action": "continue", "forecast": f}
+            if b > 1:
+                self.assertEqual(info["due"], [b - 1])
+                r["followup"] = "edge held"
+            for bad in ([], [triple[:2]], [["", "a", "b"]], None):
+                f["path"] = bad
+                with self.assertRaises(ValueError):
+                    check_outlook(r, info, b)
+            f["path"] = [triple] * min(2, 4 - b)
+            check_outlook(r, info, b)
+            ledger.append(ledger_entry(b, 2, 4, f, False))
+        self.assertNotIn("path", info["active"][0]["forecast"])
+        self.assertIn("path", info["active"][1]["forecast"])
+        self.assertIn("path", ledger[0]["forecast"])
+        with self.assertRaises(ValueError):
+            check_outlook(r, dict(info, rolling=False), 3)
+
+    def test_rollout_configuration_and_missing_forecast(self):
+        from videoedit.forecast import ForecastAudit
+        from videoedit.guard import Guard
+
+        for flags in (
+            {"forecast": 4},
+            {"track": True},
+            {"forecast": 4, "track": True, "rolling": 1},
+        ):
+            with self.assertRaises(ValueError):
+                Guard(None, 3, 2, **{"rolling": True, **flags})
+        verifier = ForecastAudit(
+            {
+                "blocks": 10,
+                "director": {
+                    "forecast": 4,
+                    "guarded": True,
+                    "tracking": 1,
+                    "rolling": True,
+                },
+            }
+        )
+        state = {
+            "through": 5,
+            "post_rollback": False,
+            "active": [],
+            "due": [],
+            "rolling": True,
+        }
+        info = {"phase": "review", "block": 1, "guard": {"outlook": state}}
+        with self.assertRaisesRegex(ValueError, "lacks forecast"):
+            verifier.observe(info, {"action": "continue"})
+        state["active"].append({"issued": 2})
+        with self.assertRaisesRegex(ValueError, "ledger changed"):
+            verifier.observe(info, {"action": "abort"})
+
+    def test_rolling_rewind(self):
+        self.run_rewind(True)
+
     def test_live_rewind(self):
+        self.run_rewind(False)
+
+    def run_rewind(self, rolling):
         observed = []
 
         def agent(path):
@@ -122,8 +189,14 @@ class ForecastTests(unittest.TestCase):
                 if b == 3 and not state["post_rollback"]:
                     r.update(action="rollback", restart=2)
                 elif r["action"] in ("continue", "finish"):
+                    if rolling:
+                        r["tracking"] = {}
                     if r["action"] == "continue":
                         r["forecast"] = forecast(b)
+                        if rolling:
+                            r["forecast"]["path"] = [["edge", "contact", "angle"]] * (
+                                state["through"] - b
+                            )
                     if state["due"]:
                         r["followup"] = "rear stable after camera change"
             elif info["phase"] == "predict" and info["guard"]["repair"]:
@@ -137,10 +210,16 @@ class ForecastTests(unittest.TestCase):
                 root=root,
                 renderer=renderer,
                 forecast=2,
+                rolling=rolling,
+                track=rolling,
                 blocks=4,
             ).parent
             self.assertEqual(verify_generation(run)["director"]["forecast"], 2)
             self.assertEqual(len(verify_lineage(run)), 1)
+            if rolling:
+                from videoedit.trajectory import audit
+
+                self.assertEqual(audit(run)["delivered_frames"], 45)
             after = [s for b, p, s in observed if p == "predict" and s["post_rollback"]]
             self.assertEqual(
                 [[r["issued"] for r in s["active"]] for s in after],

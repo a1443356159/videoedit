@@ -49,6 +49,17 @@ class SceneryTest(unittest.TestCase):
         self.assertEqual(meta["peak_px416"], 0)
         np.testing.assert_array_equal(pan[-1, 60, 85], combined[-1, 60, 85])
 
+    def test_joint_motion(self):
+        both, stats = self.run_warp("scenery:car:0,8,1,36,-4,1,10,-4")
+        self.assertEqual(stats["gain"], 1)
+        np.testing.assert_array_equal(both[0], self.rgb[0])
+        # At half scale the body moves +3,-2 while the road moves -2,+4.
+        np.testing.assert_array_equal(both[-1, 58, 93], self.rgb[-1, 60, 90])
+        np.testing.assert_array_equal(both[-1, 34, 151], self.rgb[-1, 30, 153])
+        for offsets in ("1", "0,17", "x,2", "True,3"):
+            with self.assertRaises(ValueError):
+                parse(PROGRAM + ",0,1," + offsets, 0)
+
     def test_missing_frame(self):
         self.mask[2] = 0
         with self.assertRaisesRegex(ValueError, "reliable"):

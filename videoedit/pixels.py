@@ -36,7 +36,7 @@ def parse(program, available):
     except (SyntaxError, RecursionError) as exc:
         raise ValueError("Malformed expression") from exc
     if not isinstance(node, ast.Tuple) or len(node.elts) not in (
-        (4, 5, 6) if scenery else (4,)
+        (4, 5, 6, 8) if scenery else (4,)
     ):
         raise ValueError("Expected four bounded expressions")
     if scenery:
@@ -51,7 +51,11 @@ def parse(program, available):
             pan = ast.literal_eval(node.elts[4])
             if type(pan) not in (float, int) or not -24 <= pan <= 24:
                 raise ValueError("Optional scenery pan must be a number from -24 to 24")
-        if len(node.elts) == 6:
+        if len(node.elts) >= 6:
+            for delta in node.elts[6:]:
+                value = ast.literal_eval(delta)
+                if type(value) not in (float, int) or not -16 <= value <= 16:
+                    raise ValueError("Subject offsets must be constants from -16 to 16")
             edge = ast.literal_eval(node.elts[5])
             if type(edge) is not int or edge not in (0, 1):
                 raise ValueError("Scenery edge mode is 0 (fixed) or 1 (tangential)")
@@ -153,7 +157,7 @@ def apply(
             from .scenery import reconstruct, velocity
 
             flows = []
-            tangent = len(exprs) == 6 and ast.literal_eval(exprs[5]) == 1
+            tangent = len(exprs) >= 6 and ast.literal_eval(exprs[5]) == 1
     count, h, w, _ = frames.shape
     y, x = np.ogrid[0:h, 0:w]
     env = {
@@ -236,7 +240,7 @@ def apply(
         if any(not np.isfinite(q).all() or np.max(np.abs(q)) > 1e5 for q in fields):
             raise ValueError("Nonfinite or excessive field")
         if scenery:
-            flows.append(velocity(img, subject_masks[j], fields[:4], env, tangent))
+            flows.append(velocity(img, subject_masks[j], fields, env, tangent))
             continue
         if field:
             out[j] = (

@@ -43,6 +43,7 @@ def main():
         type=Path,
         help="Alternative full-history control through the cutoff",
     )
+    p.add_argument("--scene-anchor", type=int, choices=(0, 3, 4), default=0)
     p.add_argument("--cut", type=int, default=4)
     p.add_argument("--horizon", type=int, default=4)
     p.add_argument("--end", type=int, default=12)
@@ -146,7 +147,11 @@ def main():
     task.update(
         blocks=a.end,
         previews=[2],
-        experiment={"history_tools": ["scene"], "scene_gain": 0.82},
+        experiment={
+            "history_tools": ["scene"],
+            "scene_gain": 0.82,
+            "scene_anchor": a.scene_anchor,
+        },
     )
     modes = {b: "full" for b in range(start, a.end + 1)}
     edits = []
@@ -178,6 +183,7 @@ def main():
             "parent": str(prefix),
             "plan": branch,
             "modes": modes,
+            "scene_anchor": a.scene_anchor,
         },
     )
     controller = Schedule({1: "full", **modes})

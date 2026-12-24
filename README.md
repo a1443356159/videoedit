@@ -4,6 +4,8 @@
 
 [在线方法详解](docs/methods.md) · [Motion20 配对测试](benchmarks/motion20/README.md)
 
+**跨块规划**　通过 `--guarded --track --replan --forecast 4 --rolling`，Agent 在下一次预测前设定场景、主体和镜头目标。见[跟踪协议](docs/tracking.md)和[蓝车实验](benchmarks/motion20/rolling.md)。
+
 **主动重构场景**　[scenery 实验配置](examples/generation/scenery.json)允许 Agent 在 S2 用非线性位移场改变道路、护栏和远景，再继续去噪。见[蓝车对照和逐帧结果](benchmarks/motion20/scenery.md)。可改变局部车道走向，尚未通过长程物理验收。
 
 **跨块纠错实验**　`--guarded --forecast 4 --track` 让 Agent 在 S2 看到实际历史处理量，跟踪已经修复但可能复发的问题。叠加 `--replan` 后，回退时新导演可在重启块 S1 前重选历史。详见[状态与会话协议](docs/tracking.md)和[同种子时机、材质及在线实验](benchmarks/motion20/tracking.md)。两种设置都保留为实验选项。

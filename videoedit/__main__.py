@@ -22,6 +22,7 @@ def main():
     generation.add_argument("--track", action="store_true", help="persistent risks and branch-specific replies")
     generation.add_argument("--hold", type=int, help="maximum unresolved lookahead in blocks")
     generation.add_argument("--retries", type=int, help="rollback budget, independent of depth")
+    generation.add_argument("--rolling", action="store_true", help="plan scene, subject and camera across the forecast window")
     generation.add_argument("--forecast", type=int, default=0, help="forecast 1–8 future blocks")
     verify = cmds.add_parser("verify-generation", help="verify a directed run and its output")
     verify.add_argument("run", type=Path)
@@ -82,8 +83,8 @@ def main():
             from .guard import run_guarded
 
             run_guarded(a)
-        elif a.hold is not None or a.retries is not None or a.forecast or a.track or a.replan:
-            cli.error("Use --guarded for hold, retries, track, replan and forecast")
+        elif a.hold is not None or a.retries is not None or a.rolling or a.forecast or a.track or a.replan:
+            cli.error("Use --guarded for hold, retries, track, replan and forecast or rolling")
         else:
             run_cli(a)
     elif a.command == "reply":

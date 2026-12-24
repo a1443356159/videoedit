@@ -1,0 +1,40 @@
+{
+  "decision": {
+    "original_forecast": null,
+    "actions": [
+      {
+        "block": 5,
+        "scene": true,
+        "program": "scenery:car:17*ramp((x-0.4)/0.5)*(1-ramp((y-0.46)/0.3)),6*ramp((x-0.6)/0.4),1,34,-8,1,0,-3"
+      },
+      {
+        "block": 6,
+        "scene": true,
+        "program": "scenery:car:30*ramp(x/0.6)*(1-ramp((y-0.44)/0.28)),10*ramp((x-0.65)/0.35)*ramp(y/0.31),1,32,-6,1,0,-4"
+      },
+      {
+        "block": 7,
+        "scene": true,
+        "program": "scenery:car:22*ramp(x/0.6)*(1-ramp((y-0.4)/0.34)),8*ramp((x-0.62)/0.38)*ramp(y/0.31),1,32,-4,1,0,-2"
+      },
+      {
+        "block": 8,
+        "scene": true,
+        "program": "scenery:car:10*ramp(x/0.6)*(1-ramp((y-0.4)/0.3)),4*ramp((x-0.64)/0.36)*ramp(y/0.31),1,32,0,1"
+      },
+      {
+        "block": 9,
+        "scene": true,
+        "program": ""
+      },
+      {
+        "block": 10,
+        "scene": true,
+        "program": ""
+      }
+    ]
+  },
+  "cut": 4,
+  "horizon": 6,
+  "scene_anchor": 4
+}

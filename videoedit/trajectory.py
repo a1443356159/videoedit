@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .forecast import ForecastAudit
 from .generation_protocol import (
     RenderProfile,
     digest,
@@ -33,6 +34,7 @@ def audit(last):
     lessons = []
     budget = None
     for i, run in enumerate(runs):
+        forecasts = ForecastAudit(task)
         log = read(run / "timeline.json")
         offset = read(run / "restored.json")["packets"] if i else 0
         pending, risks = {}, {}
@@ -49,6 +51,7 @@ def audit(last):
             phase, b = info["phase"], info["block"]
             guard = info.get("guard", {})
             state = guard.get("tracking")
+            forecasts.observe(info, reply)
             if row != dict(
                 key=p.name,
                 phase=phase,
