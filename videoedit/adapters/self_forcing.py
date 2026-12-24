@@ -67,17 +67,21 @@ def render(task, branch, out, prefix=None, controller=None):
     directed = controller is not None and hasattr(controller, "review")
     settings = Experiment.parse(task.get("experiment")) if directed else Experiment()
     tools = {}
-    material_trace = scene = local_trace = None
+    material_trace = scene = local_trace = view_trace = None
     if directed and category != "none":
         from videoedit.subject import masks
 
         from .palette_history import PaletteHistory
         from .refresh import Refresh
 
+        if settings.view_anchor:
+            from videoedit.viewpoint import ViewTrace
+
+            view_trace = ViewTrace(settings.view_anchor)
         if settings.physics:
             from videoedit.contact import LocalTrace
 
-            local_trace = LocalTrace()
+            local_trace = LocalTrace(strata=bool(settings.view_anchor))
 
         if "scene" in settings.history_tools:
             from .scene import Scene
@@ -156,6 +160,9 @@ def render(task, branch, out, prefix=None, controller=None):
         history.append(z)
         history = history[:1] + history[-5:] if len(history) > 6 else history
         tail = (tail + [decode(z)])[-2:]
+        if view_trace is not None and (b == settings.view_anchor or b >= start - 4):
+            frames = u8(tail[-1])
+            view_trace.commit(b, *view_trace.measure(b, frames, masks(frames, category)))
         remember(b, tail[-1])
     begin = time.monotonic()
     b = start
@@ -246,7 +253,10 @@ def render(task, branch, out, prefix=None, controller=None):
             if material_trace is not None or (
                 request
                 and directed
-                and (settings.diagnostics or local_trace is not None or "scenery" in settings.pixel_tools)
+                and (
+                    settings.diagnostics or local_trace is not None
+                    or view_trace is not None or "scenery" in settings.pixel_tools
+                )
                 and category != "none"
             ):
                 soft = masks(raw, category)
@@ -257,6 +267,8 @@ def render(task, branch, out, prefix=None, controller=None):
                     diagnostics["material"] = record
                 if request and local_trace is not None:
                     diagnostics["local_flow"] = local_trace.observe(raw, soft)
+                if request and view_trace is not None:
+                    diagnostics["view_trace"] = view_trace.measure(b, raw, soft)[0]
                 if request and settings.diagnostics:
                     diagnostics["motion"] = motion(raw, soft)
                 if request and "scenery" in settings.available(category, b):
@@ -351,10 +363,15 @@ def render(task, branch, out, prefix=None, controller=None):
         alpha = None
         if (
             directed
-            and (settings.diagnostics or material_trace is not None or local_trace is not None)
+            and (
+                settings.diagnostics or material_trace is not None
+                or local_trace is not None or view_trace is not None
+            )
             and category != "none"
         ):
             soft = masks(rgb, category)
+            if view_trace is not None:
+                admission["view_trace"], samples = view_trace.measure(b, rgb, soft)
             if local_trace is not None:
                 admission["local_flow"] = local_trace.observe(rgb, soft)
             if settings.diagnostics:
@@ -380,6 +397,8 @@ def render(task, branch, out, prefix=None, controller=None):
             vae.model.clear_cache()
             vae.model._feat_map = before_decode
             continue
+        if view_trace is not None:
+            view_trace.commit(b, admission["view_trace"], samples)
         if material_trace is not None:
             material_trace.commit(b, admission["material"])
         if local_trace is not None:

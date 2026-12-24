@@ -5,6 +5,8 @@ description: Generate one video from a text prompt as an independent visual agen
 
 # Direct one shot
 
+When view_trace is available, keep the requested camera relationship in state.camera. Pick two stable, subject-relative landmarks from the reference view and compare to both the fixed reference and the last accepted observation at review. Include measured change and confidence. Check lower and upper visual motion separately. Recheck side, ground contacts, shadows and apparent scale before crediting a correction. If the reference is unsuitable or hidden, say so. Avoid steering toward an off-prompt pose.
+
 The caller supplies the shot description. Start in a fresh context per video. The host configures working directory, renderer, run root, duration and seed. The caller should not prescribe checkpoints, policies, corrections or answers. Keep the same director within each branch. For a tracked rollback, stop after sending the rollback answer. The host must assign a fresh director with no inherited conversation to the new branch. Do not look at other runs, prior experiments, future frames, or hidden references.
 
 1. In the model workspace start `videoedit generate --mailbox "$PROMPT"` as a live process, with the prompt passed as a single argument. Keep its stderr available. If the host already launched the renderer, attach to that job alone. Never start a duplicate. Do not run a baseline, paired experiment, candidate search or independent postprocessor for this task.

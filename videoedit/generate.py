@@ -174,6 +174,12 @@ class Director:
             path = self.folder / key
             if prepare:
                 prepare(path)
+                if self.experiment.view_anchor and phase in ("predict", "review"):
+                    from .observe import view_panel
+
+                    trace = extra.get("events", extra).get("view_trace")
+                    kind = "frames" if phase == "review" else f"step{step}"
+                    view_panel(path.parent.parent / "render", b, kind, trace, path)
             else:
                 path.mkdir()
             if self.revision and phase == "predict":
@@ -452,6 +458,8 @@ class TextToVideo:
             raise ValueError("The built-in renderer has fixed timing and capabilities")
         self.profile = profile
         self.experiment = Experiment.parse(config)
+        if self.experiment.view_anchor >= blocks:
+            raise ValueError("The view reference must precede the final block")
         self.root = Path(root).resolve()
         self.agent = agent if agent is not None else agent_from_env()
         self.blocks, self.seed, self.renderer = blocks, seed, renderer

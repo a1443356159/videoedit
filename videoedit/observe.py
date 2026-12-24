@@ -40,6 +40,34 @@ def sheet(rows, path):
     page.save(path, quality=95)
 
 
+def view_panel(run, block, kind, trace, dest):
+    """Compare fixed and recent evidence at the same display scale, retaining aspect."""
+    from PIL import Image, ImageOps
+
+    if not trace or block <= trace["anchor"]:
+        return
+    rows = []
+    ids = sorted({trace["anchor"], max(trace["anchor"], block - 4), block - 1, block})
+    for i in ids:
+        folder = run / f"b{i:04}"
+        stage = kind if i == block else "frames"
+        data = trace
+        if i != block:
+            data = json.loads((folder / "events.json").read_text())["view_trace"]
+        box = data["end"]
+        if not box:
+            continue
+        with Image.open(max((folder / stage).glob("*.jpg"))) as img:
+            w, h = img.size
+            x, y = box["cx"] * w, box["cy"] * h
+            a = box["width"] * w * .56
+            b = a / box["aspect"]
+            patch = img.crop((x - a, y - b, x + a, y + b)).convert("RGB")
+            label = f"B{i} {stage}  aspect {box['aspect']:.2f}"
+            rows.append((label, ImageOps.contain(patch, (352, 203))))
+    sheet(rows, dest / "view.jpg")
+
+
 def contact_detail(files, block, dest):
     """Keep ground contacts legible across the whole stride, including the last frame."""
     from PIL import Image, ImageDraw

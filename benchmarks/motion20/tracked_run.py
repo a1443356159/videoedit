@@ -21,8 +21,15 @@ def main():
     parser.add_argument("--rolling", action="store_true")
     parser.add_argument("--profile", choices=("cabin", "scenery"), default="cabin")
     parser.add_argument("--forecast", type=int, default=4)
+    parser.add_argument("--view-anchor", type=int, default=0)
     args = parser.parse_args()
     case = next(c for c in source["cases"] if c["id"] == args.case)
+    config = json.loads(
+        (here.parents[1] / f"examples/generation/{args.profile}.json").read_text()
+    )
+    if not 0 <= args.view_anchor < args.blocks:
+        parser.error("The view reference must precede the final block")
+    config["view_anchor"] = args.view_anchor
     args.out.mkdir(parents=True, exist_ok=False)
     result = generate(
         case["prompt"],
@@ -35,7 +42,7 @@ def main():
         track=True,
         replan=args.replan,
         retries=args.retries,
-        config=here.parents[1] / f"examples/generation/{args.profile}.json",
+        config=config,
     )
     verify_generation(result.parent)
     verify_lineage(result.parent)

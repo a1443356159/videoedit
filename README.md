@@ -4,6 +4,8 @@
 
 [在线方法详解](docs/methods.md) · [Motion20 配对测试](benchmarks/motion20/README.md)
 
+**长程视角观测**　在实验配置中设 `"view_anchor": 4`，可对照已提交的参考画面和当前预测，检查渐进偏航、尺度变化与地面运动。见[状态与回退](docs/tracking.md)及[侧跟实验](benchmarks/motion20/viewpoint.md)。
+
 **跨块规划**　通过 `--guarded --track --replan --forecast 4 --rolling`，Agent 在下一次预测前设定场景、主体和镜头目标。见[跟踪协议](docs/tracking.md)和[蓝车实验](benchmarks/motion20/rolling.md)。
 
 **主动重构场景**　[scenery 实验配置](examples/generation/scenery.json)允许 Agent 在 S2 用非线性位移场改变道路、护栏和远景，再继续去噪。见[蓝车对照和逐帧结果](benchmarks/motion20/scenery.md)。可改变局部车道走向，尚未通过长程物理验收。

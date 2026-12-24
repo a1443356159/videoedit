@@ -128,6 +128,12 @@ class PhysicsTests(unittest.TestCase):
         t.commit(1, record)
         self.assertEqual(t.observe(frames, mask * 0)["early"], [record["current"]])
         self.assertEqual(record["early"], [])
+        self.assertNotIn("upper", record["current"])
+        for i, frame in enumerate(frames):
+            frame[:44] = np.roll(im[:44], 2*i, axis=1)[..., None]
+        bands = LocalTrace(strata=True).observe(frames, mask)["current"]
+        self.assertAlmostEqual(bands["upper"][0], 2, delta=.25)
+        self.assertAlmostEqual(bands["lower"][0], -3, delta=.25)
 
     def test_scene_verification(self):
         e = {

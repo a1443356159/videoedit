@@ -29,6 +29,7 @@ class Experiment:
     start_block: int = 1
     scene_gain: float = 0.72
     scene_anchor: int = 0
+    view_anchor: int = 0
 
     def __post_init__(self):
         for name, allowed in (
@@ -54,6 +55,8 @@ class Experiment:
         ):
             if type(getattr(self, key)) is not bool:
                 raise ValueError(f"Expected a boolean for {key}")
+        if type(self.view_anchor) is not int or self.view_anchor < 0:
+            raise ValueError("view_anchor selects a committed block or zero to disable")
         if type(self.scene_anchor) is not int or self.scene_anchor not in (0, 3, 4):
             raise ValueError("scene_anchor selects latest (0), B3 or B4")
         if type(self.start_block) is not int or self.start_block < 1:
@@ -132,6 +135,13 @@ The material table compares full resolution masked core (central torso) and lowe
         if self.start_block > 1:
             msg += f"""
 Observe and assess normally until B{self.start_block}. First permitted change, including history, is to B{self.start_block}."""
+        if self.view_anchor:
+            msg += """
+view_trace reports 2D camera evidence against a fixed accepted end frame (anchor), recent committed medians, current median, last three (end), and robust slopes per block. cx, cy, width are image fractions. aspect is silhouette width/height. tilt is the rise in lower silhouette toward the right divided by span (+y down). Check banking and articulation before acting. balance is lower-region horizontal texture centroid in box coordinates. shift is median horizontal landmark displacement in box widths after removing box motion and scale. Check spread, points, valid detections and changing pose or occlusion. Missing means unknown. These proxies are NOT yaw angles. Confirm the anchor actually exemplifies the requested view. For fixed profile tracking, compare end to origin, extrapolate drift for the next two blocks, and cross-check against visible end surfaces, parallax and contact. Correct emerging persistent departures early. Do not erase requested camera motion, curves or depth. Describe measured change and uncertainty in existing risk evidence. Never accept gradual loss of the requested angle simply because it resembles the last block.
+fill is the foreground fraction in the box. suspect counts discarded masks that abruptly expand and include background. Check the full image before acting on a jump or a low-support reversal. When approaching a boundary, project clearance at both support extremes, verify that the path continues ahead and check visibility of the far contacts.
+If local_flow has upper and lower, these sample above and below the silhouette. In turns, compare identifiable landmarks across heights against the moving subject. Opposed flow with consistent near contacts may be parallax. Do not infer reversal from a global median alone.
+When present, ridges lists [supporting columns at width 416, signed vertical gap from silhouette bottom in subject heights, slope] for strong bright ridges near the contact band. Positive gap means below. They can be shadows or edges of other objects. Identify the same physical boundary across frames and confirm the sign and side from pixels before acting. Do not equate detections with lanes.
+When view.jpg exists it compares end-frame crops at common scale. At anchor time name two persistent landmarks in state.camera and estimate their horizontal positions as fractions of silhouette width. Keep a fixed target and update their positions against that target at each review. Use unknown if landmarks disappear. Check both ends against the prompt even if automatic feature matches are lost. On sustained view change, coordinate subject and surroundings early rather than only centering the subject. A smooth field proportional to sin(3.14159*clip(u)) shifts internal features while retaining silhouette endpoints. Keep displacements small, inspect shape and contacts, and reject a false recovery due to distortion."""
         if self.physics:
             msg += """
 For this run extend the JSON examples above. At EVERY prediction add one top-level field "alarm" equal to stable, warning (projected risk), failure (already visible), or unknown. Use present evidence BEFORE changing this prediction. Give evidence for the label, and separate a possible future defect from a current one. At EVERY review extend state with three required strings "contact" (feet or tires vs local surface, stance/phase and uncertainty), "wake" (shadow, dust, spray, direction and origin or unknown), "status" (same four labels, realized result). No extra fields in plan. Keep each field concise.

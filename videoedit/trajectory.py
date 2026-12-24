@@ -152,6 +152,17 @@ def audit(last):
                         "checks": reply.get("checks"),
                         "assessment": reply["assessment"],
                         "s2_effect": predictions[0].get("history_effect"),
+                        **(
+                            {
+                                "view": {
+                                    "s2": predictions[0]["view_trace"]["end"],
+                                    "final": event["view_trace"]["end"],
+                                    "camera": reply["state"]["camera"],
+                                }
+                            }
+                            if "view_trace" in event
+                            else {}
+                        ),
                         "actual": intervention(event),
                         "tracking": reply.get("tracking"),
                         "forecast": reply.get("forecast"),

@@ -6,7 +6,7 @@ import numpy as np
 from .motion import tracks
 
 
-def local_flow(rgb, masks):
+def local_flow(rgb, masks, *, strata=False):
     width = 416
     height = round(width * rgb.shape[1] / rgb.shape[2])
     size = width, height
@@ -14,6 +14,8 @@ def local_flow(rgb, masks):
         cv.cvtColor(cv.resize(x, size, interpolation=cv.INTER_AREA), cv.COLOR_RGB2GRAY) for x in rgb
     ]
     values = {k: [] for k in ("body", "base", "left", "right")}
+    if strata:
+        values.update(upper=[], lower=[])
     y, x = np.ogrid[:height, :width]
     for i, mask in enumerate(masks[:-1]):
         inside = (cv.resize(mask.astype(np.float32), size) > 0.55).astype(np.uint8)
@@ -30,6 +32,12 @@ def local_flow(rgb, masks):
             "left": band & (x < l - 8) & (x >= l - 135),
             "right": band & (x > r + 8) & (x <= r + 135),
         }
+        if strata:
+            # Image bands, not depth labels. Exclude the narrow mask boundary.
+            areas.update(
+                upper=np.broadcast_to(y < top - 4, fg.shape),
+                lower=np.broadcast_to(y > bottom + 4, fg.shape),
+            )
         for name, region in areas.items():
             offsets = tracks(gray[i], gray[i + 1], region)
             if offsets is not None:
@@ -45,13 +53,14 @@ def local_flow(rgb, masks):
 
 
 class LocalTrace:
-    def __init__(self):
+    def __init__(self, *, strata=False):
+        self.strata = strata
         self.early = []
         self.prior = {}
 
     def observe(self, rgb, masks):
         return {
-            "current": local_flow(rgb, masks),
+            "current": local_flow(rgb, masks, strata=self.strata),
             "prior": self.prior,
             "early": self.early.copy(),
         }

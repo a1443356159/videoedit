@@ -210,6 +210,10 @@ class ForecastAudit:
 
     def __init__(self, task):
         director = task["director"]
+        self.view_anchor = (task.get("experiment") or {}).get("view_anchor", 0)
+        self.subject = task.get("director_category", "none") != "none"
+        self.views = []
+        self.origin = None
         self.total = task["blocks"]
         self.horizon = director.get("forecast", 0)
         self.rolling = director.get("rolling", False)
@@ -226,6 +230,24 @@ class ForecastAudit:
         self.ledger = []
 
     def observe(self, info, reply):
+        if self.view_anchor and self.subject and info["phase"] in ("predict", "review"):
+            review = info["phase"] == "review"
+            b = info["block"]
+            view = (info["events"] if review else info).get("view_trace")
+            if (
+                not isinstance(view, dict)
+                or view.get("anchor") != self.view_anchor
+                or view.get("recent") != self.views
+                or (b <= self.view_anchor and view.get("origin") != {})
+                or (self.origin is not None and view.get("origin") != self.origin)
+            ):
+                raise ValueError("View reference or committed measurements changed")
+            if b > self.view_anchor:
+                self.origin = view["origin"]
+            if review and reply["action"] == "continue":
+                if b == self.view_anchor and "last_valid" in view:
+                    self.origin = view["end"] if view["last_valid"] else {}
+                self.views = (self.views + [[b, view["current"]]])[-4:]
         guard = info.get("guard", {})
         if not self.horizon:
             if "outlook" in guard:
