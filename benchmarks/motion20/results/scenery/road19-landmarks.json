@@ -1,0 +1,18 @@
+{
+  "preview": {
+    "landmark_x": 346.0,
+    "forest_highpass": 12.5309
+  },
+  "draft": {
+    "landmark_x": 331.0,
+    "forest_highpass": 12.1625
+  },
+  "control": {
+    "landmark_x": 345.0,
+    "forest_highpass": 10.1445
+  },
+  "final": {
+    "landmark_x": 336.5,
+    "forest_highpass": 8.8343
+  }
+}

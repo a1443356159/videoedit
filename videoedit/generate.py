@@ -74,6 +74,7 @@ def submit_reply(packet, answer, *, session=None):
         info.get("experiment"),
         info["request"],
         info.get("guard"),
+        missing_masks=info.get("scenery_missing_frames"),
     )
     tmp = packet.parent / f".{uuid.uuid4().hex}.tmp"
     try:
@@ -207,6 +208,8 @@ class Director:
                 **(extra or {}),
             }
             if phase == "predict":
+                if info.get("scenery_missing_frames"):
+                    info["available_pixel_tools"].remove("scenery")
                 info["remaining_steps"] = (
                     self.profile.after_s2 if step == 2 else self.profile.after_s3
                 )
@@ -269,6 +272,7 @@ class Director:
                     self.experiment,
                     self.prompt,
                     info.get("guard"),
+                    missing_masks=info.get("scenery_missing_frames"),
                 )
             except (ValueError, SyntaxError, TypeError) as exc:
                 if attempt:

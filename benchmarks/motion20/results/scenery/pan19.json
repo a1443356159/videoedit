@@ -1,0 +1,49 @@
+{
+  "seed": 20274,
+  "start": 5,
+  "end": 12,
+  "verified": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "s2": [
+    "9d347c4f1452fc7a79c583a27dbc2f44dc9a0af295c6c90e37cbd6aa09f1e208",
+    "489476ac0fccee3ef62588f0067cd7e12ad9d2b7b105c6077dc49fb0edb1b781",
+    "6b3bfaf7d8cde545ea1d99ceb67e5ced121358c37db1d8e944bdf5813d657681",
+    "4bc45d33e897f3e16b1092ddd64ba68becfdb5d8fb46b8fcbb60f16c2205491d",
+    "26e81209fce16bfc88451a3de2c2811c7058770a164971962889e05de0a05639",
+    "8e060523cb86072fb4c9c02fd0f9c23fc9dd28ec428765b5f0d051bf61201762",
+    "07fb56cbff00e612d281183d83d5cd17ca4b56d329068a901254a09accaab848",
+    "f90dc4b0403bbebdc7e1e90b23841e30d0d6554ea8ec17020dd2662b44eb1f2a",
+    "14153ac498fe7bd8dbf013c9976905365e2a06be0ec16c8c4aec9623903ee25e",
+    "2aa7a2af694e9d0391492430a6ce00ed84a71cfc09ef150baf3ff703a6a57d4d",
+    "dfdfb912a84184001fdca2858ed1922982d38f803cc71bc0ace3552bd67e247b",
+    "39aea4b2f57a0deb667fe0334fe65d789a191ca38a5486e88b2723bd9d57a48d"
+  ],
+  "reply": {
+    "action": "edit",
+    "alarm": "warning",
+    "evidence": "B3 到 B4，前景白线从斜穿车底逐渐滑向车尾。B5 第 1 至 12 帧车头从 x≈335 移至 347，远处孤松从 x≈217 移至 174，右侧护栏弯顶却仍在 (345,109) 附近，且在 y≈117 向左折返到 x≈335。车头正逼近这一小段紧弯，后方白线仍有连续的缓弧。",
+    "preserve": "Apply the same pan to foreground and road. Check tire contact, directional flow, intended side shot and integrity of barriers.",
+    "prediction": "Fixed factorial test. Shift the full view left by 18 pixels to restore space ahead. No relative deformation of background.",
+    "program": "scenery:car:0,0,1,12,-18"
+  },
+  "actual": {
+    "step": 2,
+    "program": "scenery:car:0,0,1,12,-18",
+    "rgb_mae": 14.830793380737305,
+    "latent_rms": 0.41554439067840576,
+    "scenery": {
+      "gain": 1.0,
+      "min_det": 1.0,
+      "max_det": 1.0,
+      "peak_px416": 0.0,
+      "fraction_ge_2px416": 0.0,
+      "pan_px416": -18
+    }
+  },
+  "control": "0aa9f4cd9aabb9c367b0217dc6a3467e18e333ba9279b9102f39883a082d2b4c",
+  "sha256": "8e8da0d6778df97ae184f98d588d7c26571652e156c62a1934c6c4d420976420"
+}

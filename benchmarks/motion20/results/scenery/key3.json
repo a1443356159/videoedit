@@ -1,0 +1,14 @@
+{
+  "sample0": {
+    "sha256": "3a03f3c4485c8e0529992d3476930b6eb759e87faebda59a10b5691a5a7b4de3",
+    "arm": "revised09"
+  },
+  "sample1": {
+    "sha256": "185d07fe918d487c4efb4eaab1ad1a4a817ca5e7c80e106a3074cbae755e29b5",
+    "arm": "m09-off"
+  },
+  "sample2": {
+    "sha256": "be27b44145de0897f26668996ea385782ba853b5eac06f6d90ce3264cf1f6df6",
+    "arm": "road09"
+  }
+}

@@ -246,7 +246,7 @@ def render(task, branch, out, prefix=None, controller=None):
             if material_trace is not None or (
                 request
                 and directed
-                and (settings.diagnostics or local_trace is not None)
+                and (settings.diagnostics or local_trace is not None or "scenery" in settings.pixel_tools)
                 and category != "none"
             ):
                 soft = masks(raw, category)
@@ -259,6 +259,10 @@ def render(task, branch, out, prefix=None, controller=None):
                     diagnostics["local_flow"] = local_trace.observe(raw, soft)
                 if request and settings.diagnostics:
                     diagnostics["motion"] = motion(raw, soft)
+                if request and "scenery" in settings.available(category, b):
+                    diagnostics["scenery_missing_frames"] = [
+                        i for i, mask in enumerate(soft, 1) if (mask > 0.55).sum() < 100
+                    ]
             if request and directed and getattr(controller, "track", False):
                 from videoedit.tracking import effect
 
@@ -277,6 +281,7 @@ def render(task, branch, out, prefix=None, controller=None):
                 from videoedit.pixels import apply
 
                 program = edits[j]["program"]
+                warp_stats = {}
                 bank = material(program, b)
                 if program.strip().startswith(("pose:", "cabin:")):
                     from videoedit.pose import guide, parameters
@@ -294,7 +299,11 @@ def render(task, branch, out, prefix=None, controller=None):
                     target = guide(raw, current_mask, *pose_cache[ref], gain, dx, dy,
                                    cabin=program.strip().startswith("cabin:"))
                 else:
-                    target = apply(program, raw, [u8(f) for f in tail], memory=bank)
+                    target = apply(
+                        program, raw, [u8(f) for f in tail], memory=bank,
+                        subject_masks=soft if program.strip().startswith(f"scenery:{category}:") else None,
+                        warp_stats=warp_stats,
+                    )
                 delta = target.astype(np.float32) - raw
                 if not delta.any():
                     raise ValueError(f"Empty edit at {b}/{j}")
@@ -318,6 +327,7 @@ def render(task, branch, out, prefix=None, controller=None):
                         **({"program": program} if directed else {}),
                         "rgb_mae": float(np.abs(delta).mean()),
                         "latent_rms": dz.square().mean().sqrt().item(),
+                        **({"scenery": warp_stats} if warp_stats else {}),
                         **(
                             {"anchor": bank.anchor, "area_loss": bank.loss}
                             if bank is not None

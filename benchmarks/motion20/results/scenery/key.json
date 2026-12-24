@@ -1,0 +1,34 @@
+{
+  "clip1": {
+    "arm": "pan19",
+    "sha256": "8e8da0d6778df97ae184f98d588d7c26571652e156c62a1934c6c4d420976420"
+  },
+  "clip2": {
+    "arm": "road09",
+    "sha256": "be27b44145de0897f26668996ea385782ba853b5eac06f6d90ce3264cf1f6df6"
+  },
+  "clip3": {
+    "arm": "joint19",
+    "sha256": "1bea9636e7a37a99cee4b476af4b91aa83b2810586cd2d3a836f71de393e9908"
+  },
+  "clip4": {
+    "arm": "joint09",
+    "sha256": "b708a0deafe69174f5ab1fd18b42c57e8c36a20dfab86a504df4c85a83bf6795"
+  },
+  "clip5": {
+    "arm": "off09",
+    "sha256": "185d07fe918d487c4efb4eaab1ad1a4a817ca5e7c80e106a3074cbae755e29b5"
+  },
+  "clip6": {
+    "arm": "road19",
+    "sha256": "af3d89f501ccd9deeb34f9325502bd6f750f1d18a1861f8fc2bad5d32286a05a"
+  },
+  "clip7": {
+    "arm": "pan09",
+    "sha256": "8f595d7b25df1859e82f7034590115d6de5950b26b067bd2e37faa3666c059ce"
+  },
+  "clip8": {
+    "arm": "off19",
+    "sha256": "0aa9f4cd9aabb9c367b0217dc6a3467e18e333ba9279b9102f39883a082d2b4c"
+  }
+}

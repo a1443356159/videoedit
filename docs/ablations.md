@@ -4,6 +4,12 @@
 
 ## 运动与接触实验
 
+在 [cabin](../examples/generation/cabin.json) 的基础上，[scenery](../examples/generation/scenery.json) 新增一个像素工具。工具名 `scenery` 表示当前干净预测的空间变换，历史工具 `scene` 表示拿早期历史引导下一块。二者可以分别开关。[蓝车实验](../benchmarks/motion20/scenery.md)在干预块固定使用 full 历史。
+
+- 写法为 `scenery:car:dx,dy,weight,feather`，也可追加 `,pan_x,edge`。类别随主体选择 car、horse 或 dog。dx、dy 是图像宽度归一到 416 后的正向速度，右下为正，限幅分别为 96 和 60。weight 在 0–1 截断。前三项允许使用 x、y、t、u、v 与受限数值函数。feather 必须是 10–64 的常数。pan_x 为 −24 到 24 的常数，默认 0。edge=0 固定四边，edge=1 允许沿画面边缘移动。设置 edge 时须先提供 pan_x。
+- 在每个预测帧内，取主体和相连暗影作为固定区域，在距离场上平滑放开背景。速度自动乘以块内时间的 smoothstep，首帧不动。通过七次位移复合求逆映射。在每个网格单元的四角检查双线性插值的面积变化，整块使用同一增益，直到行列式都落入 [0.08,10]。可选平移对所有内容生效，随 t 线性增加，复合映射后只对 RGB 采样一次。该约束检查像素映射，不能保证真实道路、遮挡或后续生成符合物理。
+- Self Forcing 在预测请求中报告缺少主体检测的帧号，缺帧时移除该步的 scenery 选项。事件中 `edits[].scenery` 记录背景增益、面积比上下界、峰值位移和单帧最大的移动覆盖率，均在全景平移前计算。遮挡导致的漏检、影子误分、天空或树木被拉伸、运动视差冲突仍需人工或视觉 Agent 复核。
+
 [physics 配置](../examples/generation/physics.json)在上一轮 calibrated 上启用物理状态、field 像素程序与 scene 历史引导。另有 [late](../examples/generation/late.json) 仅把首次允许干预的块号调至 13、[no-field](../examples/generation/no-field.json) 仅去掉 field、[no-scene](../examples/generation/no-scene.json) 仅去掉 scene。工具可用和实际执行需要分开统计。两个独立 Agent 可能写不同程序。纯时机效应请用[固定干预试验](../experiments/README.md)。
 
 - 启用 physics 后，要求每个预测回复给出 alarm，验收状态增加 contact、wake、status。风险枚举为 stable、warning、failure、unknown。审片页按每块首次 S2 的预警和最终提交的验收状态对照，退回和 S3 的观察不会覆盖首次预警。状态是 Agent 的自评。若本块已选择特殊历史，S2 观察可能已受干预影响。

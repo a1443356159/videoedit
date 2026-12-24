@@ -1,0 +1,4 @@
+arm,clip,view,physics,scene,strict,standard_subject_consistency_pp,standard_background_consistency_pp,standard_aesthetic_quality_pp,standard_imaging_quality_pp,standard_motion_smoothness_pp,standard_dynamic_degree_pp,long_subject_consistency_pp,long_background_consistency_pp,long_aesthetic_quality_pp,long_imaging_quality_pp,long_motion_smoothness_pp,long_dynamic_degree_pp
+m09-off,sample1,83,84,123,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+road09,sample2,84,85,107,False,0.9061,-0.8766,0.6296,1.4858,0.3614,0.0,-0.4824,0.1919,-1.6546,2.8465,0.243,0.0
+revised09,sample0,83,85,103,False,0.4115,-0.2808,0.2219,2.179,0.0746,0.0,-0.3634,-0.1359,-1.2872,2.4033,0.0673,0.0

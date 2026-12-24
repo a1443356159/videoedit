@@ -1,0 +1,50 @@
+{
+  "seed": 20272,
+  "start": 6,
+  "end": 12,
+  "verified": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "s2": [
+    "4599901c77f5ab401cce33f0d8d36ff5cc1bea26c19de9cd824e8bd107f26a02",
+    "a0eeb5f6162fc565f9d824d4fc7eead4e1045039558481eabf7b1923d9c4f4f9",
+    "7df2aeb44b829bd830bee2e45d2685f0bc7ad0ff6a4568fafcc57aed50fb28a5",
+    "2642efab53abd3c5da2987f1dbbf6058008d87843c75d25c7d141d9020383d48",
+    "25ee1dc906b3e8d5ca336e1ef430b622406e7dd9528d84fd9b0f077ce32153f5",
+    "57cba8e9b49f1185b76ff09475b5ee48fda1f83ba4975552dd7d193241853eac",
+    "974416fe4484175d87a2f351643e70e7bd38a160dfd63cc549b4cbd3ffac3c96",
+    "f9b3be6be5880c43605465510f4918fa9fbe8bf4ef3953d91ff531ee85f351ab",
+    "6e127274bb31b0e5275664e9e02132f7b996c6747df667bdc1ff844a59006957",
+    "66838ae452587d5996cbe77237d3c1faa9ffc886916026fb5108dc1890dc8fb2",
+    "f5d2239ef79b87fec60c8fd98c494c093c736c01758a1f52231133b55940d4e6",
+    "1608171962bbe4ed157ebe4878dbaf603c6038ca4b3833d81dbb515394c8d23d"
+  ],
+  "reply": {
+    "action": "edit",
+    "alarm": "warning",
+    "evidence": "B5 末帧石墙仍从车后贯穿到车头外侧。B6 第 1 至 12 帧，墙端从约 (387,88) 左移至 (93,89)。第 9 至 12 帧黄线弯顶从右边缘退到约 (355,111)，几乎贴上车头，远侧车道向左回折。车尾露出增多，两轮水平间距由约 145 缩到 110 像素，侧跟有转成后跟的趋势。",
+    "preserve": "Apply the same pan to foreground and road. Check tire contact, directional flow, intended side shot and integrity of barriers.",
+    "prediction": "Fixed factorial test. Shift the full view left by 18 pixels to restore space ahead. 让墙端、远侧路面和林坡继续左移，减缓弯顶闯入画面的速度。将黄线回折点向右推并略微下压，使车头前方的车道延伸得更远，减轻急转感。车身受保护，已经出现的车尾视角仍会部分保留。",
+    "program": "scenery:car:(61+26*ramp((y-0.12)/0.22)+6*ramp((x-0.55)/0.25))*(1-0.89*ramp((x-0.745)/0.255)),(5+14*ramp((x-0.28)/0.54))*ramp((y-0.06)/0.24)*(1-ramp((y-0.345)/0.26))*(1-0.77*ramp((x-0.865)/0.135)),ramp(x/0.26)*ramp(y/0.16)*(1-ramp((y-0.425)/0.25)),23,-18"
+  },
+  "actual": {
+    "step": 2,
+    "program": "scenery:car:(61+26*ramp((y-0.12)/0.22)+6*ramp((x-0.55)/0.25))*(1-0.89*ramp((x-0.745)/0.255)),(5+14*ramp((x-0.28)/0.54))*ramp((y-0.06)/0.24)*(1-ramp((y-0.345)/0.26))*(1-0.77*ramp((x-0.865)/0.135)),ramp(x/0.26)*ramp(y/0.16)*(1-ramp((y-0.425)/0.25)),23,-18",
+    "rgb_mae": 13.428330421447754,
+    "latent_rms": 0.35315030813217163,
+    "scenery": {
+      "gain": 0.45,
+      "min_det": 0.3795890510082245,
+      "max_det": 7.326542854309082,
+      "peak_px416": 41.14921951293945,
+      "fraction_ge_2px416": 0.37726612580128205,
+      "pan_px416": -18
+    }
+  },
+  "control": "185d07fe918d487c4efb4eaab1ad1a4a817ca5e7c80e106a3074cbae755e29b5",
+  "sha256": "b708a0deafe69174f5ab1fd18b42c57e8c36a20dfab86a504df4c85a83bf6795"
+}

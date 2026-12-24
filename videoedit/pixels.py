@@ -25,7 +25,8 @@ def parse(program, available):
     memory = program.startswith("memory:")
     if memory and available < 1:
         raise ValueError("Memory needs committed history")
-    field = program.startswith(("field:", "layers:"))
+    field = program.startswith(("field:", "layers:", "scenery:"))
+    scenery = program.startswith("scenery:")
     if field or memory or program.startswith("surface:"):
         _, category, program = program.split(":", 2)
         if not 1 <= len(category) <= 32 or not category.replace(" ", "").isalpha():
@@ -34,8 +35,26 @@ def parse(program, available):
         node = ast.parse(program.removeprefix("tone:").strip(), mode="eval").body
     except (SyntaxError, RecursionError) as exc:
         raise ValueError("Malformed expression") from exc
-    if not isinstance(node, ast.Tuple) or len(node.elts) != 4:
+    if not isinstance(node, ast.Tuple) or len(node.elts) not in (
+        (4, 5, 6) if scenery else (4,)
+    ):
         raise ValueError("Expected four bounded expressions")
+    if scenery:
+        width = node.elts[3]
+        if not (
+            isinstance(width, ast.Constant)
+            and type(width.value) in (int, float)
+            and 10 <= width.value <= 64
+        ):
+            raise ValueError("Scenery needs a constant feather width from 10 to 64")
+        if len(node.elts) >= 5:
+            pan = ast.literal_eval(node.elts[4])
+            if type(pan) not in (float, int) or not -24 <= pan <= 24:
+                raise ValueError("Optional scenery pan must be a number from -24 to 24")
+        if len(node.elts) == 6:
+            edge = ast.literal_eval(node.elts[5])
+            if type(edge) is not int or edge not in (0, 1):
+                raise ValueError("Scenery edge mode is 0 (fixed) or 1 (tangential)")
     count = sum(1 for _ in ast.walk(node))
     limit = 480 if field or tone else (950 if category else 160)
     if count > limit:
@@ -77,7 +96,9 @@ def parse(program, available):
         if (
             category
             and available == 0
-            and any(isinstance(n, ast.Name) and n.id in FEEDBACK for n in ast.walk(node))
+            and any(
+                isinstance(n, ast.Name) and n.id in FEEDBACK for n in ast.walk(node)
+            )
         ):
             raise ValueError("Material feedback requires a previous block")
         if not all(valid(e) for e in node.elts):
@@ -95,13 +116,23 @@ def parse(program, available):
     return node.elts[:3], src
 
 
-def apply(program, frames, history, *, subject_masks=None, previous_masks=None, memory=None):
+def apply(
+    program,
+    frames,
+    history,
+    *,
+    subject_masks=None,
+    previous_masks=None,
+    memory=None,
+    warp_stats=None,
+):
     import cv2
     import numpy as np
 
     exprs, src = parse(program, len(history))
     layered = program.strip().startswith("layers:")
-    field = layered or program.strip().startswith("field:")
+    scenery = program.strip().startswith("scenery:")
+    field = layered or scenery or program.strip().startswith("field:")
     surface = isinstance(src, str) and not field
     recalled = program.strip().startswith("memory:")
     if recalled and memory is None:
@@ -118,6 +149,11 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
         from .field import boxes, coordinates, layers, warp
 
         trajectory = boxes(subject_masks)
+        if scenery:
+            from .scenery import reconstruct, velocity
+
+            flows = []
+            tangent = len(exprs) == 6 and ast.literal_eval(exprs[5]) == 1
     count, h, w, _ = frames.shape
     y, x = np.ogrid[0:h, 0:w]
     env = {
@@ -127,7 +163,11 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
     if (
         recalled
         or surface
-        and any(isinstance(n, ast.Name) and n.id in FEEDBACK for e in exprs for n in ast.walk(e))
+        and any(
+            isinstance(n, ast.Name) and n.id in FEEDBACK
+            for e in exprs
+            for n in ast.walk(e)
+        )
     ):
         from .surface import feedback
 
@@ -195,9 +235,14 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
             fields = [np.broadcast_to(val(e), (h, w)).astype("float32") for e in exprs]
         if any(not np.isfinite(q).all() or np.max(np.abs(q)) > 1e5 for q in fields):
             raise ValueError("Nonfinite or excessive field")
+        if scenery:
+            flows.append(velocity(img, subject_masks[j], fields[:4], env, tangent))
+            continue
         if field:
             out[j] = (
-                layers(img, subject_masks[j], fields, env) if layered else warp(img, fields, env)
+                layers(img, subject_masks[j], fields, env)
+                if layered
+                else warp(img, fields, env)
             )
             continue
         if surface:
@@ -224,4 +269,11 @@ def apply(program, frames, history, *, subject_masks=None, previous_masks=None, 
         )
         alpha = clip(a)[..., None]
         out[j] = np.rint(alpha * sample + (1 - alpha) * img).astype("uint8")
+    if scenery:
+        return reconstruct(
+            frames,
+            flows,
+            warp_stats,
+            ast.literal_eval(exprs[4]) if len(exprs) >= 5 else 0,
+        )
     return out

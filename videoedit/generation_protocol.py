@@ -68,6 +68,8 @@ def check(
     experiment=None,
     request=None,
     guard=None,
+    *,
+    missing_masks=None,
 ):
     experiment = Experiment.parse(experiment)
     if not isinstance(value, dict):
@@ -102,13 +104,15 @@ def check(
         code = value["program"].strip()
         if value["action"] == "edit":
             kind = code.split(":", 1)[0] if ":" in code else "geometry"
+            if kind == "scenery" and missing_masks:
+                raise ValueError("Incomplete subject masks. Choose another available tool")
             if (
                 kind not in experiment.available(category, block)
                 or step not in experiment.edit_steps
             ):
                 raise ValueError("Tool or edit step disabled by experiment")
         if code.startswith(
-            ("surface:", "memory:", "field:", "layers:", "pose:", "cabin:")
+            ("surface:", "memory:", "field:", "layers:", "pose:", "cabin:", "scenery:")
         ):
             if category == "none" or code.split(":")[1] != category:
                 raise ValueError("Use only the planned subject class")
@@ -331,6 +335,7 @@ def inspect_run(run, video):
             experiment,
             task["goal"],
             info.get("guard"),
+            missing_masks=info.get("scenery_missing_frames"),
         )
         cursor += 1
         return reply, info, packet

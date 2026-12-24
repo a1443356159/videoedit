@@ -82,7 +82,7 @@ def check_programs(actions, category, start, stop):
         if ":" in code:
             tool, subject, _ = code.split(":", 2)
             if (
-                tool not in ("pose", "cabin", "field", "layers")
+                tool not in ("pose", "cabin", "field", "layers", "scenery")
                 or subject != category
                 or category == "none"
             ):

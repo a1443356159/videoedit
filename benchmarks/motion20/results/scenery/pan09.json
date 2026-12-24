@@ -1,0 +1,50 @@
+{
+  "seed": 20272,
+  "start": 6,
+  "end": 12,
+  "verified": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "s2": [
+    "4599901c77f5ab401cce33f0d8d36ff5cc1bea26c19de9cd824e8bd107f26a02",
+    "a0eeb5f6162fc565f9d824d4fc7eead4e1045039558481eabf7b1923d9c4f4f9",
+    "7df2aeb44b829bd830bee2e45d2685f0bc7ad0ff6a4568fafcc57aed50fb28a5",
+    "2642efab53abd3c5da2987f1dbbf6058008d87843c75d25c7d141d9020383d48",
+    "25ee1dc906b3e8d5ca336e1ef430b622406e7dd9528d84fd9b0f077ce32153f5",
+    "57cba8e9b49f1185b76ff09475b5ee48fda1f83ba4975552dd7d193241853eac",
+    "974416fe4484175d87a2f351643e70e7bd38a160dfd63cc549b4cbd3ffac3c96",
+    "f9b3be6be5880c43605465510f4918fa9fbe8bf4ef3953d91ff531ee85f351ab",
+    "6e127274bb31b0e5275664e9e02132f7b996c6747df667bdc1ff844a59006957",
+    "66838ae452587d5996cbe77237d3c1faa9ffc886916026fb5108dc1890dc8fb2",
+    "f5d2239ef79b87fec60c8fd98c494c093c736c01758a1f52231133b55940d4e6",
+    "1608171962bbe4ed157ebe4878dbaf603c6038ca4b3833d81dbb515394c8d23d"
+  ],
+  "reply": {
+    "action": "edit",
+    "alarm": "warning",
+    "evidence": "B5 末帧石墙仍从车后贯穿到车头外侧。B6 第 1 至 12 帧，墙端从约 (387,88) 左移至 (93,89)。第 9 至 12 帧黄线弯顶从右边缘退到约 (355,111)，几乎贴上车头，远侧车道向左回折。车尾露出增多，两轮水平间距由约 145 缩到 110 像素，侧跟有转成后跟的趋势。",
+    "preserve": "Apply the same pan to foreground and road. Check tire contact, directional flow, intended side shot and integrity of barriers.",
+    "prediction": "Fixed factorial test. Shift the full view left by 18 pixels to restore space ahead. No relative deformation of background.",
+    "program": "scenery:car:0,0,1,23,-18"
+  },
+  "actual": {
+    "step": 2,
+    "program": "scenery:car:0,0,1,23,-18",
+    "rgb_mae": 14.28425121307373,
+    "latent_rms": 0.3645162880420685,
+    "scenery": {
+      "gain": 1.0,
+      "min_det": 1.0,
+      "max_det": 1.0,
+      "peak_px416": 0.0,
+      "fraction_ge_2px416": 0.0,
+      "pan_px416": -18
+    }
+  },
+  "control": "185d07fe918d487c4efb4eaab1ad1a4a817ca5e7c80e106a3074cbae755e29b5",
+  "sha256": "8f595d7b25df1859e82f7034590115d6de5950b26b067bd2e37faa3666c059ce"
+}

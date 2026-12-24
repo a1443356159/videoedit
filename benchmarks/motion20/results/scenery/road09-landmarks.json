@@ -1,0 +1,38 @@
+{
+  "preview": {
+    "landmark_x": 358.0,
+    "forest_highpass": 4.0581,
+    "middle_slope": -0.1086,
+    "middle_end_y": 170,
+    "ahead_slope": -0.2191,
+    "ahead_end_y": 150,
+    "slope_gap": 0.1105
+  },
+  "draft": {
+    "landmark_x": 379.0,
+    "forest_highpass": 3.9029,
+    "middle_slope": -0.1086,
+    "middle_end_y": 170,
+    "ahead_slope": -0.2168,
+    "ahead_end_y": 150,
+    "slope_gap": 0.1082
+  },
+  "control": {
+    "landmark_x": 348.0,
+    "forest_highpass": 3.5743,
+    "middle_slope": -0.1097,
+    "middle_end_y": 169,
+    "ahead_slope": -0.189,
+    "ahead_end_y": 151,
+    "slope_gap": 0.0793
+  },
+  "final": {
+    "landmark_x": 369.0,
+    "forest_highpass": 3.2139,
+    "middle_slope": -0.1109,
+    "middle_end_y": 169,
+    "ahead_slope": -0.1859,
+    "ahead_end_y": 151,
+    "slope_gap": 0.075
+  }
+}

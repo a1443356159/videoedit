@@ -1,0 +1,9 @@
+case,arm,clip,view1,physics1,scene1,strict1,view2,physics2,scene2,strict2,standard_subject_consistency_pp,standard_background_consistency_pp,standard_aesthetic_quality_pp,standard_imaging_quality_pp,standard_motion_smoothness_pp,standard_dynamic_degree_pp,long_subject_consistency_pp,long_background_consistency_pp,long_aesthetic_quality_pp,long_imaging_quality_pp,long_motion_smoothness_pp,long_dynamic_degree_pp
+m09,off,clip5,84,85,,False,86,84,,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+m09,road,clip2,86,85,107,False,86,85,107,False,0.9061,-0.8766,0.6296,1.4858,0.3614,0.0,-0.4824,0.1919,-1.6546,2.8465,0.243,0.0
+m09,pan,clip7,91,86,,False,93,86,,False,1.3135,0.5532,-1.5452,1.6638,-0.3373,0.0,-0.2087,0.2023,-1.6599,2.56,-0.2814,0.0
+m09,joint,clip4,91,84,133,False,93,85,134,False,0.4481,-0.8163,-1.933,2.2997,-0.4015,0.0,-0.3306,-0.0697,-3.1211,3.2081,-0.4087,0.0
+m19,off,clip8,113,,,False,112,,,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+m19,road,clip6,126,,,False,122,,,False,0.4265,0.1031,1.1031,0.6332,0.3559,0.0,0.4278,0.9443,0.3154,1.363,0.3528,0.0
+m19,pan,clip1,130,,,False,130,,,False,1.3108,1.0624,1.6036,2.3838,0.4756,0.0,0.8505,0.9573,0.4858,3.4777,0.4614,0.0
+m19,joint,clip3,120,,109,False,118,,75,False,0.5967,1.0024,-0.3482,1.2586,0.2605,0.0,0.5729,0.2702,-0.1787,2.0827,0.2959,0.0

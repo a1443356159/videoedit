@@ -31,7 +31,7 @@ class Experiment:
 
     def __post_init__(self):
         for name, allowed in (
-            ("pixel_tools", (*PIXELS, "field", "layers", "pose", "cabin")),
+            ("pixel_tools", (*PIXELS, "field", "layers", "pose", "cabin", "scenery")),
             ("edit_steps", (2, 3)),
             ("history_tools", (*HISTORY, "scene")),
         ):
@@ -94,7 +94,7 @@ class Experiment:
             t
             for t in self.pixel_tools
             if not (
-                (t in ("surface", "field", "layers") and category == "none")
+                (t in ("surface", "field", "layers", "scenery") and category == "none")
                 or (t in ("pose", "cabin") and (category != "car" or b < 2))
                 or (t == "memory" and (category not in ("dog", "horse") or b < 4))
             )
@@ -140,6 +140,11 @@ For a detected subject the field program is "field:car:sx,sy,bx,by" (use exact c
         if "layers" in self.pixel_tools:
             msg += """
 When layers is listed, "layers:car:sx,sy,bx,by" uses the same syntax and units as field. It separates the masked subject and nearby dark attached shadows from the ground and fills newly exposed strips. Prefer this only when a continuous warp would pull the lane under the vehicle with it and the mask is reliable. Watch for halos, disconnected shadows and flicker. Missing detections fall back to a continuous warp."""
+        if "scenery" in self.pixel_tools:
+            msg += """
+For a visible upcoming path conflict consider an early S2 nonlinear reconstruction of the surrounding scene. Use scenery:car:dx,dy,weight,feather (substitute the actual subject class). Write a spatial velocity field in FORWARD pixels at width 416 (+right,+down, clamped to +/-96 and +/-60), spatial weight in [0,1] and a constant subject falloff width 10..64 in the same units. Variables x,y,t are normalized, u,v are box relative, extending outside. Same numeric functions, 480 nodes. The renderer multiplies by ramp(t), pins borders, detected subject and estimated attached shadow, integrates an inverse map and reduces strength across the block if local area distortion is extreme. Fields describe motion of background features, not sampling offsets. Use only with reliable masks. Keep required turns and parallax. Move pavement, markings, wall and distant terrain coherently. Do not flatten a winding road, rotate the shot, move markings through wheels or reverse landmark flow. Compare draft, polished output, and following blocks for all of these. If already lost, rewind before the drift."""
+            msg += """
+Optionally append a fifth numeric literal pan_x (-24..24 preview pixels) for a horizontal framing correction applied to ALL surfaces after the background warp, linearly introduced across this block. Leave it zero unless lead room or tracking is at risk. Scenery metrics describe the background warp before this pan. A sixth integer 1 lets pixels slide along the boundary while preventing motion across it, e.g. to adjust a lane up to the right edge. Default 0 fixes the entire border. Check the tangent of the near lane and its clearance from contact points separately from the distant bend."""
         if "scene" in self.history_tools:
             msg += """
 Review may choose scene when listed. Use before a predicted loss of shot direction, contact rhythm or motion when B1/B2 exemplify the intended action. For the NEXT block only the renderer guides the whole scene toward a second prediction using accepted B1, B2 and the latest block on the SAME noisy input as long history. Influence increases away from the seam, stops before final polish. This may recover a tracking viewpoint or reintroduce outdated motion. Check turn, ground parallax and seam before repeating. It cannot reliably undo an established reversal. Prefer full when motion and view are healthy."""
