@@ -35,6 +35,11 @@ def pairs(rows):
                 else "tie",
                 "new_severe": r["severe"] and not ref["severe"],
                 "fixed_severe": ref["severe"] and not r["severe"],
+                "new_sustained": r["first_block"] is not None
+                and ref["first_block"] is None,
+                "fixed_sustained": ref["first_block"] is not None
+                and r["first_block"] is None,
+                "opening_error": r["first_block"] == 1 or ref["first_block"] == 1,
                 "pass_delta": int(r["pass"]) - int(ref["pass"]),
                 "delta_frames_observed": clean_frames(r["first_block"])
                 - clean_frames(ref["first_block"]),
@@ -59,7 +64,14 @@ def aggregate(rows):
             },
             **{
                 k: sum(x[k] for x in items)
-                for k in ("new_severe", "fixed_severe", "pass_delta")
+                for k in (
+                    "new_severe",
+                    "fixed_severe",
+                    "new_sustained",
+                    "fixed_sustained",
+                    "opening_error",
+                    "pass_delta",
+                )
             },
             "median_delta_frames": median(x["delta_frames_observed"] for x in items),
             "mean_delta_frames": mean(x["delta_frames_observed"] for x in items),

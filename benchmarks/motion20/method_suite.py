@@ -49,7 +49,15 @@ def collect(a, case, arm):
 def evaluate(a, case):
     judge(a.out, case, a.trusted)
     rows = unblind(a.out, case)
-    if not rows["A"]["severe"] and any(r["severe"] for r in rows.values()):
+    baseline = rows["A"]
+    # A sustained violation can be reported without a severe transient, e.g. the
+    # wrong camera angle throughout. Preserve both marks and check either risk.
+    if any(
+        (r["severe"] and not baseline["severe"])
+        or (r.get("first_block") is not None and baseline.get("first_block") is None)
+        or (baseline.get("pass") and not r.get("pass"))
+        for r in rows.values()
+    ):
         judge(a.out, case, a.trusted, n=2)
     return rows
 

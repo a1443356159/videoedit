@@ -143,6 +143,21 @@ class StudyTests(unittest.TestCase):
             self.assertEqual(judge.call_count, 2)
             judge.assert_called_with(args.out, "m01", False, n=2)
 
+    def test_sustained_camera_failure_is_checked_separately(self):
+        rows = ratings()
+        rows["B"].update(severe=False, first_block=1, **{"pass": True})
+        row = pairs(rows)[0]
+        self.assertFalse(row["new_severe"])
+        self.assertTrue(row["new_sustained"])
+        self.assertTrue(row["opening_error"])
+        with (
+            patch.object(suite, "judge") as judge,
+            patch.object(suite, "unblind", return_value=rows),
+        ):
+            args = SimpleNamespace(out=Path("test"), trusted=False)
+            suite.evaluate(args, "m01")
+            self.assertEqual(judge.call_count, 2)
+
     def test_range_control(self):
         neutral = np.full((4, 48, 72, 3), 130, np.uint8)
         mask = np.zeros(neutral.shape[:-1], dtype="float32")
