@@ -21,4 +21,4 @@ videoedit = "videoedit.__main__:main"
 include = ["videoedit*"]
 
 [tool.setuptools.package-data]
-videoedit = ["prompts/*.md", "templates/*.html"]
+videoedit = ["prompts/*.md", "templates/*.html", "free/api.md"]

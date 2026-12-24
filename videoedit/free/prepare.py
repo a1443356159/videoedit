@@ -1,0 +1,69 @@
+"""Host-side preparation for a local, trusted agent with an SSH workspace."""
+
+import argparse
+import json
+import re
+import shlex
+import shutil
+import subprocess
+from pathlib import Path, PurePosixPath
+
+from .session import put
+
+
+def prepare(dest, host, path, task):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", host) or not re.fullmatch(
+        r"/?[A-Za-z0-9_][A-Za-z0-9_-]*(?:/[A-Za-z0-9_-]+)*", path
+    ):
+        raise ValueError("Expected SSH alias and plain directory path")
+    if (
+        not isinstance(task["prompt"], str)
+        or not task["prompt"].strip()
+        or any(
+            type(task[k]) is not int
+            for k in ("blocks", "limit", "seed", "audit", "fps")
+        )
+        or not 1 <= task["blocks"] <= task["limit"]
+        or task["audit"] < 0
+        or task["fps"] < 1
+    ):
+        raise ValueError("Check prompt, horizon, frame rate and block allowance")
+    if dest.exists():
+        raise FileExistsError(dest)
+    # A different entry or a typo must never join an existing session.
+    subprocess.run(
+        [
+            "ssh",
+            "-oBatchMode=yes",
+            host,
+            f"umask 077 && mkdir -p -- {shlex.quote(str(PurePosixPath(path).parent))} && mkdir -- {path} && cat >{path}/task.json",
+        ],
+        input=json.dumps(task, ensure_ascii=False, allow_nan=False).encode("utf8"),
+        check=True,
+    )
+    dest.mkdir(parents=True)
+    put(dest / "connection.json", {"host": host, "path": path})
+    here = Path(__file__).parent
+    shutil.copyfile(here / "client.py", dest / "client.py")
+    api = (here / "api.md").read_text(encoding="utf8")
+    api = (
+        api.replace("32-block", f"{task['blocks']}-block")
+        .replace("16 fps", f"{task['fps']} fps")
+        .replace("96 computed", f"{task['limit']} computed")
+    )
+    (dest / "api.md").write_text(api, encoding="utf8")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("dest", type=Path)
+    p.add_argument("host")
+    p.add_argument("path")
+    p.add_argument("task", type=Path)
+    args = p.parse_args()
+    prepare(
+        args.dest,
+        args.host,
+        args.path,
+        json.loads(args.task.read_text(encoding="utf-8-sig")),
+    )

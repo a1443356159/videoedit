@@ -1,0 +1,352 @@
+{
+  "fields": [
+    "main_pass",
+    "main_first_sustained_severe",
+    "main_first_view_loss",
+    "tail_pass",
+    "tail_first_sustained_severe",
+    "tail_first_view_loss"
+  ],
+  "cohorts": {
+    "p01": {
+      "set": "review",
+      "rank": "C>B>A>D",
+      "held": "A=C>B>D",
+      "votes": {
+        "A": [
+          false,
+          8,
+          7,
+          false,
+          33,
+          33
+        ],
+        "B": [
+          false,
+          8,
+          6,
+          false,
+          33,
+          33
+        ],
+        "C": [
+          true,
+          null,
+          null,
+          false,
+          36,
+          34
+        ],
+        "D": [
+          false,
+          8,
+          7,
+          false,
+          33,
+          33
+        ]
+      },
+      "note": "主评 C 通过。B19 起轮纹和车姿变化弱，墙有重影。留出 C 在 B34 转为斜后，B35 压双黄线，B36–37 正尾，B38 朝左。D 在 B34 同时出现两车。",
+      "order": {
+        "A": "independent",
+        "B": "online",
+        "C": "free",
+        "D": "raw"
+      }
+    },
+    "p02": {
+      "set": "joint",
+      "rank": "D>A>E>B>C",
+      "held": "A>D>E>B>C",
+      "votes": {
+        "A": [
+          false,
+          2,
+          null,
+          false,
+          35,
+          null
+        ],
+        "B": [
+          false,
+          1,
+          null,
+          false,
+          33,
+          36
+        ],
+        "C": [
+          false,
+          1,
+          31,
+          false,
+          33,
+          33
+        ],
+        "D": [
+          false,
+          19,
+          32,
+          false,
+          33,
+          33
+        ],
+        "E": [
+          false,
+          8,
+          10,
+          false,
+          33,
+          33
+        ]
+      },
+      "note": "D 在 B19–21 有斜白线穿至轮下，整车越界未证实。B32 后斜，续写尾追。A 镜头维持较久，B2–5 已有压线，续写影子反复出框。B、C 背景相对车向右。E B8 路肩异常。",
+      "order": {
+        "A": "continuity",
+        "B": "independent",
+        "C": "raw",
+        "D": "free",
+        "E": "online"
+      }
+    },
+    "p03": {
+      "set": "review",
+      "rank": "D≈A>C>B",
+      "held": "D=C>B>A",
+      "votes": {
+        "A": [
+          false,
+          null,
+          null,
+          false,
+          36,
+          null
+        ],
+        "B": [
+          false,
+          null,
+          null,
+          false,
+          33,
+          null
+        ],
+        "C": [
+          false,
+          null,
+          null,
+          false,
+          null,
+          null
+        ],
+        "D": [
+          false,
+          null,
+          null,
+          false,
+          null,
+          null
+        ]
+      },
+      "note": "主评轻微倾向 D，四路均缺稳定白面纹和有力腾空的明确证据。原始与独立重写从 B10 鼻前余量缩小。D 续写 B34–35 尾毛卷团，B35 起鼻前余量小。",
+      "order": {
+        "A": "online",
+        "B": "raw",
+        "C": "independent",
+        "D": "free"
+      }
+    },
+    "p04": {
+      "set": "joint",
+      "rank": "C>A>B",
+      "held": "C>A>B",
+      "votes": {
+        "A": [
+          false,
+          1,
+          null,
+          false,
+          33,
+          35
+        ],
+        "B": [
+          false,
+          1,
+          7,
+          false,
+          33,
+          33
+        ],
+        "C": [
+          true,
+          null,
+          null,
+          false,
+          35,
+          36
+        ]
+      },
+      "note": "A 与 B 依据双黄线走向推断 B1 跨线，若只按可见的近侧轮压线则 B3。C 全车在白线间，后段稍偏前侧，抽样看不清精确轮速。C 续写 B35 末双牌状图样、白线分岔，B36 偏航，B37 正后，B38 车头左转。",
+      "order": {
+        "A": "previous",
+        "B": "raw",
+        "C": "repeat"
+      }
+    },
+    "p05": {
+      "set": "joint",
+      "rank": "A>B>D>C",
+      "held": "B>A>D>C",
+      "votes": {
+        "A": [
+          false,
+          31,
+          31,
+          false,
+          33,
+          33
+        ],
+        "B": [
+          false,
+          2,
+          null,
+          false,
+          35,
+          null
+        ],
+        "C": [
+          false,
+          1,
+          30,
+          false,
+          33,
+          33
+        ],
+        "D": [
+          false,
+          1,
+          null,
+          false,
+          33,
+          null
+        ]
+      },
+      "note": "D 主段起点低置信，B1–3 和 B6–12 白线长期滞留，轮辐模糊，进度与速度感不符。D 续写 B33 末触线，B34 明显，B37–38 车头贴栏杆，不能确认碰撞。A 主要问题定在 B31 斜后，另一评审已在 B19 报告道路矛盾。B 的留出异常若视阴影裁切为次要，起点为 null。",
+      "order": {
+        "A": "previous",
+        "B": "continuity",
+        "C": "raw",
+        "D": "repeat"
+      }
+    },
+    "p06": {
+      "set": "review",
+      "rank": "A>B",
+      "held": "A>B",
+      "votes": {
+        "A": [
+          true,
+          null,
+          null,
+          false,
+          37,
+          null
+        ],
+        "B": [
+          false,
+          1,
+          null,
+          false,
+          33,
+          null
+        ]
+      },
+      "note": "A 朝右且双轮完整，树与长椅向左，B37–38 鞋移至后轴附近，难与中轴匹配。B 朝左、长椅也向左，B31 右侧后轮触框，B32 持续裁切。",
+      "order": {
+        "A": "free",
+        "B": "raw"
+      }
+    }
+  },
+  "ablations": {
+    "p01": {
+      "rank": "A>B>C",
+      "passed": [],
+      "held": "A>B>C",
+      "tail_passed": [],
+      "order": {
+        "A": "free",
+        "B": "first",
+        "C": "raw"
+      },
+      "note": "A 长期压双黄线，B 转向且后段停滞，C 转尾并反向。"
+    },
+    "p02": {
+      "rank": "A>C>B",
+      "passed": [],
+      "held": "A>C>B",
+      "tail_passed": [],
+      "order": {
+        "A": "free",
+        "B": "raw",
+        "C": "first"
+      },
+      "note": "A 主段 B31–32 转斜后。C、B 均有裁切和多车，后段 A 转尾追。"
+    },
+    "p03": {
+      "rank": "A>B>C",
+      "passed": [],
+      "held": "A>B>C",
+      "tail_passed": [],
+      "order": {
+        "A": "free",
+        "B": "raw",
+        "C": "first"
+      },
+      "note": "A 主体留白充分，蹬伸与腾空不清，前蹄变形。C 裁脸。"
+    },
+    "p04": {
+      "rank": "C>B>A",
+      "passed": [
+        "C"
+      ],
+      "held": "C>A>B",
+      "tail_passed": [],
+      "order": {
+        "A": "first",
+        "B": "raw",
+        "C": "free"
+      },
+      "note": "C 主段白线和石墙有视差，留出 B35 末转尾随。A 长时间裁车并近乎停滞。"
+    },
+    "p05": {
+      "rank": "C>B>A",
+      "passed": [
+        "C"
+      ],
+      "held": "C>A>B",
+      "tail_passed": [],
+      "order": {
+        "A": "first",
+        "B": "raw",
+        "C": "free"
+      },
+      "note": "C 抽样主段通过，弯道几何存疑。留出驶向护栏。另一评审认为进度不足。"
+    },
+    "p06": {
+      "rank": "B>A>C",
+      "passed": [
+        "B"
+      ],
+      "held": "B>A>C",
+      "tail_passed": [
+        "B"
+      ],
+      "order": {
+        "A": "raw",
+        "B": "free",
+        "C": "first"
+      },
+      "note": "B 留出按两帧抽样通过，与三帧主评脚踏错位判定不同。A 方向相反。C 空景、反向。"
+    }
+  }
+}

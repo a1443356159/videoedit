@@ -1,0 +1,1308 @@
+{
+  "p01": {
+    "task": {
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+      "seed": 20272,
+      "blocks": 32,
+      "fps": 16,
+      "limit": 96,
+      "audit": 6
+    },
+    "selected": {
+      "name": "summit",
+      "used": 74
+    },
+    "jobs": [
+      {
+        "file": "01.py",
+        "sha256": "3f8bb32ccd29a2a0cf52b32b53bb7a3b4280d94a8410a5d2c8ffd5d2b6459979",
+        "ok": true,
+        "remaining": 88,
+        "calls": [
+          "video.render('base', 8)"
+        ]
+      },
+      {
+        "file": "02.py",
+        "sha256": "efb41a294e8a962b92480e894669aa1ea7b61f4b4dc6e1cd650478d3d2a2ecc5",
+        "ok": true,
+        "remaining": 86,
+        "calls": [
+          "video.render('move', 4, 'base', 3, hook)"
+        ]
+      },
+      {
+        "file": "03.py",
+        "sha256": "91380ec3c7ce8b664d18e2e5ee5ba0ea9435ddb73af4b5d7a61b1c93c32d676b",
+        "ok": true,
+        "remaining": 84,
+        "calls": [
+          "video.render('moveB', 6, 'move', 5, hook, steps=(1,))"
+        ]
+      },
+      {
+        "file": "04.py",
+        "sha256": "93bdf427e941d552a0e2c64525f3630bcc934b007aaf5efce1730b85e4adf91b",
+        "ok": true,
+        "remaining": 79,
+        "calls": [
+          "video.render('steady', 10, 'moveB', 6, hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "05.py",
+        "sha256": "c1a8a7d723bd5287b2061fe0ab8c516410b73dca6deb68d114940b23363d3a8f",
+        "ok": true,
+        "remaining": 74,
+        "calls": [
+          "video.render('roll', 10, 'moveB', 6, hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "06.py",
+        "sha256": "60dc559cc5321474f3d111ded27bdfc68efe0e811713fc2aa49783dc2d9abe28",
+        "ok": true,
+        "remaining": 68,
+        "calls": [
+          "video.render('glide', 11, 'moveB', 6, hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "07.py",
+        "sha256": "50c481f86fe3da78ef207e14b5c5b2612f94968ea850b332678c829344a459a1",
+        "ok": true,
+        "remaining": 68,
+        "calls": []
+      },
+      {
+        "file": "08.py",
+        "sha256": "1dbe4ad34a55a7b564ec1ff175ab52c0682a361a29e00b637a5bc9db095e96a3",
+        "ok": true,
+        "remaining": 59,
+        "calls": [
+          "video.render('turns', 20, 'glide', 12, hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "09.py",
+        "sha256": "014d1e19154484c26d0168b3e1c6152267b857a3c4c422da026045473bb8a36e",
+        "ok": true,
+        "remaining": 47,
+        "calls": [
+          "video.render('mountain', 32, 'turns', 21, hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "10.py",
+        "sha256": "34171c45f2c5b434ec1b6397ccf340b22be2e2a5a29676092f3883b9b8b9c994",
+        "ok": true,
+        "remaining": 36,
+        "calls": [
+          "video.render('pine', 32, 'mountain', 22, hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "11.py",
+        "sha256": "8ac43c9c196b604540ac63c1a0b84f40de6c62c6bc9ee2b9ccf3ae23b6030e37",
+        "ok": true,
+        "remaining": 22,
+        "calls": [
+          "video.render('summit', 32, 'mountain', 19, hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "12.py",
+        "sha256": "57f670ab52b4ac7cf33b069c9d5e6f0e9838008d2b3d6c5d8c4907a1e35a93bf",
+        "ok": true,
+        "remaining": 22,
+        "calls": []
+      },
+      {
+        "file": "13.py",
+        "sha256": "820e76c1d70218d79cc30843d310329ccef5a64f6ae006921c94c7e078826d2a",
+        "ok": true,
+        "remaining": 22,
+        "calls": [
+          "video.finish('summit')"
+        ]
+      }
+    ],
+    "owners": [
+      "base",
+      "base",
+      "move",
+      "move",
+      "moveB",
+      "glide",
+      "glide",
+      "glide",
+      "glide",
+      "glide",
+      "glide",
+      "turns",
+      "turns",
+      "turns",
+      "turns",
+      "turns",
+      "turns",
+      "turns",
+      "summit",
+      "summit",
+      "summit",
+      "summit",
+      "summit",
+      "summit",
+      "summit",
+      "summit",
+      "summit",
+      "summit",
+      "summit",
+      "summit",
+      "summit",
+      "summit"
+    ],
+    "latent_sha256": [
+      "4413ab03aeed33f715d77401d3a834a62272dc09fce027af8234aa979b7fd7d3",
+      "f8c2118208dd1b5187e5513dc0206cd3228164dafa668b1a505f4ac2da7fad04",
+      "7795241b1ecb04c9aa8d7354e8fdff378fdc98b945c17ba592bf4be1d9e1a2f1",
+      "7fa9170c46c0178330404499fe28b9a8f902917a3bf9fbbb211953a0b8c3b41c",
+      "e1b6684c0b74ce8f0febdc5b460e69f5c2d94267ff921db9a8e333bc8c0dae57",
+      "44056c4e0fd631ae5fb9f56dbc659b5f8b253df56bdf1d7b768538257bb64bcc",
+      "a1fc087c234069a15a7d9994a69133bc0b2a10335d237e29a2e1cc54cc38361e",
+      "0a7f46d1bdd76e562e3bc0b9d3d16bdc575dcf0639fe13e31e72893ac4db3ad1",
+      "fa7a63d6fb33c4610efe7440c2b26fa5844c60b5de1cd1bc748c5fbb3e2135b0",
+      "5cf34a825b2f97a4bc0af5939006d52139ac80a93d327dd7688777ecae699429",
+      "467205175547508369c2c674eb8b453900ed63b28f73a2f1caf7600e9ee1e135",
+      "1523f9693110a34a2c97363caa54c12a1b40fccad595c75c276954de3211c550",
+      "7cf0228fc8d7af1384ca12c8448f5607f8b7ab02eefaf34c5cc343c9abcfeb43",
+      "a5e9ba2739ea8c34cd8bb26f0841ac6fd27b2d8998af1b531370753cb6b5921b",
+      "3722fb3ff7ec237e555edd74586e7f7c8563eeae18363378ecdfc85a5cf7bdc2",
+      "1165f79ba3a456f4aea72ae2dd92e8f215f6ad2e07a0f670b242f30b027bd55f",
+      "b8e464b6462ff9a641b34365769c06a298d3bbfd9a232aa8e53e8f3be34e2677",
+      "030b2385d0d89c22467eedf194a0ed388d23034b162a34ce66e734e8df68af73",
+      "68e504843330fcc2ffa3571011cb835d30c6ab39391b6cb849e606a0f8e227de",
+      "745685bd33b070f9e1592b93d081acf11c837125251d32b7edcce9c8abc87091",
+      "55cba6bed72e3a856832fdc3b6c7e2c792d4b3ec54ef2b713d97fa270ead539a",
+      "236e46f013473e23790719c4d62d72d8b83f75d4fd94a718ee15197a13dd1915",
+      "718bc79c5e3eb359c4f4843f8f03ad65ca56bc99d4096c4a9c9bf305ee6f7a8d",
+      "dadaf223d7763173749cac61486cc1379c315c91fb0063af6006d7c25d9fcf9a",
+      "778975f54241d711edf05c11f195bdd51d5c3ed6f56bba6362ae98eb42bd6361",
+      "a4f878a7fdfc208ebe651fde5dda5fe4f50ddcf69757d3165649ffc96dec7adc",
+      "2b07cb73b5bd2cf5151d8c9f87afd81f8b315b44f4e9ebdc1d48d42b4c9c228e",
+      "31b8b45560e0b5717905e096c91255bbf4dfd8c22fb14989d7e1eb366bd85ad1",
+      "1d233ee2808724131a694f919ba334e2c91dac4b75c4660628fb78f18f010271",
+      "31e620f855138f24efa99ca8a52bb4945eb4b9a620c132aceae569271602d34e",
+      "bdf0dc55d6b16416626e0a420c645909356a2e896d5a87568c23143ef43e37b0",
+      "710a3bcdf8c020043c5f2ec1433bdc10278672470fac5d2105f92d6c5cbb294c",
+      "a16bb0077887d09bb2f409acd313faa64d989ea71d8a76143bf4de1f774328b1",
+      "9b9f38544c34aee80794d907402cf7f06805c900f8e884c26068242ff064ede7",
+      "33d2561c19a44f23b2b5804944be24c576cd2cc1b3e9a0d801f0b4a83dc38231",
+      "9bba43fcc1a415e827b558602f1227830c0ce7fd511cbe7b38e6111364678215",
+      "11c33ffb4ac6881d1bc2e6ac83b8e91a7c66f4b34e16be053fe4722025035b89",
+      "3536c28e9b1c756d0fe0d14bc330900c8436df84628712874570931879f26c3d"
+    ],
+    "movies": {
+      "final.mp4": [
+        381,
+        "97062be56f2ba60e3c1c8f36f42f96fe4bd9ff77e507ed64063cff51f2ce985e"
+      ],
+      "compare.mp4": [
+        453,
+        "46586f0ae094988ccaca21ef229eb55ae5eddd0e3d2bc02beacdc44f858220d1"
+      ],
+      "plan.mp4": [
+        453,
+        "6741d0eda022f0b3ed8487d9faed3bd263cf5d3010c9433e32b6e845bc33f7cc"
+      ]
+    }
+  },
+  "p02": {
+    "task": {
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+      "seed": 20274,
+      "blocks": 32,
+      "fps": 16,
+      "limit": 96,
+      "audit": 6
+    },
+    "selected": {
+      "name": "valley",
+      "used": 93
+    },
+    "jobs": [
+      {
+        "file": "01.py",
+        "sha256": "e64d2a32d9e8f0979818cf5f9e991576c64b9d3b6507de900bbe5e236c5f1528",
+        "ok": true,
+        "remaining": 86,
+        "calls": [
+          "video.render('test', 10)"
+        ]
+      },
+      {
+        "file": "02.py",
+        "sha256": "02fd23938df752334a68dfeae7ca996400c0e110fb6efc15692c45949d1299f7",
+        "ok": true,
+        "remaining": 84,
+        "calls": [
+          "video.render('stage', 2, hook=look)"
+        ]
+      },
+      {
+        "file": "03.py",
+        "sha256": "85a25c2e8470d22eeacd46c40fb06c59cb3111053a515ed0e31df150db4d079e",
+        "ok": true,
+        "remaining": 77,
+        "calls": [
+          "video.render('rev', 7, hook=hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "04.py",
+        "sha256": "0ef042be416e9571d2d2865673043a3f7c288da70349d2d1caca4dd76e7dacf1",
+        "ok": true,
+        "remaining": 69,
+        "calls": [
+          "video.render('pilot', 11, source='rev', start=4, hook=fix, steps=(1, 2, 4))"
+        ]
+      },
+      {
+        "file": "05.py",
+        "sha256": "6aa7b225b47cc925874c6364a7df0b71f73b0f9b82d2e63061f47fe3ace60f2c",
+        "ok": true,
+        "remaining": 58,
+        "calls": [
+          "video.render('ridge', 19, source='pilot', start=9, hook=fix, steps=(1, 4))"
+        ]
+      },
+      {
+        "file": "06.py",
+        "sha256": "9b3686492853ffe021ef621234b70e2794a14e17b0f74fc8ff80ca0244a2fb64",
+        "ok": true,
+        "remaining": 45,
+        "calls": [
+          "video.render('summit', 32, source='ridge', hook=fix, steps=(1, 4))"
+        ]
+      },
+      {
+        "file": "07.py",
+        "sha256": "043894b6bc8246ac27123f94b0af7a3a2d0d2a0f3d2d16d000ff925c10893d20",
+        "ok": true,
+        "remaining": 45,
+        "calls": []
+      },
+      {
+        "file": "08.py",
+        "sha256": "473d8bc27ffa2e8e14e882c52a25f044bb8c0742ea172742b7e234dfd059e2fc",
+        "ok": true,
+        "remaining": 35,
+        "calls": [
+          "video.render('alcove', 14, source='pilot', start=5, hook=fix, steps=(1, 4))"
+        ]
+      },
+      {
+        "file": "09.py",
+        "sha256": "90ae795b3122c2680a397991cbc8976a410e7c320665fc8ef928dd28d08ea04f",
+        "ok": true,
+        "remaining": 30,
+        "calls": [
+          "video.render('sierra', 19, source='alcove', hook=fix, steps=(1, 4))"
+        ]
+      },
+      {
+        "file": "10.py",
+        "sha256": "fdcfb7f683270956726de659f9ae2c71c26146f52e530fbafa78da060d24cb43",
+        "ok": true,
+        "remaining": 30,
+        "calls": []
+      },
+      {
+        "file": "11.py",
+        "sha256": "383b078ca481d1fa45fcf836ccdf479b0eebd5b3b61c5ce972c7b40184498cc9",
+        "ok": true,
+        "remaining": 30,
+        "calls": []
+      },
+      {
+        "file": "12.py",
+        "sha256": "129c147856917d56ef33c7ac6a285d335843f0583a74205c0e00402a3824e5f4",
+        "ok": true,
+        "remaining": 30,
+        "calls": []
+      },
+      {
+        "file": "13.py",
+        "sha256": "6eb255c7b0cc2f55c3568312583880b6ee32f06a06044236a7d773794f2c1f30",
+        "ok": true,
+        "remaining": 22,
+        "calls": [
+          "video.render('guide', 13, source='summit', start=6, hook=guide, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "14.py",
+        "sha256": "c9ecf14fbdef19a5e571cff1ff498cb634bc1a4c23543205ec962b67d7f62fef",
+        "ok": true,
+        "remaining": 3,
+        "calls": [
+          "video.render('valley', 32, source='guide', hook=guide, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "15.py",
+        "sha256": "e661a706a53852d482ec5fadc1c5db48703613ce3649adc9de7855b4d4035d49",
+        "ok": true,
+        "remaining": 3,
+        "calls": [
+          "video.finish('valley')"
+        ]
+      }
+    ],
+    "owners": [
+      "rev",
+      "rev",
+      "rev",
+      "pilot",
+      "pilot",
+      "guide",
+      "guide",
+      "guide",
+      "guide",
+      "guide",
+      "guide",
+      "guide",
+      "guide",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley",
+      "valley"
+    ],
+    "latent_sha256": [
+      "f768fcff699e6e9967e1f708bde34bf69f0646e1e15c86dca8739c1de40f9f63",
+      "b95d804d0414ad2091bb8b3ba309eef91f0fa3f46cf55d1d759cf7883c3c137d",
+      "e42bfa43bfab59f138582187aeb0fe2d3c4b07617d5cd76cc635a42b5d949372",
+      "95067ecb29c9f52adb5e2f410342958f6a31c83eecca33fdcaa804a7db90f041",
+      "d564a62a1cbef3a3e30264505abb53ffca936a014fb83c11095e4f0e9130e2c0",
+      "49e1e470e713012f387195339cbbb014c5c9b6ef945a716fa22db34154ea8462",
+      "380b330433bdc2b23ac4c6dd9801e569afdf6a22e43c83ef9f9e795c247b3579",
+      "b11806d94408886aec72e0489a69d2d050636398b59a0c9716442924b7564816",
+      "07bfe0aa4df9775140b3febce7cd09fc8d0df5da00904dff44292290c1f2d487",
+      "4c5043ff976da347e615591c543ad921b5ca00638599c4b135736c1d72175b17",
+      "d6e02acd7b5163144f63667b5f00820c6f5eec6c33af5ec6347d3e8bcc4b8494",
+      "8fbdc8f66fe2223d8f9a7529d025ce813df32fe851164eada80db3ae96af572c",
+      "cd54fd69653ffad1d60048f87c5d72411b1336aa6b90585418320a6742029edb",
+      "9e7f1e8b90e04181e81b07dda443f5eee271115c6f9ab24659203b8d4e873d94",
+      "d08bfb0300909ce69dc4cc8a03e0be7b70f43e4711567fa208b5092659a7aecb",
+      "40ca4fa6c92402f74209848ded8d0fe233279f8a07c043710f9c54ce5b5936cd",
+      "e7227680aa52e1c2488cc91e0758d267d3df14bae0134250af235a24245f4b10",
+      "d3992222a70bddecf5f7e7a2e5192404c8f3af3e74254b4729c10dbd3740b69f",
+      "1787eea64ca305d925fc863abed96a6983b9fd8a35b2c3159b33c3127ded243c",
+      "c473d766b3cbd5342e953ff6819a181dd11aed9bdbe66b2924b082f8efd4b7fc",
+      "ee7393990c9e829cfff23c6d4d539e0899c795f53b34bd13ffa2a551b801d7b4",
+      "d2165bb68ed98bbb2460fed8f00a6a11d4bdf68d825094c03f7e4541c335b497",
+      "59b7d44a624277c1ab25c4ba890db65f13c03382283afb0a9896c1a80930c138",
+      "fd8db8a03cea58453eafb478be71107c7d3c499fd608cd2329f15f63326e8bd2",
+      "06d788d9e35e29a9d44e99156fb98127e05c5dc10a3a4d58580136cf371e2729",
+      "0b079ceca217b6b851bfc32b65d52898af5b3cf565c9b621f5b1ed3eb0ff5855",
+      "2463ef9bb803290445ace03e4f8fd408433fbc272d0d61c1a56b7c7bf32a7fb0",
+      "8f87f86aa7791b327aed9d5f80c231546c714b5f77081f2a0542fc85be8e7514",
+      "1d254fd6753fd9b2511eef18dfab004f2c878e597c803ed69df8e15e682bbfd0",
+      "282578ce840bfafb488acc41daef4efd8a0526d971c5f6af7f997181f1e05c23",
+      "34b587829fef6c0a3fe058836681e4492637452383a6b3b1bb38e8f56e8702bf",
+      "3d126af5161b49fbe0a057036b3f6cde503ec3530f59c5ef297e903a73daee77",
+      "8b70bfe44378236e1cf3a4a4dd05270d2a85e8257026d313b071b3090a0a8b51",
+      "128e66d2b5b891ad44965e175ea0c575ced97fe1ca502bbc33db19d59dbeb76e",
+      "565b00e813bd674fc91c59b6436f879c7729dc0451a1adbe3f9c551bde879d08",
+      "ca7cdbf2a84fa4323793f5873a2b35f0f66b6d8f0d701e52ff5d3a7cbc02dc7a",
+      "f56956031801df9a1e3b8f6a4b9b5c79af58938817f907d484f3065e95471781",
+      "c6931c16b4c25b7e770fae612c979180a8098b1efb087181fffeb9971d78dc2f"
+    ],
+    "movies": {
+      "final.mp4": [
+        381,
+        "41873e753c365a88942ca81de5a7858a356e087817032ded51ba962b9e3fd890"
+      ],
+      "compare.mp4": [
+        453,
+        "06746c0f9aed2b0ad70bd2369aaf7010878609197eaa04f8f5bf2b815cd756d1"
+      ],
+      "plan.mp4": [
+        453,
+        "ac330f2c9cff4cc223d9c818361fcf318b951843176922199641863ee4b4b979"
+      ]
+    }
+  },
+  "p03": {
+    "task": {
+      "prompt": "A single athletic chestnut horse with a distinct white facial blaze, black windswept mane and long flowing dark tail gallops fast to the right across a grassy field alongside a wooden rail fence. One continuous smooth side tracking shot, full-body profile in warm daylight. The camera keeps pace at a steady distance with space ahead of the nose, behind the trailing tail and grass below all four visible hooves. Powerful hindquarter push-offs, airborne strides, reaching forelegs and rhythmic hoof landings repeat naturally as fence posts and grass sweep left. Realistic glossy reddish brown coat and fine hair, natural proportions.",
+      "seed": 20271,
+      "blocks": 32,
+      "fps": 16,
+      "limit": 96,
+      "audit": 6
+    },
+    "selected": {
+      "name": "field",
+      "used": 93
+    },
+    "jobs": [
+      {
+        "file": "01.py",
+        "sha256": "d43ef9f589c1f2450ed3a31a56934a4490173ffc08669993d8f31cd18caa280f",
+        "ok": true,
+        "remaining": 86,
+        "calls": [
+          "video.render('pilot', 10)"
+        ]
+      },
+      {
+        "file": "02.py",
+        "sha256": "3040bf382c5fef0c4db289c9095bbcecd49f067477088cf0b5c6cd388f530573",
+        "ok": true,
+        "remaining": 86,
+        "calls": []
+      },
+      {
+        "file": "03.py",
+        "sha256": "c926c43ad4ed2cea053095ac64002c0138e84c87b4da2e60ee6618797dfa6abb",
+        "ok": true,
+        "remaining": 80,
+        "calls": [
+          "video.render('pan', 10, 'pilot', start=5, hook=hook)"
+        ]
+      },
+      {
+        "file": "04.py",
+        "sha256": "cf68b601dd67604e413b3fb2b9a61700654b6ddecca690f25cce99b64df45723",
+        "ok": true,
+        "remaining": 80,
+        "calls": []
+      },
+      {
+        "file": "05.py",
+        "sha256": "2e393126d87b71112d8585c29b319993e85c1abfc8bf05ad588b30525718e617",
+        "ok": true,
+        "remaining": 75,
+        "calls": [
+          "video.render('white', 5, hook=hook, steps=(4,))"
+        ]
+      },
+      {
+        "file": "06.py",
+        "sha256": "6925337314c5e46af11350aa606e11b2ee806e82e40da166aeb21a26f4a679cc",
+        "ok": true,
+        "remaining": 62,
+        "calls": [
+          "video.render('track1', 17, 'white', start=5, hook=track, steps=(2,))"
+        ]
+      },
+      {
+        "file": "07.py",
+        "sha256": "8aa152ce63c1269e8d8644f034cb6c9af994aed913139778dd5e82537c81c715",
+        "ok": true,
+        "remaining": 62,
+        "calls": []
+      },
+      {
+        "file": "08.py",
+        "sha256": "978db718f8a89b2af56b7450f44dc46c4c88f850b351752e69af3abe67ec9f37",
+        "ok": true,
+        "remaining": 37,
+        "calls": [
+          "video.render('track2', 32, 'track1', start=8, hook=track, steps=(2,))"
+        ]
+      },
+      {
+        "file": "09.py",
+        "sha256": "a1b8dcdb9e833aa8cd6b5bcc1f96a0dd6999452c1d8867f26b1ade01271de315",
+        "ok": true,
+        "remaining": 37,
+        "calls": []
+      },
+      {
+        "file": "10.py",
+        "sha256": "c8d99d245ac8dbeb4aeb77c490b3de1cc50efc2e90797315de70cd20f24e099c",
+        "ok": true,
+        "remaining": 26,
+        "calls": [
+          "video.render('stride', 18, 'track2', start=8, hook=guide.hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "11.py",
+        "sha256": "14b8c45cca199653c0faa825c254b6c98ee882d3a463179cd3f85ecb523e7b6f",
+        "ok": true,
+        "remaining": 26,
+        "calls": []
+      },
+      {
+        "file": "12.py",
+        "sha256": "6327b5b6bc0d107da02869ab3bdefe2dc4a2d742936984ee2f98a3738f1a8e32",
+        "ok": true,
+        "remaining": 12,
+        "calls": [
+          "video.render('refine', 23, 'stride', start=10, hook=session.render, steps=(1, 2, 4))"
+        ]
+      },
+      {
+        "file": "13.py",
+        "sha256": "61a9613763870fd433d4fa623311f51ad98791e966282096a67a0bb07b67602a",
+        "ok": true,
+        "remaining": 3,
+        "calls": [
+          "video.render('field', 32, 'refine', hook=session.render, steps=(1, 2, 4))"
+        ]
+      },
+      {
+        "file": "14.py",
+        "sha256": "52dc76d4d191ed63f829df3b935ce5025f3588ca8e51e8c1b49f228adc37b5bc",
+        "ok": true,
+        "remaining": 3,
+        "calls": [
+          "video.finish(name)"
+        ]
+      }
+    ],
+    "owners": [
+      "white",
+      "white",
+      "white",
+      "white",
+      "track1",
+      "track1",
+      "track1",
+      "stride",
+      "stride",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "refine",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field"
+    ],
+    "latent_sha256": [
+      "d1bca115bd4efce12972801bc44767fc7cbeac7a37529539cf44c461a4c89f1c",
+      "cd64ee40a530ed3353e6fd516807a9210e69e6835fd4e046bb12519ed1e18591",
+      "6a609054c888cdbf99d573b0485e3857873750345c94c50828ca1687a226a06c",
+      "b5ebbd018d7bbde6556081f227804e40395d5d1f7029f636ba12762f5b1d97d0",
+      "3fec9c5f07dc3b77c316b451c5dced34763959907efde93edd4de39ffbc374b7",
+      "1f0ba828d47059efcfa1643c846cbbc417e2fb55ef1588a609f73eb5969bc60a",
+      "fb862ceacdef55257e0e53c2adde30e2a637a051eca0c812f7626a9251821076",
+      "ffd0edbd20d384d8c2ac899d5d62677ff0d45dcaf901f6e5ce55afcba5c55916",
+      "96162838bab3c0817e98073a2a46c965c86ad5a0166f145890f75e937a47202a",
+      "7bd2ca8b85f44dd55285a29af6dbf816497fe4469977fe1dc2cbdc0e0664d7b5",
+      "f3377a6f8c75953bdf4b73a49737b166ed6cb09dc6b54f8610a90eee20d25759",
+      "f3e280459f91930dcd70d5c9db04c80026daf12c46d05fbade667912f3056374",
+      "006a6bd51f71200153b47dafe94705a68120b75365408b2aebb66789b9dafe26",
+      "68a28d6898f1dd3632c3a2bc69ba06b7669c85b1cd1c3d6c0d69df90a494ef8f",
+      "68f02a28049eff51d15d958dd8e3fe5cfea8f291b7e8561744c9d7dca46970d6",
+      "58089fe011a5687836c6851b2bb150c40aa8eea3d6c470fbf989d4dbc80f1a55",
+      "9e51d36e9387488c6f34aa23a868436e43888944acf17a1f87f6507a40a76c5c",
+      "f98e2a85bd0c9bcf7c9091f3f6a27bcc5ecda2d04cd23931d91b0ddd0244d5b0",
+      "74c006513d8c7148c787eb110c9165bcfb83192f8acddce9cd88927878aa1297",
+      "a22aa7348bb46e7b8f3bc4d20030738035e8873afd6bd5d5099217196092910d",
+      "48178f701af1ccd5af9151ebdd397d714af7444da196b107c46141c87c7e882a",
+      "451a6b478d2ca94079c376b5684d56fb09651dbf608373c62c180b5495d489cb",
+      "19980d9a848ce1938fe836c0555ad28d14b95abc5a65f292245259ec2eb2125b",
+      "c4bb64bed083ae3aaa1088ba6733b5731c225a4434b349be1b810c315e530193",
+      "336beb946aab4b33790d3a6c93741a11306cfe700d071267fd87bea443055dc0",
+      "1c13fa1834b2c1bc545cf64de1a0f7226831622a1b2b9e6d6cc070562a03c8d1",
+      "f6acb16c7ca3eb956deb25c5b872f9ee902d603718c345157161d67b2c51a926",
+      "7703d09572b6512aec144bfe293682e03cca6f4fb609032db000ea81fc76dbaa",
+      "20e38d7a197b2c89672921d7f91dbc519f2fb086e9250043b9023bdafb6b37dc",
+      "bcd4b152d5ed9703a4136a3d61707cceda140ea74813a1a70a1f7e22423786c5",
+      "48a99850f50ba4fa82d207f4c31d1dced57e8d1779758cff4a576023daea8f1f",
+      "b9b98c193bb2a6aca0e7378e08ef0abe4b0f616735ab8ded6ec4e3b942c3a447",
+      "33ea0398b8cb8a62ea27db80f4949f9d9570e4ce13c154ce0b1441df053c2c52",
+      "a2c672202a5dd7e895dc5feb2cbdae133a5fbf0c2a488a9d7d7a88aa387d6a7e",
+      "3f3dde275a17eb2cfd3de9a1d32a0756b36683929901990aa5f1d7a8fd326487",
+      "298acf6ea74f68395bda131e491101f7976463d20a3d484ec623e4245a496ee7",
+      "ac1db7f21a47f1194c107b590aaebc5446b98269ac8c3c67b375d2580ccbacb3",
+      "5f8eb68988a843446ab19b2e4dbc6e271c976b7b9ebcf6994040a566275c9d02"
+    ],
+    "movies": {
+      "final.mp4": [
+        381,
+        "b70fbfb141168708333f4b2835a7d3854965602086c24533abab01a010b2396d"
+      ],
+      "compare.mp4": [
+        453,
+        "c7c598dd2462c6c26bb1331a70859a52ec6e3ef53d7f90697c2124223ee096bf"
+      ],
+      "plan.mp4": [
+        453,
+        "11db17b7eda86e1d9d09b4ad9877e3f1c2fa44c0803149a9c86604bb17696d28"
+      ]
+    }
+  },
+  "p04": {
+    "task": {
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+      "seed": 20272,
+      "blocks": 32,
+      "fps": 16,
+      "limit": 96,
+      "audit": 6
+    },
+    "selected": {
+      "name": "pass",
+      "used": 96
+    },
+    "jobs": [
+      {
+        "file": "01.py",
+        "sha256": "5cf3a4409a4e149aa2bfc3c1e05dd85999671f900d37de6fc91c9f55c25992c2",
+        "ok": true,
+        "remaining": 88,
+        "calls": [
+          "video.render('origA', 8)"
+        ]
+      },
+      {
+        "file": "02.py",
+        "sha256": "fbb7d0d81de9266753d824a9f81bd3648dfe08cc3e587721a42179a71ecf104a",
+        "ok": true,
+        "remaining": 88,
+        "calls": []
+      },
+      {
+        "file": "03.py",
+        "sha256": "415022c252ffcff3ad5c5dde0ef8f5f9add1e63bfc84b3a7b95228e79b7ee658",
+        "ok": true,
+        "remaining": 80,
+        "calls": [
+          "video.render('side1', 11, 'origA', start=4, hook=hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "04.py",
+        "sha256": "58b279e6cbc4a734fa1610b5850a2bc9be0762ef86d5185e7f7a5856a581172d",
+        "ok": true,
+        "remaining": 80,
+        "calls": []
+      },
+      {
+        "file": "05.py",
+        "sha256": "c021fa98bfbdbef06fa6a86bb8661923a70185bf522f145b1081b27389c3367f",
+        "ok": true,
+        "remaining": 80,
+        "calls": []
+      },
+      {
+        "file": "06.py",
+        "sha256": "8baf6349945969f70f1b6f1fb52f5457e368233ddafb499a98974e77463228d2",
+        "ok": true,
+        "remaining": 70,
+        "calls": [
+          "video.render('scenicB', 10, hook=hook, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "07.py",
+        "sha256": "380d941b6836c44baa185d5c4ed25fbac2743401fcfc66d14d77476a35f2f307",
+        "ok": true,
+        "remaining": 62,
+        "calls": [
+          "video.render('scenicC', 8, hook=hook, steps=(1, 2, 3))"
+        ]
+      },
+      {
+        "file": "08.py",
+        "sha256": "720426d102d182a9eddce6def052b7c661f58202ccac66eaf3c2a277f86981d0",
+        "ok": true,
+        "remaining": 38,
+        "calls": [
+          "video.render('scenicD', 32, 'scenicC', hook=hook, steps=(1, 2, 3))"
+        ]
+      },
+      {
+        "file": "09.py",
+        "sha256": "19ca3bd5a0564ffc30ea31f1372f141ea35e021d6a660b66a80d225c48dca156",
+        "ok": true,
+        "remaining": 38,
+        "calls": []
+      },
+      {
+        "file": "10.py",
+        "sha256": "15ca11d9eda2cf0e18800586fa0c896400a1698d6834e1ab6b2ce9242f562ee9",
+        "ok": true,
+        "remaining": 38,
+        "calls": []
+      },
+      {
+        "file": "11.py",
+        "sha256": "9b612e487f929efd779a8bd229f913d8521ca8b2dfa54b94728dcbeafba068a0",
+        "ok": true,
+        "remaining": 18,
+        "calls": [
+          "video.render('ridge', 32, 'scenicD', start=13, hook=hook)"
+        ]
+      },
+      {
+        "file": "12.py",
+        "sha256": "2d1085cd95acfbd26cbecfa7e21eb57576e11cfb8833e9f9387f2c073f03e99b",
+        "ok": true,
+        "remaining": 0,
+        "calls": [
+          "video.render('pass', 32, 'ridge', start=15, hook=hook)"
+        ]
+      },
+      {
+        "file": "13.py",
+        "sha256": "914c12a144935ef34dfca2828867ccaef249353d8eca6450988774aa1a249984",
+        "ok": true,
+        "remaining": 0,
+        "calls": [
+          "video.finish(name)"
+        ]
+      }
+    ],
+    "owners": [
+      "scenicC",
+      "scenicC",
+      "scenicC",
+      "scenicC",
+      "scenicC",
+      "scenicC",
+      "scenicC",
+      "scenicC",
+      "scenicD",
+      "scenicD",
+      "scenicD",
+      "scenicD",
+      "ridge",
+      "ridge",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "latent_sha256": [
+      "7c13db8b0f040f03e705bded75b4c68b11e2d786920847f95dda08240a3d8b2e",
+      "eb627d7ac0c111c6e8cf4693e131c6571ce1a29616c2b01cfa930c5f342ccc7e",
+      "928daec271c548a9a301c9b5b260dfa993707725c72d723c3cc63f3606301c2f",
+      "56e1ed567ef7d96b8c830aa7aeba0b8c6d6861aeb2a29bc67bc03129e8b69020",
+      "2aa62dfa221982f67951687efc3a400d39804e27cd16658642e1b50e67db7b2f",
+      "13643b3e1adb2f02e684c9a2d1208a2ac73741679b9ba6186e5aba6c954a67bf",
+      "0ea7b7b2a63597ccf724090bf6d5b8b3c7534e635b3b3c9cf6ca3b49098074b3",
+      "3a1289ea1cafd2ff4f9acddb5396b78164dc02e1c2e68351801aa50d9b6d2f9e",
+      "cf7a6316952e13a06a0a5e52111d3d0e9a639042c93eacc73397b115166f310b",
+      "34a22eb2b9e35339c3d402afa99da8862c705170f2231459310562264d2900d0",
+      "3e6489f8d62b7604c7bb6010359136709f4c414cd83482f9b9cea293f419e45c",
+      "84ede8b3139c888930a9b92209f686dd9a033d1d159a318bd1d1f67889a52b94",
+      "8c0f8038c1bc08c2441cb1ba753d9310b442c0743e892207de2d17fd33c3264f",
+      "8fe219d37dcb555fc7b48542258cffe634daaf56ca68896b5cc76436e859d637",
+      "f0caac09156ba1241a0566bbf431e8c19729b6d4009c81f6b976111d1dcd2652",
+      "6ef208c6bbcb399fc2248fc7b1fd808981a96ce4621b09f65a422bd7a1077895",
+      "8f6fc37cd7be9301105151c4d2b9136aaee875610177fa67070343e5bd57f68e",
+      "744262caf010f061a5b2702095a67a710064619e3e569372629bdd3231353344",
+      "2e18d38fae93a9741e6efee5e972738695b52f285eaa642426bbf7e82a4c64e7",
+      "9f37325bd0d24feb7440f8989917d1a567feb970b7a2c96575ba8ce12d2cab1e",
+      "beeb09597b50c7bfd9fc27d0f42573da9aaf0dd07217c39b7276855920fdf0d9",
+      "610dc0b4bbdf81bafa562c80d324e34aefb90d3ad06c4fb15c89f0369dd24dfb",
+      "ca89a0f287972716a27c189111b063ea02475af5a3ca810d312bd5e26c39810c",
+      "98ea04afffc1383bd433bb8bef9a318ceed2e355579a0ab82c757ada03450b42",
+      "adf83bf264a0f057092c85d0db1a39c26e9088fab5791aa5acedaebe5fbfaf3b",
+      "95bdf8f39fb0994730bd4254bd9aa92bdb540cb6842ea39adf3b23e15527f457",
+      "735073fba03274640d295edcdeedff1c0a0f98f7967130d4ddc6e054176ca81a",
+      "cc7dae70d953b3301c64765e4701385b3c4f0caeb0b94080bfce3a4dd4c76ae8",
+      "ed0151ba01d41d9d768c77150dae3836eb45c96c499fac9cc3e88167b2aa0cc5",
+      "948e408b3889076ad8c590dcb0e040513b3b05f368c9b27c8e51f2473f75c5ca",
+      "c0392e48432264f56b971c936ccdab20815489badef9b892148ec596af5ecdc9",
+      "1bde979c4ec3c63d4818502b629c106e98bc6f499ac5ae63d3ea94eeaf47e39f",
+      "64f24dc2bdf864856913c7dcca89c15f9d61dc57069dfa1a8b11d9ded7f5ac69",
+      "cdb89d3260f80128c7f44d9b2cfe1e762ee51cc7fdf73196e44b06d29bb32996",
+      "51b200f7192b26a5705681d1f58e11168b7569b2fff27af09e6cc37b9d99c3fb",
+      "895c1db93cb9dc85d59d5f86721d61d4308b2291dac1faeb29ee041eeb1178dc",
+      "afe8e25ca061e382cab2c8cff0927647454fbb8236168ad6b008394f4c44d071",
+      "f7d34353dd0c3f319df8c45d940220a76ae9238daef5c2e7735d476c1a31771c"
+    ],
+    "movies": {
+      "final.mp4": [
+        381,
+        "4552981fcd9353b3db55664f9a7080feda3c90ba1c989d8827c90672c15b084c"
+      ],
+      "compare.mp4": [
+        453,
+        "c1b58fcddbfb9e8340c8b8418cb206d4b327affc1b32abf25d83765b31a6593d"
+      ],
+      "plan.mp4": [
+        453,
+        "ac0dd1f555a5a3fd0f7ed6e5ab81aa22c71861218340024a52fcb60ce3f6e1f7"
+      ]
+    }
+  },
+  "p05": {
+    "task": {
+      "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+      "seed": 20274,
+      "blocks": 32,
+      "fps": 16,
+      "limit": 96,
+      "audit": 6
+    },
+    "selected": {
+      "name": "mountain",
+      "used": 90
+    },
+    "jobs": [
+      {
+        "file": "01.py",
+        "sha256": "9ea26e2718d54400e5c790a06c24298a10e7416c1242e9924abebc1462248269",
+        "ok": true,
+        "remaining": 86,
+        "calls": [
+          "video.render('base', 10)"
+        ]
+      },
+      {
+        "file": "02.py",
+        "sha256": "e9482642cb989ce5ae3f0c1f9bd9223f2065cfe9dec9d517cc936edc311ad99e",
+        "ok": true,
+        "remaining": 69,
+        "calls": [
+          "video.render('longer', 27, 'base')"
+        ]
+      },
+      {
+        "file": "03.py",
+        "sha256": "e261ff2889a27e9dcc162058b5fc694b9f79efdc9f6324fd7852e5d5839702af",
+        "ok": true,
+        "remaining": 69,
+        "calls": []
+      },
+      {
+        "file": "04.py",
+        "sha256": "2dc3ae7408eb0555803b368953408272de3acc40b482150a329cb8b0c380549c",
+        "ok": true,
+        "remaining": 57,
+        "calls": [
+          "video.render('drive', 12, hook=hook, steps=(1, 3, 4))"
+        ]
+      },
+      {
+        "file": "05.py",
+        "sha256": "00d32deaeca5e7247b5614ae38de844e86ec1b77987999026c35dc14f1c13959",
+        "ok": true,
+        "remaining": 57,
+        "calls": []
+      },
+      {
+        "file": "06.py",
+        "sha256": "9d77f655e853fa06c30adb4d8eed9f485946db2802d5528cac0242f9b7d3ba1b",
+        "ok": true,
+        "remaining": 57,
+        "calls": []
+      },
+      {
+        "file": "07.py",
+        "sha256": "cdd8687c5657b9cb8bf3dae3c1cf257884b49cd93c93568d212a1cabdbbe5eab",
+        "ok": true,
+        "remaining": 38,
+        "calls": [
+          "video.render('steer', 19, hook=steer, steps=(1, 3, 4))"
+        ]
+      },
+      {
+        "file": "08.py",
+        "sha256": "8312aabb49ea2b1f414cadd9941eb5c129bf521f3765ce141b4807c80c897def",
+        "ok": true,
+        "remaining": 38,
+        "calls": []
+      },
+      {
+        "file": "09.py",
+        "sha256": "09c09a7e8c3d3c0b7640dff4a655105e442b228eb8491066af96dc7a9b569720",
+        "ok": true,
+        "remaining": 38,
+        "calls": []
+      },
+      {
+        "file": "10.py",
+        "sha256": "df889546b9ce700e2837e2e4c121c1ac10a297e694b42cae4d00779ae33cd4cf",
+        "ok": true,
+        "remaining": 38,
+        "calls": []
+      },
+      {
+        "file": "11.py",
+        "sha256": "57206a3a27dcc670aa9306667c67cf89c3090a20e6b096a0a1c6de4fc011110c",
+        "ok": true,
+        "remaining": 6,
+        "calls": [
+          "video.render('mountain', 32, hook=hook, steps=(1, 3, 4))"
+        ]
+      },
+      {
+        "file": "12.py",
+        "sha256": "8bce4f7b6e30543310c2abda3f27faf49017c7b7a9dc172cb12741efa6e06f29",
+        "ok": true,
+        "remaining": 6,
+        "calls": []
+      },
+      {
+        "file": "13.py",
+        "sha256": "1c2de98fc14587d44872244f83a25f07a583efe08674f3457e994f3839d3e6b5",
+        "ok": true,
+        "remaining": 6,
+        "calls": [
+          "video.finish('mountain')"
+        ]
+      }
+    ],
+    "owners": [
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain",
+      "mountain"
+    ],
+    "latent_sha256": [
+      "b7fe8dd02d97d513e9abf2f2e856b1c189321be47875c97ee99fdd56d92ed948",
+      "e89b4a1ef74fbff1e80c0109bf50a8990cadec7976ed63b47ac594f593163feb",
+      "721b92d93f71f75e170e56c256b9b6498748bbf520e71a2f729630f7f1609d21",
+      "b35657121c11d049e6bc1664f2deb2392839cc8f6310e0ea98dd6ac6189fe575",
+      "163005108d645b53fb0bd25b5e45013a6ab42633d0a40543f18ffd3b081da19a",
+      "e318bb408318d7d3bf5fc4ab40627f8adf0a2939622f8f62e90404149356a822",
+      "6c597ccaa5ef9d3b1f4fa8393b07a8c3391ed8c60aa844572df6039353fc1a8b",
+      "d5135b0b5fb4b9bc4c24ee6c01c0461aba8032de10715a9357db0b15168c26a5",
+      "c03ae5c544b76856da771b0ca1b774aa64bcc1dd54ffc38b258dd3819ab27083",
+      "257a07923db8dfca89804717d334b3231a8076d8d809f920e59938d736bee6e5",
+      "ca138611ad6aed08370e59de38d1685c4342d4d90f84c10ec59c9c09269b189c",
+      "4b3c2cad3c00e67ca8f79b1f7470467f74dfd06ea0e454d839370b6ab8798d5d",
+      "c7bb8489cc6b143d9deab33bfebb9bdc59bb54a9a2a9a9fae7dfe63eb7e63909",
+      "19e843545b41deb1f014c670dfcbaa6c0336a460ca5010ce72da8ed9b8c6802e",
+      "a72553301ada11c87bddcf055507fe20c4fe980ec0e7821daf268e4f37490c19",
+      "8ca232254b68721ec988181d158688dd552d55c2e1d68fa9a9dbe24a7ec2cab0",
+      "d0a24640c4cd1286f2c32092ad6b7f678715a4ee880a00366b0571e5e090fdb3",
+      "90c9caad5ebd29db563ffda89b474fcec9d679ac479bef2c117731876d33bdcb",
+      "ea26b7ff7d05edb4c120bf349e461ca06c54f005ac402cbf9d8310a013e2dcee",
+      "982149fac46ceb966435b41d2012edcda1a1e4510d816dd5c42382b24cb5eba3",
+      "d8e05ddab485dae137422dd08c9ccd44452cf364af1a0d614b115045d1a3f697",
+      "f67bcf53af6f97a0233f08a8f0e27c679084fa00a0159e5abac7ee3ba7824b1d",
+      "e59f8a2b68bfcfae76814ea0c767a19bdeb74d4bafda4118f10feaa45abc19d2",
+      "28e1831db835cb328be1a16bcbd929e6a931ed7ec06428ae3f7781abbb880e52",
+      "d33be1d7ea3602ac8eea415404777463a1992901865e8c054db16c293fd9ac08",
+      "9e1911e9ffdfc4f4a0cf2418baf189800f63a5d5b23e0f4ec7771576722aba10",
+      "ccc88b61c5d0ee52810869f25d0fe1527c7a4c5a99d30e12ab4c2fedcbe2e333",
+      "fdab40e452d0c79b1610af0bc1d832e0b704387c46703ca212575bfc1e6dbf04",
+      "2a5a12f21e85ded3ee7a100f8fd28c1da4d02f419b68772931559f0760cf8067",
+      "a8d26b2201ef1128490bc4f6e16ba5b6cfac9ff2b7c049a67f541eb8eb038cc6",
+      "91d2d76bb26b259047acdf76efa9727e93ce5b27fc59b94709af0dac18ee1745",
+      "019ac119982bd7e9ea7caff76f7f3b4f25aaca106166918f8b4c9c5286098fa3",
+      "9fa433b5ba91c9d0b6db2f517369d478b9db0db740421a138793cf2dc9bc8a64",
+      "801bfd9864b65bbda9601bbaafc161bd444bcc64f9105d702aa1e19c178bae9a",
+      "48e47e10d5b4580238627c0bfeccb45aff8f5545203aef3231a8877dfbd1bc78",
+      "54ce65a361f446f7a37041f7d0eca818795704c0daa4bca0a2f713094aa08cfc",
+      "89f0e352565744bfe03fd8f9a34fb39a2d18db76529eb2645c77397bef1308a7",
+      "77a2cbc30de2dde62a501a813e72ccf593b45fdf9161e5fbc95247be3ba3320b"
+    ],
+    "movies": {
+      "final.mp4": [
+        381,
+        "bdac99926888d910a0de2693be21d80b637aa80cb2b03dcb78c54e2f07ab8e80"
+      ],
+      "compare.mp4": [
+        453,
+        "91cba55130a818d6ac30d5fbc967ae3ebd1af5df31d6a7abccf7eacfac7fcae6"
+      ],
+      "plan.mp4": [
+        453,
+        "8d0416f9741339cc532a2fa09e51b9fa438d75aa74857b1e62aeaccd89edb8c2"
+      ]
+    }
+  },
+  "p06": {
+    "task": {
+      "prompt": "One cyclist in a mustard yellow jacket and black helmet pedals a dark touring bicycle along a gently curving riverside path. A continuous medium-wide tracking shot travels beside the rider at the same speed, keeping both wheels fully visible in profile as the bicycle moves to the right. The rider pedals steadily, tires roll on the paving, and sunlit trees and occasional benches pass toward the left. Bright morning light and realistic motion.",
+      "seed": 41270,
+      "blocks": 32,
+      "fps": 16,
+      "limit": 96,
+      "audit": 6
+    },
+    "selected": {
+      "name": "morning",
+      "used": 64
+    },
+    "jobs": [
+      {
+        "file": "01.py",
+        "sha256": "cbfb5bd93db15e0ea86bc75ec9b860c3d21b54cfb207ddfa6a9c4026c99736b1",
+        "ok": true,
+        "remaining": 88,
+        "calls": [
+          "video.render('base8', 8)"
+        ]
+      },
+      {
+        "file": "02.py",
+        "sha256": "63ed5aa53d4448cf3fd40c4fffa685ba4cb50d9e3491a43273b6c60da385ef31",
+        "ok": true,
+        "remaining": 84,
+        "calls": [
+          "video.render('mirror', 4, hook=adjust)"
+        ]
+      },
+      {
+        "file": "03.py",
+        "sha256": "68ce491c83df391f8b788ea2d3b7606f9335b2ca76382fe0ecc89e930abb8d6a",
+        "ok": true,
+        "remaining": 79,
+        "calls": [
+          "video.render('right', 5, hook=adjust, steps=(2,))"
+        ]
+      },
+      {
+        "file": "04.py",
+        "sha256": "bbebdfaef466e83af20b57d5c04c87ba92db74045f3fe58d6dc650b650dd1ba4",
+        "ok": true,
+        "remaining": 79,
+        "calls": []
+      },
+      {
+        "file": "05.py",
+        "sha256": "08ed564c3fa1d0993280aec06427077d3e55f67cbdf0ae75a246e69313951ca9",
+        "ok": true,
+        "remaining": 72,
+        "calls": [
+          "video.render('steady', 7, hook=adjust, steps=(2,))"
+        ]
+      },
+      {
+        "file": "06.py",
+        "sha256": "30af6a835e1e0b49a21922b0ce3350f907d91bdc406d9a45ad8851fee8687c03",
+        "ok": true,
+        "remaining": 64,
+        "calls": [
+          "video.render('balance', 12, source='steady', start=5, hook=balance, steps=(1, 4))"
+        ]
+      },
+      {
+        "file": "07.py",
+        "sha256": "8a92d2d46f61ac63b441bf2be266a305c326ae90511d095083006d5e63a1c70e",
+        "ok": true,
+        "remaining": 64,
+        "calls": []
+      },
+      {
+        "file": "08.py",
+        "sha256": "9795bd8064b34b628e93083149593bf935f8478a378070c26e11841f4a075d6c",
+        "ok": true,
+        "remaining": 64,
+        "calls": []
+      },
+      {
+        "file": "09.py",
+        "sha256": "8c848a6b724d2d4e6576f9b9cd9577a488de8740d18d08210ad94aa48066e23b",
+        "ok": true,
+        "remaining": 54,
+        "calls": [
+          "video.render('river', 10, hook=pan, steps=(1, 2))"
+        ]
+      },
+      {
+        "file": "10.py",
+        "sha256": "59b927bf4cf5053bb44adb354bdfe7b13af6774cca0f619e2d22eee38f928485",
+        "ok": true,
+        "remaining": 54,
+        "calls": []
+      },
+      {
+        "file": "11.py",
+        "sha256": "93560c476f392622f8bd84fa72357a8941c79dad8e79b4ae7bba689fbebd0684",
+        "ok": true,
+        "remaining": 42,
+        "calls": [
+          "video.render('course', 22, source='river', hook=pan, steps=(1,))"
+        ]
+      },
+      {
+        "file": "12.py",
+        "sha256": "68e848d2c88b6cbec6854317f4900081d637ff9578e5cf476247c69382bc5269",
+        "ok": true,
+        "remaining": 32,
+        "calls": [
+          "video.render('morning', 32, source='course', hook=pan, steps=(1,))"
+        ]
+      },
+      {
+        "file": "13.py",
+        "sha256": "691134a61b1e82eeaa103fb05bb51ec0b72a7d0057b66b5f91371656fb6dcd8a",
+        "ok": true,
+        "remaining": 32,
+        "calls": []
+      },
+      {
+        "file": "14.py",
+        "sha256": "bad29d587523967e1a97d1af607d7d2fe9b3a70df08c7a142a67a87e95685d49",
+        "ok": true,
+        "remaining": 32,
+        "calls": [
+          "video.finish('morning')"
+        ]
+      }
+    ],
+    "owners": [
+      "river",
+      "river",
+      "river",
+      "river",
+      "river",
+      "river",
+      "river",
+      "river",
+      "river",
+      "river",
+      "course",
+      "course",
+      "course",
+      "course",
+      "course",
+      "course",
+      "course",
+      "course",
+      "course",
+      "course",
+      "course",
+      "course",
+      "morning",
+      "morning",
+      "morning",
+      "morning",
+      "morning",
+      "morning",
+      "morning",
+      "morning",
+      "morning",
+      "morning"
+    ],
+    "latent_sha256": [
+      "841ac318f3e47e01f4b9b8a32d24a44f77567e008aba6d5f4d75a5e26690594f",
+      "a0c12db47ccd89786a9a848b5156a8761c25bb9dbd60f032e1fc054ffe7f8a07",
+      "329e45713992c380cf1e3bba08a3cf10f8d59e6a4e18e7027e990cde28ac89b8",
+      "17c61375a213e7972881a5a8d34f0de31867583fd751dfe21c3144274f7b906a",
+      "33fc87f34e34341d5e585c1c9d821619c37e0d0d1e8f7a24705a3bfad0030392",
+      "4acde17c56d02e415a3723091a10035101aac2643eac98cb2a0ad5417ac0432c",
+      "6ae047630915208ff474baf0b1cf3ef90c719f21bee8d714425a69244c751346",
+      "926464a50851001705b3e7c85e5f98160c5e4739df6fc1f312f50888b6b04aa6",
+      "22d57bce9cd25e403a7b3baffa54acc9bf899c28ab0145be9c8e6aad33f558a5",
+      "30239dbdfd127c6588e78e14809cf3dc8bd6b0692bacf852620597ba6fc43764",
+      "15e5f78b791bc2382bfc79ac06ed74e6f3ae61ff69905e62c0e387a7f255be8a",
+      "55efb4ef525ec17c0850f4bbf689afb8e0115661f17589c900a6d79a0ecab1e9",
+      "c246e24a4d720f2bead5347e5d62702fef4fc9a89f472d30ddbb51ca62fefd2f",
+      "9be15974103c1c57860ccdca1a3aa52e050503fd62dfe870fe5e78bf690e0952",
+      "ef3a4de4f608a7197c10ca27907c8a5ea871760f81eaa1fe6e2fa450ae137295",
+      "cccd5d83ca6461d114eb70c073dbf9dc814c28a64b335436e0b4c870db82568f",
+      "ec739a669296765326ab845c0ce1eff9a625f0895bbc8d29b1a4556f08a99e22",
+      "c067ddebaa022e014f80557e5927812c46a78096963032f471b80a88d901aa88",
+      "354a6c55385abb8dc4b9eae774611cfc4c287dcd0de817ca1a0a86b4e241a382",
+      "61b427c18cf19f66551d2e2e1606582858ad697a2553401394eee32e82734e90",
+      "05aa1ae7d9b447094d19c9fcb93127e87256921b88db89d9151a9386b3e71a2e",
+      "7f69c0b6aeab2e072645c06486ee8da123f2d9714a5f396c56f0f1bf1c3251a7",
+      "389e79126a9059ad508a86ef777cef799579b0d9321adf41822778adba1a6adc",
+      "028e2b5e1b13f36e1ca51e4d08d0cc246b9a0f398f59df906dac6c6db0c5390b",
+      "6b259dde773c06eee79947fe47e5698d0c876e077443ea52572f8969a6f7973a",
+      "3357777c0871e8a0440556a559a0cf6a0892d6c531d27c59a761f50cd933618d",
+      "aa4de0023528641ddfe0103541243ae567ce55d6d34b903275d16bbb58238e4a",
+      "3380b342b6e12d8e582a7bc85c1a1c6cc33d729d4c2c5ecdcf49a80c8270ee6c",
+      "73fcb08c18d1ae9d9f36379a6b778b4992c1d5bc4ec7d554aef58ee571e5c80e",
+      "098b8426240c284e335921a65f6765d4ef1b4d418c406b1729cc9e91a5140b6f",
+      "5fac22da70fcee4fc496c864a5bb45257b1f0e3fc2fdb70ff05bfb44858e7ff5",
+      "dd70061ed9adc78ca498c535b5530f210f304e01f6e74f31c4271007842b166a",
+      "234678a8124cfd1fcb435e49f852c68998daaa1a47a1967042e620cc171edd70",
+      "796c757ad204ad569cec2c29d9260e7813e1d0757ac2b605ee4ada9cc7496a2e",
+      "d0dc262172dd1b45e8160ad3ee00eaf7bd4ddab79579d5d0d8c8f8a1e3827205",
+      "21f977a7e5923a105c5aa795f961bbdd027f9111e67b2046b171c91321fba60c",
+      "77ceaa51fb6cb94ab5bb83ff74761dc0141f60098850644bad066a567568897b",
+      "3b2ac0e94b1f64f1ab35355c4bf9bf24597548ca2759f0199aadaad6f4392199"
+    ],
+    "movies": {
+      "final.mp4": [
+        381,
+        "33cfb1d2a732ce5b9f5ba09fbb40cbb8cbee98ff48c72499ba4ccdfde98622a6"
+      ],
+      "compare.mp4": [
+        453,
+        "383385d2a42c0aacb1420e35212e43bf138dff55f96bd0724ad17f84c50fa5cd"
+      ],
+      "plan.mp4": [
+        453,
+        "89d7fe9c6134c44f32501de12df423dcfe4f28abcbb4e11c7a6b715b6c68b3ad"
+      ]
+    }
+  }
+}

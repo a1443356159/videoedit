@@ -4,6 +4,8 @@
 
 [通用纠错与隔离预演](docs/continuity.md) · [在线验证、时机与跨场景结果](benchmarks/motion20/continuity.md) · [在线方法详解](docs/methods.md) · [Motion20 配对测试](benchmarks/motion20/README.md)
 
+**自由编程实验**　[只给原提示和底层接口](docs/free.md)，允许独立 Agent 自定时机、回退、读写 RGB 或 latent。[六次生成和停手续写](benchmarks/motion20/free_study.md)显示，连续纠偏能保住构图，撤掉控制后还会出现转尾追、越线和脚踏错位。该模式单独供实验使用。
+
 **未来反馈重写实验**　[方法和配对结果](benchmarks/motion20/feedback_study.md)区分看过续写后重写程序、独立重写和只筛选首版。Self Forcing 支持实验性 `writeback` 选项，默认仍用原有残差写回。
 
 **长程视角观测**　在实验配置中设 `"view_anchor": 4`，可对照已提交的参考画面和当前预测，检查渐进偏航、尺度变化与地面运动。见[状态与回退](docs/tracking.md)及[侧跟实验](benchmarks/motion20/viewpoint.md)。

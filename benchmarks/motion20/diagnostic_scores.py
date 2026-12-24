@@ -16,6 +16,7 @@ def main():
     p.add_argument("work", type=Path)
     p.add_argument("inputs", nargs="+", type=Path)
     p.add_argument("--clips", type=int, required=True)
+    p.add_argument("--dimensions", nargs="+", choices=DIMS, default=DIMS)
     q = p.parse_args()
     work = q.work.resolve()
     files = {}
@@ -44,7 +45,7 @@ def main():
     failed = []
     for suite in SUITES:
         data = {n: {"name": n, "sha256": files[n]} for n in files}
-        for dim in DIMS:
+        for dim in q.dimensions:
             logfile = work / f"{suite}-{dim}.log"
             if not (work / "scores" / suite / (dim + "_eval_results.json")).exists():
                 print(suite, dim, flush=True)
