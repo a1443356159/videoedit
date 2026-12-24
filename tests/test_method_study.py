@@ -1,0 +1,155 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import numpy as np
+
+STUDY = Path(__file__).resolve().parents[1] / "benchmarks" / "motion20"
+sys.path.insert(0, str(STUDY))
+import method_suite as suite
+from method_calibration import calibrate, reference
+from method_judge import unblind, verdict
+from method_report import aggregate, clean_frames, pairs, scores
+from method_run import cases, put
+
+
+def ratings():
+    return {
+        a: {
+            "rank": r,
+            "pass": r < 3,
+            "severe": r > 2,
+            "first_block": None if r < 3 else 5,
+            "evidence": "visible",
+        }
+        for a, r in zip("ABCD", (1, 3, 2, 2), strict=True)
+    }
+
+
+class StudyTests(unittest.TestCase):
+    def test_counts(self):
+        self.assertEqual(len(cases()), 24)
+        self.assertEqual(
+            [clean_frames(b) for b in (1, 2, 3, 32, None)], [0, 9, 21, 369, 381]
+        )
+        rows = pairs(ratings())
+        self.assertEqual(
+            [p["preference"] for p in rows], ["loss", "loss", "tie", "loss"]
+        )
+        self.assertTrue(rows[0]["new_severe"])
+        self.assertEqual(rows[0]["delta_frames_observed"], -336)
+        self.assertEqual(rows[0]["pass_delta"], -1)
+        tab = list(aggregate([{"scene": "action", "split": "set", **x} for x in rows]))
+        self.assertEqual(len(tab), 8)
+        self.assertEqual(sum(x["new_severe"] for x in tab), 2)
+
+    def test_blind_immutable(self):
+        rows = ratings()
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            folder = root / "review" / "m01"
+            reviewer = folder / "independent1"
+            reviewer.mkdir(parents=True)
+            for arm in rows:
+                case = root / ("m01" + arm)
+                case.mkdir()
+                put(case / "receipt.json", {"sha256": arm})
+            order = list("DACB")
+            put(
+                folder / "private.json",
+                {"order": order, "hashes": {a: a for a in rows}},
+            )
+            anon = {x: rows[a] for x, a in zip("WXYZ", order, strict=True)}
+            put(reviewer / "sealed.json", verdict(json.dumps(anon)))
+            self.assertEqual(unblind(root, "m01"), rows)
+            put(root / "m01A" / "receipt.json", {"sha256": "changed"})
+            self.assertRaises(ValueError, unblind, root, "m01")
+            for bad in (0, True, 33):
+                anon["W"]["first_block"] = bad
+                self.assertRaises(ValueError, verdict, json.dumps(anon))
+
+    def test_score_sha(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            folder = root / "benchmarks" / "scorem01"
+            folder.mkdir(parents=True)
+            participants = {
+                "B": {"submitted": True, "sha256": "abc"},
+                "A": {"submitted": False},
+            }
+            path = folder / "scores.csv"
+            path.write_text("id,suite,sha256\nm01B,long,abc\nm01B,standard,abc\n")
+            self.assertEqual(len(scores(root, "m01", participants)), 2)
+            participants["B"]["sha256"] = "def"
+            self.assertRaises(ValueError, scores, root, "m01", participants)
+
+    def test_withhold_review_until_complete(self):
+        with (
+            tempfile.TemporaryDirectory() as d,
+            patch.object(
+                suite,
+                "collect",
+                side_effect=lambda a, k, r: {
+                    "submitted": k == "m02" or r != "D",
+                    "arm": r,
+                },
+            ) as task,
+            patch.object(suite, "schedule") as scoring,
+            patch.object(suite, "evaluate", return_value=ratings()) as judge,
+            patch.object(suite.time, "sleep", wraps=lambda _: None),
+            patch("builtins.print"),
+        ):
+            args = SimpleNamespace(
+                out=Path(d),
+                base="group/first",
+                version="v1",
+                eval="ev",
+                host="host",
+                workers=2,
+                keys=["m01", "m02"],
+            )
+            suite.pipeline(args)
+            self.assertEqual(task.call_count, 8)
+            self.assertEqual(scoring.call_count, 2)
+            judge.assert_called_once_with(args, "m02")
+
+    def test_independent_check_on_new_severe(self):
+        with (
+            patch.object(suite, "judge") as judge,
+            patch.object(suite, "unblind", return_value=ratings()),
+        ):
+            args = SimpleNamespace(out=Path("x"), trusted=False)
+            suite.evaluate(args, "m01")
+            self.assertEqual(judge.call_count, 2)
+            judge.assert_called_with(args.out, "m01", False, n=2)
+
+    def test_material_bounds(self):
+        rng = np.random.default_rng(147)
+        frames = rng.integers(20, 180, size=(5, 120, 152, 3), dtype=np.uint8)
+        m = np.zeros(frames.shape[:-1], dtype=np.float32)
+        m[:, 8:105, 15:115] = 1
+        ref = reference(frames, m)
+        base = frames.copy()
+        self.assertTrue(np.array_equal(calibrate(frames, m, ref, True), base))
+        self.assertTrue(np.array_equal(calibrate(frames, m * 0, ref), base))
+        new = base.copy()
+        new[..., 1] += 28
+        corrected = calibrate(new, m, ref, True)
+        self.assertTrue(np.array_equal(corrected[m == 0], new[m == 0]))
+        self.assertFalse(np.array_equal(corrected, new))
+
+        # Calibration targets Lab quantiles while retaining part of any illumination
+        # change. A green offset also raises L*, so a channel-wise L1 may increase.
+        def errors(frame):
+            diff = (reference(frame, m) - ref)[:, :9].reshape(-1, 3)
+            return np.abs(diff).mean(axis=0)
+
+        self.assertTrue(np.all(errors(corrected) < errors(new)))
+        self.assertLess(
+            np.linalg.norm(corrected.astype(float) - base),
+            np.linalg.norm(new.astype(float) - base),
+        )

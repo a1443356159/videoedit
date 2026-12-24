@@ -45,6 +45,19 @@ python benchmarks/motion20/method_metrics.py work/trial --host HOST --script age
 python benchmarks/motion20/method_review.py work/trial m01
 ```
 
+批量运行也可以直接使用下列入口。主机的 `eval` 存放独立计量与评分代码，`agentlab/active/director/eval` 存放离线 VBench 依赖和权重。先在小规模试跑核对资料与评分，使用相同目录继续运行时会跳过已交付的任务。
+
+```sh
+python benchmarks/motion20/method_suite.py work/trial --host HOST --workers 3
+python benchmarks/motion20/method_suite.py work/trial --host HOST --workers 3 --keys m01 m02 m03 m09 m04 m05 m06 m07 m08 m10 m11 m12 m13 m14 m15 m16 m17 m18 m19 m20 n010 n011 n020 n021
+python benchmarks/motion20/method_report.py work/trial work/report
+python benchmarks/motion20/method_review.py work/trial m01 --labelled
+```
+
+每个工作线程同时只能运行一个生成者或评审者。另有一个评分队列。每个样本四组均提交后，独立评审查看随机排列的四路时间序列、原提示和连续帧。首次评审密封后才解盲。若 A 无严重错误而其他组出现严重错误，再由新评审独立复核。保留原判和复核，统计以首次评审为准。标注版视频按 A、B、C、D 排列。主动暂停可在试验根目录创建 `PAUSE`，已开始的任务继续。出现调度或执行失败时核对 `issues.json` 和对应收据。只有未启动生成者的中断任务可以用 `--recover` 继续准备。禁止靠重复抽样替换不满意的成片。
+
+报告将五个既有提示和两个新提示分开。无持续大错的观测长度到第 381 帧为止。首次持续大错为第 b 块时，只计该块之前的完整帧。未交片任务保留在生成表，不以虚构分数填入配对表。评审消耗单列，复核不作为新样本。可选的 `--sessions` 指向本机 CLI 的会话目录，只按本次生成和评审的会话编号统计工具返回的图片数量，不导出其内容。计数反映可见的图像次数，一张拼图也只记一次。
+
 - 独立评审只接收 `review/样本/blind`。四宫格每个任务打乱顺序，原片哈希和映射另存。先按原提示判断各片合格与否，再比较相对偏好。首个持续严重错误回看连续帧，遮挡允许基于连续关系推断，证据不足记未知。报告损益分布，新增严重退化须复核，不能直接上线。
 - `costs.csv` 的请求到文件可用时间包括排队和下载。子任务时间含思考、看图和等待。计算块计时还包含 hook 和存盘，不能当作纯 GPU 时间。缓存输入、推理输出是输入、输出的子项。查阅、实际调用和选中分支分列。程序自写、直接读取文件和最终采用的因果关系需要另行核对。
 - `method_probe.py` 测写回、空操作与恢复。`method_material.py` 在固定前缀的短区间比较五条轨迹，单独报告。它们不属于自主生成样本。VBench 与 VBench-Long 使用各自的六个自定义输入维度，只有完整单片进入评分。

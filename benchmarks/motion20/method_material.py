@@ -6,7 +6,9 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 import torch
+from method_calibration import calibrate, diagnostics, reference
 
+from videoedit.adapters.self_forcing import u8
 from videoedit.free.session import Session, put, read
 from videoedit.free.wan import Wan
 from videoedit.subject import masks
@@ -64,7 +66,7 @@ def measure(rgb, prob):
     ]
 
 
-def test(raw, folder, cat, start, length):
+def test(raw, folder, cat, start, length, calibrating=False):
     cfg = read(raw / "task.json")
     task = {
         "prompt": cfg.get("goal", cfg.get("prompt")),
@@ -85,34 +87,50 @@ def test(raw, folder, cat, start, length):
         p / "branch.json",
         {"task": s._tag, "end": start - 1, "owners": ["base"] * (start - 1)},
     )
-    anchors = read_frames(raw / "b0002")
+    if start < 3 or length < 1:
+        raise ValueError("Use a nonempty horizon after the second block")
+    w.restore([raw / "b0001", raw / "b0002"], task["seed"])
+    anchors = u8(w.tail[-1])
     source = masks(anchors, cat)
     old = s.latent("base", 2)
     output = {}
 
-    def score(rgb):
-        state = np.array(
-            [measure(x, m) for x, m in zip(rgb, masks(rgb, cat), strict=True)]
-        )
+    reference_stats = reference(anchors, source)
+    control = None
+
+    def score(rgb, probs):
+        state = np.array([measure(x, m) for x, m in zip(rgb, probs, strict=True)])
         valid = np.isfinite(state).all(axis=1)
         return {
             "detected": int(valid.sum()),
             "frames": len(rgb),
+            "diagnostics": diagnostics(rgb, probs, control),
             "medians": np.median(state[valid], axis=0).tolist()
             if valid.any()
             else None,
         }
 
-    output["early"] = score(anchors)
-    for mode in ["raw", "detail", "transfer", "reread", "kv"]:
+    output["early"] = score(anchors, source)
+    jpeg = read_frames(raw / "b0002")
+    output["jpeg_check"] = score(jpeg, masks(jpeg, cat))
+    variants = ["raw", "detail", "transfer", "reread", "kv"]
+    if calibrating:
+        variants = ["raw", "tone", "bands", "twostep", "dual"]
+    for mode in variants:
 
         def current(b, mode=mode):
             return p / f"b{b:04}" if b < start else s.root / mode / f"b{b:04}"
 
         def hook(b, step, rgb, z, mode=mode):
-            if mode not in ("detail", "transfer"):
-                return None
             targets = masks(rgb, cat)
+            if calibrating:
+                return calibrate(
+                    rgb,
+                    targets,
+                    reference_stats,
+                    mode != "tone",
+                    0.65 if mode == "twostep" else 1.0,
+                )
             if mode == "detail":
                 weights = np.stack([correspond(m, m)[1] for m in targets])
                 return s.detail(rgb, weights, 1.1)
@@ -129,15 +147,15 @@ def test(raw, folder, cat, start, length):
             return s.transfer(rgb, aligned, np.stack(weights), 0.65)
 
         def history(b, ids, mode=mode):
-            if mode not in ("reread", "kv"):
+            if mode not in ("reread", "kv", "dual"):
                 return None
-            frames = read_frames(current(b - 1))
+            frames = u8(w.tail[-1])
             target = masks(frames[2::4], cat)
             maps, ws = zip(
                 *(correspond(t, a) for t, a in zip(target, source[2::4], strict=True)),
                 strict=True,
             )
-            if mode == "reread":
+            if mode in ("reread", "dual"):
                 alpha = np.stack(
                     [cv.resize(x, (104, 60), interpolation=cv.INTER_AREA) for x in ws]
                 )
@@ -174,19 +192,23 @@ def test(raw, folder, cat, start, length):
             mode,
             s.blocks,
             "base",
-            hook=hook if mode in ("detail", "transfer") else None,
-            steps=(3,),
+            hook=hook
+            if mode in ("detail", "transfer") or (calibrating and mode != "raw")
+            else None,
+            steps=(2, 3) if mode == "twostep" else (3,),
             history=history,
         )
         if mode == "raw":
             for b in range(start, s.blocks + 1):
                 assert torch.equal(w.load(current(b)), w.load(raw / f"b{b:04}"))
         clip = np.concatenate([s.rgb(mode, b) for b in range(start, s.blocks + 1)])
-        output[mode] = score(clip)
+        probs = masks(clip, cat)
+        output[mode] = score(clip, probs)
+        if mode == "raw":
+            control = (clip, probs)
         put(folder / "measurements.json", output)
         print(mode, output[mode], flush=True)
     # One column per treatment, every row at the same time.
-    variants = ["raw", "detail", "transfer", "reread", "kv"]
     header = np.zeros((32, 5 * 312, 3), np.uint8)
     for j, label in enumerate(variants):
         cv.putText(
@@ -244,5 +266,6 @@ if __name__ == "__main__":
     ap.add_argument("category")
     ap.add_argument("--at", type=int, default=22)
     ap.add_argument("--length", type=int, default=4)
+    ap.add_argument("--calibrate", action="store_true")
     a = ap.parse_args()
-    test(a.raw, a.folder, a.category, a.at, a.length)
+    test(a.raw, a.folder, a.category, a.at, a.length, a.calibrate)

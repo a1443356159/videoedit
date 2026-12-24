@@ -78,6 +78,15 @@ def summary(folder):
     owners = content["branches"][r["selection"]["name"]]["owners"]
     metrics.update(content["cost"])
     metrics["branches"] = len(content["branches"])
+    metrics["retained_branches"] = len(set(owners))
+    metrics["unused_blocks"] = metrics["computed"] - len(owners)
+    metrics["lookup_keys"] = " ".join(
+        e["key"] for e in access if e["hit"] and e["field"] == "method"
+    )
+    metrics["example_keys"] = " ".join(
+        e["key"] for e in access if e["hit"] and e["field"] == "example"
+    )
+    metrics["edited_blocks"] = sum(bool(t["edits"]) for t in trace)
     for key in ("rgb", "latent"):
         metrics["selected_" + key] = sum(
             e["kind"] == key for t in trace for e in t["edits"]

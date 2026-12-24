@@ -1,0 +1,231 @@
+"""Recompute paired outcomes from frozen reviews. Keep unsubmitted and unreviewed runs visible."""
+
+import argparse
+import csv
+import json
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean, median
+
+from method_bench import DIMS, SUITES
+from method_judge import unblind
+from method_metrics import summary, write_csv
+from method_run import cases, read
+
+PAIRS = ("BA", "CA", "DC", "DA")
+
+
+def clean_frames(b):
+    # Time observed before the first sustained serious error, censored at clip end.
+    return 381 if b is None else max(0, (b - 1) * 12 - 3)
+
+
+def pairs(rows):
+    results = []
+    for current, base in PAIRS:
+        r, ref = rows[current], rows[base]
+        rank_delta = ref["rank"] - r["rank"]
+        results.append(
+            {
+                "comparison": current + "-" + base,
+                "preference": "win"
+                if rank_delta > 0
+                else "loss"
+                if rank_delta < 0
+                else "tie",
+                "new_severe": r["severe"] and not ref["severe"],
+                "fixed_severe": ref["severe"] and not r["severe"],
+                "pass_delta": int(r["pass"]) - int(ref["pass"]),
+                "delta_frames_observed": clean_frames(r["first_block"])
+                - clean_frames(ref["first_block"]),
+            }
+        )
+    return results
+
+
+def aggregate(rows):
+    groups = defaultdict(list)
+    for row in rows:
+        for group in {row["scene"], row["split"]}:
+            groups[group, row["comparison"]].append(row)
+    for (group, comparison), items in sorted(groups.items()):
+        yield {
+            "group": group,
+            "comparison": comparison,
+            "n": len(items),
+            **{
+                k: sum(x["preference"] == k for x in items)
+                for k in ("win", "tie", "loss")
+            },
+            **{
+                k: sum(x[k] for x in items)
+                for k in ("new_severe", "fixed_severe", "pass_delta")
+            },
+            "median_delta_frames": median(x["delta_frames_observed"] for x in items),
+            "mean_delta_frames": mean(x["delta_frames_observed"] for x in items),
+        }
+
+
+def scores(root, key, participants):
+    path = root / "benchmarks" / ("score" + key) / "scores.csv"
+    if not path.exists():
+        return []
+    with path.open(encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    expected = {
+        (key + a, name)
+        for a, row in participants.items()
+        if row["submitted"]
+        for name in SUITES
+    }
+    if len(rows) != len(expected) or {(r["id"], r["suite"]) for r in rows} != expected:
+        raise ValueError("Missing, duplicate or unexpected metric")
+    for r in rows:
+        if participants[r["id"][-1]]["sha256"] != r["sha256"]:
+            raise ValueError("Evaluation and receipt disagree")
+    return rows
+
+
+def images(session_root, key):
+    if not session_root or not key:
+        return None
+    files = list(session_root.glob("*/*/*/rollout-*-" + key + ".jsonl"))
+    if len(files) != 1:
+        return None
+    count = 0
+    with files[0].open("rb") as f:
+        if json.loads(next(f))["payload"]["id"] != key:
+            raise ValueError("Unmatched session")
+        for raw in f:
+            if b'"response_item"' not in raw[:130] or b'"input_image"' not in raw:
+                continue
+            event = json.loads(raw)["payload"]
+            if event["type"] in ("custom_tool_call_output", "function_call_output"):
+                out = event.get("output")
+                if isinstance(out, list):
+                    count += sum(x.get("type") == "input_image" for x in out)
+    return count
+
+
+def report(root, dest, sessions=None):
+    entries = cases()
+    by_case = defaultdict(dict)
+    trials, reviews, comparisons, metrics, assessors = [], [], [], [], []
+    for receipt in sorted(root.glob("*/receipt.json")):
+        record = read(receipt)
+        key, arm = record["case"], record["arm"]
+        source = entries[key]
+        if (source["prompt"], source["seed"]) != (
+            record["task"]["prompt"],
+            record["task"]["seed"],
+        ) or receipt.parent.name != key + arm:
+            raise ValueError("Unexpected assignment")
+        case = {
+            "case": key,
+            "split": "motion20" if key.startswith("m") else "novel",
+            "scene": source.get("scene", key[:-1]),
+            "seed": source["seed"],
+        }
+        row = {
+            **case,
+            **summary(receipt.parent),
+            "images": images(sessions, record["agent"].get("session")),
+        }
+        trials.append(row)
+        by_case[key][arm] = row
+        if len(by_case[key]) < 4:
+            continue
+        metrics.extend(scores(root, key, by_case[key]))
+        for n in (1, 2):
+            folder = root / "review" / key / f"independent{n}"
+            if not (folder / "sealed.json").exists():
+                continue
+            results = unblind(root, key, n)
+            usage = read(folder / "usage.json")
+            assessors.append(
+                {
+                    **case,
+                    "review": n,
+                    "seconds": round(usage["end"] - usage["start"], 3),
+                    "images": images(sessions, usage.get("session")),
+                    **usage.get("tokens", {}),
+                }
+            )
+            for a, rating in results.items():
+                reviews.append({**case, "review": n, "arm": a, **rating})
+            if n == 1:
+                comparisons.extend({**case, **p} for p in pairs(results))
+    dest.mkdir(parents=True, exist_ok=True)
+    for name, rows in [
+        ("generation", trials),
+        ("reviews", reviews),
+        ("verification", assessors),
+        ("paired", comparisons),
+        ("outcomes", list(aggregate(comparisons))),
+        ("scores", metrics),
+    ]:
+        if rows:
+            write_csv(dest / (name + ".csv"), rows)
+    for split in ("motion20", "novel"):
+        for arm in "ABCD":
+            data = [t for t in trials if t["split"] == split and t["arm"] == arm]
+            if not data:
+                continue
+            active = [
+                x
+                for x in reviews
+                if x["review"] == 1 and x["split"] == split and x["arm"] == arm
+            ]
+            print(
+                split,
+                arm,
+                "submitted",
+                sum(x["submitted"] for x in data),
+                "/",
+                len(data),
+                "pass",
+                sum(x["pass"] for x in active),
+                "/",
+                len(active),
+                "reviewed",
+                "severe",
+                sum(x["severe"] for x in active),
+                "median s",
+                round(median(x["agent_seconds"] for x in data), 1),
+            )
+    changes = []
+    for p in comparisons:
+        current, base = p["comparison"].split("-")
+        for suite in SUITES:
+            by_id = {r["id"]: r for r in metrics if r["suite"] == suite}
+            if p["case"] + base not in by_id:
+                continue
+            changes.append(
+                {
+                    **p,
+                    "suite": suite,
+                    **{
+                        dim + "_pp": 100
+                        * (
+                            float(by_id[p["case"] + current][dim])
+                            - float(by_id[p["case"] + base][dim])
+                        )
+                        for dim in DIMS
+                    },
+                }
+            )
+    if changes:
+        write_csv(dest / "metric_deltas.csv", changes)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("root", type=Path)
+    cli.add_argument("dest", type=Path)
+    cli.add_argument(
+        "--sessions",
+        type=Path,
+        help="Optional local session archive for counting observed images",
+    )
+    args = cli.parse_args()
+    report(args.root, args.dest, args.sessions)
