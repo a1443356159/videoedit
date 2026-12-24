@@ -1,0 +1,17 @@
+case,split,scene,seed,comparison,preference,new_severe,fixed_severe,new_sustained,fixed_sustained,opening_error,pass_delta,delta_frames_observed
+m01,motion20,retriever,20271,B-A,loss,False,False,False,False,False,0,0
+m01,motion20,retriever,20271,C-A,loss,False,False,False,False,False,0,0
+m01,motion20,retriever,20271,D-C,win,False,False,False,False,False,0,0
+m01,motion20,retriever,20271,D-A,win,False,False,False,False,False,0,0
+m02,motion20,rally,20271,B-A,loss,False,False,False,False,True,0,0
+m02,motion20,rally,20271,C-A,win,False,False,False,True,True,1,381
+m02,motion20,rally,20271,D-C,win,False,False,False,False,False,0,0
+m02,motion20,rally,20271,D-A,win,False,False,False,True,True,1,381
+m03,motion20,horse,20271,B-A,win,False,True,False,False,True,0,0
+m03,motion20,horse,20271,C-A,loss,False,False,False,False,True,0,0
+m03,motion20,horse,20271,D-C,win,False,True,False,False,True,0,0
+m03,motion20,horse,20271,D-A,win,False,True,False,False,True,0,0
+m09,motion20,sedan,20272,B-A,loss,True,False,True,False,True,-1,-381
+m09,motion20,sedan,20272,C-A,loss,False,False,False,False,False,0,0
+m09,motion20,sedan,20272,D-C,win,False,False,False,False,False,0,0
+m09,motion20,sedan,20272,D-A,win,False,False,False,False,False,0,0
