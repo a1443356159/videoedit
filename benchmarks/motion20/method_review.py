@@ -83,12 +83,19 @@ def prepare(root, key, *, publish=False):
         if publish
         else "WXYZ"
     )
+    videos = [(root / (key + a) / "final.mp4", hashes[a]) for a in order]
+    return write_packet(packet, task["prompt"], videos, labels, 832 if publish else 544)
+
+
+def write_packet(packet, prompt, videos, labels="WXYZ", width=544):
+    """The same sampling and layout also work for controlled offline comparisons."""
+    if len(videos) != 4 or len(labels) != 4:
+        raise ValueError("Expected four videos and four labels")
     packet.mkdir(exist_ok=True)
-    (packet / "prompt.txt").write_text(task["prompt"], encoding="utf8")
+    (packet / "prompt.txt").write_text(prompt, encoding="utf8")
     handles = []
-    for a in order:
-        path = root / (key + a) / "final.mp4"
-        if hashlib.sha256(path.read_bytes()).hexdigest() != hashes[a]:
+    for path, fingerprint in videos:
+        if hashlib.sha256(path.read_bytes()).hexdigest() != fingerprint:
             raise ValueError("Corrupt MP4")
         cap = cv.VideoCapture(str(path))
         if cap.get(cv.CAP_PROP_FPS) != 16 or cap.get(cv.CAP_PROP_FRAME_COUNT) != 381:
@@ -101,7 +108,7 @@ def prepare(root, key, *, publish=False):
             ims = [cap.read()[1] for cap in handles]
             if any(im is None or im.shape != (480, 832, 3) for im in ims):
                 raise ValueError(f"Bad frame {i}")
-            im = panel(ims, i, width=832 if publish else 544, labels=labels)
+            im = panel(ims, i, width=width, labels=labels)
             if i == 0:
                 enc = ff.write_frames(
                     str(packet / "comparison.mp4"),

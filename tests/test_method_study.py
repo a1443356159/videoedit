@@ -13,6 +13,7 @@ sys.path.insert(0, str(STUDY))
 import method_suite as suite
 from method_calibration import calibrate, reference, rolloff, tail_pressure
 from method_judge import unblind, verdict
+from method_recurrence import correlation, occupancy_gain
 from method_report import aggregate, clean_frames, pairs, scores
 from method_review import complete, save_sheet
 from method_run import cases, put
@@ -32,6 +33,22 @@ def ratings():
 
 
 class StudyTests(unittest.TestCase):
+    def test_intermittent_support_and_recurrence(self):
+        p = np.zeros((12, 96, 160), np.float32)
+        p[:, :, :50] = 1
+        p[::2, :, 60:110] = 1
+        gain = occupancy_gain(p, (12, 20))
+        self.assertEqual(gain.shape, (12, 20))
+        self.assertGreater(gain[6, 2], 0.95)
+        self.assertGreater(gain[6, -1], 0.95)
+        self.assertLess(gain[6, 10], 0.3)
+        signal = np.tile(np.eye(24, dtype=np.float32), (5, 1))
+        signal[9] = np.nan
+        c = correlation(signal)
+        self.assertAlmostEqual(c[24], 1.0, places=5)
+        self.assertLess(c[23], 0)
+        self.assertRaises(ValueError, correlation, np.ones_like(signal))
+
     def test_unicode_packet_is_complete(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "长视频"
