@@ -149,11 +149,15 @@ def diagnosis(run, restart):
     """Whitelisted old-branch evidence only. Do not ship state, forecasts or transcripts."""
     log = read(run / "timeline.json")
     attempts = []
+    seen = 0
     for row in log:
         if row["phase"] != "review" or row["block"] < restart:
             continue
         packet = run / "requests" / row["key"]
-        events = read(packet / "input.json")["events"]
+        info = read(packet / "input.json")
+        events = info["events"]
+        if "survey" in events:
+            seen = max(seen, info["guard"]["outlook"]["seen_through"])
         if (
             events["edits"]
             or events["history"] != "full"
@@ -172,6 +176,7 @@ def diagnosis(run, restart):
     return {
         "source": run.name,
         "failed_block": last["block"],
+        **({"seen_through": seen} if seen else {}),
         "restart": restart,
         "panel_sha256": digest(panel),
         "assessment": last["assessment"],

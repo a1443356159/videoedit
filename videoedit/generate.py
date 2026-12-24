@@ -163,6 +163,10 @@ class Director:
         self.committed = 0
         self.log = []
         self.track = bool(getattr(agent, "transport", {}).get("tracking"))
+        if experiment.continuity and not (self.track and getattr(agent, "transport",{}).get("forecast") in (2,3,4)):
+            raise ValueError(
+                "Continuity requires tracking and a forecast horizon of 2..4"
+            )
         self.system = load(Path(__file__).parent / "prompts/director.md")
 
     def ask(self, phase, b, step=0, extra=None, prepare=None):
@@ -187,6 +191,11 @@ class Director:
                 if (self.rejected / "contact_detail.jpg").is_file():
                     shutil.copyfile(self.rejected / "contact_detail.jpg", path / "rejected_contact.jpg")
             old = json.loads(load(path / "input.json")) if (path / "input.json").exists() else {}
+            if self.experiment.lookahead and phase == "predict" and b>1:
+                prior = path.parent.parent / "render" / f"b{b-1:04}"
+                if (prior / "future.json").is_file():
+                    old["preview"] = read(prior / "future.json")
+                    shutil.copyfile(prior / "future.jpg", path / "future.jpg")
             info = {
                 **old,
                 "phase": phase,
@@ -215,7 +224,7 @@ class Director:
             }
             if phase == "predict":
                 if info.get("scenery_missing_frames"):
-                    info["available_pixel_tools"].remove("scenery")
+                    info["available_pixel_tools"] = self.experiment.available(self.category, b, info["scenery_missing_frames"])
                 info["remaining_steps"] = (
                     self.profile.after_s2 if step == 2 else self.profile.after_s3
                 )
@@ -240,7 +249,8 @@ class Director:
             if "guard" in info:
                 system += "\n" + load(Path(__file__).parent / "prompts/guard.md")
                 if "outlook" in info["guard"]:
-                    system += "\n" + load(Path(__file__).parent / "prompts/forecast.md")
+                    protocol = "continuity" if self.experiment.continuity else "forecast"
+                    system += "\n" + load(Path(__file__).parent / f"prompts/{protocol}.md")
                     if info["guard"]["outlook"].get("rolling"):
                         system += "\n" + load(Path(__file__).parent / "prompts/rolling.md")
             if self.track:

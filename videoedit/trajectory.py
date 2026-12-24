@@ -33,6 +33,7 @@ def audit(last):
     summary = []
     lessons = []
     budget = None
+    exposed = 0
     for i, run in enumerate(runs):
         forecasts = ForecastAudit(task)
         log = read(run / "timeline.json")
@@ -120,6 +121,7 @@ def audit(last):
             if b != committed + 1:
                 raise ValueError("Non-consecutive review")
             if phase == "predict":
+                info["_s2_alarm"] = reply.get("alarm")
                 predictions.append(info)
                 continue
             if not predictions or predictions[0]["step"] != 2:
@@ -143,6 +145,8 @@ def audit(last):
                 pending = advance(pending, reply, b) if guard else {}
                 committed = b
             if idx >= offset:
+                preview = predictions[0].get("preview")
+                exposed = max(exposed, b, (preview or {}).get("through", 0))
                 edits += len(event["edits"])
                 records.append(
                     {
@@ -152,6 +156,19 @@ def audit(last):
                         "checks": reply.get("checks"),
                         "assessment": reply["assessment"],
                         "s2_effect": predictions[0].get("history_effect"),
+                        **(
+                            {
+                                "seen_through": exposed,
+                                "preview": preview,
+                                "signal": predictions[0].get("survey"),
+                                "s2_alarm": predictions[0]["_s2_alarm"],
+                                "untouched_horizon": max(
+                                    0, guard["outlook"]["through"] - exposed
+                                ),
+                            }
+                            if task.get("experiment", {}).get("continuity")
+                            else {}
+                        ),
                         **(
                             {
                                 "view": {

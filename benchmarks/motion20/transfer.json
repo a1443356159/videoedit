@@ -1,0 +1,66 @@
+{
+  "blocks": 32,
+  "fps": 16,
+  "cases": [
+    {
+      "id": "m02",
+      "seed": 20271,
+      "prompt": "Continuous realistic motorsport footage in bright natural daylight. A single red rally hatchback with a black rear wing and dark tires races forward away from the camera around flowing bends on a winding light gravel road through a dense pine forest. A smooth low chase camera follows just behind and to the left of the car at matching speed for the whole shot, keeping the full car in clear rear three-quarter view near the center. The spinning tires stay planted on the gravel as the car steers through the curves and kicks up a thin trailing plume of pale dust. Gravel streams back under the car, sunlit pine trees rush past on both sides. One uninterrupted tracking shot."
+    },
+    {
+      "id": "m03",
+      "seed": 20271,
+      "prompt": "A single athletic chestnut horse with a distinct white facial blaze, black windswept mane and long flowing dark tail gallops fast to the right across a grassy field alongside a wooden rail fence. One continuous smooth side tracking shot, full-body profile in warm daylight. The camera keeps pace at a steady distance with space ahead of the nose, behind the trailing tail and grass below all four visible hooves. Powerful hindquarter push-offs, airborne strides, reaching forelegs and rhythmic hoof landings repeat naturally as fence posts and grass sweep left. Realistic glossy reddish brown coat and fine hair, natural proportions."
+    },
+    {
+      "id": "m07",
+      "seed": 20272,
+      "prompt": "Continuous realistic motorsport footage in bright natural daylight. A single red rally hatchback with a black rear wing and dark tires races forward away from the camera around flowing bends on a winding light gravel road through a dense pine forest. A smooth low chase camera follows just behind and to the left of the car at matching speed for the whole shot, keeping the full car in clear rear three-quarter view near the center. The spinning tires stay planted on the gravel as the car steers through the curves and kicks up a thin trailing plume of pale dust. Gravel streams back under the car, sunlit pine trees rush past on both sides. One uninterrupted tracking shot."
+    },
+    {
+      "id": "m08",
+      "seed": 20272,
+      "prompt": "A single athletic chestnut horse with a distinct white facial blaze, black windswept mane and long flowing dark tail gallops fast to the right across a grassy field alongside a wooden rail fence. One continuous smooth side tracking shot, full-body profile in warm daylight. The camera keeps pace at a steady distance with space ahead of the nose, behind the trailing tail and grass below all four visible hooves. Powerful hindquarter push-offs, airborne strides, reaching forelegs and rhythmic hoof landings repeat naturally as fence posts and grass sweep left. Realistic glossy reddish brown coat and fine hair, natural proportions."
+    },
+    {
+      "id": "u11",
+      "seed": 31171,
+      "prompt": "A small wooden sailboat with a cream triangular sail sails steadily from left to right across a lake. A continuous side tracking shot follows it at water level. Sunlight reveals wood grain on its hull. The bow parts the water and the wake trails behind. The forested far shore passes gently to the left. The entire boat stays in view throughout."
+    },
+    {
+      "id": "u12",
+      "seed": 31172,
+      "prompt": "A small wooden sailboat with a cream triangular sail sails steadily from left to right across a lake. A continuous side tracking shot follows it at water level. Sunlight reveals wood grain on its hull. The bow parts the water and the wake trails behind. The forested far shore passes gently to the left. The entire boat stays in view throughout."
+    },
+    {
+      "id": "u21",
+      "seed": 31171,
+      "prompt": "A fixed camera observes two cyclists wearing red and green jackets riding along a straight waterfront path in daylight. The nearer cyclist in red overtakes the one in green, briefly obscuring the other rider, then pulls ahead. Both continue pedaling in the same direction. A continuous wide shot with natural motion."
+    },
+    {
+      "id": "u22",
+      "seed": 31172,
+      "prompt": "A fixed camera observes two cyclists wearing red and green jackets riding along a straight waterfront path in daylight. The nearer cyclist in red overtakes the one in green, briefly obscuring the other rider, then pulls ahead. Both continue pedaling in the same direction. A continuous wide shot with natural motion."
+    },
+    {
+      "id": "u31",
+      "seed": 31171,
+      "prompt": "A medium wide locked off shot of a potter sitting at a bench beside a window. She lifts a small empty terracotta bowl off the wooden table with both hands, turns it slowly to inspect its rim, sets it down again, then withdraws both hands. The rough matte clay and warm side light remain visible."
+    },
+    {
+      "id": "u32",
+      "seed": 31172,
+      "prompt": "A medium wide locked off shot of a potter sitting at a bench beside a window. She lifts a small empty terracotta bowl off the wooden table with both hands, turns it slowly to inspect its rim, sets it down again, then withdraws both hands. The rough matte clay and warm side light remain visible."
+    },
+    {
+      "id": "u41",
+      "seed": 31171,
+      "prompt": "A continuous smooth camera orbit around a stationary old brass telescope on a wooden tripod on a rooftop at sunset. Starting with a broadside view, the camera gradually moves toward the eyepiece end while keeping the entire instrument in frame. Highlights travel across the engraved metal and the skyline shifts behind it."
+    },
+    {
+      "id": "u42",
+      "seed": 31172,
+      "prompt": "A continuous smooth camera orbit around a stationary old brass telescope on a wooden tripod on a rooftop at sunset. Starting with a broadside view, the camera gradually moves toward the eyepiece end while keeping the entire instrument in frame. Highlights travel across the engraved metal and the skyline shifts behind it."
+    }
+  ]
+}

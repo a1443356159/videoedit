@@ -1,5 +1,6 @@
 """Self Forcing DMD EMA. Run with model assets and the upstream checkout in cwd."""
 
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -45,6 +46,58 @@ def prefill(r, history, base):
     return len(short)
 
 
+def speculate(r, base, seed, history, vae, decode, b, count, path, recent):
+    """One counterfactual. No director, writes to the live cache, or branch selection."""
+    saved = vae.model._feat_map
+    rows, hashes = [], []
+    with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
+        try:
+            vae.model._feat_map = [
+                v.clone() if torch.is_tensor(v) else v for v in saved
+            ]
+            scratch = Rollout(r.net, base, seed)
+            shadow = list(history)
+            for j in range(b + 1, b + count + 1):
+                if len(shadow) > recent + 1:
+                    shadow = shadow[:1] + shadow[-recent:]
+                z = scratch.sample(prefill(scratch, shadow, base), noise_index=j - 1)
+                frames = u8(decode(z))
+                hashes.append(hashlib.sha256(frames.tobytes()).hexdigest())
+                panel = np.hstack(
+                    [
+                        cv2.resize(frames[i], (312, 180), interpolation=cv2.INTER_AREA)
+                        for i in (0, 3, 7, -1)
+                    ]
+                )
+                cv2.putText(
+                    panel,
+                    f"B{j}",
+                    (5, 20),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.6,
+                    (255, 255, 0),
+                    2,
+                )
+                rows.append(panel)
+                shadow.append(z)
+        finally:
+            vae.model.clear_cache()
+            vae.model._feat_map = saved
+    if not cv2.imwrite(str(path / "future.jpg"), np.vstack(rows)[:, :, ::-1], [1, 94]):
+        raise OSError(path)
+    (path / "future.json").write_text(
+        json.dumps(
+            {
+                "source": b,
+                "through": b + count,
+                "seed": seed,
+                "history": "full",
+                "rgb_sha256": hashes,
+            }
+        )
+    )
+
+
 @torch.inference_mode()
 def render(task, branch, out, prefix=None, controller=None):
     start = branch["start"]
@@ -77,7 +130,7 @@ def render(task, branch, out, prefix=None, controller=None):
         if settings.view_anchor:
             from videoedit.viewpoint import ViewTrace
 
-            view_trace = ViewTrace(settings.view_anchor)
+            view_trace = ViewTrace(settings.view_anchor, settings.continuity)
         if settings.physics:
             from videoedit.contact import LocalTrace
 
@@ -271,10 +324,16 @@ def render(task, branch, out, prefix=None, controller=None):
                     diagnostics["view_trace"] = view_trace.measure(b, raw, soft)[0]
                 if request and settings.diagnostics:
                     diagnostics["motion"] = motion(raw, soft)
-                if request and "scenery" in settings.available(category, b):
+                if request and ("scenery" in settings.available(category, b) or settings.continuity):
                     diagnostics["scenery_missing_frames"] = [
                         i for i, mask in enumerate(soft, 1) if (mask > 0.55).sum() < 100
                     ]
+                    if settings.continuity and diagnostics.get("view_trace",{}).get("suspect"):
+                        diagnostics["scenery_missing_frames"] = list(range(1,len(raw)+1))
+            if request and directed and settings.continuity:
+                from videoedit.continuity import survey
+                diagnostics["survey"] = survey(raw)
+                admission.setdefault("survey", {})[f"S{j}"] = diagnostics["survey"]
             if request and directed and getattr(controller, "track", False):
                 from videoedit.tracking import effect
 
@@ -379,6 +438,9 @@ def render(task, branch, out, prefix=None, controller=None):
             if material_trace is not None:
                 admission["material"]["final"] = material_trace.measure("final", rgb, soft)
             alpha = np.rint(255 * soft).astype(np.uint8)
+        if directed and settings.continuity:
+            from videoedit.continuity import survey
+            admission.setdefault("survey", {})["final"] = survey(rgb)
         (p / "events.json").write_text(
             json.dumps(
                 {
@@ -397,6 +459,10 @@ def render(task, branch, out, prefix=None, controller=None):
             vae.model.clear_cache()
             vae.model._feat_map = before_decode
             continue
+        if directed and settings.lookahead:
+            count = controller.log[-1].get("forecast",{}).get("preview",0)
+            if count:
+                speculate(r, texts["base"], seed, [*history,z], vae, decode, b, count, p, settings.recent_blocks)
         if view_trace is not None:
             view_trace.commit(b, admission["view_trace"], samples)
         if material_trace is not None:

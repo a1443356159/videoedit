@@ -1,5 +1,6 @@
 """Prospective motion forecasts. A prediction is always relative to withholding future edits."""
 
+CHECKS = ("view", "identity", "action", "physics", "scene", "material", "artifact")
 AXES = ("view", "motion", "framing")
 KEYS = {
     "risk",
@@ -18,7 +19,7 @@ def valid_block(b, first, stop):
     return type(b) is int and first <= b <= stop
 
 
-def check_forecast(f, block, through):
+def check_forecast(f, block, through, axes=AXES):
     if not isinstance(f, dict) or set(f) != KEYS or through <= block:
         raise ValueError(
             "Forecast requires risk, present, target, onset, act, last, fallback, evidence, trigger"
@@ -26,20 +27,18 @@ def check_forecast(f, block, through):
     risks = f["risk"]
     if (
         not isinstance(risks, dict)
-        or set(risks) != set(AXES)
+        or set(risks) != set(axes)
         or not all(valid_block(x, 0, 100) for x in risks.values())
     ):
-        raise ValueError(
-            "Provide separate integer percentages for view, motion and framing"
-        )
+        raise ValueError(f"Provide separate integer percentages for {axes}")
     present = f["present"]
     if (
         not isinstance(present, list)
-        or not all(x in AXES for x in present)
+        or not all(x in axes for x in present)
         or len(present) != len(set(present))
     ):
         raise ValueError("List only the already failing axes")
-    if f["target"] not in AXES or not valid_block(f["fallback"], 1, block):
+    if f["target"] not in axes or not valid_block(f["fallback"], 1, block):
         raise ValueError("Choose one target and an observed fallback block")
     for key in ("act", "last", "onset"):
         if f[key] is not None and not valid_block(f[key], block + 1, through):
@@ -132,7 +131,7 @@ def observation(events):
     return result
 
 
-def ledger_entry(block, horizon, total, f, retrospective, events=None):
+def ledger_entry(block, horizon, total, f, retrospective, events=None, checks=None):
     entry = {
         "issued": block,
         "through": min(total, block + horizon),
@@ -141,10 +140,13 @@ def ledger_entry(block, horizon, total, f, retrospective, events=None):
     }
     if events is not None:
         entry["observed"] = observation(events)
+        if "survey" in events and checks is not None:
+            entry["passed"] = [a for a in CHECKS if checks[a] == "pass"]
+            entry["survey"] = events["survey"]
     return entry
 
 
-def packet(ledger, b, horizon, total, retrospective, rolling=False):
+def packet(ledger, b, horizon, total, retrospective, rolling=False, experiment=None):
     active = [row for row in ledger if row["issued"] < b <= row["through"]]
     due = [
         row["issued"]
@@ -162,7 +164,37 @@ def packet(ledger, b, horizon, total, retrospective, rolling=False):
         ] + active[-1:]
         if active and active[-1]["issued"] not in due:
             due.append(active[-1]["issued"])
+    extra = {}
+    if (experiment or {}).get("continuity"):
+        extra = {
+            "axes": list(CHECKS),
+            "lookahead": min(experiment.get("lookahead", 0), total - b, horizon),
+        }
+        seen = max(
+            (row["issued"] + row["forecast"]["preview"] for row in ledger), default=0
+        )
+        extra["seen_through"] = max(b, seen)
+        if ledger and "passed" in ledger[-1]:
+            refs = {}
+            for axis in CHECKS:
+                bs = [r["issued"] for r in ledger if axis in r.get("passed", ())]
+                if bs:
+                    refs[axis] = [bs[0], bs[-1]]
+            extra["references"] = refs
+            # Do not repeat a full set of measurements for every active forecast.
+            extra["appearance"] = {
+                str(r["issued"]): {
+                    stage: v["appearance"] for stage, v in r["survey"].items()
+                }
+                for r in ledger
+                if r["issued"] in refs.get("material", [])
+            }
+            active = [
+                {k: v for k, v in r.items() if k not in ("passed", "survey")}
+                for r in active
+            ]
     return {
+        **extra,
         **({"rolling": True} if rolling else {}),
         "through": min(total, b + horizon),
         "post_rollback": retrospective,
@@ -192,7 +224,28 @@ def check_outlook(reply, info, block):
                     raise ValueError(
                         "Each step needs three short goals for scene, subject, camera"
                     )
-        check_forecast(forecast, block, info["through"])
+        axes = AXES
+        if "axes" in info:
+            if info["axes"] != list(CHECKS) or not isinstance(forecast, dict):
+                raise ValueError("Expected continuity forecast")
+            axes = CHECKS
+            forecast = forecast.copy()
+            plan = forecast.pop("relation", None)
+            if not isinstance(plan, str) or not plan.strip() or len(plan) > 1000:
+                raise ValueError(
+                    "Describe the projected subject, camera and scene relationship"
+                )
+            if forecast.pop("basis", None) not in ("direct", "inferred", "unknown"):
+                raise ValueError("State evidence basis")
+            event = forecast.pop("event", None)
+            if event is not None and (
+                not isinstance(event, str) or event not in reply.get("tracking", {})
+            ):
+                raise ValueError("Link forecast only to a tracked event")
+            preview = forecast.pop("preview", None)
+            if not valid_block(preview, 0, info["lookahead"]) or preview == 1:
+                raise ValueError("Choose 0 or 2..lookahead preview blocks")
+        check_forecast(forecast, block, info["through"], axes)
     elif "forecast" in reply:
         raise ValueError("Only a continuing branch issues a new forecast")
     if reply.get("action") in ("continue", "finish") and info["due"]:
@@ -210,6 +263,8 @@ class ForecastAudit:
 
     def __init__(self, task):
         director = task["director"]
+        self.experiment = task.get("experiment") or {}
+        self.seed = task.get("seed")
         self.view_anchor = (task.get("experiment") or {}).get("view_anchor", 0)
         self.subject = task.get("director_category", "none") != "none"
         self.views = []
@@ -218,7 +273,11 @@ class ForecastAudit:
         self.horizon = director.get("forecast", 0)
         self.rolling = director.get("rolling", False)
         if (
-            type(self.rolling) is not bool
+            (
+                self.experiment.get("continuity")
+                and (director.get("tracking") != 1 or self.horizon not in (2, 3, 4))
+            )
+            or type(self.rolling) is not bool
             or (self.rolling and not (director.get("tracking") == 1 and self.horizon))
             or type(self.horizon) is not int
             or not 0 <= self.horizon <= 8
@@ -256,9 +315,35 @@ class ForecastAudit:
         b = info["block"]
         self.retrospective |= bool(guard.get("repair"))
         if guard.get("outlook") != packet(
-            self.ledger, b, self.horizon, self.total, self.retrospective, self.rolling
+            self.ledger,
+            b,
+            self.horizon,
+            self.total,
+            self.retrospective,
+            self.rolling,
+            self.experiment,
         ):
             raise ValueError("Forecast origin or active ledger changed")
+        if self.experiment.get("continuity") and info["phase"] == "predict":
+            n = self.ledger[-1]["forecast"]["preview"] if self.ledger else 0
+            meta = info.get("preview") or {}
+            if (
+                bool(meta) != bool(n)
+                or ("future.jpg" in info["images"]) != bool(n)
+                or n
+                and (
+                    meta.get("source") != b - 1
+                    or meta.get("history") != "full"
+                    or meta.get("seed") != self.seed
+                    or any(
+                        not isinstance(v, str) or len(v) != 64
+                        for v in meta.get("rgb_sha256", [])
+                    )
+                    or meta.get("through") != b + n - 1
+                    or len(meta.get("rgb_sha256", [])) != n
+                )
+            ):
+                raise ValueError("Preview inconsistent with frozen forecast")
         if info["phase"] == "review" and reply.get("action") == "continue":
             if "forecast" not in reply:
                 raise ValueError("Continuing review lacks forecast")
@@ -270,5 +355,6 @@ class ForecastAudit:
                     reply["forecast"],
                     self.retrospective,
                     info["events"] if self.measured else None,
+                    reply.get("checks"),
                 )
             )

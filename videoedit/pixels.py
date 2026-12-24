@@ -20,6 +20,10 @@ def parse(program, available):
     ):
         raise ValueError("Expected a short pixel program")
     program = program.strip()
+    if program.startswith("retime:"):
+        if available or program != "retime:reverse":
+            raise ValueError("Only an unanchored opening may use retime:reverse")
+        return (), None
     tone = program.startswith("tone:")
     category = None
     memory = program.startswith("memory:")
@@ -134,6 +138,8 @@ def apply(
     import numpy as np
 
     exprs, src = parse(program, len(history))
+    if program.strip() == "retime:reverse":
+        return frames[::-1].copy()
     layered = program.strip().startswith("layers:")
     scenery = program.strip().startswith("scenery:")
     field = layered or scenery or program.strip().startswith("field:")

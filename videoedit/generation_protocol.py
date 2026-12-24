@@ -108,7 +108,7 @@ def check(
             if kind == "scenery" and missing_masks:
                 raise ValueError("Incomplete subject masks. Choose another available tool")
             if (
-                kind not in experiment.available(category, block)
+                kind not in experiment.available(category, block, missing_masks)
                 or step not in experiment.edit_steps
             ):
                 raise ValueError("Tool or edit step disabled by experiment")

@@ -8,32 +8,11 @@ from videoedit.generation_protocol import read
 from videoedit.media import ordered, write_streams
 from videoedit.render import save
 from videoedit.replay import confirm_blocks
+from videoedit.viewpoint import forecast_shift
 
 
 def clip(x, bound):
     return round(max(-bound, min(bound, x)), 2)
-
-
-def forecast_shift(view):
-    """Extrapolate only supported matches, never flip on one weak observation."""
-
-    def reliable(row):
-        return (
-            row.get("points", 0) >= 12
-            and row.get("spread", 1) < 0.03
-            and "shift" in row
-        )
-
-    last = [r for _, r in view["recent"][-2:]]
-    now = view["end"]
-    if len(last) < 2 or not all(map(reliable, last)):
-        return now["shift"] if reliable(now) else 0.0
-    a, b = (r["shift"] for r in last)
-    speed = max(-0.02, min(0.02, b - a))
-    if not reliable(now):
-        return b + speed if a * b > 0 else 0.0
-    x = now["shift"]
-    return x + 2 * speed if (x - b) * speed > 0 else x
 
 
 class Feedback:
@@ -70,7 +49,7 @@ class Feedback:
             shift = 0
         drift = shift + clip(view["slope"].get("shift", 0), 0.02)
         if self.args.predict:
-            drift = shift = forecast_shift(view)
+            drift = shift = forecast_shift(view) or 0.0
         steer = clip(-drift * 416 * end["width"] * self.args.strength, 15)
         if self.args.tangent:
             axis = 0

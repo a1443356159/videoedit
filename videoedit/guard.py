@@ -6,6 +6,7 @@ import gc
 import sys
 from pathlib import Path
 
+from .forecast import CHECKS as AXES
 from .forecast import check_outlook, ledger_entry
 from .forecast import packet as outlook_packet
 from .generate import TextToVideo, agent_from_env, mailbox
@@ -13,8 +14,6 @@ from .generation_protocol import digest, evidence, read
 from .render import save
 from .replay import Prefix, confirm_blocks
 from .tracking import attach_panel, diagnosis, intervention, transition
-
-AXES = ("view", "identity", "action", "physics", "scene", "material", "artifact")
 
 
 def advance(pending, reply, block):
@@ -193,6 +192,7 @@ class Guard:
                 self.total,
                 self.repair is not None,
                 self.transport.get("rolling", False),
+                (info or {}).get("experiment"),
             )
         return result
 
@@ -237,6 +237,7 @@ class Guard:
                         reply["forecast"],
                         notice["post_rollback"],
                         read(path / "events.json"),
+                        reply.get("checks"),
                     )
                 )
 

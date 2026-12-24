@@ -30,17 +30,24 @@ class Experiment:
     scene_gain: float = 0.72
     scene_anchor: int = 0
     view_anchor: int = 0
+    continuity: bool = False
+    lookahead: int = 0
 
     def __post_init__(self):
         for name, allowed in (
-            ("pixel_tools", (*PIXELS, "field", "layers", "pose", "cabin", "scenery")),
+            (
+                "pixel_tools",
+                (*PIXELS, "field", "layers", "pose", "cabin", "scenery", "retime"),
+            ),
             ("edit_steps", (2, 3)),
             ("history_tools", (*HISTORY, "scene")),
         ):
             values = getattr(self, name)
             if (
                 not isinstance(values, (list, tuple))
-                or any(type(x) is not type(allowed[0]) or x not in allowed for x in values)
+                or any(
+                    type(x) is not type(allowed[0]) or x not in allowed for x in values
+                )
                 or len(set(values)) != len(values)
             ):
                 raise ValueError(f"Invalid {name}. Choose a unique subset of {allowed}")
@@ -52,9 +59,16 @@ class Experiment:
             "material_feedback",
             "literal_prompt",
             "physics",
+            "continuity",
         ):
             if type(getattr(self, key)) is not bool:
                 raise ValueError(f"Expected a boolean for {key}")
+        if (
+            type(self.lookahead) is not int
+            or self.lookahead not in (0, 2, 3, 4)
+            or (self.lookahead and not self.continuity)
+        ):
+            raise ValueError("lookahead needs continuity and a limit of 2..4 or zero")
         if type(self.view_anchor) is not int or self.view_anchor < 0:
             raise ValueError("view_anchor selects a committed block or zero to disable")
         if type(self.scene_anchor) is not int or self.scene_anchor not in (0, 3, 4):
@@ -76,7 +90,9 @@ class Experiment:
             if type(v) not in (int, float) or not math.isfinite(v) or not 0 <= v <= cap:
                 raise ValueError(f"Invalid {key}, expected [0,{cap}]")
             if v == 0 and key in ("pixel_gain", "refresh_strength", "scene_gain"):
-                raise ValueError(f"Disable the corresponding tool instead of setting {key} to zero")
+                raise ValueError(
+                    f"Disable the corresponding tool instead of setting {key} to zero"
+                )
 
     @classmethod
     def parse(cls, config):
@@ -91,16 +107,28 @@ class Experiment:
         return cls(**config)
 
     def data(self):
-        return {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(self).items()}
+        return {
+            k: list(v) if isinstance(v, tuple) else v for k, v in asdict(self).items()
+        }
 
-    def available(self, category, b):
+    def available(self, category, b, missing_masks=None):
         if not self.edit_steps or b < self.start_block:
             return []
         return [
             t
             for t in self.pixel_tools
             if not (
-                (t in ("surface", "field", "layers", "scenery") and category == "none")
+                (
+                    t in ("surface", "field", "layers", "scenery")
+                    and (category == "none" or (self.continuity and missing_masks))
+                )
+                or (
+                    t in ("pose", "cabin", "memory")
+                    and self.continuity
+                    and missing_masks
+                )
+                or (t == "retime" and b != 1)
+                or (t == "scenery" and missing_masks)
                 or (t in ("pose", "cabin") and (category != "car" or b < 2))
                 or (t == "memory" and (category not in ("dog", "horse") or b < 4))
             )
@@ -159,7 +187,11 @@ For a visible upcoming path conflict consider an early S2 nonlinear reconstructi
             msg += """
 Optionally append a fifth numeric literal pan_x (-24..24 preview pixels) for a horizontal framing correction applied to ALL surfaces after the background warp, linearly introduced across this block. Leave it zero unless lead room or tracking is at risk. Scenery metrics describe the background warp before this pan. A sixth integer 1 lets pixels slide along the boundary while preventing motion across it, e.g. to adjust a lane up to the right edge. Default 0 fixes the entire border. Append two more numeric constants subject_x,subject_y (both -16..16 at width 416) after pan and edge to also steer the subject with its contact shadow relative to the frame before pan. Example syntax scenery:car:dx,dy,weight,feather,pan,edge,subject_x,subject_y. All share one map. Use gentle offsets, avoid dragging lines near wheels. Check the tangent of the near lane and its clearance from contact points separately from the distant bend."""
         if "scene" in self.history_tools:
-            ref = f"fixed B{self.scene_anchor}" if self.scene_anchor else "the latest block"
+            ref = (
+                f"fixed B{self.scene_anchor}"
+                if self.scene_anchor
+                else "the latest block"
+            )
             msg += f"""
 Review may choose scene when listed. Use before a predicted loss of shot direction, contact rhythm or motion when B1/B2 exemplify the intended action. For the NEXT block only the renderer guides the whole scene toward a second prediction using accepted B1, B2 and {ref} on the SAME noisy input as long history. Influence increases away from the seam, stops before final polish. This may recover a tracking viewpoint or reintroduce outdated motion. Check turn, ground parallax and seam before repeating. It cannot reliably undo an established reversal. Prefer full when motion and view are healthy."""
         if "cabin" in self.pixel_tools:

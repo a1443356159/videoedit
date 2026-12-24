@@ -132,10 +132,46 @@ def ridges(rgb, box):
     return result[:3]
 
 
+def forecast_shift(view):
+    """Extrapolate only supported matches, never flip on one weak observation."""
+
+    def reliable(row):
+        return (
+            row.get("points", 0) >= 12
+            and row.get("spread", 1) < 0.03
+            and "shift" in row
+        )
+
+    last = [r for _, r in view["recent"][-2:]]
+    now = view["end"]
+    if len(last) < 2 or not all(map(reliable, last)):
+        return now["shift"] if reliable(now) else None
+    a, b = (r["shift"] for r in last)
+    speed = max(-0.02, min(0.02, b - a))
+    if not reliable(now):
+        return b + speed if a * b > 0 else None
+    x = now["shift"]
+    return x + 2 * speed if (x - b) * speed > 0 else x
+
+
+def margins(image, sample):
+    """Signed separations from the projected base at two interior abscissae."""
+    if sample is None or "tilt" not in sample[2]:
+        return []
+    row = sample[2]
+    result = []
+    for support, gap, slope in ridges(image, row):
+        off = (slope - row["tilt"]) * row["aspect"] * 0.32
+        result.append([support, round(gap - off, 3), round(gap + off, 3)])
+    return result
+
+
 class ViewTrace:
     """One fixed reference, a bounded ledger, and provisional observations."""
 
-    def __init__(self, anchor=1):
+    def __init__(self, anchor=1, continuity=False):
+        self.continuity = continuity
+        self.previous_edges = []
         self.anchor = anchor
         self.reference = None
         self.origin = {}
@@ -171,7 +207,7 @@ class ViewTrace:
             if len(seq) >= 3 and key in now:
                 slopes = [(y - x) / (j - i) for i, x in seq for j, y in seq if j > i]
                 trend[key] = round(float(np.median(slopes)), 4)
-        return {
+        record = {
             "anchor": self.anchor,
             "origin": self.origin,
             "recent": list(self.recent),
@@ -182,9 +218,17 @@ class ViewTrace:
             "end": median(rows[-3:]),
             "ridges": ridges(rgb[-1], rows[-1]),
             "slope": trend,
-        }, samples
+        }
+        if self.continuity:
+            record["projected_shift"] = forecast_shift(record)
+            record["edge_samples"] = [self.previous_edges] + [
+                margins(rgb[i], samples[i]) for i in (0, len(samples) // 2, -1)
+            ]
+        return record, samples
 
     def commit(self, b, record, samples):
+        if self.continuity:
+            self.previous_edges = record["edge_samples"][-1]
         if b == self.anchor:
             # Fixed end of a chosen, reviewed block. Never reset the reference on drift.
             self.reference = samples[-1]
