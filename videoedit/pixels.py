@@ -133,10 +133,40 @@ def apply(
     previous_masks=None,
     memory=None,
     warp_stats=None,
+    phase_stats=None,
+    _window=None,
 ):
     import cv2
     import numpy as np
 
+    if program.strip().startswith("@"):
+        from .temporal import schedule
+
+        rows = schedule(program, len(frames))
+        out = frames
+        for first, last, body in rows:
+            if body.startswith("@"):
+                raise ValueError("Nested temporal programs are not supported")
+            previous = out
+            out = apply(
+                body,
+                previous,
+                history,
+                subject_masks=subject_masks,
+                previous_masks=previous_masks,
+                _window=(first, last),
+            )
+            if phase_stats is not None:
+                sl = slice(first - 1, last)
+                delta = np.abs(out[sl].astype(np.float32) - previous[sl])
+                phase_stats.append(
+                    {
+                        "first": first,
+                        "last": last,
+                        "mae": delta.mean(axis=(1, 2, 3)).tolist(),
+                    }
+                )
+        return out
     exprs, src = parse(program, len(history))
     if program.strip() == "retime:reverse":
         return frames[::-1].copy()
@@ -218,6 +248,8 @@ def apply(
 
     out = frames.copy()
     for j, img in enumerate(frames):
+        if _window and not _window[0] <= j + 1 <= _window[1]:
+            continue
         t = j / max(1, count - 1)
         env["t"] = t
         if field:

@@ -1,0 +1,1117 @@
+{
+ "prompt": "A single athletic chestnut horse with a distinct white facial blaze, black windswept mane and long flowing dark tail gallops fast to the right across a grassy field alongside a wooden rail fence. One continuous smooth side tracking shot, full-body profile in warm daylight. The camera keeps pace at a steady distance with space ahead of the nose, behind the trailing tail and grass below all four visible hooves. Powerful hindquarter push-offs, airborne strides, reaching forelegs and rhythmic hoof landings repeat naturally as fence posts and grass sweep left. Realistic glossy reddish brown coat and fine hair, natural proportions.",
+ "seed": 20271,
+ "tracking": true,
+ "transport": "mailbox",
+ "session_check": "packet_and_envelope",
+ "reviews": 7,
+ "revised": 2,
+ "rollbacks": 0,
+ "terminal": "finish",
+ "effective_frames": 57,
+ "delivered_frames": 57,
+ "branches": [
+  {
+   "session": "625029533f4a480399ef00e945370e36",
+   "replayed_packets": 0,
+   "new_packets": 21,
+   "reviews": [
+    {
+     "block": 1,
+     "action": "revise",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "fail",
+      "action": "watch",
+      "physics": "watch",
+      "scene": "pass",
+      "material": "pass",
+      "artifact": "watch"
+     },
+     "assessment": "B1 F1–9 smooth broadside, moving wood posts, glossy chestnut, tail margin 6%, nose 22%, grass 16%. D shows white nasal blaze but F has at most light tan highlights, failing explicit distinct white marking. Near hind passes back 1–8, far hind reaches and loads 5–8, near fore extends then loads 5–9. Far fore folded 1–5 has dark sliver beneath at 3–6, could be post shadow or divided contour. Flight not yet evident.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": []
+     },
+     "seen_through": 1,
+     "preview": null,
+     "signal": {
+      "appearance": [
+       130.0,
+       66.66,
+       4.89
+      ],
+      "flow": [
+       [
+        -0.46,
+        -0.1,
+        1.1,
+        410
+       ],
+       [
+        -0.27,
+        0.0,
+        1.84,
+        474
+       ],
+       [
+        -0.41,
+        -0.01,
+        2.95,
+        349
+       ]
+      ]
+     },
+     "s2_alarm": "unknown",
+     "sampled_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "untouched_horizon": 3,
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "tone:0.81+0.23*l,0.80+0.23*l,0.76+0.23*l,0.97*ramp((0.015-abs(x-0.754-0.212*(y-0.30)+0.003*cos(6.283*t)-0.005*sin(3.14159*t)))/0.008)*ramp((y-0.236+0.014*sin(3.14159*t))/0.033)*ramp((0.400-y-0.014*sin(3.14159*t))/0.028)*ramp((r-g-0.035)/0.12)",
+        "rgb_mae": 0.31638917326927185,
+        "latent_rms": 0.032383061945438385
+       }
+      ]
+     },
+     "tracking": null,
+     "forecast": null,
+     "followup": null
+    },
+    {
+     "block": 1,
+     "action": "continue",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "watch",
+      "physics": "watch",
+      "scene": "pass",
+      "material": "pass",
+      "artifact": "pass"
+     },
+     "assessment": "Revised B1 F1–9 shows a defined white diagonal blaze, narrower than broad S2 target but stable with eye and muzzle intact. Graded warm gloss and fine black hairs. Full right profile and grass clear, paired posts pass left. Hind leg sweeps back into toe off 7–9, opposite loads, leading fore extends 3–6 then plants; far fore folded at 1–5 then descends by 7. A dark edge beneath that foot 3–6 travels with passing post and joins shadow, no independent duplicate end seen, exact contact uncertain. Need subsequent recovery and suspension to classify gait.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": []
+     },
+     "seen_through": 1,
+     "preview": null,
+     "signal": {
+      "appearance": [
+       130.0,
+       66.66,
+       4.89
+      ],
+      "flow": [
+       [
+        -0.46,
+        -0.1,
+        1.1,
+        410
+       ],
+       [
+        -0.27,
+        0.0,
+        1.84,
+        474
+       ],
+       [
+        -0.41,
+        -0.01,
+        2.95,
+        349
+       ]
+      ]
+     },
+     "s2_alarm": "failure",
+     "sampled_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "untouched_horizon": 3,
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 2,
+        "program": "tone:0.933+0.10*l,0.943+0.093*l,0.94+0.09*l,ramp((0.026-abs(x-0.750-0.230*(y-0.30)-0.009*ramp((t-0.66)/0.30)))/0.009)*ramp((y-0.193+0.023*sin(3.14159*t))/0.043)*ramp((0.414-y-0.022*sin(3.14159*t))/0.041)*ramp((r-g+0.008)/0.073)*ramp((r-0.135)/0.12)",
+        "rgb_mae": 1.0570677518844604,
+        "latent_rms": 0.0675690695643425
+       }
+      ]
+     },
+     "tracking": {
+      "blaze": {
+       "axis": "identity",
+       "status": "monitor",
+       "frames": [
+        1,
+        5,
+        9
+       ],
+       "evidence": "B1 S2 broader tone survived as a white nasal stripe from forehead toward muzzle at all three samples.",
+       "next": "Check for loss or lateral migration on bob."
+      },
+      "stride": {
+       "axis": "action",
+       "status": "watch",
+       "frames": [
+        3,
+        6,
+        9
+       ],
+       "evidence": "Push and reach visible, but hooves remain near grass. May be part of a longer gallop cycle.",
+       "next": "Check transfer and flight over the next stance."
+      }
+     },
+     "forecast": {
+      "risk": {
+       "view": 10,
+       "identity": 17,
+       "action": 47,
+       "physics": 32,
+       "scene": 8,
+       "material": 13,
+       "artifact": 12
+      },
+      "target": "action",
+      "onset": 3,
+      "act": 2,
+      "last": 3,
+      "fallback": 1,
+      "evidence": "Fore extension and hind push are visible but feet remain low over first nine frames. May be slow motion within a longer stride. A compact phase or repeated grounded trot would affect action and physics.",
+      "trigger": "Intervene if fore support persists as hind legs cycle without lift, or hooves drag forward against grass. Check for recovered flight and attached white blaze.",
+      "basis": "direct",
+      "relation": "B2 should take weight on forefeet as rear folds, lift into flight then reach. B3–4 should repeat with fresh posts and grass moving left, stable side scale and white blaze.",
+      "preview": 3,
+      "present": []
+     },
+     "followup": null
+    },
+    {
+     "block": 2,
+     "action": "continue",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "pass",
+      "physics": "pass",
+      "scene": "pass",
+      "material": "pass",
+      "artifact": "pass"
+     },
+     "assessment": "Seam B1 F9→B2 F1 preserves loaded fore and extended hind. White blaze, glossy red flank, black hair and right profile remain clear. Posts and grass left under full body. Fore bends 2–6 while other supports, rear passes from extension to crossing 5–8. S3 lift retained in higher shoulders and short airborne interval 8–10; slight grass blur at toes, shadow stays below, no extra moving endpoint at normal size. Fore reaches down 11–12. No visible jump at onset or landing.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": [
+       1
+      ]
+     },
+     "seen_through": 4,
+     "preview": {
+      "source": 1,
+      "through": 4,
+      "seed": 20271,
+      "history": "full",
+      "rgb_sha256": [
+       "8b488e3c65a055a48f260b06581a37a51ae9838d68b74fc40b8547403df77469",
+       "f1d33060c8c50ac3dacf2fd56bb1c7a9f9982c8b1b0824c873be4aeb788ca383",
+       "9e2f61f9887a27ec8ce0e9dcf65b91172ac11135557a65fac6af91351da51602"
+      ]
+     },
+     "signal": {
+      "appearance": [
+       125.0,
+       63.55,
+       4.71
+      ],
+      "flow": [
+       [
+        0.64,
+        0.08,
+        1.26,
+        488
+       ],
+       [
+        0.42,
+        -0.11,
+        2.09,
+        626
+       ],
+       [
+        0.09,
+        0.21,
+        1.8,
+        481
+       ]
+      ]
+     },
+     "s2_alarm": "warning",
+     "sampled_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "untouched_horizon": 1,
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": [
+        1
+       ]
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "@7-12:layers:horse:0,-(15+4*ramp((v-0.53)/0.4))*ramp((t-0.45)/0.27)*ramp((1.04-t)/0.32),0,0",
+        "rgb_mae": 6.598565101623535,
+        "latent_rms": 0.29888710379600525,
+        "phases": [
+         {
+          "first": 7,
+          "last": 12,
+          "mae": [
+           7.16209602355957,
+           16.387956619262695,
+           20.92778205871582,
+           18.432140350341797,
+           13.153178215026855,
+           3.119668960571289
+          ]
+         }
+        ],
+        "frame_mae": [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         7.16209602355957,
+         16.387956619262695,
+         20.92778205871582,
+         18.432140350341797,
+         13.153178215026855,
+         3.119668960571289
+        ]
+       }
+      ]
+     },
+     "tracking": {
+      "blaze": {
+       "axis": "identity",
+       "status": "clear",
+       "frames": [
+        1,
+        6,
+        12
+       ],
+       "evidence": "Same angled head as B1 across 1–12 retains white bridge and eye on unaltered history.",
+       "next": "Reopen for a visible fade."
+      },
+      "stride": {
+       "axis": "action",
+       "status": "monitor",
+       "frames": [
+        7,
+        9,
+        10,
+        12
+       ],
+       "evidence": "S3 short layered rise survived as a lifted silhouette through 8–10 with small hoof shadows, settling 11–12.",
+       "next": "Verify the next recovery phase and distinguish dark grass from extra toes."
+      }
+     },
+     "forecast": {
+      "risk": {
+       "view": 9,
+       "identity": 9,
+       "action": 33,
+       "physics": 27,
+       "scene": 12,
+       "material": 10,
+       "artifact": 14
+      },
+      "target": "action",
+      "onset": 4,
+      "act": 3,
+      "last": 4,
+      "fallback": 2,
+      "evidence": "B2 gathered elevation survived; speculative B3–4 earlier showed stronger spread but low returns, may be transitional before next arc. Check physics and smudged grass.",
+      "trigger": "If the next gather drags through grass with no rebound, time a new local arc for unsupported frames. Check no extra endpoints or pulled fence.",
+      "basis": "direct",
+      "relation": "B3 accepts weight on reaching fore and gathers hind feet before another strong extension. B4–5 continue rhythmic rise and contact. Rails and posts advance left under steady right profile and consistent white blaze.",
+      "preview": 0,
+      "present": []
+     },
+     "followup": "B1 action warning prompted S3 inspection as unchanged forecast also showed low recovery. Lifted just B2 F7–12. F8–10 show short suspension over grass, then fore descends, with mild grass smear. Check next cycle independently."
+    },
+    {
+     "block": 3,
+     "action": "continue",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "pass",
+      "physics": "pass",
+      "scene": "pass",
+      "material": "pass",
+      "artifact": "pass"
+     },
+     "assessment": "B2 descent continues to B3 F1–3 forward load, fold and pass at 4–6, clear alternate extension and push 7–12. No lingering toe doubling at normal size. Gloss and white blaze remain clear. Pan held, S3 lead 13% to F12 17%, torso drift +1.25 to +0.11, 9% tail clearance. Right grass speed uncertain on low texture, post travels from behind fore across hind to tail and left grass moves back; coherent straight rails, side scale and shadow.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": [
+       1,
+       2
+      ]
+     },
+     "seen_through": 4,
+     "preview": null,
+     "signal": {
+      "appearance": [
+       128.0,
+       63.63,
+       4.46
+      ],
+      "flow": [
+       [
+        -0.65,
+        0.31,
+        2.12,
+        439
+       ],
+       [
+        0.68,
+        0.21,
+        2.93,
+        633
+       ],
+       [
+        1.32,
+        -0.05,
+        1.54,
+        428
+       ]
+      ]
+     },
+     "s2_alarm": "warning",
+     "sampled_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "untouched_horizon": 1,
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": [
+        1,
+        2
+       ]
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "field:horse:-12,0,-12,0",
+        "rgb_mae": 14.51414680480957,
+        "latent_rms": 0.38835766911506653
+       }
+      ]
+     },
+     "tracking": {
+      "lead": {
+       "axis": "view",
+       "status": "monitor",
+       "frames": [
+        1,
+        8,
+        12
+       ],
+       "evidence": "Equal pan restored F12 nose gap to 17% vs S3 13% while preserving full tail and straight rails.",
+       "next": "Check next extended profile margin without repeating if stable."
+      }
+     },
+     "forecast": {
+      "risk": {
+       "view": 12,
+       "identity": 10,
+       "action": 30,
+       "physics": 24,
+       "scene": 15,
+       "material": 11,
+       "artifact": 13
+      },
+      "target": "action",
+      "onset": 5,
+      "act": 4,
+      "last": 5,
+      "fallback": 2,
+      "evidence": "Strong extension now with low feet. B2 lift was brief so next swing may skim grass, or simply need to finish the loaded stretch. Watch soft leg detail and right ground too.",
+      "trigger": "If same low recovery appears in another gathered unsupported phase, lift it with a smooth arc protecting toes, shadow and rails. Watch both edges for lead loss.",
+      "basis": "direct",
+      "relation": "B4 fore landing gives way to release and folding hind legs, then short lift and reaching phase by B5. Full right flank against left moving rails and grass; stable blaze, dark tail and chestnut coat.",
+      "preview": 0,
+      "present": []
+     },
+     "followup": "B1 and B2 action forecasts called for intervention if drag recurred. F1–6 weight transfer and F7–12 drive show distinct phases so deferred additional lift until next recovery. Corrected shrinking lead instead, retained in polish."
+    },
+    {
+     "block": 4,
+     "action": "continue",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "pass",
+      "physics": "pass",
+      "scene": "pass",
+      "material": "pass",
+      "artifact": "pass"
+     },
+     "assessment": "B3 reach blends into fore landing B4 F1–3, hind thrust and other fore swings F4–7. Layer lift survived F8–10 as a short airborne stretch with visible space to fore shadow, then fore down F11–12. Rear toe motion blur amid grass at F8–10, no resolved extra endpoint. Mane and tail stream, nose stripe retained, warm coat slightly lighter. Rails straight, upright posts and both grass strips left, broad flank stable, grass below.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": [
+       1,
+       2,
+       3
+      ]
+     },
+     "seen_through": 4,
+     "preview": null,
+     "signal": {
+      "appearance": [
+       125.0,
+       61.25,
+       4.22
+      ],
+      "flow": [
+       [
+        0.62,
+        0.35,
+        2.35,
+        454
+       ],
+       [
+        1.03,
+        0.28,
+        2.44,
+        551
+       ],
+       [
+        0.69,
+        0.7,
+        1.89,
+        483
+       ]
+      ]
+     },
+     "s2_alarm": "warning",
+     "sampled_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "untouched_horizon": 1,
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": [
+        1,
+        2,
+        3
+       ]
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "@6-11:layers:horse:0,-(14+3*ramp((v-0.44)/0.5))*ramp((t-0.378)/0.302)*ramp((0.975-t)/0.297),0,0",
+        "rgb_mae": 6.480742454528809,
+        "latent_rms": 0.28568950295448303,
+        "phases": [
+         {
+          "first": 6,
+          "last": 11,
+          "mae": [
+           3.9265992641448975,
+           12.62612533569336,
+           18.971458435058594,
+           20.292226791381836,
+           15.792884826660156,
+           6.15961217880249
+          ]
+         }
+        ],
+        "frame_mae": [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         3.9265992641448975,
+         12.62612533569336,
+         18.971458435058594,
+         20.292226791381836,
+         15.792884826660156,
+         6.15961217880249,
+         0.0
+        ]
+       }
+      ]
+     },
+     "tracking": {
+      "stride": {
+       "axis": "action",
+       "status": "monitor",
+       "frames": [
+        6,
+        8,
+        9,
+        11
+       ],
+       "evidence": "B4 lift retimed around earlier reach. Brief fore shadow separation at 8–10, load resumes F11. Slight blur by moving hind toe.",
+       "next": "Check resumed contact and fresh thrust at seam."
+      }
+     },
+     "forecast": {
+      "risk": {
+       "view": 19,
+       "identity": 8,
+       "action": 16,
+       "physics": 18,
+       "scene": 10,
+       "material": 13,
+       "artifact": 10
+      },
+      "target": "view",
+      "onset": 5,
+      "act": 5,
+      "last": 5,
+      "fallback": 4,
+      "evidence": "Ground margin 16% B1 to 12% B3 to 10% now, lead 17% to 13.5%; extension or head bob could account for some. No current clipping.",
+      "trigger": "If margins near 5% and shrinking through reach, adjust rig on all layers away from threatened edge. Verify no pull on stance or rail.",
+      "basis": "direct",
+      "relation": "B5 finish weight transfer, recover and start new drive. Grass and posts continue left beneath a steady full profile, white blaze and flowing tail, maintaining floor and nose clearance.",
+      "preview": 0,
+      "present": []
+     },
+     "followup": "Both B2 and B3 forecasts concerned a low return. B4 showed little clearance by F8–10 after thrust, so adjusted the flight earlier than B2. Polished shoulders and hooves rise together then settle with mild rear blur. Lead still usable without a further pan."
+    },
+    {
+     "block": 5,
+     "action": "revise",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "pass",
+      "physics": "watch",
+      "scene": "pass",
+      "material": "pass",
+      "artifact": "fail"
+     },
+     "assessment": "B5 F11–12 polish leaves conspicuous curved dark remnant between upright foreleg and reaching fore against grass, also slight echo at F9 crossover. F8 folding rear connection soft. B4 landing to B5 support F1–4 and renewed thrust F7–12 otherwise continuous. Overview retains white stripe, impressive warm glossy coat, side profile, clear margins and post motion. Repair final fore artifact.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "seen_through": 5,
+     "preview": null,
+     "signal": {
+      "appearance": [
+       125.0,
+       59.68,
+       4.32
+      ],
+      "flow": [
+       [
+        -1.03,
+        0.08,
+        1.38,
+        332
+       ],
+       [
+        -0.45,
+        -0.2,
+        1.58,
+        545
+       ],
+       [
+        -0.2,
+        -0.01,
+        0.9,
+        519
+       ]
+      ]
+     },
+     "s2_alarm": "unknown",
+     "sampled_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "untouched_horizon": 0,
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      "edits": []
+     },
+     "tracking": null,
+     "forecast": null,
+     "followup": null
+    },
+    {
+     "block": 5,
+     "action": "finish",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "pass",
+      "physics": "pass",
+      "scene": "pass",
+      "material": "pass",
+      "artifact": "pass"
+     },
+     "assessment": "B4 fore descent continues through B5 F1–4 compression then reaches F5–8; hind drives back and opposite folds F8–12. Revised F8 rear join is continuous; F9 has a small dark blur near crossover against shadow, no clear independent hoof, and F11–12 dangling fore arc is gone. Two forelegs separate over clear grass. Overview shows uninterrupted right profile, black streaming hair and white blaze, mildly less saturated late gloss, steady scale, slightly reduced floor and nose space but all clear. Short flights at B2 and B4, slight grass and toe softness near these and final crossover. Posts and grass pass left, no reversal. No later comparable flight to rule out all recurrence.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "seen_through": 5,
+     "preview": null,
+     "signal": {
+      "appearance": [
+       125.0,
+       59.68,
+       4.32
+      ],
+      "flow": [
+       [
+        -1.03,
+        0.08,
+        1.38,
+        332
+       ],
+       [
+        -0.45,
+        -0.2,
+        1.58,
+        545
+       ],
+       [
+        -0.2,
+        -0.01,
+        0.9,
+        519
+       ]
+      ]
+     },
+     "s2_alarm": "warning",
+     "sampled_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "untouched_horizon": 0,
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "@8-8:tone:0.020+0.066*l,0.022+0.062*l,0.051+0.076*l,0.96*ramp((0.025-abs(x-0.321-0.61*(y-0.744)))/0.011)*ramp((y-0.695)/0.029)*ramp((0.809-y)/0.034);@9-9:x+0.207,y,ramp((0.026-abs(x-0.638+0.43*(y-0.851)))/0.011)*ramp((y-0.808)/0.025)*ramp((0.901-y)/0.021),0;@11-12:x+0.16,y,ramp((0.032-abs(x-0.676+0.12*(y-0.745)))/0.010)*ramp((y-0.665)/0.033)*ramp((0.826-y)/0.024)*ramp((0.681+0.42*(y-0.685)-x)/0.013)*ramp((x-0.640+0.013*ramp((t-0.91)/0.09))/0.010),0",
+        "rgb_mae": 0.08744922280311584,
+        "latent_rms": 0.03032076731324196,
+        "phases": [
+         {
+          "first": 8,
+          "last": 8,
+          "mae": [
+           0.1830528825521469
+          ]
+         },
+         {
+          "first": 9,
+          "last": 9,
+          "mae": [
+           0.12885533273220062
+          ]
+         },
+         {
+          "first": 11,
+          "last": 12,
+          "mae": [
+           0.42547324299812317,
+           0.31200921535491943
+          ]
+         }
+        ],
+        "frame_mae": [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.1830528825521469,
+         0.12885533273220062,
+         0.0,
+         0.42547324299812317,
+         0.31200921535491943
+        ]
+       }
+      ]
+     },
+     "tracking": {
+      "lead": {
+       "axis": "view",
+       "status": "clear",
+       "frames": [
+        6,
+        9,
+        12
+       ],
+       "evidence": "B5 comparable forward stretch to B3 and B4 retains 14% nose space, 7% behind tail and 9% below feet at end. Full side remains intact.",
+       "next": "Final framing accepted."
+      },
+      "fore_echo": {
+       "axis": "artifact",
+       "status": "monitor",
+       "frames": [
+        8,
+        9,
+        11,
+        12
+       ],
+       "evidence": "Local changes survived as joined rear swing at 8 and clean fore gap at 11–12. Small shadow-adjacent blur at crossover 9.",
+       "next": "No further frames to test recurrence."
+      }
+     },
+     "forecast": null,
+     "followup": "B3 action risk addressed in B4, B5 shows resumed load and fresh push without another full recovery. B4 view trigger never reached as nose stayed near 14% and floor above 8%. Kept rig, repaired faint late contour instead; separated forelegs at release."
+    }
+   ],
+   "edits": 6,
+   "remaining": 0,
+   "effective_blocks": 5,
+   "risks": {
+    "blaze": {
+     "axis": "identity",
+     "status": "clear",
+     "frames": [
+      1,
+      6,
+      12
+     ],
+     "evidence": "Same angled head as B1 across 1–12 retains white bridge and eye on unaltered history.",
+     "next": "Reopen for a visible fade.",
+     "origin": 1,
+     "updated": 2,
+     "recurrences": 0,
+     "treated": {
+      "block": 1,
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 2,
+        "program": "tone:0.933+0.10*l,0.943+0.093*l,0.94+0.09*l,ramp((0.026-abs(x-0.750-0.230*(y-0.30)-0.009*ramp((t-0.66)/0.30)))/0.009)*ramp((y-0.193+0.023*sin(3.14159*t))/0.043)*ramp((0.414-y-0.022*sin(3.14159*t))/0.041)*ramp((r-g+0.008)/0.073)*ramp((r-0.135)/0.12)",
+        "rgb_mae": 1.0570677518844604,
+        "latent_rms": 0.0675690695643425
+       }
+      ]
+     }
+    },
+    "stride": {
+     "axis": "action",
+     "status": "monitor",
+     "frames": [
+      6,
+      8,
+      9,
+      11
+     ],
+     "evidence": "B4 lift retimed around earlier reach. Brief fore shadow separation at 8–10, load resumes F11. Slight blur by moving hind toe.",
+     "next": "Check resumed contact and fresh thrust at seam.",
+     "origin": 1,
+     "updated": 4,
+     "recurrences": 0,
+     "treated": {
+      "block": 4,
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": [
+        1,
+        2,
+        3
+       ]
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "@6-11:layers:horse:0,-(14+3*ramp((v-0.44)/0.5))*ramp((t-0.378)/0.302)*ramp((0.975-t)/0.297),0,0",
+        "rgb_mae": 6.480742454528809,
+        "latent_rms": 0.28568950295448303,
+        "phases": [
+         {
+          "first": 6,
+          "last": 11,
+          "mae": [
+           3.9265992641448975,
+           12.62612533569336,
+           18.971458435058594,
+           20.292226791381836,
+           15.792884826660156,
+           6.15961217880249
+          ]
+         }
+        ],
+        "frame_mae": [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         3.9265992641448975,
+         12.62612533569336,
+         18.971458435058594,
+         20.292226791381836,
+         15.792884826660156,
+         6.15961217880249,
+         0.0
+        ]
+       }
+      ]
+     }
+    },
+    "lead": {
+     "axis": "view",
+     "status": "clear",
+     "frames": [
+      6,
+      9,
+      12
+     ],
+     "evidence": "B5 comparable forward stretch to B3 and B4 retains 14% nose space, 7% behind tail and 9% below feet at end. Full side remains intact.",
+     "next": "Final framing accepted.",
+     "origin": 3,
+     "updated": 5,
+     "recurrences": 0,
+     "treated": {
+      "block": 3,
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": [
+        1,
+        2
+       ]
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "field:horse:-12,0,-12,0",
+        "rgb_mae": 14.51414680480957,
+        "latent_rms": 0.38835766911506653
+       }
+      ]
+     }
+    },
+    "fore_echo": {
+     "axis": "artifact",
+     "status": "monitor",
+     "frames": [
+      8,
+      9,
+      11,
+      12
+     ],
+     "evidence": "Local changes survived as joined rear swing at 8 and clean fore gap at 11–12. Small shadow-adjacent blur at crossover 9.",
+     "next": "No further frames to test recurrence.",
+     "origin": 5,
+     "updated": 5,
+     "recurrences": 0,
+     "treated": {
+      "block": 5,
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "@8-8:tone:0.020+0.066*l,0.022+0.062*l,0.051+0.076*l,0.96*ramp((0.025-abs(x-0.321-0.61*(y-0.744)))/0.011)*ramp((y-0.695)/0.029)*ramp((0.809-y)/0.034);@9-9:x+0.207,y,ramp((0.026-abs(x-0.638+0.43*(y-0.851)))/0.011)*ramp((y-0.808)/0.025)*ramp((0.901-y)/0.021),0;@11-12:x+0.16,y,ramp((0.032-abs(x-0.676+0.12*(y-0.745)))/0.010)*ramp((y-0.665)/0.033)*ramp((0.826-y)/0.024)*ramp((0.681+0.42*(y-0.685)-x)/0.013)*ramp((x-0.640+0.013*ramp((t-0.91)/0.09))/0.010),0",
+        "rgb_mae": 0.08744922280311584,
+        "latent_rms": 0.03032076731324196,
+        "phases": [
+         {
+          "first": 8,
+          "last": 8,
+          "mae": [
+           0.1830528825521469
+          ]
+         },
+         {
+          "first": 9,
+          "last": 9,
+          "mae": [
+           0.12885533273220062
+          ]
+         },
+         {
+          "first": 11,
+          "last": 12,
+          "mae": [
+           0.42547324299812317,
+           0.31200921535491943
+          ]
+         }
+        ],
+        "frame_mae": [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.1830528825521469,
+         0.12885533273220062,
+         0.0,
+         0.42547324299812317,
+         0.31200921535491943
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

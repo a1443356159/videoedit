@@ -17,6 +17,8 @@ def main():
     parser.add_argument("--spec", type=Path)
     parser.add_argument("--continuity", action="store_true")
     parser.add_argument("--lookahead", type=int, default=None)
+    parser.add_argument("--scan-stride", type=int, choices=range(7))
+    parser.add_argument("--segment-frames", type=int, choices=range(7))
     parser.add_argument("out", type=Path)
     parser.add_argument("--blocks", type=int, default=source["blocks"])
     parser.add_argument("--replan", action="store_true")
@@ -36,6 +38,10 @@ def main():
     )
     if args.view_anchor is None:
         args.view_anchor = config.get("view_anchor", 0)
+    for key in ("scan_stride", "segment_frames"):
+        value = getattr(args, key)
+        if value is not None:
+            config[key] = value
     if not 0 <= args.view_anchor < args.blocks:
         parser.error("The view reference must precede the final block")
     config.update(

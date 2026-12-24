@@ -41,6 +41,11 @@ def main():
     )
     ablation.add_argument("--drop-edit", type=int, nargs="+")
     ablation.add_argument("--drop-history", choices=["scene", "clean", "refresh"])
+    p.add_argument(
+        "--apply-from",
+        type=Path,
+        help="With --continue-after, replay the next block's pixel action from a paired run",
+    )
     ablation.add_argument(
         "--scene-at",
         type=int,
@@ -64,6 +69,8 @@ def main():
     cut = q.continue_after
     if cut is not None and not 0 <= cut < q.stop:
         p.error("The prefix must end before stop")
+    if q.apply_from and cut is None:
+        p.error("A borrowed action needs an explicit --continue-after prefix")
     modes, edits, changed = {}, [], []
     for b in range(1, q.stop + 1):
         if cut is not None and b > cut:
@@ -95,6 +102,29 @@ def main():
         q.drop_edit and sorted(set(q.drop_edit)) != changed
     ):
         p.error("Ablation did not match an action")
+    if q.apply_from:
+        source = q.apply_from.resolve() / "render"
+        other = read(source / "task.json")
+        if any(
+            other[k] != task[k]
+            for k in ("seed", "prompt", "director_category", "experiment", "profile")
+        ):
+            p.error("Expected a matched source and renderer configuration")
+        # Allow the last prefix block itself to differ between the two runs.
+        if cut > 1:
+            confirm_blocks(src, source, cut, render_dirs=True)
+        event = read(source / f"b{cut + 1:04}" / "events.json")
+        if (
+            event["history"] != "full"
+            or event["seed"] != task["seed"]
+            or event["prompt_key"] != "base"
+            or not event["edits"]
+        ):
+            p.error("Expected a realized pixel action with standard history")
+        edits = [
+            {"block": cut + 1, "step": e["step"], "program": e["program"]}
+            for e in event["edits"]
+        ]
     plan = {
         "start": (cut or 0) + 1,
         "timeline": [
@@ -104,6 +134,9 @@ def main():
     }
     out = q.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
+    # A fixed schedule has no online forecasts or preview requests.
+    if task.get("experiment"):
+        task["experiment"]["lookahead"] = 0
     if cut is not None:
         for b in range(1, cut + 1):
             name = f"b{b:04}"
@@ -111,14 +144,18 @@ def main():
                 (src / name).resolve(strict=True), target_is_directory=True
             )
         # Auxiliary history tools have no role after this point.
-        task["experiment"] = {
-            "recent_blocks": Experiment.parse(task.get("experiment")).recent_blocks
-        }
+        if not q.apply_from:
+            task["experiment"] = {
+                "recent_blocks": Experiment.parse(task.get("experiment")).recent_blocks
+            }
         task["previews"] = []
     save(
         out / "probe.json",
         {
-            "kind": "action_ablation" if cut is None else "uncontrolled_suffix",
+            "kind": "action_ablation"
+            if cut is None or q.apply_from
+            else "uncontrolled_suffix",
+            **({"action_source": str(source)} if q.apply_from else {}),
             "source": str(src),
             "plan": plan,
             "changed": changed,
@@ -138,6 +175,19 @@ def main():
         cut + 1 if cut is not None else min(changed, default=q.stop + 1),
         render_dirs=True,
     )
+    if q.apply_from:
+        actual = read(out / f"b{cut + 1:04}" / "events.json")
+        if (
+            actual["history"] != "full"
+            or [
+                {"block": cut + 1, "step": e["step"], "program": e["program"]}
+                for e in actual["edits"]
+            ]
+            != edits
+        ):
+            raise ValueError("Borrowed action was not executed")
+        if src == source:
+            verified = confirm_blocks(src, out, cut + 2, render_dirs=True)
     save(out / "common.json", {"verified": verified})
     write_streams(
         [ordered(out, [9] + [12] * (q.stop - 1))], out / "probe.mp4", task["fps"], None

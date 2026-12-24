@@ -97,28 +97,55 @@ def check(
                 "A restart needs a valid history choice on the current boundary"
             )
     elif phase == "predict":
+        from .temporal import schedule
+
+        raw = value.get("program")
+        if not isinstance(raw, str):
+            raise ValueError("Expected a pixel program string")
+        code = raw.strip()
+        bodies = [raw]
+        if code.startswith("@"):
+            bodies = [
+                body
+                for _, _, body in schedule(
+                    code, profile.frames(block), experiment.segment_frames
+                )
+            ]
         if experiment.physics:
             check_status(value.get("alarm"))
-            validate({k: v for k, v in value.items() if k != "alarm"}, block, step)
-        else:
-            validate(value, block, step)
-        code = value["program"].strip()
-        if value["action"] == "edit":
-            kind = code.split(":", 1)[0] if ":" in code else "geometry"
+        for body in bodies:
+            reply = dict(value, program=body)
+            if experiment.physics:
+                reply.pop("alarm")
+            validate(reply, block, step)
+            if value["action"] != "edit":
+                continue
+            tool = body.strip()
+            kind = tool.split(":", 1)[0] if ":" in tool else "geometry"
             if kind == "scenery" and missing_masks:
-                raise ValueError("Incomplete subject masks. Choose another available tool")
+                raise ValueError(
+                    "Incomplete subject masks. Choose another available tool"
+                )
             if (
                 kind not in experiment.available(category, block, missing_masks)
                 or step not in experiment.edit_steps
             ):
                 raise ValueError("Tool or edit step disabled by experiment")
-        if code.startswith(
-            ("surface:", "memory:", "field:", "layers:", "pose:", "cabin:", "scenery:")
-        ):
-            if category == "none" or code.split(":")[1] != category:
-                raise ValueError("Use only the planned subject class")
-            if code.startswith("memory:") and category not in ("dog", "horse"):
-                raise ValueError("Coat memory is for dog or horse only")
+            if tool.startswith(
+                (
+                    "surface:",
+                    "memory:",
+                    "field:",
+                    "layers:",
+                    "pose:",
+                    "cabin:",
+                    "scenery:",
+                )
+            ):
+                if category == "none" or tool.split(":")[1] != category:
+                    raise ValueError("Use only the planned subject class")
+                if tool.startswith("memory:") and category not in ("dog", "horse"):
+                    raise ValueError("Coat memory is for dog or horse only")
         if (
             revision
             and value["action"] not in ("inspect", "unresolved")
@@ -134,6 +161,14 @@ def check(
             from .guard import check_review
 
             check_review(value, guard, block, total)
+            if experiment.scan_stride and value.get("forecast"):
+                from .temporal import sample
+
+                sample(
+                    value["forecast"].get("scan", [1]),
+                    profile.next_frames,
+                    experiment.scan_stride,
+                )
             extras = {"checks", "restart", "resolved"}
             if "tracking" in guard:
                 extras.add("tracking")
@@ -198,6 +233,32 @@ def check_events(events, b, task, decision, history, count):
     for edit in edits:
         if edit.get("program") != decision["program"]:
             raise ValueError("Renderer used a different pixel program")
+        if decision["program"].strip().startswith("@"):
+            from .temporal import schedule
+
+            actions = schedule(edit["program"], count, config.segment_frames)
+            phases = edit.get("phases", [])
+            errors = edit.get("frame_mae", [])
+            allowed = set()
+            for (lo, hi, _), effect in zip(actions, phases, strict=True):
+                if (
+                    (effect["first"], effect["last"]) != (lo, hi)
+                    or len(effect["mae"]) != hi - lo + 1
+                    or any(not 0 <= v <= 255 for v in effect["mae"])
+                ):
+                    raise ValueError("Invalid temporal edit record")
+                allowed.update(range(lo, hi + 1))
+            if (
+                len(errors) != count
+                or any(
+                    not 0 <= x <= 255 or (i not in allowed and x != 0)
+                    for i, x in enumerate(errors, 1)
+                )
+                or not any(errors)
+            ):
+                raise ValueError(
+                    "Missing change or edit outside the specified RGB windows"
+                )
         if edit["step"] != decision["step"] or not all(
             math.isfinite(edit[k]) and edit[k] > 0 for k in ("rgb_mae", "latent_rms")
         ):

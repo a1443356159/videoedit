@@ -116,7 +116,7 @@ def review_panels(p, block, total, count, decision, dest, *, contacts=False):
         sheet(compare + [current[k] for k in pick], dest / "effect.jpg")
 
 
-def observe(run, block, step, dest, memory=None, *, ready=True):
+def observe(run, block, step, dest, memory=None, *, ready=True, indices=None):
 
     d = Path(dest)
     run = Path(run)
@@ -179,7 +179,10 @@ def observe(run, block, step, dest, memory=None, *, ready=True):
         past.extend(take(i, "frames", [1, -1]))
         anchors.extend(take(i, f"step{step}", [1, -1]))
     sheet(anchors, d / "anchors.jpg")
-    sheet(past + take(block, f"step{step}", None), d / "contact.jpg")
+    if indices is not None:
+        meta["sampled_frames"] = indices
+    pick = None if indices is None else [i - 1 for i in indices]
+    sheet(past + take(block, f"step{step}", pick), d / "contact.jpg")
     if step == 3 and current:
         sheet(take(block, "step2", None), d / "earlier.jpg")
     # Include realized outcomes only from strictly earlier blocks.

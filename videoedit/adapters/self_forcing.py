@@ -353,6 +353,7 @@ def render(task, branch, out, prefix=None, controller=None):
 
                 program = edits[j]["program"]
                 warp_stats = {}
+                phase_stats = []
                 bank = material(program, b)
                 if program.strip().startswith(("pose:", "cabin:")):
                     from videoedit.pose import guide, parameters
@@ -374,6 +375,7 @@ def render(task, branch, out, prefix=None, controller=None):
                         program, raw, [u8(f) for f in tail], memory=bank,
                         subject_masks=soft if program.strip().startswith(f"scenery:{category}:") else None,
                         warp_stats=warp_stats,
+                        phase_stats=phase_stats,
                     )
                 delta = target.astype(np.float32) - raw
                 if not delta.any():
@@ -398,6 +400,16 @@ def render(task, branch, out, prefix=None, controller=None):
                         **({"program": program} if directed else {}),
                         "rgb_mae": float(np.abs(delta).mean()),
                         "latent_rms": dz.square().mean().sqrt().item(),
+                        **(
+                            {
+                                "phases": phase_stats,
+                                "frame_mae": np.abs(delta)
+                                .mean(axis=(1, 2, 3))
+                                .tolist(),
+                            }
+                            if phase_stats
+                            else {}
+                        ),
                         **({"scenery": warp_stats} if warp_stats else {}),
                         **(
                             {"anchor": bank.anchor, "area_loss": bank.loss}

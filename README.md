@@ -2,7 +2,7 @@
 
 **一句提示词生成一段视频。** 外部调用者只提供文本。独立的视觉 Agent 负责规划、调用扩散模型、逐块观察干净预测、按需编写像素程序、维护跨块状态和验收成片。扩散模型负责局部渲染。成功时只返回一条 MP4 路径。
 
-[通用纠错与隔离预演](docs/continuity.md) · [在线方法详解](docs/methods.md) · [Motion20 配对测试](benchmarks/motion20/README.md)
+[通用纠错与隔离预演](docs/continuity.md) · [在线验证、时机与跨场景结果](benchmarks/motion20/continuity.md) · [在线方法详解](docs/methods.md) · [Motion20 配对测试](benchmarks/motion20/README.md)
 
 **长程视角观测**　在实验配置中设 `"view_anchor": 4`，可对照已提交的参考画面和当前预测，检查渐进偏航、尺度变化与地面运动。见[状态与回退](docs/tracking.md)及[侧跟实验](benchmarks/motion20/viewpoint.md)。
 

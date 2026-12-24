@@ -1,0 +1,748 @@
+{
+ "prompt": "A single blue compact sedan drives steadily toward screen right on a winding two-lane mountain road. Continuous realistic side tracking shot from a car traveling parallel at the same pace, showing the complete blue car in profile with its nose to the right. Wheels roll on asphalt, white lane markings and a stone wall move left behind it. Pine-covered slopes in clear afternoon light. The car follows the roadway through gentle turns. Keep the tires, road contact and shadow visible, with a wide margin around the car throughout.",
+ "seed": 20274,
+ "tracking": true,
+ "transport": "mailbox",
+ "session_check": "packet_and_envelope",
+ "reviews": 8,
+ "revised": 4,
+ "rollbacks": 2,
+ "terminal": "abort",
+ "effective_frames": 9,
+ "delivered_frames": 0,
+ "branches": [
+  {
+   "session": "16db1e98727c4f70a4d1949b78c26a12",
+   "replayed_packets": 0,
+   "new_packets": 6,
+   "reviews": [
+    {
+     "block": 1,
+     "action": "revise",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "fail",
+      "physics": "unknown",
+      "scene": "pass",
+      "material": "pass",
+      "artifact": "pass"
+     },
+     "assessment": "B1 F1–9 right-facing side with both doors, full blue compact and wide margins in clear mountain light. Both silver rims change angle with distinct hubs and shadows throughout. However white stripe corner moves farther right from nose F1–5–9, wall and guard also right. Body +.03, flanks +3.68/+4.36 and lower +4.96 prove opposite relative travel, wheel slip uncertain. Scenery gain limited to .3 and denoising eroded left displacement. No visible tearing.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": []
+     },
+     "seen_through": 1,
+     "preview": null,
+     "signal": null,
+     "s2_alarm": "failure",
+     "untouched_horizon": 4,
+     "view": {
+      "s2": {
+       "aspect": 2.3249,
+       "balance": 0.6219,
+       "cx": 0.5168,
+       "cy": 0.5573,
+       "fill": 0.6928,
+       "tilt": 0.118,
+       "width": 0.5505
+      },
+      "final": {
+       "aspect": 2.3915,
+       "balance": 0.6337,
+       "cx": 0.5126,
+       "cy": 0.5583,
+       "fill": 0.708,
+       "tilt": 0.1141,
+       "width": 0.5433
+      },
+      "camera": "High broadside hubs .14/.76, little exposed grille. Near line across car path, bend behind."
+     },
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 2,
+        "program": "scenery:car:-40-19*ramp((y-0.17)/0.48),-3-4*ramp((y-0.25)/0.48),1,13,-4,1,9,1",
+        "rgb_mae": 13.525383949279785,
+        "latent_rms": 0.2447565346956253,
+        "scenery": {
+         "gain": 0.3,
+         "min_det": 0.09116196632385254,
+         "max_det": 8.891866683959961,
+         "peak_px416": 17.824138641357422,
+         "fraction_ge_2px416": 0.9321990184294872,
+         "pan_px416": -4
+        }
+       }
+      ]
+     },
+     "tracking": null,
+     "forecast": null,
+     "followup": null
+    },
+    {
+     "block": 1,
+     "action": "rollback",
+     "restart": 1,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "fail",
+      "physics": "watch",
+      "scene": "fail",
+      "material": "pass",
+      "artifact": "pass"
+     },
+     "assessment": "B1 F1–9 blue compact, short deck and right-facing side, full margins. Both tire contacts seated throughout, spokes change but slip ambiguous. S3 did reverse high pines (−3.3) and lower stripe (−1.82), yet wall seam and individual stone clusters immediately behind rear wheel still migrate right from F1 through F9. Arrow beside near stripe shrinks into a narrow dash, main stripe's triangular bulge F1–3 vanishes by F5, extra parallel stripe enters beneath guardrail F7–9. Incompatible with rigid wall and pavement motion at car, despite limited global shift. No prior prefix for earlier steering.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": []
+     },
+     "seen_through": 1,
+     "preview": null,
+     "signal": null,
+     "s2_alarm": "failure",
+     "untouched_horizon": 4,
+     "view": {
+      "s2": {
+       "aspect": 2.3249,
+       "balance": 0.6219,
+       "cx": 0.5168,
+       "cy": 0.5573,
+       "fill": 0.6928,
+       "tilt": 0.118,
+       "width": 0.5505
+      },
+      "final": {
+       "aspect": 2.3789,
+       "balance": 0.6334,
+       "cx": 0.5144,
+       "cy": 0.5542,
+       "fill": 0.7094,
+       "tilt": 0.1136,
+       "width": 0.5433
+      },
+      "camera": "Broadside with small grille sliver, hubs .14/.76, width .54, lead .21. Near stripe points across lane toward guardrail, far road arcs left."
+     },
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "x+(t-0.5)*(0.115+0.096*ramp((y-0.35)/0.51))*clip(x/0.12)*clip((1-x)/0.045)*max(max(ramp((0.36-y)/0.15),ramp((y-0.79)/0.12)),max(clip((0.22-x)/(0.09+0.09*t)),clip((x-0.788)/(0.185-0.14*t)))),y,1,0",
+        "rgb_mae": 15.18344783782959,
+        "latent_rms": 0.33031710982322693
+       }
+      ]
+     },
+     "tracking": null,
+     "forecast": null,
+     "followup": null
+    }
+   ],
+   "edits": 2,
+   "remaining": 2,
+   "effective_blocks": 0,
+   "risks": {}
+  },
+  {
+   "session": "2568e2f938b94cec961eb195c7c22edf",
+   "replayed_packets": 1,
+   "replan": {
+    "block": 1,
+    "previous": "full",
+    "choice": "full",
+    "reason": "Only full is enabled. Discarded diagnosis shows an oblique turn, stones moving right despite left-moving upper pines and a warped stripe. Check actual S2 and S3 for coherent road tangent, tire and nose clearance, both layers of motion and mask support. If needed separate car and shadow with layers and shift the wall and road together along their local tangents, preserving the curve and avoiding the discarded partial stripe warp."
+   },
+   "new_packets": 7,
+   "reviews": [
+    {
+     "block": 1,
+     "action": "revise",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "fail",
+      "physics": "watch",
+      "scene": "fail",
+      "material": "pass",
+      "artifact": "pass"
+     },
+     "assessment": "B1 F1–9 blue four-door profile and right nose stay fully visible. Both tires remain seated, front spokes blur F2–6 while rear rotates less clearly. S3 shift carried through on pines (−2.82), wall seam moves left but adjacent individual stones and white dash drift right. Lower +0.91 near car +0.97. F1–4 triangular stripe extension shrinks away F5. Rigid pavement motion failed.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": []
+     },
+     "seen_through": 1,
+     "preview": null,
+     "signal": null,
+     "s2_alarm": "failure",
+     "untouched_horizon": 4,
+     "view": {
+      "s2": {
+       "aspect": 2.3249,
+       "balance": 0.6219,
+       "cx": 0.5168,
+       "cy": 0.5573,
+       "fill": 0.6928,
+       "tilt": 0.118,
+       "width": 0.5505
+      },
+      "final": {
+       "aspect": 2.3505,
+       "balance": 0.6317,
+       "cx": 0.5216,
+       "cy": 0.5563,
+       "fill": 0.6951,
+       "tilt": 0.1161,
+       "width": 0.5481
+      },
+      "camera": "Full margins, door pillar .43 mirror .59. Stripe bends back behind nose."
+     },
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "x+clip(x/0.086)*clip((1-x)/0.084)*((t-0.54)*(0.114+0.061*ramp((y-0.59)/0.43))*max(max(clip((0.355-y)/0.062),clip((y-0.78)/0.11)),max(clip((0.236-x-0.103*ramp((y-0.54)/0.16))/(0.032+0.066*t)),clip((x-0.785)/(0.124-0.09*t))))-0.017*(t-0.64)),y,1,0",
+        "rgb_mae": 17.998271942138672,
+        "latent_rms": 0.34655654430389404
+       }
+      ]
+     },
+     "tracking": null,
+     "forecast": null,
+     "followup": null
+    },
+    {
+     "block": 1,
+     "action": "rollback",
+     "restart": 1,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "fail",
+      "physics": "watch",
+      "scene": "fail",
+      "material": "fail",
+      "artifact": "watch"
+     },
+     "assessment": "B1 F1–9 blue doors and right headlamp clear, full margins. Spokes change and both tires touch, slip uncertain. S3 layers preserved stripe width better but F1–9 near edge advances right (+4.23 vs +1.87 body), dash drifts right, upper pines nearly stationary (+0.11). F4–9 growing beige smear by rear bumper removes wall detail and disconnects road edge. No sustained left travel.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": []
+     },
+     "seen_through": 1,
+     "preview": null,
+     "signal": null,
+     "s2_alarm": "failure",
+     "untouched_horizon": 4,
+     "view": {
+      "s2": {
+       "aspect": 2.3249,
+       "balance": 0.6219,
+       "cx": 0.5168,
+       "cy": 0.5573,
+       "fill": 0.6928,
+       "tilt": 0.118,
+       "width": 0.5505
+      },
+      "final": {
+       "aspect": 2.4053,
+       "balance": 0.6361,
+       "cx": 0.5421,
+       "cy": 0.5625,
+       "fill": 0.7093,
+       "tilt": 0.1095,
+       "width": 0.5469
+      },
+      "camera": "B pillar .42 mirror .59, slight front showing. Road hooks behind car, boundary near nose."
+     },
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "layers:car:13,1.5,-24,-2.6",
+        "rgb_mae": 19.510364532470703,
+        "latent_rms": 0.3758056163787842
+       }
+      ]
+     },
+     "tracking": null,
+     "forecast": null,
+     "followup": null
+    }
+   ],
+   "edits": 2,
+   "remaining": 1,
+   "effective_blocks": 0,
+   "risks": {}
+  },
+  {
+   "session": "4be62c2a8d3f4a4283a15bdb913a7c4a",
+   "replayed_packets": 1,
+   "replan": {
+    "block": 1,
+    "previous": "full",
+    "choice": "full",
+    "reason": "No prefix. Only full available. The discarded B1 shows a smeared wall by the trunk, right-moving white edge and static trees after layer separation. At S2 measure offsets of rock clusters, near stripe and rail against doors, check wheel phases and feasible road tangent. If still reversed, inspect S3 and try continuous coordinated motion with a substantial left pan, additional lower background displacement and compensating car offset. Preserve the shadow, both lines and broadside silhouette."
+   },
+   "new_packets": 12,
+   "reviews": [
+    {
+     "block": 1,
+     "action": "revise",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "watch",
+      "physics": "fail",
+      "scene": "pass",
+      "material": "fail",
+      "artifact": "watch"
+     },
+     "assessment": "B1 F1–9 blue side and two planted tires with changing spokes and coherent shadow. S3 scenery gain .6 reversed upper trees (−2.86), but stripe and dash move with nose, lower flow −.77 vs −1.45 body, right-going stones flatten at F6–9, and stripe expands at bottom beyond target taper. F1–3 and F8–9 forward progress doubtful, local slip unresolved.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": []
+     },
+     "seen_through": 1,
+     "preview": null,
+     "signal": null,
+     "s2_alarm": "failure",
+     "untouched_horizon": 4,
+     "view": {
+      "s2": {
+       "aspect": 2.3249,
+       "balance": 0.6219,
+       "cx": 0.5168,
+       "cy": 0.5573,
+       "fill": 0.6928,
+       "tilt": 0.118,
+       "width": 0.5505
+      },
+      "final": {
+       "aspect": 2.2974,
+       "balance": 0.62,
+       "cx": 0.4928,
+       "cy": 0.5635,
+       "fill": 0.7053,
+       "tilt": 0.1218,
+       "width": 0.5385
+      },
+      "camera": "Full profile, road curls to upper left across nose and roadside stones end at trunk, near edge straightens unnaturally"
+     },
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "scenery:car:-29-42*ramp((y-0.21)/0.63),-1.8-5.6*ramp((y-0.23)/0.57),1,35,-21,1,16,1.6",
+        "rgb_mae": 22.385141372680664,
+        "latent_rms": 0.414275586605072,
+        "scenery": {
+         "gain": 0.6,
+         "min_det": 0.1548299789428711,
+         "max_det": 7.977185249328613,
+         "peak_px416": 42.63267517089844,
+         "fraction_ge_2px416": 0.9526442307692308,
+         "pan_px416": -21
+        }
+       }
+      ]
+     },
+     "tracking": null,
+     "forecast": null,
+     "followup": null
+    },
+    {
+     "block": 1,
+     "action": "continue",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "pass",
+      "physics": "watch",
+      "scene": "pass",
+      "material": "pass",
+      "artifact": "watch"
+     },
+     "assessment": "B1 F1–9 broad blue doors, thin right nose, both wheels and shadow clear. Time centered edit survived at trees −2.92 and lower edge −1.03 vs body +.13, stone cluster behind trunk shifts left despite flat left median. Stripe remains continuous and narrows gap ahead, but smaller paint arrow narrows from about 75 to 32 px in detail panels and rail elbow tightens. Perspective vs local deformation uncertain. Spokes change, exact rolling speed ambiguous.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": []
+     },
+     "seen_through": 1,
+     "preview": null,
+     "signal": null,
+     "s2_alarm": "failure",
+     "untouched_horizon": 4,
+     "view": {
+      "s2": {
+       "aspect": 2.3249,
+       "balance": 0.6219,
+       "cx": 0.5168,
+       "cy": 0.5573,
+       "fill": 0.6928,
+       "tilt": 0.118,
+       "width": 0.5505
+      },
+      "final": {
+       "aspect": 2.3717,
+       "balance": 0.6354,
+       "cx": 0.5138,
+       "cy": 0.5573,
+       "fill": 0.7086,
+       "tilt": 0.1176,
+       "width": 0.5421
+      },
+      "camera": "Door side dominates, rear and front hubs .14/.76. Outer edge ahead bends sharply across projected path toward upper left, stony inside bank behind trunk. Width .54 and right gap .21."
+     },
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "x+clip(x/0.084)*clip((1-x)/(0.054+0.083*t))*(t-0.465)*(0.104+0.119*clip((y-0.444)/0.566))*max(max(clip((0.355-y)/0.065),clip((y-0.78)/0.059)),max(clip((0.512-x-0.555*y)/(0.035+0.073*t)),clip((x-0.788)/(0.088-0.068*t)))),y,1,0",
+        "rgb_mae": 16.197385787963867,
+        "latent_rms": 0.3299952745437622
+       }
+      ]
+     },
+     "tracking": {
+      "edge": {
+       "axis": "scene",
+       "status": "monitor",
+       "frames": [
+        1,
+        9
+       ],
+       "evidence": "Stripe moved left and retained width after inverse geometry, but rail and edge now close to nose.",
+       "next": "Check outer boundary slope and clearance from both tire tracks."
+      },
+      "flow": {
+       "axis": "action",
+       "status": "monitor",
+       "frames": [
+        1,
+        9
+       ],
+       "evidence": "Pines and stripe now move left relative to doors, stone cluster passes behind trunk slowly.",
+       "next": "Check ground on both sides for renewed right motion."
+      },
+      "paint": {
+       "axis": "artifact",
+       "status": "watch",
+       "frames": [
+        1,
+        9
+       ],
+       "evidence": "Small arrowhead narrows quickly near stripe.",
+       "next": "Check continuity across next pass and whether surrounding paint deforms."
+      }
+     },
+     "forecast": {
+      "risk": {
+       "view": 32,
+       "identity": 6,
+       "action": 66,
+       "physics": 43,
+       "scene": 73,
+       "material": 10,
+       "artifact": 39
+      },
+      "target": "scene",
+      "onset": 2,
+      "act": 2,
+      "last": 2,
+      "fallback": 1,
+      "evidence": "B1 steady pose but outer edge closes on nose and turns across heading. May reflect perspective on the far section instead of impending crossing. Thin arrow could be distorted.",
+      "trigger": "Check clearance ahead of front tire versus both continuing edges, leftward wall and near texture, paint compression and a rising rear face.",
+      "basis": "direct",
+      "relation": "B2 maintain matched side motion as paint passes left and pavement opens ahead. B3–5 turn the contact tangent gradually with parallel camera, steady scale, shadows and leftward pines. Risk B2 of edge meeting car before a turn.",
+      "preview": 3,
+      "present": []
+     },
+     "followup": null
+    },
+    {
+     "block": 2,
+     "action": "revise",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "fail",
+      "physics": "watch",
+      "scene": "fail",
+      "material": "pass",
+      "artifact": "watch"
+     },
+     "assessment": "B2 seam intact, F1–12 doors blue, tire pair planted, shadow anchored and rims change. S2 correction rotates near stripe right F5–12 as its midsection clings to bumper, producing an abrupt dogleg with right flow +2.24 vs −.23 car and pines −5.56 (sparse). Wall passes left. Arrow narrows behind nose, slip uncertain. No tire yet overrun, but marking cannot pivot in place like this.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": [
+       1
+      ]
+     },
+     "seen_through": 4,
+     "preview": {
+      "source": 1,
+      "through": 4,
+      "seed": 20274,
+      "history": "full",
+      "rgb_sha256": [
+       "069091453c96650e91401ab28e6b632aac15c73bc24ed835bb5d12b6cdade929",
+       "0b31e7998fc3291dbe33c9fe3472807edeb0403e5612f33ea5177020193e85ce",
+       "0b79f709a6b2206a556ddce7e3375d2f3c2695307b46a73a5510a68786297727"
+      ]
+     },
+     "signal": null,
+     "s2_alarm": "warning",
+     "untouched_horizon": 2,
+     "view": {
+      "s2": {
+       "aspect": 2.3417,
+       "balance": 0.6088,
+       "cx": 0.5246,
+       "cy": 0.5698,
+       "fill": 0.6984,
+       "tilt": 0.1039,
+       "width": 0.5601
+      },
+      "final": {
+       "aspect": 2.3249,
+       "balance": 0.5999,
+       "cx": 0.512,
+       "cy": 0.5667,
+       "fill": 0.7044,
+       "tilt": 0.1036,
+       "width": 0.5529
+      },
+      "camera": "Broadside, hubs .14/.76 and slim nose. Curve turns upper left with transverse paint at opening and stripe pinned to front bumper"
+     },
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": [
+        1
+       ]
+      },
+      "edits": [
+       {
+        "step": 2,
+        "program": "scenery:car:69*ramp((y-0.53)/0.44)*ramp((x-0.51)/0.26)-19*ramp((y-0.16)/0.38)*ramp((0.7-x)/0.36),-4*ramp((x-0.4)/0.38)*ramp((y-0.24)/0.4),1,18,0,1,-8,-1",
+        "rgb_mae": 7.570905685424805,
+        "latent_rms": 0.2331569343805313,
+        "scenery": {
+         "gain": 0.6,
+         "min_det": 0.09299653768539429,
+         "max_det": 2.74255108833313,
+         "peak_px416": 41.37863540649414,
+         "fraction_ge_2px416": 0.6064027443910256
+        }
+       }
+      ]
+     },
+     "tracking": null,
+     "forecast": null,
+     "followup": null
+    },
+    {
+     "block": 2,
+     "action": "abort",
+     "restart": null,
+     "checks": {
+      "view": "pass",
+      "identity": "pass",
+      "action": "pass",
+      "physics": "watch",
+      "scene": "fail",
+      "material": "pass",
+      "artifact": "fail"
+     },
+     "assessment": "B2 F1–12 remains broadside blue, two planted tires, rotating rims and connected shadow. S3 revision achieves left motion of near paint −1.29, upper pines −5.33 vs body +.1. In F5–8 the white stripe develops an S kink exactly at the bumper. F9–12 it wraps tightly around the moving nose while the lower stripe passes left. The deformation in D survives F. Physical lane geometry fails despite correct average flow. B1 arrow compression and slip remain uncertain. No retries.",
+     "s2_effect": {
+      "mode": "full",
+      "status": "unaltered",
+      "kept": [
+       1
+      ]
+     },
+     "seen_through": 4,
+     "preview": {
+      "source": 1,
+      "through": 4,
+      "seed": 20274,
+      "history": "full",
+      "rgb_sha256": [
+       "069091453c96650e91401ab28e6b632aac15c73bc24ed835bb5d12b6cdade929",
+       "0b31e7998fc3291dbe33c9fe3472807edeb0403e5612f33ea5177020193e85ce",
+       "0b79f709a6b2206a556ddce7e3375d2f3c2695307b46a73a5510a68786297727"
+      ]
+     },
+     "signal": null,
+     "s2_alarm": "warning",
+     "untouched_horizon": 2,
+     "view": {
+      "s2": {
+       "aspect": 2.3417,
+       "balance": 0.6088,
+       "cx": 0.5246,
+       "cy": 0.5698,
+       "fill": 0.6984,
+       "tilt": 0.1039,
+       "width": 0.5601
+      },
+      "final": {
+       "aspect": 2.2923,
+       "balance": 0.6023,
+       "cx": 0.5186,
+       "cy": 0.5656,
+       "fill": 0.7069,
+       "tilt": 0.1033,
+       "width": 0.5349
+      },
+      "camera": "Rear and front hubs still .14/.76 of width vs B1, broad profile, width .535 vs .54. Near mark curls around bumper while far road turns upper left"
+     },
+     "actual": {
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": [
+        1
+       ]
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "x+t*clip(x/0.112)*clip((1-x)/0.156)*(0.029*(x-0.39)+0.068*clip((y-0.778+0.34*(x-0.683))/0.061)+0.043*clip((0.208-x)/0.122)*ramp((y-0.206)/0.292)),y+0.022*t*(y-0.502)*clip((1-y)/0.13)*clip(y/0.11),1,0",
+        "rgb_mae": 10.109516143798828,
+        "latent_rms": 0.24129509925842285
+       }
+      ]
+     },
+     "tracking": null,
+     "forecast": null,
+     "followup": null
+    }
+   ],
+   "edits": 4,
+   "remaining": 0,
+   "effective_blocks": 1,
+   "risks": {
+    "edge": {
+     "axis": "scene",
+     "status": "monitor",
+     "frames": [
+      1,
+      9
+     ],
+     "evidence": "Stripe moved left and retained width after inverse geometry, but rail and edge now close to nose.",
+     "next": "Check outer boundary slope and clearance from both tire tracks.",
+     "origin": 1,
+     "updated": 1,
+     "recurrences": 0,
+     "treated": {
+      "block": 1,
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "x+clip(x/0.084)*clip((1-x)/(0.054+0.083*t))*(t-0.465)*(0.104+0.119*clip((y-0.444)/0.566))*max(max(clip((0.355-y)/0.065),clip((y-0.78)/0.059)),max(clip((0.512-x-0.555*y)/(0.035+0.073*t)),clip((x-0.788)/(0.088-0.068*t)))),y,1,0",
+        "rgb_mae": 16.197385787963867,
+        "latent_rms": 0.3299952745437622
+       }
+      ]
+     }
+    },
+    "flow": {
+     "axis": "action",
+     "status": "monitor",
+     "frames": [
+      1,
+      9
+     ],
+     "evidence": "Pines and stripe now move left relative to doors, stone cluster passes behind trunk slowly.",
+     "next": "Check ground on both sides for renewed right motion.",
+     "origin": 1,
+     "updated": 1,
+     "recurrences": 0,
+     "treated": {
+      "block": 1,
+      "history": {
+       "mode": "full",
+       "status": "unaltered",
+       "kept": []
+      },
+      "edits": [
+       {
+        "step": 3,
+        "program": "x+clip(x/0.084)*clip((1-x)/(0.054+0.083*t))*(t-0.465)*(0.104+0.119*clip((y-0.444)/0.566))*max(max(clip((0.355-y)/0.065),clip((y-0.78)/0.059)),max(clip((0.512-x-0.555*y)/(0.035+0.073*t)),clip((x-0.788)/(0.088-0.068*t)))),y,1,0",
+        "rgb_mae": 16.197385787963867,
+        "latent_rms": 0.3299952745437622
+       }
+      ]
+     }
+    },
+    "paint": {
+     "axis": "artifact",
+     "status": "watch",
+     "frames": [
+      1,
+      9
+     ],
+     "evidence": "Small arrowhead narrows quickly near stripe.",
+     "next": "Check continuity across next pass and whether surrounding paint deforms.",
+     "origin": 1,
+     "updated": 1,
+     "recurrences": 0,
+     "treated": null
+    }
+   }
+  }
+ ]
+}

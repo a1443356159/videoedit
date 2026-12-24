@@ -174,6 +174,8 @@ def packet(ledger, b, horizon, total, retrospective, rolling=False, experiment=N
             (row["issued"] + row["forecast"]["preview"] for row in ledger), default=0
         )
         extra["seen_through"] = max(b, seen)
+        if experiment.get("scan_stride"):
+            extra["scan_stride"] = experiment["scan_stride"]
         if ledger and "passed" in ledger[-1]:
             refs = {}
             for axis in CHECKS:
@@ -230,6 +232,9 @@ def check_outlook(reply, info, block):
                 raise ValueError("Expected continuity forecast")
             axes = CHECKS
             forecast = forecast.copy()
+            if info.get("scan_stride"):
+                # The generation protocol validates intervals against the backend profile.
+                forecast.pop("scan", None)
             plan = forecast.pop("relation", None)
             if not isinstance(plan, str) or not plan.strip() or len(plan) > 1000:
                 raise ValueError(
@@ -287,8 +292,22 @@ class ForecastAudit:
         self.measured = director.get("forecast_observations")
         self.retrospective = False
         self.ledger = []
+        self.profile = task.get("profile", {})
+        self.previous = {}
 
     def observe(self, info, reply):
+        stride = self.experiment.get("scan_stride", 0)
+        if stride and info["phase"] == "predict":
+            from .temporal import observation
+
+            count = self.profile[
+                "first_frames" if info["block"] == 1 else "next_frames"
+            ]
+            if info.get("sampled_frames") != observation(
+                self.previous, info["step"], count, stride
+            ):
+                raise ValueError("Frame selection diverged from the prior forecast")
+        self.previous = reply
         if self.view_anchor and self.subject and info["phase"] in ("predict", "review"):
             review = info["phase"] == "review"
             b = info["block"]

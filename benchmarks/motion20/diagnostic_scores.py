@@ -22,9 +22,10 @@ def main():
     for path in q.inputs:
         key = path.parent.name if path.name == "probe.mp4" else path.stem
         path = path.resolve(strict=True)
-        name = f"{key}-0.mp4"
+        # VBench-Long splits clip ids at "_". Avoid merging different inputs.
+        name = f"{key.replace('_', '-')}-0.mp4"
         if name in files:
-            p.error("Use distinct clip names")
+            p.error("Clip names must remain distinct after replacing '_' with '-'")
         files[name] = sha(path)
         for folder in ("whole", "filtered_clips"):
             link = work / folder / name

@@ -376,6 +376,13 @@ class Director:
         ):
             raise RuntimeError("Out-of-order prediction request")
         metrics = Path(run) / f"b{b - 1:04}" / "metrics.json"
+        indices = None
+        if self.experiment.scan_stride:
+            from .temporal import observation
+
+            indices = observation(
+                self.log[-1], s, self.profile.frames(b), self.experiment.scan_stride
+            )
         reply = self.ask(
             "predict",
             b,
@@ -384,7 +391,9 @@ class Director:
                 "previous_metrics": read(metrics) if metrics.exists() else {},
                 **(diagnostics or {}),
             },
-            prepare=lambda path: observe(run, b, s, path, self.memory[-6:], ready=False),
+            prepare=lambda path: observe(
+                run, b, s, path, self.memory[-6:], ready=False, indices=indices
+            ),
         )
         self.pending = b if reply["action"] == "inspect" else None
         image = self.folder / self.log[-1]["key"] / "contact.jpg"

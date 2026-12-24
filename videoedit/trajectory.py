@@ -162,6 +162,11 @@ def audit(last):
                                 "preview": preview,
                                 "signal": predictions[0].get("survey"),
                                 "s2_alarm": predictions[0]["_s2_alarm"],
+                                **(
+                                    {"sampled_frames": predictions[0]["sampled_frames"]}
+                                    if "sampled_frames" in predictions[0]
+                                    else {}
+                                ),
                                 "untouched_horizon": max(
                                     0, guard["outlook"]["through"] - exposed
                                 ),

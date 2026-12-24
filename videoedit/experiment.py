@@ -32,8 +32,15 @@ class Experiment:
     view_anchor: int = 0
     continuity: bool = False
     lookahead: int = 0
+    scan_stride: int = 0
+    segment_frames: int = 0
 
     def __post_init__(self):
+        for value in (self.scan_stride, self.segment_frames):
+            if type(value) is not int or not 0 <= value <= 6:
+                raise ValueError("Expected 0 (disabled) or 1..6 frames")
+        if self.scan_stride and not self.continuity:
+            raise ValueError("Adaptive observations need continuity forecasts")
         for name, allowed in (
             (
                 "pixel_tools",
@@ -108,7 +115,9 @@ class Experiment:
 
     def data(self):
         return {
-            k: list(v) if isinstance(v, tuple) else v for k, v in asdict(self).items()
+            k: list(v) if isinstance(v, tuple) else v
+            for k, v in asdict(self).items()
+            if v or k not in ("scan_stride", "segment_frames")
         }
 
     def available(self, category, b, missing_masks=None):
@@ -200,4 +209,10 @@ When cabin is available use cabin:car:reference_block,gain,dx,dy for early unwan
         if "pose" in self.pixel_tools:
             msg += """
 When pose is available use pose:car:reference_block,gain,dx,dy only for emerging unwanted yaw of a rigid car in a fixed tracking view. Choose a verified earlier block with the required view. Gain in (0,1], end offsets in preview pixels within +/-24. Aligns an earlier body prior to the predicted box. The road, shadows and lowest contacts remain live. Prefer S2. Do not use on actual required turns, unreliable masks or already incompatible views. Check artifacts, wheelbase, contact, duplicated features and frozen reflections after use."""
+        if self.scan_stride:
+            msg += f"""
+Use the whole-video plan for identity, shot, environment and material constraints. Predict their interaction 2–4 blocks ahead. In each continuing forecast optionally set scan=[stride,[first,last],...] for the NEXT S2 contact sheet. Stride 1..{self.scan_stride}, at most six dense windows of 1–6 frames each. Default [1]. First and last are always shown. Request dense observations for contacts, reversals, occlusions, uncertain phases and handoffs. Use wider spacing only for predictable motion. Inspect at S3 for all frames when coarse sampling is inconclusive. Revisions and final review retain all frames. One shared block is generated regardless of observation spacing."""
+        if self.segment_frames:
+            msg += f"""
+For phase-specific corrections use a single program string of up to 12 @first-last:body clauses separated by semicolons. Indices are one-based inclusive within the current RGB block. Each window is 1..{self.segment_frames} frames. Use any enabled geometry, tone, field, layers or surface body. t still spans the WHOLE block. Use a different moving region, direction and feather for each phase as needed. Overlaps compose in written order. Omit good intervals. Observe the affected frames and neighbors before editing. Leave broad continuous changes as one ordinary program. All actions share one writeback. Check adjacent frames for unintended spill, split limbs, motion or contact changes after polish."""
         return msg
