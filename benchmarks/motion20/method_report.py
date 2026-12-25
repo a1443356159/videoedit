@@ -58,6 +58,12 @@ def coverage(content, log):
             tr = content["trace"][block - 1]
             if saved[chosen[block - 1]] != [tr["rgb"], tr["latent"]]:
                 raise ValueError("Selected block has different output hashes")
+            earlier = [saved[k] for k in at if at[k] < at[chosen[block - 1]]]
+            counts["matches_earlier_output"] = " ".join(
+                f"{e['kind']}@{e['step']}"
+                for e in tr["edits"]
+                if any(e["target"] == v[int(e["kind"] == "latent")] for v in earlier)
+            )
             for i, kind in enumerate(("rgb", "latent")):
                 counts[f"distinct_{kind}"] = len({v[i] for v in saved.values()})
                 counts[f"full_clip_distinct_{kind}"] = len(

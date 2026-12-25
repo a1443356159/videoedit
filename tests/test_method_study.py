@@ -159,10 +159,15 @@ class StudyTests(unittest.TestCase):
             "later": {"2": ["b", "B2"], "3": ["d", "D"]},
         }
         archive["trace"] = [
-            {"rgb": rgb, "latent": latent}
+            {"rgb": rgb, "latent": latent, "edits": []}
             for rgb, latent in [("a", "A"), ("b", "B2"), ("d", "D")]
         ]
+        archive["trace"][1]["edits"] = [
+            {"kind": "latent", "target": "B", "step": 1},
+            {"kind": "latent", "target": "B2", "step": 2},
+        ]
         rows = list(coverage(archive, events))
+        self.assertEqual(rows[1]["matches_earlier_output"], "latent@1")
         self.assertEqual([r["distinct_rgb"] for r in rows], [1, 1, 2])
         self.assertEqual([r["full_clip_distinct_latent"] for r in rows], [1, 2, 2])
         archive["trace"][1]["latent"] = "bad"

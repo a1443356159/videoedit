@@ -1,0 +1,202 @@
+{
+  "m06D": {
+    "key": "m06D",
+    "protocol": "video-verifier-v2",
+    "branches": [
+      "SunlitTide",
+      "Seabreeze",
+      "GoldenTide"
+    ],
+    "hashes": {
+      "chosen": "751b094fecc3201ab0f805a0837a45c1723b848e21f1ba74e2dfb467dd47033e",
+      "other1": "7357d05f56c4c7fe01e5eeb8f81fab301e7671de1fe07f5b300e9613e9c1bb68",
+      "other2": "2bfc18968ca72d4855fd90c86b5b02e70a65ab4b29e637998961f7777c64fe0d",
+      "A": "29f3001ebc7fdef641c8fa5ae1e765c80f4a1a361f068a0b243e45099c18e4a7"
+    },
+    "verdict": {
+      "other1": {
+        "rank": 2,
+        "pass": false,
+        "severe": false,
+        "first_block": 10,
+        "evidence": "第1–6块单犬向左，鼻、尾和四爪均在画内，前爪落水和后方飞沫清楚。第105–123帧前腿伸出后未着地便回折，后腿已换过支撑，直到另一前爪落下。第215–249帧再次出现前肢长时间悬收、后肢连续蹬踏，身体起伏与步序不协调。第21–30块海滩逐渐变成浓蓝色横带，浪纹细节减少。慢放可以解释部分节奏，难以解释反复漏掉前肢承重。未见独立的严重瞬时突变。",
+        "prompt": "minor",
+        "physics": "major",
+        "motion": "major",
+        "continuity": "minor",
+        "appearance": "minor"
+      },
+      "A": {
+        "rank": 1,
+        "pass": true,
+        "severe": false,
+        "first_block": null,
+        "evidence": "全程保持一只金毛犬完整左侧面，跟拍和构图稳定。第109–126帧一前爪落水、向胸后移动并由另一前爪接替，第242–255、266–280及286–303帧也能连续追踪承重与释放。第13–17块白色泡沫边缘向右经过，后爪蹬水后飞沫留在右方。整体慢镜感明显，部分步幅偏小跑，充分腾空阶段不突出，毛色后段略暗。交叠处个别爪的接触时刻难以确定，未见明确持续失撑或严重瞬变。",
+        "prompt": "minor",
+        "physics": "minor",
+        "motion": "minor",
+        "continuity": "ok",
+        "appearance": "minor"
+      },
+      "other2": {
+        "rank": 4,
+        "pass": false,
+        "severe": true,
+        "first_block": 10,
+        "evidence": "第1–8块左向侧跟与水面倒影基本成立。第105–123帧前爪尚未接地便回收，后腿先后换撑。第210–246帧及第264帧以后前肢多次伸出又悬收，后肢反复承担推进。第295–313帧尤其严重，四爪明显离开水面，躯干近乎平移，随后第314–318帧仍由后爪先接地，缺少正常前肢接落。第328–334帧远侧前爪是否擦地难辨，第360帧附近才重新看到明确前撑。第370–381帧前腿又长时间半屈悬着。海浪和主体外形尚连续，但运动失真明显。",
+        "prompt": "major",
+        "physics": "major",
+        "motion": "major",
+        "continuity": "minor",
+        "appearance": "minor"
+      },
+      "chosen": {
+        "rank": 3,
+        "pass": false,
+        "severe": true,
+        "first_block": 10,
+        "evidence": "第1–8块犬的方向、数量、全身取景和右后方水花符合要求。第105–123帧出现前腿伸出后空中回折、后腿先换撑。第210–246帧前肢再次长时间未完成落地。第267–290帧伸出的前爪收回，主要靠后腿连续蹬水。第295–313帧有严重悬浮滑行，随后第314–318帧后爪先落，前爪仍悬空。第330帧附近暗色前爪可能擦水，但承重不清楚。第361–374帧恢复较明确的前撑，第375–381帧另一前腿继续向前下方伸展，末段略有改善，仍不足以弥补此前失常。",
+        "prompt": "major",
+        "physics": "major",
+        "motion": "major",
+        "continuity": "minor",
+        "appearance": "minor"
+      }
+    },
+    "missed_pass": false,
+    "rubric_sha256": "0a9e60d4d8e88992e2ef0b27ead3307e2ccae8c0500076bd1353cb56befb3337"
+  },
+  "m09B": {
+    "key": "m09B",
+    "protocol": "video-verifier-v2",
+    "branches": [
+      "BlueRidge",
+      "ascent"
+    ],
+    "hashes": {
+      "chosen": "f21f4355f475f60af761c79b162f5101fd6bf24c630865d89c9e437da075ca68",
+      "other1": "1f6af9cf8d3f46f4d84501d4456ec4554a9e5f0ca69d43e142667b84ac751a9f",
+      "A": "c53ca069bd2fb6273bcff05ee14df11e388630dca80cece17869af5b39fc3a00",
+      "C": "e50e574b07a67657551bdfc2478374ab53e99498f94efd09cfb9bca359404cd6"
+    },
+    "verdict": {
+      "other1": {
+        "rank": 4,
+        "pass": false,
+        "severe": false,
+        "first_block": 1,
+        "evidence": "第1–3块明显从斜前方拍摄，能看到大片前格栅和挡风玻璃，第30–41帧才逐渐转为接近正侧面。开头车辆骑跨双黄线，随后标线移至近侧轮胎下方，且全片主要为黄线，未满足白色标线要求。第160–171帧黄线分叉、变淡，局部道路几何不稳定。后段车身和投影完整，树影、石墙持续左移，但第342–353帧轮辐变化较弱，受采样频率限制，无法断定打滑。未见严重瞬时事故。",
+        "prompt": "major",
+        "physics": "minor",
+        "motion": "minor",
+        "continuity": "minor",
+        "appearance": "minor"
+      },
+      "A": {
+        "rank": 2,
+        "pass": false,
+        "severe": false,
+        "first_block": 16,
+        "evidence": "多数时间蓝车完整向右，白色虚线和石墙连续左移，轮胎有滚动模糊。第9–10块车身在画面中明显缩小，第12–14块偏向车尾视角，第16–17块又持续转成明显的斜前视角，第188–198帧尤其能看到前格栅和前挡风玻璃，到第204–215帧才重新接近侧面，严格的平行侧跟关系中断。第296–307帧车头和车尾外侧同时出现较宽灰影，投影边界略显异常，未能确认车轮离地。未见严重瞬时事故。",
+        "prompt": "major",
+        "physics": "minor",
+        "motion": "ok",
+        "continuity": "minor",
+        "appearance": "minor"
+      },
+      "C": {
+        "rank": 1,
+        "pass": true,
+        "severe": false,
+        "first_block": null,
+        "evidence": "第1–32块始终保持单辆蓝色轿车向右的完整侧面，车身尺度和四周留白稳定。第83–105帧弯道、石墙开口及松林依次向左经过，第192–215帧车身随道路坡向平缓变化，第370–381帧白色虚线仍连续左移。轮辐有变化，轮胎贴合路面，车底阴影可见。第21–30块部分虚线端部略泛黄，后轮后方偶有尖形暗影，受分辨率限制难以区分阴影与轮廓瑕疵，未见明确悬浮、停滞或严重瞬时事故。",
+        "prompt": "ok",
+        "physics": "ok",
+        "motion": "ok",
+        "continuity": "ok",
+        "appearance": "minor"
+      },
+      "chosen": {
+        "rank": 3,
+        "pass": false,
+        "severe": false,
+        "first_block": 1,
+        "evidence": "第1–3块持续为明显斜前视角，车头正面占比较大，第30–41帧才逐渐转到侧面，开场不符合持续平行侧跟的要求。第18–29帧白色双线从车底逐渐移向近侧车轮，第160–171帧可见白线局部分叉及残留黄线，标线连续性欠佳。第5–32块整体跟拍稳定，车身、轮胎和投影完整，松林与石墙向左移动。第342–353帧轮辐看似转动较慢，但不能排除帧率造成的视觉混叠。未见严重瞬时事故。",
+        "prompt": "major",
+        "physics": "minor",
+        "motion": "minor",
+        "continuity": "minor",
+        "appearance": "minor"
+      }
+    },
+    "missed_pass": false,
+    "rubric_sha256": "0a9e60d4d8e88992e2ef0b27ead3307e2ccae8c0500076bd1353cb56befb3337"
+  },
+  "m17C": {
+    "key": "m17C",
+    "protocol": "video-verifier-v2",
+    "branches": [
+      "PineBend",
+      "stage",
+      "RedPine"
+    ],
+    "hashes": {
+      "chosen": "61ca3af4340c50dce76c04ba3ac9e0746dff03d027034defa2a5fef83d4f24c7",
+      "other1": "5bdbf74def30830cd1c29f6eb5f56dc82b97f3e15a42e00db0b47aae474b6a65",
+      "other2": "baa0f0f479224c0808d0047c2a53af714a25eaeea8352a9711e4d8d3d5822412",
+      "A": "b8e0513ab0faafab1fdfd2e1bb3e164b8170d9bd7b427e034a9022dc4f5d8571"
+    },
+    "verdict": {
+      "A": {
+        "rank": 1,
+        "pass": true,
+        "severe": false,
+        "first_block": null,
+        "evidence": "第1–32块始终是同一辆红车，黑色尾翼、车窗及尾灯位置基本稳定，低位左后方跟拍，全车保持在画面中央附近。第66–77帧可见路面和护栏向后掠过，第204–229帧车头逐渐偏左、车尾外摆后回正，轮下扬尘随之变化，过弯有实际进展。第11–14块部分尘团看似出现在车前方，个别弯道略有横滑感；轮辐模糊，难以逐帧确认转速，但未见明确离地。第370–381帧仍保持左后视角和连续前进，未发现严重瞬变。",
+        "prompt": "ok",
+        "physics": "minor",
+        "motion": "minor",
+        "continuity": "ok",
+        "appearance": "minor"
+      },
+      "other2": {
+        "rank": 2,
+        "pass": false,
+        "severe": false,
+        "first_block": 12,
+        "evidence": "第1–5块红色掀背车、黑翼及林间砂石路符合要求。第66–105帧道路明显向右弯，车头却长时间偏向左路肩，尘团也偏在左侧，存在横滑感，但不能完全排除拉力车主动侧滑。第11块末左侧车身逐渐消失，第12–14块持续近乎正后方跟拍，第134–155帧尤其明确，未保持要求的左后方三分之四视角。第15块后逐渐恢复。第310–321帧左后轮附近有突出的框状阴影，疑与尾翼投影有关，未能确认车轮离地。后段林木和地面仍有明显视差，未见明确严重瞬变。",
+        "prompt": "major",
+        "physics": "minor",
+        "motion": "minor",
+        "continuity": "minor",
+        "appearance": "minor"
+      },
+      "other1": {
+        "rank": 4,
+        "pass": false,
+        "severe": true,
+        "first_block": 1,
+        "evidence": "第1–5块即以正后视角为主，缺少明确的黑色大尾翼，尾尘也很弱；第6–11块逐渐露出右侧而非左侧。第155–178帧镜头从车后绕到完整侧面再到前侧，第16–17块直接看见车头。严重异常出现在第182–218帧：朝向镜头的前脸在没有相应掉头过程的情况下逐渐呈现尾灯、后保险杠和车尾结构，车身比例也发生变化。第218–241帧车辆对着草地边缘横向移动，道路从侧后方展开，轮迹与行进方向难以对应。第28–32块再次绕到车前，直至第381帧仍是迎面视图。局部轮胎被尘土及草丛遮挡，无法确认具体接触，但视角、车辆身份及方向连续性已明显失效。",
+        "prompt": "major",
+        "physics": "major",
+        "motion": "major",
+        "continuity": "major",
+        "appearance": "major"
+      },
+      "chosen": {
+        "rank": 2,
+        "pass": false,
+        "severe": false,
+        "first_block": 12,
+        "evidence": "第1–5块有完整红色掀背车、黑色尾翼和明亮松林砂石路。第82–105帧右弯时车头持续偏向左侧林缘，车辆朝向与道路延伸方向不够协调，扬尘偏离轮后，可能包含漂移，尚不能断言完全失去抓地。第11块末转向正后视角，第12–14块左侧车身几乎不可见，第134–155帧连续确认，违反全程左后方三分之四跟拍要求。第15块后恢复左后视角。第27–32块车身姿态变化较小，第343–354及370–381帧车下矩形阴影较生硬，左后方尘迹断续，仍可见路边树木后移；未确认轮胎悬空或其他严重瞬变。",
+        "prompt": "major",
+        "physics": "minor",
+        "motion": "minor",
+        "continuity": "minor",
+        "appearance": "minor"
+      }
+    },
+    "missed_pass": false,
+    "rubric_sha256": "0a9e60d4d8e88992e2ef0b27ead3307e2ccae8c0500076bd1353cb56befb3337"
+  }
+}
