@@ -98,6 +98,9 @@ python benchmarks/motion20/method_choice.py work/trial work/choices m06D --judge
 
 ```sh
 python benchmarks/motion20/method_choice.py work/trial work/motion m03E m08E m13E --against ABD --judge
+python benchmarks/motion20/method_choice.py work/trial work/motion m03E m08E m13E --against ABD --judge --round 2
 ```
+
+第二行只在首评已封存后执行。复核使用相同匿名排列和视频，独立上下文中不带首评意见，写入单独的文件。能检验评审一致性，不能排除排列顺序的影响。
 
 新版 `method_evidence.py` 还收集未入选分支各块的 RGB 和 latent 摘要。`timeline.csv` 中 `computed_sources` 和 `full_clip_sources` 是实际算过及被完整候选继承的来源数，`distinct_rgb` 和 `full_clip_distinct_rgb` 是对应的不重复像素结果数。旧版收据缺少摘要时不推算。`computed_after_first_clip` 记录第一条成片完成后在该位置成功计算的次数。`budget_left_at_first_clip` 扣除了此前所有计费尝试。用评审的 `case,arm,first_block` 对齐时间表中的 `case,arm,block`。首错块由独立评审事后标出，这些诊断只用于离线研究。

@@ -33,7 +33,7 @@ def candidates(content, log):
     return [chosen] + [x for x in names if x != chosen]
 
 
-def audit(root, out, key, *, assess=False, trusted=False, against=None):
+def audit(root, out, key, *, assess=False, trusted=False, against=None, review=1):
     """Use an isolated output directory for each cohort. Do not alter old reviews."""
     source = (out if against else root) / name_of(key)
     receipt = read(source / "receipt.json")
@@ -87,6 +87,10 @@ def audit(root, out, key, *, assess=False, trusted=False, against=None):
         key = name_of(case)
     target = out / "review" / key
     target.mkdir(parents=True, exist_ok=True)
+    if review not in (1, 2) or (
+        review == 2 and not (target / "analysis.json").is_file()
+    ):
+        raise ValueError("Seal the first assessment before independent replication")
     hashes = {k: hashlib.sha256(f.read_bytes()).hexdigest() for k, f in files.items()}
     if any(hashes[k] != v for k, v in expected.items()):
         raise ValueError("Unverified reference or submission")
@@ -117,11 +121,11 @@ def audit(root, out, key, *, assess=False, trusted=False, against=None):
     render("blind", saved["order"], "WXYZ", 544)
     if not assess:
         return
-    ratings = judge(out, key, trusted)
+    ratings = judge(out, key, trusted, n=review)
     decoded = {k: ratings[l] for k, l in zip(saved["order"], "WXYZ", strict=True)}
     result = {
         "key": key,
-        "protocol": protocol(target / "independent1"),
+        "protocol": protocol(target / f"independent{review}"),
         "branches": names,
         "hashes": hashes,
         "verdict": decoded,
@@ -130,7 +134,7 @@ def audit(root, out, key, *, assess=False, trusted=False, against=None):
         result["missed_pass"] = not decoded["chosen"]["pass"] and any(
             row["pass"] for name, row in decoded.items() if name.startswith("other")
         )
-    put(target / "analysis.json", result)
+    put(target / ("analysis.json" if review == 1 else "analysis2.json"), result)
     render("labelled", list(files), labels, 832)
     return result
 
@@ -143,7 +147,16 @@ if __name__ == "__main__":
     p.add_argument("--judge", action="store_true")
     p.add_argument("--trusted", action="store_true")
     p.add_argument("--against", help="Three control arms, e.g. ABD, for an extra arm")
+    p.add_argument("--round", type=int, choices=(1, 2), default=1)
     a = p.parse_args()
     for key in a.keys:
-        audit(a.root, a.out, key, assess=a.judge, trusted=a.trusted, against=a.against)
+        audit(
+            a.root,
+            a.out,
+            key,
+            assess=a.judge,
+            trusted=a.trusted,
+            against=a.against,
+            review=a.round,
+        )
         print(key, "ready", flush=True)

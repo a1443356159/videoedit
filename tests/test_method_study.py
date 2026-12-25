@@ -85,7 +85,7 @@ class StudyTests(unittest.TestCase):
                         )
                     )
 
-            def review(root, key, trusted):
+            def review(root, key, trusted, n):
                 packet = root / "review" / key / "private.json"
                 order = json.loads(packet.read_bytes())["order"]
                 return {
@@ -97,9 +97,15 @@ class StudyTests(unittest.TestCase):
                 patch("method_choice.write_packet"),
                 patch("method_choice.judge", side_effect=review),
             ):
+                with self.assertRaisesRegex(ValueError, "Seal"):
+                    audit(base, out, "m03E", assess=True, against="ABD", review=2)
                 extra = audit(base, out, "m03E", assess=True, against="ABD")
                 self.assertEqual(set(extra["verdict"]), set("ABDE"))
                 self.assertNotIn("missed_pass", extra)
+                first = (out / "review/m03/analysis.json").read_bytes()
+                audit(base, out, "m03E", assess=True, against="ABD", review=2)
+                self.assertTrue((out / "review/m03/analysis2.json").exists())
+                self.assertEqual((out / "review/m03/analysis.json").read_bytes(), first)
                 choice = audit(base, out, "m03D", assess=True)
                 self.assertFalse(choice["missed_pass"])
                 self.assertTrue(choice["verdict"]["A"]["pass"])
