@@ -111,6 +111,20 @@ class Session:
         self._event("transfer", **getattr(self, "_active", {}))
         return out
 
+    def trajectory(self, times, keys, states, velocity=None):
+        from .motion import trajectory
+
+        out = trajectory(times, keys, states, velocity)
+        self._event("trajectory", **getattr(self, "_active", {}))
+        return out
+
+    def deform(self, frame, mask, plate, src, dst):
+        from .motion import deform
+
+        out = deform(frame, mask, plate, src, dst)
+        self._event("deform", **getattr(self, "_active", {}))
+        return out
+
     def render(
         self,
         name,

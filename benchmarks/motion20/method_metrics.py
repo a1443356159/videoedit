@@ -104,7 +104,7 @@ def summary(folder):
         metrics["selected_" + key] = sum(
             t.get("intervention", {}).get(key, {}).get("active", 0) > 0 for t in trace
         )
-    for op in ("detail", "transfer"):
+    for op in ("detail", "transfer", "trajectory", "deform"):
         metrics["calls_" + op] = sum(e["kind"] == op for e in evs)
         metrics["on_selected_branch_" + op] = sum(
             e["kind"] == op and "block" in e and owners[e["block"] - 1] == e["branch"]

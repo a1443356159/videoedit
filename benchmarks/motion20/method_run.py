@@ -301,8 +301,10 @@ def main():
         or ".." in a.base
     ):
         p.error("Invalid remote base")
-    if not re.fullmatch(r"[A-Za-z0-9_-]+", a.version) or not set(a.arms) <= set("ABCD"):
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", a.version) or not set(a.arms) <= set("ABCDE"):
         p.error("Check version and arm selection")
+    if "E" in a.arms and a.version == "v1":
+        p.error("Motion tools require a worker built with videoedit.free.motion")
     a.out = a.out.resolve()
     tasks = []
     for key in a.keys:

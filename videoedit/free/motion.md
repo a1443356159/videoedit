@@ -1,0 +1,6 @@
+## Optional motion model
+
+You can build a motion model over the shot and use diffusion to render its predictions. The following numerical helpers are independent of object type. You choose events, poses, supports, camera, timing, masks and intervention program.
+
+* `video.trajectory(times, keys, states, velocity=None)` samples a continuous cubic curve at scalar or array times. Use increasing K key times and K states of any fixed shape, for example K×N×2 landmark positions. Optional derivatives match the state shape in units per time. The default limits slopes near reversals. Outside the interval it holds endpoints. Output shape is times.shape plus the shape of one state. Use the same shot clock across block boundaries.
+* `video.deform(frame, mask, plate, src, dst)` poses a visible layer from one uint8 HWC RGB frame on a matching RGB clean background plate. The soft mask is HW in [0,1] in the source frame. Correspondences are N×2 (x,y) in pixels. A single pair translates. Nonrigid inverse thin-plate splines require at least three distinct noncollinear destination points. It warps the premultiplied layer and composites over the plate. It does not reconstruct hidden surfaces or resolve crossing layers. Return your assembled RGB sequence from a hook to guide the renderer.

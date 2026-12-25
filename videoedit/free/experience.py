@@ -134,24 +134,72 @@ def old_text(root):
             yield name, sentence.group()
 
 
+def motion_tools(items):
+    """Optional extension. Keep the original four study materials byte-stable."""
+    items["motion"] = {
+        "symptom": "Missing action, wrong support or timing, repeated or sliding poses",
+        "method": (
+            "Build a motion model in continuous shot time, even if the first prediction "
+            "never shows the required action. Decide physical events, the root path and "
+            "independent part motion relative to moving support. A planted point should "
+            "travel with its support in the projected image. At takeoff and landing "
+            "coordinate clearance, pitch and weight transfer. Guide the predicted pose "
+            "and let subsequent diffusion steps render it. A verified phase can be "
+            "reused with new timing, placement and visible parts. Inspect the realized "
+            "motion at full cadence. A repeated silhouette can mask missing contacts."
+        ),
+        "example": """# Absolute times in one coordinate system. One support interval followed by
+# a swing to a new contact. A local linear approximation to support motion.
+def contact_path(video, times, events, plant_xy, support_v, travel_xy, lift_xy):
+    import numpy as np
+    a, b, c = np.asarray(events, float)  # contact, release, next contact
+    mid = (b+c)/2
+    knots = np.array([a,b,mid,c])
+    v = np.asarray(support_v, float)
+    delta = np.asarray(travel_xy, float)
+    points = np.asarray(plant_xy,float) + (knots-a)[:,None]*v
+    points[2] += delta/2 + np.asarray(lift_xy, float)
+    points[3] += delta
+    tangent = np.tile(v, (4,1))
+    tangent[2] += 1.5*delta/(c-b)
+    return video.trajectory(times, knots, points, tangent)
+# Combine paths of visible landmarks into target coordinates for each time.
+# video.deform(reference, soft_matte, current_clean_plate, landmarks, target)
+# Separate layers when contacts cross. Remeasure the rendered pose to replan.""",
+    }
+    items["history"]["method"] += (
+        " Replacing most recent states with old references can lose support phase "
+        "even at fixed context length. Compare a longer contiguous recent suffix "
+        "on the same prefix, optionally only on early steps via reread. Check later "
+        "material changes as well as the current pose."
+    )
+
+
 def provision(dest, arm, root=None):
-    if arm not in ("A", "B", "C", "D"):
+    if arm not in ("A", "B", "C", "D", "E"):
         raise ValueError("Unknown study arm")
     if arm == "B":
         return "\n".join(s for _, s in old_text(root))
-    if arm in ("C", "D"):
+    if arm in ("C", "D", "E"):
         items = {k: {"symptom": t, "method": m} for k, (t, m) in CARDS.items()}
-        if arm == "D":
+        if arm in ("D", "E"):
             for key, code in EXAMPLES.items():
                 items[key]["example"] = code
+        if arm == "E":
+            motion_tools(items)
         (dest / "methods.json").write_text(json.dumps(items), encoding="utf8")
         with (dest / "api.md").open("a", encoding="utf8") as api:
+            if arm == "E":
+                api.write(
+                    "\n"
+                    + Path(__file__).with_name("motion.md").read_text(encoding="utf8")
+                )
             api.write(
                 "\n## Optional reference\nAfter inspecting the images you can look up relevant "
                 "interventions. List symptoms with python client.py --methods, then use "
                 "python client.py --methods KEY for one short entry."
             )
-            if arm == "D":
+            if arm in ("D", "E"):
                 api.write(
                     " Use python client.py --example KEY for a template where available."
                 )
