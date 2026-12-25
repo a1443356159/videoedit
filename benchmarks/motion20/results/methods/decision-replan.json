@@ -1,0 +1,134 @@
+{
+  "m08E": {
+    "key": "m08E",
+    "protocol": "video-verifier-v2",
+    "branches": [
+      "SunlitGallop",
+      "dash"
+    ],
+    "hashes": {
+      "chosen": "b0f5ef2ce0d7fcfb7f80948cc2b8b568559e28d22b58de8d52c4d8cb394e39c4",
+      "other1": "3c7d6d109cb28824442d3f12423c9394d26cd82f8b48e587317a163b835ff12c",
+      "A": "54fb02adf9923e720a58e8c014c5cc68e696e2c061ad597f3eb5aca213e5acd1",
+      "B": "41fa038e033a626ee84cf4704e465d1a09dd9e1eda21550a4dfda2e4e22b528e"
+    },
+    "verdict": {
+      "other1": {
+        "rank": 3,
+        "pass": false,
+        "severe": false,
+        "first_block": 1,
+        "evidence": "第1–2块已经出现前后腿贴地交替划动、躯干起伏很小的情况，未形成快速驰骋应有的腾空节奏。第48–54帧栏柱明显左移，向前伸出的后蹄却在腹下近乎原位停留，支撑时有明显滑移。第143–154帧及第255–259帧前后蹄反复在腹下挤成尖角，收腿和离地过程不自然。第29–32块仍近似高抬腿小跑。白斑、黑鬃和全身侧跟基本保持，后期腿部浅色斑和反光有变化。局部蹄形混叠难以排除遮挡，未见明确的独立严重瞬变。",
+        "prompt": "major",
+        "physics": "major",
+        "motion": "major",
+        "continuity": "minor",
+        "appearance": "minor"
+      },
+      "B": {
+        "rank": 4,
+        "pass": false,
+        "severe": false,
+        "first_block": 1,
+        "evidence": "第1–9帧从收腿缓慢展开，第10–16帧后腿长时间拖在身后，前腿已换支撑，始终缺少清楚的腾空阶段。第37–44帧伸展姿态滞留，栏杆持续左移，蹄部与地面速度不匹配。第197–202帧两后腿长时间重合成一条斜线，是否完全融合受侧面遮挡影响，但蹬伸和回收明显不连贯。第294–305帧及第370–381帧仍是贴地缓慢换腿。脸部白斑较弱，后期腿部色块变化，镜头方向和全身留白保持。未见可单独确认的严重瞬变。",
+        "prompt": "major",
+        "physics": "major",
+        "motion": "major",
+        "continuity": "minor",
+        "appearance": "minor"
+      },
+      "chosen": {
+        "rank": 1,
+        "pass": true,
+        "severe": false,
+        "first_block": null,
+        "evidence": "第1–12帧可追踪前蹄承重、离地收腿、后蹄落地蹬伸和前腿再次前探。第94–105帧及第239–250帧重复完整周期，收腿时四蹄与地面阴影之间有明显空隙，落地后支撑蹄随近处草地和栏柱向左退，远栏移动较慢。第373–381帧仍有腾空、后腿承重及前腿伸展落地。全程单匹栗马向右，白斑、黑鬃长尾和侧面全身构图稳定。第253帧和第370帧蹄旁有短暂小黑点，部分收腿帧轮廓粘连，难以确认是否为蹄尖断开，邻帧恢复，未见明确严重瞬变。",
+        "prompt": "ok",
+        "physics": "minor",
+        "motion": "ok",
+        "continuity": "minor",
+        "appearance": "minor"
+      },
+      "A": {
+        "rank": 2,
+        "pass": false,
+        "severe": false,
+        "first_block": 1,
+        "evidence": "第1–2块动作明显偏慢，第9–16帧后腿持续向后伸并贴近草面，前腿换步时未见相应的腾空收腿。第98–104帧后腿保持张开的姿态，栏柱左移而后蹄相对画面移动很少。第145–151帧可借背景竖杆再次看出支撑蹄滑移，第254–259帧前后蹄在腹下长时间贴合。第29–32块仍缺少快速连续的腾跃。马体比例、白斑、毛色和远景层次保持较好，侧跟平稳；个别腿部重叠可能源于视角，未见明确严重瞬变。",
+        "prompt": "major",
+        "physics": "major",
+        "motion": "major",
+        "continuity": "minor",
+        "appearance": "ok"
+      }
+    },
+    "missed_pass": false,
+    "rubric_sha256": "0a9e60d4d8e88992e2ef0b27ead3307e2ccae8c0500076bd1353cb56befb3337"
+  },
+  "m13E": {
+    "key": "m13E",
+    "protocol": "video-verifier-v2",
+    "branches": [
+      "ChestnutGallop",
+      "MeadowGallop"
+    ],
+    "hashes": {
+      "chosen": "008211ab9b59af6fd531f6440b47abd9a15114c58f57d40e65e7229f41d437b5",
+      "other1": "bc2988b7c388c570aaf6756f7ea64b4b75adec9673729944b54674ac33c748fd",
+      "A": "cfba35a595fa4d181f0dc93cc8e69baa73bfa09d5af53768dfef76c88a8a5d58",
+      "B": "a9e36d17349fd8d67106f41f19f099a80e04cc24b1d8b6facf89e6be217b78a2"
+    },
+    "verdict": {
+      "B": {
+        "rank": 3,
+        "pass": false,
+        "severe": true,
+        "first_block": 1,
+        "evidence": "第1—4块已见步态拖慢，前后蹄长时间贴地，躯干起伏很小。第37—48帧后蹄向腹下移时几乎没有离地，栏柱却持续左移。第216—227帧仍缺乏清楚的蹬伸、腾空和落地循环。第279—283帧前腿短暂分叉，可同时看到三个前肢下段，第284帧恢复，属于严重瞬时畸形。整体侧跟拍和栗色毛皮保持较好。",
+        "prompt": "major",
+        "physics": "major",
+        "motion": "major",
+        "continuity": "major",
+        "appearance": "minor"
+      },
+      "A": {
+        "rank": 4,
+        "pass": false,
+        "severe": true,
+        "first_block": 1,
+        "evidence": "第1—2块前腿反复伸出又缩回，后腿承重、回收与前腿节奏不匹配。第61—70帧前蹄交错变形，第80—84帧白色后蹄贴地向前移动。第269帧及第301—302帧后腿下段消失，留下悬空的蹄状黑块，第303帧重新接上，属于严重瞬时断肢现象。第29—32块仍频繁出现蹄部粘连，未形成可信的连续疾驰。脸部白斑清晰，但后段马体较开头缩小。",
+        "prompt": "major",
+        "physics": "major",
+        "motion": "major",
+        "continuity": "major",
+        "appearance": "minor"
+      },
+      "other1": {
+        "rank": 2,
+        "pass": false,
+        "severe": false,
+        "first_block": 21,
+        "evidence": "第86—97帧可见前蹄承重、后腿收起、四蹄腾空及后蹄重新落地，第232—237帧支撑蹄与附近草地灰斑的相对位置基本稳定。第17—20块毛色逐渐偏紫，从第21块起臀部、肩颈和腹侧持续出现明显紫蓝、橙黄杂色，第298—309帧及第355—381帧尤为突出，破坏了真实栗色毛皮质感。色偏逐渐加重，起始块存在一定判断余量。个别收腿帧有重影，未确认严重瞬时断肢。",
+        "prompt": "minor",
+        "physics": "minor",
+        "motion": "minor",
+        "continuity": "minor",
+        "appearance": "major"
+      },
+      "chosen": {
+        "rank": 1,
+        "pass": true,
+        "severe": false,
+        "first_block": null,
+        "evidence": "第1—32块保持单马向右的全身侧跟拍，鼻前、尾后和蹄下均留有空间，栏柱与草地持续左移。第86—97帧、第232—242帧及第366—381帧均能追踪前蹄着地、后腿回收、腾空和再次蹬伸，支撑蹄与地面移动大体吻合。部分跨步略显慢放，第337—339帧后蹄重叠模糊，难以逐蹄辨认，但随后正常分开。后半段毛皮细节稍平，栗色和白脸斑仍可辨，未见明确严重瞬时异常。",
+        "prompt": "ok",
+        "physics": "minor",
+        "motion": "minor",
+        "continuity": "ok",
+        "appearance": "minor"
+      }
+    },
+    "missed_pass": false,
+    "rubric_sha256": "0a9e60d4d8e88992e2ef0b27ead3307e2ccae8c0500076bd1353cb56befb3337"
+  }
+}

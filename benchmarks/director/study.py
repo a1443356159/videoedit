@@ -13,6 +13,7 @@ TASKS = {
     t["id"]: t for t in json.loads(Path(__file__).with_name("tasks.json").read_bytes())
 }
 WORLDS = tuple(product(range(2), repeat=2))
+GUIDE = Path(__file__).resolve().parents[2] / "skills/video-verifier/SKILL.md"
 
 
 def expected(task, bits):
@@ -135,21 +136,24 @@ def evaluate(plan, records, reviews):
 
 
 def prepare(dest, task, seed, blocks):
+    guide = GUIDE.read_text(encoding="utf8").split("---", 2)[-1].strip()
+    plan = design(task, seed, blocks=blocks)
     dest.mkdir(parents=True, exist_ok=False)
     # The host retains this directory. Only the prompt goes to a generator.
     (dest / "prompt.txt").write_text(task["prompt"] + "\n", encoding="utf8")
-    (dest / "host.json").write_text(
-        json.dumps(design(task, seed, blocks=blocks), indent=2) + "\n", encoding="utf8"
-    )
+    (dest / "host.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf8")
     (dest / "review.txt").write_text(
-        task["evidence"]
-        + "\nUse the independent video review guide. Review each anonymized film separately."
+        guide
+        + "\n\n"
+        + task["evidence"]
+        + "\nReview each anonymized film separately. Return one JSON object per film."
+        + " Include actions as a list, preserved, pass and severe as booleans, and evidence as text."
         + " Record actions in screen coordinates in event order, without guessing the intended"
         + " answer. Use unknown for insufficient evidence and other for a different response."
         + " Record preserved=false if the shot erases or changes the event to avoid responding,"
         + " or commits to the conditional action before the cue. Keep pass and severe separate."
         + " Cite the frames of the trigger, first appropriate response and lasting outcome in evidence."
-        + "\nAllowed actions by decision: "
+        + "\nChoose each observed action from its corresponding list or use unknown or other.\n"
         + json.dumps(task["actions"])
         + "\n",
         encoding="utf8",

@@ -104,6 +104,9 @@ class DirectorStudyTests(unittest.TestCase):
             dest = Path(root) / "trial"
             prepare(dest, task, 12, 32)
             self.assertEqual((dest / "prompt.txt").read_text().strip(), task["prompt"])
+            self.assertIn(
+                "Stay blind", (dest / "review.txt").read_text(encoding="utf8")
+            )
             self.assertEqual(
                 json.loads((dest / "host.json").read_bytes()),
                 json.loads(json.dumps(design(task, 12))),
