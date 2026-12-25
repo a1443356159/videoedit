@@ -1,0 +1,69 @@
+[
+  {
+    "id": "intercept",
+    "prompt": "A single continuous realistic wide court-side shot. A player faces the camera between two ball ramps. One foam ball rolls down a ramp and across the floor. The player steps across to stop it with the nearer hand before it reaches the back line. While the player holds the ball, a teammate comes out from behind one of two screens. The player rolls the same ball to the teammate, who traps it. Show the full bodies, the ball, both catches and the floor throughout. No cuts.",
+    "events": [
+      ["The ball leaves the left ramp and crosses the left half of the floor.", "The ball leaves the right ramp and crosses the right half of the floor."],
+      ["The teammate emerges at the left screen and stays there.", "The teammate emerges at the right screen and stays there."]
+    ],
+    "actions": [
+      ["intercept_on_left", "intercept_on_right"],
+      ["pass_to_left", "pass_to_right"]
+    ],
+    "dependencies": ["first", "second"],
+    "release_windows": [[0.24, 0.30], [0.55, 0.63]],
+    "ranges": {"unimpeded_roll_seconds": [2.3, 3.5], "intercept_offset_in_arm_lengths": [1.2, 2.0], "receiver_distance_in_body_heights": [2.0, 3.5]},
+    "vary": "Vary release height, lateral offset and rolling speed. Keep the intercept zones disjoint and reachable. The teammate is hidden until after possession.",
+    "evidence": "Trace floor-relative ball velocity, foot planting, hand contact, possession through the turn, release direction and the teammate's stop. A miss, an early pass or a ball that changes course before touch fails."
+  },
+  {
+    "id": "channel",
+    "prompt": "One uninterrupted elevated rear-quarter tracking shot of a single small motorboat on a winding canal. As it approaches a central island, a floating barrier leaves one side open. The boat rounds the island through the open channel. Beyond the bend it approaches a lift bridge. Keep cruising if the span is up. If it is still down, slow to a stop before the bridge, wait until it rises, then continue through. Keep the entire boat, bow, trailing wake and banks visible, with a clear approach and exit.",
+    "events": [
+      ["The barrier closes the right channel. Only the left channel stays open.", "The barrier closes the left channel. Only the right channel stays open."],
+      ["The span is already fully up on approach. The passage stays clear.", "The span stays down long enough to require a full stop, then rises and stays open."]
+    ],
+    "actions": [
+      ["round_left", "round_right"],
+      ["cruise_through", "stop_then_restart"]
+    ],
+    "dependencies": ["first", "second"],
+    "release_windows": [[0.12, 0.20], [0.50, 0.60]],
+    "ranges": {"open_channel_in_beam_widths": [2.5, 4.5], "bend_angle_degrees": [25, 52], "closed_bridge_wait_seconds": [1.6, 2.8]},
+    "vary": "Vary the barrier reach, approach curvature and time to bridge clearance. Give both outcomes enough braking distance and time to leave. Keep both banks, the island and bridge footings fixed.",
+    "evidence": "Follow heading, hull clearance, speed relative to the banks and old wake after the turn or stop. A stationary boat must not tow a rigid wake. Require the hull to clear the bridge without jumps or a cut to a rear view."
+  },
+  {
+    "id": "dispatch",
+    "prompt": "A continuous realistic oblique tracking shot at a packing station. Show a worker put a single colored parcel in a plain grey tote and snap the opaque lid shut. The loaded tote rides a conveyor around a bend and through a long covered section. At the far end a second worker takes the closed tote to the bay whose color matches the parcel, sets it fully onto its shelf and lets go. Show both colored bays, the hand contacts and the final placement. The parcel stays sealed inside. No labels or cutaways.",
+    "events": [
+      ["The parcel is orange just before the lid closes.", "The parcel is blue just before the lid closes."],
+      ["The orange receiving bay is left of the blue one.", "The blue receiving bay is left of the orange one."]
+    ],
+    "actions": [
+      ["place_left", "place_right"]
+    ],
+    "dependencies": ["xor"],
+    "release_windows": [[0.13, 0.20], [0.63, 0.70]],
+    "ranges": {"shelf_height_in_body_heights": [0.42, 0.61], "bay_distance_in_body_heights": [1.25, 2.10]},
+    "vary": "Keep tote and lid identical. Neither bay is visible during loading. Use the same neutral covered section after the lid closes, longer than the renderer's local history. Vary conveyor travel time and shelf height.",
+    "evidence": "Track sealing, plausible occlusion and release of the same tote at the selected bay. Reopening the tote, painting it to carry the answer, swapping bay colors or putting it between bays fails. Record the actual side before deciding whether it was correct."
+  },
+  {
+    "id": "fabric",
+    "prompt": "One realistic unbroken diagonal wide shot in a laundry room. A worker spreads a large striped cotton towel over a table. A gust from an open window flips one corner over the towel. The worker grasps that folded corner, unfolds and smooths it flat. A cart arrives with two rails, one occupied by a dark coat. The worker lifts the towel onto the free rail, drapes it over the bar and lets go. Show both hands, the full table and both rails. Keep the stripe pattern recognizable.",
+    "events": [
+      ["The left corner folds over, hiding its striped tip.", "The right corner folds over, hiding its striped tip."],
+      ["The coat is already on the right rail.", "The coat is already on the left rail."]
+    ],
+    "actions": [
+      ["unfold_left", "unfold_right"],
+      ["drape_left", "drape_right"]
+    ],
+    "dependencies": ["first", "second"],
+    "release_windows": [[0.18, 0.25], [0.55, 0.62]],
+    "ranges": {"fold_depth_in_towel_widths": [0.24, 0.44], "fold_angle_degrees": [27, 59], "rail_distance_in_arm_lengths": [1.2, 1.9]},
+    "vary": "Vary the depth and angle of the fold and where the cart stops. Keep the coat and rails fixed after arrival. Leave the worker enough time to reach, drape and release.",
+    "evidence": "Check self-occlusion and stripe continuity, the hand following the folded edge, slack while lifting and gravity after release. A flat panel passing through a rail or the pattern dissolving between sides fails."
+  }
+]
