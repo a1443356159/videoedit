@@ -4,7 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from videoedit.free.session import Session, change
+from videoedit.director import Session
+from videoedit.director.session import change
 
 
 class Dummy:
@@ -34,6 +35,49 @@ class SessionTests(unittest.TestCase):
         self.d = Path(root.name)
         self.task = {"prompt": "seed", "seed": 1, "blocks": 5, "limit": 11, "fps": 16}
         self.v = Session(self.d, self.task, Dummy())
+
+    def test_original_workspace_reuses_director_code(self):
+        from videoedit.adapters import wan_history
+        from videoedit.director import methods, motion
+        from videoedit.free import history as old_history
+        from videoedit.free import methods as old_methods
+        from videoedit.free import motion as old_motion
+        from videoedit.free.session import Session as Original
+
+        self.assertIs(Session, Original)
+        self.assertIs(old_methods.edit, methods.edit)
+        self.assertIs(old_methods.selection, wan_history.selection)
+        self.assertIs(old_motion.trajectory, motion.trajectory)
+        self.assertIs(old_history.prepare, wan_history.prepare)
+
+    def test_renderer_owns_steps_and_history(self):
+        from unittest.mock import Mock
+
+        backend = self.v.backend
+        backend.steps = (2, 7)
+        backend.history_ids = lambda b: (b - 1,) if b > 1 else ()
+        backend.plan = Mock()
+        seen, history = [], []
+        self.v.render(
+            "short",
+            3,
+            hook=lambda b, s, rgb, z: seen.append((b, s)),
+            history=lambda b, ids: history.append(ids),
+        )
+        self.assertEqual(seen, [(b, s) for b in (1, 2, 3) for s in (2, 7)])
+        self.assertEqual(history, [(), (1,), (2,)])
+        self.assertEqual(backend.plan.call_count, 3)
+
+    def test_legacy_history_window(self):
+        from videoedit.director.session import anchored_history
+
+        for block in range(1, 50):
+            original = (
+                tuple(sorted({1, *range(max(1, block - 5), block)}))
+                if block > 1
+                else ()
+            )
+            self.assertEqual(anchored_history(block), original)
 
     def test_branch_state_and_rewind(self):
         self.v.render("a", 3)
@@ -114,3 +158,28 @@ class SessionTests(unittest.TestCase):
         self.assertIn("5-block", api)
         self.assertIn("11 computed", api)
         self.assertNotIn(task["prompt"], api)
+        self.assertNotIn("guide_from_history", api)
+
+    def test_workspace_can_expose_tool_interfaces_without_a_policy(self):
+        from unittest.mock import patch
+
+        from videoedit.free.prepare import prepare
+
+        task = dict(self.task, audit=0)
+        target = self.d / "tools"
+        with patch("videoedit.free.prepare.subprocess.run") as ssh:
+            with self.assertRaises(ValueError):
+                prepare(target, "gpu", "work/test", task, describe_tools=["unknown"])
+            ssh.assert_not_called()
+            prepare(
+                target,
+                "gpu",
+                "work/test",
+                task,
+                describe_tools=["motion", "background", "motion"],
+            )
+        api = (target / "api.md").read_text(encoding="utf8")
+        self.assertEqual(api.count("video.trajectory("), 1)
+        self.assertIn("guide_from_history", api)
+        self.assertIn("background_view", api)
+        self.assertFalse((target / "methods.json").exists())
