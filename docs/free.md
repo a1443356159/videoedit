@@ -1,6 +1,6 @@
-# 只给提示词和生成接口的实验
+# 让独立 Agent 用原始提示词和工具生成视频
 
-研究问题是，去掉工程流程中的动作菜单、纠偏时机、预设目标和口头提示，把编程权交还给生成 Agent，它会实际做什么？这里把生成、记录和裁决分开。生产入口及旧导演流程不变。
+这是自由编程研究入口。生成者通过 [Session](../videoedit/director/session.py) 控制渲染，工作区负责传送脚本和取回结果。模型接入见[渲染器边界](adapters.md)，分工与可选工具见[控制分配](control-allocation.md)。复现历史四组时保留各组原始材料，不向生成者追加研究假设或参考答案。
 
 ## 生成者能看到什么
 
@@ -19,8 +19,10 @@
 在本地为新一轮准备空工作目录。
 
 ```sh
-python -m videoedit.free.prepare local/trial gpu-host longvideo_repair/runs/trial case.json
+python -m videoedit.free.prepare local/trial gpu-host longvideo_repair/runs/trial case.json --describe-tools motion background
 ```
+
+`--describe-tools` 仅向生成者展示所选的[运动](../videoedit/free/motion.md)与[背景](../videoedit/free/background.md)接口，不会自动执行编辑。可省略该选项以复现原有工作区。它改变的是工具说明，不能用来证明禁用工具后的效果。
 
 在 GPU 任务内，从包含 Self Forcing 模型和权重的工作目录启动一次常驻进程，参数指向上一条命令创建的远端目录。目录必须仅当前用户可读写。不要在同一目录运行两个进程。
 
@@ -35,13 +37,17 @@ python -m videoedit.free.worker runs/trial
 * 每块用绝对块号和去噪步号索引独立噪声。回退重放解码前缀，并在生成前从分支的首块和最近五块重建注意力历史。
 * 观测时在临时的 VAE 缓存上解码。RGB 写回使用相同时间前缀、原预测和目标的两次编码之差，更新原 latent。编码器内部会清空解码缓存，写回须恢复缓存。原生 latent 修改直接回到模型精度。两种修改都会进入剩余步骤和后续块。
 * 生成者接触到的是当前步骤的干净预测。改在最后一步仍会经过时空解码，无法保证逐个像素完全复制目标。对整块直接改 latent 可以影响相邻 RGB 帧。一个钩子中的多项变换共同构成一次返回值。
-* `Session` 负责分支、计量和读取。新后端实现 `steps / restore / load / block`，并按自身帧长、色彩空间、latent 形状更新接口说明。此实验只验证了 Self Forcing，其他后端仍需适配。生成者可换成能看图和运行脚本的其他智能体。
+* 导演程序可直接导入 `videoedit.director` 下的[运动](../videoedit/director/motion.py)、[背景](../videoedit/director/background.py)与[外观](../videoedit/director/methods.py)工具。仅在选用时执行。原有 `videoedit.free` 导入路径继续可用。
 
-## 对照与核查
+## 验证渲染器
+
+在安装当前代码、准备好权重的 Self Forcing 工作目录内，运行 `python videoedit/examples/director/check_renderer.py`。脚本在临时目录内生成原始、同噪声重放和引导三个分支，检查未覆盖区域的输入、VAE 写回、后续块历史与 MP4 导出。该检查不作画质评判。
 
 GPU 冒烟测试 `python -m videoedit.free.check REFERENCE EMPTY_DIR` 要求存在前三块同模型的原始运行。分别检查无操作逐元素复现、回退复现、RGB 和 latent 写回以及下一块的历史。CPU 测试见 [test_free_session.py](../tests/test_free_session.py)。
 
-离线评估令工作区位于 `ROOT/expts/KEY`。在同一推理工作目录运行下列命令。生成步骤和归因步骤使用 GPU，组图、编码与效果核查使用 CPU。评估阶段不会反馈给正在生成的 Agent。
+## 复现早期自由编程实验
+
+当前整片评审使用[独立评审指南](../skills/video-verifier/SKILL.md)。下面保留原实验的续写诊断和历史评分命令。离线评估令工作区位于 `ROOT/expts/KEY`。在同一推理工作目录运行下列命令。生成步骤和归因步骤使用 GPU，组图、编码与效果核查使用 CPU。评估阶段不会反馈给正在生成的 Agent。
 
 ```sh
 B=benchmarks/motion20

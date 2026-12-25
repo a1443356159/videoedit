@@ -5,9 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "videoedit-loop"
 version = "0.4.0"
-description = "Agent-directed text-to-video generation with live pixel correction and review"
+description = "Agent as Director, Diffusion as Renderer — Autonomous Long-Horizon Video Generation through Executable World Models"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["Pillow>=10.1"]
+
+[project.urls]
+Repository = "https://github.com/a1443356159/videoedit"
+Documentation = "https://github.com/a1443356159/videoedit/tree/main/docs"
 
 [project.optional-dependencies]
 media = ["imageio-ffmpeg>=0.5"]

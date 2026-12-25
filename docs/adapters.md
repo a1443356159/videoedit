@@ -1,6 +1,33 @@
 # 模型适配与运行约定
 
-从文本直接生成请先读[在线 Agent 入口与渲染协议](generator.md)。下面列出的是模型资源和研究用低层调用。执行 `videoedit.render` 不会自动启动逐块决策。
+自由编程使用下方的导演会话。结构化文生视频见[在线 Agent 入口与渲染协议](generator.md)。离线回放使用 `videoedit.render`。
+
+## 导演会话与渲染器边界
+
+由宿主在推理环境中初始化一个会话。[工作进程](../videoedit/free/worker.py)将它作为 `video` 交给外部 Agent 编写的程序。Agent 自行决定是否建立世界模型、怎样测量实际运动、何时分支和提交。
+
+```python
+from videoedit.director import Session
+from videoedit.adapters.wan import Wan
+
+task = {"prompt": "A tracking shot of a boat approaching a bridge.",
+        "seed": 42, "blocks": 32, "fps": 16, "limit": 96}
+video = Session("work/boat", task, Wan(task["prompt"]))
+video.render("opening", 2)
+frames = video.rgb("opening", 2)
+```
+
+这是两块渲染示例。完整交互见[工作区](free.md)与[分支接口](../videoedit/free/api.md)。`Session` 管理剩余预算、父分支、提交与导出。新的渲染器按自身能力提供以下接口。
+
+| 接口 | 约定 |
+| --- | --- |
+| `steps` | 可观测的去噪步序列。省略 `render(steps=...)` 时使用该序列，传空序列会关闭回调 |
+| `restore(parents, seed)` | 按所选前缀恢复解码状态和历史。绝对块号与步号相同时使用相同噪声 |
+| `block(path, b, hook, steps)` | 生成一块，按允许步骤调用回调，保存 `rgb.npy` 和可重载的模型状态。RGB 为 uint8 THWC，块号从 1 开始 |
+| `load(path)` | 读取原生状态。当前 `Session.latent` 按单样本、带批次轴的张量转换，其他表示需在适配器中转换 |
+| `history_ids(b)` 和 `plan(b, ids, request, parents)` | 按需提供历史控制。前者声明默认可读前缀，后者实施当块请求。缺省历史沿用首块和最近五块的约定 |
+
+参考实现为 [Wan](../videoedit/adapters/wan.py) 与[历史读取和 KV 操作](../videoedit/adapters/wan_history.py)。仅此后端做过实机验证。迁移时还要调整帧率、块长、latent 布局、RGB 写回和展示给 Agent 的工具说明。不要把该后端的四次去噪或六块历史当作通用条件。
 
 ## Self Forcing
 
@@ -48,7 +75,7 @@ Agent 编写的是带限制的数值程序，解释器只识别白名单中的�
 
 四项分别是来源横坐标、来源纵坐标、混合权重和源帧选择器。x 与 y 为全画面归一化坐标。t 在每个块内部从 0 到 1。输出位置读取来源像素，所以 x 加偏移会把物体向左移动。源 0 是当前预测，1 和 2 取前一块或前两块的对应相位，-1 取上块末帧。边缘使用反射采样。用 through 指定最后一块，every 表示重复间隔。每次重复都重新计算局部时间，跨块累计不要误写成同一位移。语法检查不能判定取景是否正确，执行时还会检查非有限值、幅度和零改动。
 
-## 接入另一个视频模型
+## 为离线回放接入另一个视频模型
 
 `python -m videoedit.render task.json work/run --adapter your_module` 导入受信任的 Python 模块，调用 `render(task, branch, out, parent)`。后端由运行者选择。模型返回内容不能指定模块或命令。参考 [RGB 后端](../videoedit/adapters/rgb.py) 和 [扩散后端](../videoedit/adapters/self_forcing.py)。
 

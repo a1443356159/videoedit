@@ -1,4 +1,22 @@
-# Motion20 项目内配对测试
+# Motion20 与补充实验
+
+[研究首页](../../README.md) · [受控续写新任务](../director/README.md) · [独立评审标准](../../skills/video-verifier/SKILL.md)
+
+## 从结论追溯到单条样本
+
+| 要核对的内容 | 报告与证据 |
+| --- | --- |
+| 96 条提交的通过、退化与用量 | [四组结果](method_results.md) · [逐样本配对](results/methods/full/paired.csv) · [分组统计](results/methods/full/outcomes.csv) · [首评及复核](results/methods/full/reviews.csv) |
+| Agent 实际保留了哪些操作 | [决策分析](../../docs/agent-decisions.md) · [逐块时间线](results/methods/full/timeline.csv) · [生成开销](results/methods/full/generation.csv) · [评审开销](results/methods/full/verification.csv) |
+| M03、M08、M13 是否由在线调整获益 | [可执行模型的证据](../../docs/agent-decisions.md) · [补充评审](results/methods/motion-transfer.json) · [运动程序调用](results/methods/motion-timeline.csv) |
+| 更早的纠偏实验 | [自由编程](free_study.md) · [未来反馈](feedback_study.md) · [材质与步态](method_study.md) · [连续性](continuity.md) |
+| 镜头与背景几何漂移 | [视角](viewpoint.md) · [背景重构](scenery.md) · [跨块规划](rolling.md) · [风险预警](foresight.md) · [回退](guarded.md) |
+
+四组对照的 A 是可以写程序的自由 Agent。原始 Motion20 配对的对照是关闭 Agent 的原生渲染。两组结论的参照不同。奔马补充实验使用已有的三个种子，同一视频的两次评审只算一个样本。
+
+## 原始 Motion20 协议与历史评分
+
+以下命令和自动评分仅供复现早期结果。后续研究使用独立 Agent 盲评。
 
 [跨块跟踪与回退实验](tracking.md)包含旧记录复核、同噪声短片时机对照、历史选择和局部毛色干预消融。诊断片和拒交片段不参加成片配对分数。
 
