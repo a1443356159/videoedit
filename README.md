@@ -2,6 +2,8 @@
 
 **研究主线**　[Agent 构建可执行的运动和物理模型，Diffusion 负责局部渲染](docs/executable-motion.md)。分开验证模型是否合理、渲染是否执行了约束、长程状态是否真的延缓错误累积。
 
+**独立评审**　[评审指南](skills/video-verifier/SKILL.md)要求先按原指令逐片检查，再做匿名比较，记录持续错误和严重瞬时问题的时段。新的四组实验只用独立 Agent 验收。[已有结果](benchmarks/motion20/method_results.md)保留历史评测供追溯。
+
 **按问题查找干预方法**　[实验入口与四组对照](docs/intervention-library.md)允许生成 Agent 直接编程改像素，调整历史读取，或尝试局部 KV 替换。经验与代码示例按需查阅。[试验记录](benchmarks/motion20/method_study.md)区分接口验证、成片质量和实际用量。
 
 **一句提示词生成一段视频。** 外部调用者只提供文本。独立的视觉 Agent 负责规划、调用扩散模型、逐块观察干净预测、按需编写像素程序、维护跨块状态和验收成片。扩散模型负责局部渲染。成功时只返回一条 MP4 路径。

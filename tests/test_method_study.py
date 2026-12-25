@@ -14,7 +14,7 @@ sys.path.insert(0, str(STUDY))
 import method_suite as suite
 from method_bench import schedule as schedule_benchmark
 from method_calibration import calibrate, reference, rolloff, tail_pressure
-from method_judge import unblind, verdict
+from method_judge import DIMENSIONS, PROTOCOL, judge, protocol, unblind, verdict
 from method_recurrence import correlation, occupancy_gain
 from method_report import aggregate, clean_frames, pairs, scores, timeline
 from method_review import complete, save_sheet
@@ -39,6 +39,54 @@ def ratings():
 
 
 class StudyTests(unittest.TestCase):
+    def test_blind_skill_and_seal(self):
+        rows = {
+            k: {**v, **dict.fromkeys(DIMENSIONS, "ok")}
+            for k, v in zip("WXYZ", ratings().values(), strict=True)
+        }
+        rows["X"]["motion"] = "major"
+        rows["W"]["appearance"] = "unknown"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            target = root / "review/test"
+            (target / "blind").mkdir(parents=True)
+
+            def respond(folder, prompt, log, trusted):
+                self.assertEqual(folder.name, "sample")
+                self.assertFalse((folder / "private.json").exists())
+                out = {
+                    "type": "item.completed",
+                    "item": {"type": "agent_message", "text": json.dumps(rows)},
+                }
+                log.write_text(
+                    json.dumps(out) + '\n{"type":"turn.completed"}\n', encoding="utf8"
+                )
+                return {"start": 1, "end": 2}
+
+            with (
+                patch("method_judge.complete", return_value=True),
+                patch("method_judge.command_agent", side_effect=respond) as agent,
+            ):
+                self.assertEqual(judge(root, "test"), rows)
+                self.assertEqual(judge(root, "test"), rows)
+                self.assertEqual(agent.call_count, 1)
+                self.assertEqual(protocol(target / "independent1"), PROTOCOL)
+                recorded = json.loads(
+                    (target / "independent1/protocol.json").read_bytes()
+                )
+                self.assertEqual(recorded["instructions"], agent.call_args.args[1])
+            rows["W"]["pass"] = True
+            rows["W"]["physics"] = "major"
+            self.assertRaises(ValueError, verdict, json.dumps(rows), graded=True)
+            del rows["W"]["physics"]
+            self.assertRaises(ValueError, verdict, json.dumps(rows), graded=True)
+
+    def test_do_not_pool_different_verifier_protocols(self):
+        row = {"scene": "clip", "split": "trial", **pairs(ratings())[0]}
+        result = list(aggregate([row, {**row, "protocol": PROTOCOL}]))
+        self.assertEqual(len(result), 4)
+        self.assertTrue(all(t["n"] == 1 for t in result))
+
     def test_silhouette_proxy_tracks_a_known_motion_and_skips_missing_frames(self):
         self.assertTrue(np.isnan(landmarks(np.zeros((40, 50)))).all())
         features = np.full((381, 6), np.nan)
@@ -271,7 +319,7 @@ class StudyTests(unittest.TestCase):
                     "arm": r,
                 },
             ) as task,
-            patch.object(suite, "schedule") as scoring,
+            patch("method_bench.schedule") as scoring,
             patch.object(suite, "evaluate", return_value=ratings()) as judge,
             patch.object(suite.time, "sleep", wraps=lambda _: None),
             patch("builtins.print"),
@@ -287,7 +335,7 @@ class StudyTests(unittest.TestCase):
             )
             suite.pipeline(args)
             self.assertEqual(task.call_count, 8)
-            self.assertEqual(scoring.call_count, 2)
+            scoring.assert_not_called()
             judge.assert_called_once_with(args, "m02")
 
     def test_independent_check_on_new_severe(self):

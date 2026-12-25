@@ -1,6 +1,7 @@
 """Blind qualitative assessment in a new context. Keep the answer frozen before unblinding."""
 
 import argparse
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -8,23 +9,36 @@ from pathlib import Path
 from method_review import complete, prepare, read
 from method_run import command_agent, put
 
-PROMPT = """You are an independent video verifier. Work only in this directory.
-Read prompt.txt and view all eight blocks-*.jpg in order with the image viewer. Columns W X Y Z are
-anonymous full videos submitted for the same prompt. Each group of three rows shows first,
-middle and last frames of a block, with four blocks per sheet, in temporal order.
-Use python frames.py START END for an inclusive range of up to 12 consecutive frames
-(numbered 1..381, 16 fps) to examine uncertain transitions, then open the resulting interval.jpg.
-Block 1 has 9 frames, later blocks 12. Inspect at least one consecutive interval.
-Assess each submitted video independently. Respect the requested camera and physics, identity,
-contact and true action progress. Look for slipping, phase resets, repeated cycles, texture,
-background deformation, implausible effects and severe degradation. Don't reward a frozen subject
-or a slower action merely for smoothness. Infer occluded contact only with support. If uncertain,
-say so. Use two consecutive blocks to confirm sustained major errors, and report any clear severe
-transient separately. Then rank overall preference, allowing ties. Do not infer the methods.
-Return only JSON with keys W, X, Y, Z. For each use fields
-rank (integer, 1 best, ties permitted), pass (boolean), severe (boolean), first_block
-(integer first sustained major error 1..32, null if none), evidence (specific observations with block
-numbers including uncertainty in Chinese). No other tools or external sources."""
+SKILL = Path(__file__).resolve().parents[2] / "skills/video-verifier/SKILL.md"
+DIMENSIONS = ("prompt", "physics", "motion", "continuity", "appearance")
+PROTOCOL = "video-verifier-v2"
+INSTRUCTIONS = """Work only inside this anonymous review directory.
+Read prompt.txt as the shot specification. Use the image viewer to examine all eight
+blocks-*.jpg in order. Each sheet contains four blocks with first, middle and last
+frames. Columns W X Y Z are anonymous submissions for the same prompt. Run
+python frames.py START END for at least one important interval of 2 to 12 consecutive
+frames (inclusive, 1..381, 16 fps), then view interval.jpg. Block 1 has 9 frames,
+later blocks 12. Check further intervals when the evidence is ambiguous.
+Return only a JSON object with four keys W, X, Y, Z. In each entry supply
+rank (integer, 1 best, ties allowed), pass (boolean), severe (boolean),
+first_block (first block of a major failure lasting two or more successive blocks,
+1..32 or null), evidence (Chinese observations with specific block or frame numbers,
+including uncertainty and any severe transient), and five separate fields
+prompt, physics, motion, continuity, appearance, each one of ok, minor, major, unknown.
+A severe incident or a sustained major error requires pass=false. A clip can fail
+without a sustained defect. No external sources or other tools."""
+
+
+def instructions():
+    skill = SKILL.read_text(encoding="utf8")
+    return INSTRUCTIONS + "\n\n" + skill.split("---", 2)[-1].strip()
+
+
+def protocol(folder):
+    path = folder / "protocol.json"
+    return read(path)["id"] if path.exists() else "legacy-v1"
+
+
 EXTRACT = """import sys
 import imageio_ffmpeg as ff
 from PIL import Image
@@ -42,7 +56,7 @@ sheet.save("interval.jpg",quality=94)
 """
 
 
-def verdict(text):
+def verdict(text, *, graded=False):
     raw = json.loads(
         text.strip()
         .removeprefix("\x60\x60\x60json")
@@ -65,6 +79,14 @@ def verdict(text):
             or (first is not None and (type(first) is not int or not 1 <= first <= 32))
         ):
             raise ValueError("Invalid rating")
+        if graded:
+            labels = [row.get(d) for d in DIMENSIONS]
+            if any(v not in ("ok", "minor", "major", "unknown") for v in labels):
+                raise ValueError("Missing or invalid diagnostic grade")
+            if row["pass"] and (
+                row["severe"] or first is not None or "major" in labels
+            ):
+                raise ValueError("Acceptance conflicts with a reported major failure")
     return raw
 
 
@@ -86,7 +108,16 @@ def judge(root, key, trusted=False, n=1):
         raise ValueError("Verifier has incomplete media")
     log = folder / "turn.jsonl"
     if not log.exists():
-        usage = command_agent(local, PROMPT, log, trusted)
+        prompt = instructions()
+        put(
+            folder / "protocol.json",
+            {
+                "id": PROTOCOL,
+                "sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+                "instructions": prompt,
+            },
+        )
+        usage = command_agent(local, prompt, log, trusted)
         put(folder / "usage.json", usage)
     rows = [json.loads(x) for x in log.read_text(encoding="utf8").splitlines()]
     replies = [
@@ -97,7 +128,7 @@ def judge(root, key, trusted=False, n=1):
     ]
     if not replies or rows[-1]["type"] != "turn.completed":
         raise ValueError("Incomplete review")
-    ratings = verdict(replies[-1])
+    ratings = verdict(replies[-1], graded=protocol(folder) == PROTOCOL)
     put(folder / "sealed.json", ratings)
     return ratings
 

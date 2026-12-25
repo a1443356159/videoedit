@@ -7,7 +7,6 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from method_bench import schedule
 from method_judge import judge, unblind
 from method_metrics import download, summary, write_csv
 from method_run import cases, put, read, run
@@ -70,57 +69,42 @@ def pipeline(a):
         random.Random("methods1-" + key).shuffle(arms)
         trial.extend(("generate", key, arm) for arm in arms)
     active = {}
-    scoring = {}
     completed = {}
     verdicts = {}
-    seen = set()
     failures = []
-    with ThreadPoolExecutor(a.workers) as workers, ThreadPoolExecutor(1) as gpu:
-        while trial or active or scoring:
-            for pool in (active, scoring):
-                for future in list(pool):
-                    if not future.done():
-                        continue
-                    kind, key, arm = pool.pop(future)
-                    if future.exception():
-                        err = {
-                            "phase": kind,
-                            "case": key,
-                            "arm": arm,
-                            "error": str(future.exception())[-450:],
-                        }
-                        print(err, flush=True)
-                        failures.append(err)
-                        put(a.out / "issues.json", failures)
-                        if kind == "generate":
-                            trial.clear()
-                        continue
+    with ThreadPoolExecutor(a.workers) as workers:
+        while trial or active:
+            for future in list(active):
+                if not future.done():
+                    continue
+                kind, key, arm = active.pop(future)
+                if future.exception():
+                    err = {
+                        "phase": kind,
+                        "case": key,
+                        "arm": arm,
+                        "error": str(future.exception())[-450:],
+                    }
+                    print(err, flush=True)
+                    failures.append(err)
+                    put(a.out / "issues.json", failures)
                     if kind == "generate":
-                        completed[key + arm] = future.result()
-                        write_csv(
-                            a.out / "costs.csv",
-                            [completed[k] for k in sorted(completed)],
-                        )
-                        if all(key + c in completed for c in "ABCD"):
-                            if all(completed[key + c]["submitted"] for c in "ABCD"):
-                                trial.insert(0, ("judge", key, ""))
-                            if key not in seen:
-                                seen.add(key)
-                                scoring[
-                                    gpu.submit(
-                                        schedule,
-                                        a.out,
-                                        [key],
-                                        a.host,
-                                        a.base,
-                                        "score" + key,
-                                        a.eval,
-                                    )
-                                ] = ("score", key, "")
-                    elif kind == "judge":
-                        verdicts[key] = future.result()
-                        put(a.out / "judgments.json", verdicts)
-                    print("completed", kind, key, arm, flush=True)
+                        trial.clear()
+                    continue
+                if kind == "generate":
+                    completed[key + arm] = future.result()
+                    write_csv(
+                        a.out / "costs.csv",
+                        [completed[k] for k in sorted(completed)],
+                    )
+                    if all(
+                        completed.get(key + c, {}).get("submitted") for c in "ABCD"
+                    ):
+                        trial.insert(0, ("judge", key, ""))
+                elif kind == "judge":
+                    verdicts[key] = future.result()
+                    put(a.out / "judgments.json", verdicts)
+                print("completed", kind, key, arm, flush=True)
             if (a.out / "PAUSE").exists():
                 trial.clear()
             while trial and len(active) < a.workers:
@@ -131,7 +115,7 @@ def pipeline(a):
                     else workers.submit(evaluate, a, key)
                 )
                 active[call] = (kind, key, arm)
-            if active or scoring:
+            if active:
                 time.sleep(5)
     if failures:
         raise RuntimeError(f"{len(failures)} phases require inspection")

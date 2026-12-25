@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import mean, median
 
 from method_bench import DIMS, SUITES
-from method_judge import unblind
+from method_judge import protocol, unblind
 from method_metrics import summary, write_csv
 from method_run import cases, read
 
@@ -67,7 +67,8 @@ def pairs(rows):
                 "fixed_sustained": ref["first_block"] is not None
                 and r["first_block"] is None,
                 "opening_error": r["first_block"] == 1 or ref["first_block"] == 1,
-                "both_censored": r["first_block"] is None and ref["first_block"] is None,
+                "both_censored": r["first_block"] is None
+                and ref["first_block"] is None,
                 "pass_delta": int(r["pass"]) - int(ref["pass"]),
                 "delta_frames_observed": clean_frames(r["first_block"])
                 - clean_frames(ref["first_block"]),
@@ -80,15 +81,16 @@ def aggregate(rows):
     groups = defaultdict(list)
     for row in rows:
         for group in {row["scene"], row["split"]}:
-            groups[group, row["comparison"]].append(row)
-    for (group, comparison), items in sorted(groups.items()):
+            groups[group, row["comparison"], row.get("protocol", "legacy-v1")].append(
+                row
+            )
+    for (group, comparison, rubric), items in sorted(groups.items()):
         # Diagnostic slice only. The opening can itself be affected by the agent.
-        later = [
-            x["delta_frames_observed"] for x in items if not x["opening_error"]
-        ]
+        later = [x["delta_frames_observed"] for x in items if not x["opening_error"]]
         yield {
             "group": group,
             "comparison": comparison,
+            "protocol": rubric,
             "n": len(items),
             **{
                 k: sum(x["preference"] == k for x in items)
@@ -197,10 +199,11 @@ def report(root, dest, sessions=None):
             if not (folder / "sealed.json").exists():
                 continue
             results = unblind(root, key, n)
+            reviewed_case = {**case, "protocol": protocol(folder)}
             usage = read(folder / "usage.json")
             assessors.append(
                 {
-                    **case,
+                    **reviewed_case,
                     "review": n,
                     "seconds": round(usage["end"] - usage["start"], 3),
                     "images": images(sessions, usage.get("session")),
@@ -208,9 +211,9 @@ def report(root, dest, sessions=None):
                 }
             )
             for a, rating in results.items():
-                reviews.append({**case, "review": n, "arm": a, **rating})
+                reviews.append({**reviewed_case, "review": n, "arm": a, **rating})
             if n == 1:
-                comparisons.extend({**case, **p} for p in pairs(results))
+                comparisons.extend({**reviewed_case, **p} for p in pairs(results))
     dest.mkdir(parents=True, exist_ok=True)
     for name, rows in [
         ("generation", trials),
@@ -228,11 +231,10 @@ def report(root, dest, sessions=None):
             data = [t for t in trials if t["split"] == split and t["arm"] == arm]
             if not data:
                 continue
-            active = [
-                x
-                for x in reviews
-                if x["review"] == 1 and x["split"] == split and x["arm"] == arm
-            ]
+            active = defaultdict(list)
+            for x in reviews:
+                if x["review"] == 1 and x["split"] == split and x["arm"] == arm:
+                    active[x["protocol"]].append(x)
             print(
                 split,
                 arm,
@@ -240,16 +242,21 @@ def report(root, dest, sessions=None):
                 sum(x["submitted"] for x in data),
                 "/",
                 len(data),
-                "pass",
-                sum(x["pass"] for x in active),
-                "/",
-                len(active),
-                "reviewed",
-                "severe",
-                sum(x["severe"] for x in active),
                 "median s",
                 round(median(x["agent_seconds"] for x in data), 1),
             )
+            for rubric, rows in active.items():
+                print(
+                    "  ",
+                    rubric,
+                    "pass",
+                    sum(x["pass"] for x in rows),
+                    "/",
+                    len(rows),
+                    "reviewed",
+                    "severe",
+                    sum(x["severe"] for x in rows),
+                )
     changes = []
     for p in comparisons:
         current, base = p["comparison"].split("-")

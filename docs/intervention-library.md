@@ -45,7 +45,7 @@ python benchmarks/motion20/method_metrics.py work/trial --host HOST --script age
 python benchmarks/motion20/method_review.py work/trial m01
 ```
 
-批量运行也可以直接使用下列入口。主机的 `eval` 存放独立计量与评分代码，`agentlab/active/director/eval` 存放离线 VBench 依赖和权重。先在小规模试跑核对资料与评分，使用相同目录继续运行时会跳过已交付的任务。
+批量运行使用下列入口。主机的 `eval` 目录只需提供实验收据采集程序 `method_evidence.py`。续跑时跳过已交付的任务。新评审只使用独立 Agent，不调度 VBench 或 VBench-Long。
 
 ```sh
 python benchmarks/motion20/method_suite.py work/trial --host HOST --workers 3
@@ -54,7 +54,9 @@ python benchmarks/motion20/method_report.py work/trial work/report
 python benchmarks/motion20/method_review.py work/trial m01 --labelled
 ```
 
-每个工作线程同时只能运行一个生成者或评审者。另有一个评分队列。每个样本四组均提交后，独立评审查看随机排列的四路时间序列、原提示和连续帧。首次评审密封后才解盲。相对 A 新增严重错误、新增持续重大错误或从通过变为未通过时，另请新评审独立复核。这些标记分开保留。持续违反指定机位未必同时得到严重画面退化标记。保留原判和复核，统计以首次评审为准。标注版视频按 A、B、C、D 排列。
+每个工作线程同时只能运行一个生成者或评审者。每个样本四组均提交后，评审器把[独立评审指南](../skills/video-verifier/SKILL.md)直接交给新的评审 Agent。评审者只接触随机排列的四路时间序列、原提示和连续帧。首次评审密封后才解盲。相对 A 新增严重错误、新增持续重大错误或从通过变为未通过时，另请新评审独立复核。这些标记分开保留。持续违反指定机位未必同时得到严重画面退化标记。保留原判和复核，统计以首次评审为准。标注版视频按 A、B、C、D 排列。
+
+当前评审从指令与镜头、物理、运动自然度、长程一致性、画面质量五个方面给出判断。逐片记录明确满足、轻微问题、重大问题或证据不足，附具体时段。允许全组不合格或偏好并列。瞬时严重问题单列，不能用外观优势抵消。保存实际评审指令、摘要和版本号。历史结果为 `legacy-v1`，新版为 `video-verifier-v2`。二者分开汇总，旧收据不追填新维度。
 
 主动暂停可在试验根目录创建 `PAUSE`，已开始的任务继续。出现调度或执行失败时核对 `issues.json` 和对应收据。`--recover` 可以继续准备未启动的生成者。若生成者正常结束、文件传输中断，则只重新取回原始提交。已有执行记录但未正常退出的任务需要检查。禁止靠重复抽样替换不满意的成片。
 
@@ -62,7 +64,7 @@ python benchmarks/motion20/method_review.py work/trial m01 --labelled
 
 - 独立评审只接收 `review/样本/blind`。四宫格每个任务打乱顺序，原片哈希和映射另存。先按原提示判断各片合格与否，再比较相对偏好。首个持续严重错误回看连续帧，遮挡允许基于连续关系推断，证据不足记未知。报告损益分布，新增严重退化须复核，不能直接上线。
 - `costs.csv` 的请求到文件可用时间包括排队和下载。子任务时间含思考、看图和等待。计算块计时还包含 hook 和存盘，不能当作纯 GPU 时间。缓存输入、推理输出是输入、输出的子项。查阅、实际调用和选中分支分列。程序自写、直接读取文件和最终采用的因果关系需要另行核对。
-- `method_probe.py` 测写回、空操作与恢复。`method_material.py` 在固定前缀的短区间比较五条轨迹，单独报告。它们不属于自主生成样本。VBench 与 VBench-Long 使用各自的六个自定义输入维度，只有完整单片进入评分。
+- `method_probe.py` 测写回、空操作与恢复。`method_material.py` 在固定前缀的短区间比较五条轨迹，单独报告。它们不属于自主生成样本。旧目录已有的自动分数仍可读取，供追溯使用。
 
 ## 可选实验 · Agent 建运动模型，Diffusion 渲染
 
