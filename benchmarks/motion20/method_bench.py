@@ -27,7 +27,9 @@ def summarize(folder):
     return rows
 
 
-def schedule(root, keys, host, base, group, code="eval"):
+def schedule(root, keys, host, base, group, code="eval", arms="ABCD"):
+    if not re.fullmatch("[ABCDE]+", arms) or len(arms) != len(set(arms)):
+        raise ValueError("Supply distinct study arms")
     for segment in (base, group, code):
         if ".." in segment or not re.fullmatch(
             r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", segment
@@ -36,8 +38,6 @@ def schedule(root, keys, host, base, group, code="eval"):
     folder = root / "benchmarks" / group
     folder.mkdir(exist_ok=True, parents=True)
     server = base + "/benchmarks/" + group
-    if (folder / "scores.csv").exists():
-        return
 
     def remote(cmd):
         return checked(
@@ -50,7 +50,7 @@ def schedule(root, keys, host, base, group, code="eval"):
 
     manifest = {}
     for key in keys:
-        for a in "ABCD":
+        for a in arms:
             r = read(root / (key + a) / "receipt.json")
             if not r.get("selection"):
                 continue
@@ -68,6 +68,10 @@ def schedule(root, keys, host, base, group, code="eval"):
         folder / "manifest.json"
     ) != manifest:
         raise ValueError("Changed scoring inputs")
+    if (folder / "scores.csv").exists():
+        if not (folder / "manifest.json").exists():
+            raise ValueError("Missing scoring manifest")
+        return
     put(folder / "manifest.json", manifest)
     if not (folder / "job.json").exists():
         remote(f"mkdir -p {server}")
@@ -112,7 +116,8 @@ if __name__ == "__main__":
     p.add_argument("--host", required=True)
     p.add_argument("--base", default="agentlab/method1")
     p.add_argument("--code", default="eval")
+    p.add_argument("--arms", default="ABCD")
     a = p.parse_args()
     if any(not k.isalnum() for k in a.keys):
         raise SystemExit("Invalid ID")
-    schedule(a.root, a.keys, a.host, a.base, a.group, a.code)
+    schedule(a.root, a.keys, a.host, a.base, a.group, a.code, a.arms)

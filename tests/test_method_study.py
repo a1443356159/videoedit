@@ -12,12 +12,17 @@ import numpy as np
 STUDY = Path(__file__).resolve().parents[1] / "benchmarks" / "motion20"
 sys.path.insert(0, str(STUDY))
 import method_suite as suite
+from method_bench import schedule as schedule_benchmark
 from method_calibration import calibrate, reference, rolloff, tail_pressure
 from method_judge import unblind, verdict
 from method_recurrence import correlation, occupancy_gain
 from method_report import aggregate, clean_frames, pairs, scores, timeline
 from method_review import complete, save_sheet
 from method_run import cases, checked, put, run
+from method_stride import ground_model, pose_controls, schedule
+from method_stride_metrics import landmarks, measure
+
+from videoedit.free.motion import trajectory
 
 
 def ratings():
@@ -34,6 +39,65 @@ def ratings():
 
 
 class StudyTests(unittest.TestCase):
+    def test_silhouette_proxy_tracks_a_known_motion_and_skips_missing_frames(self):
+        self.assertTrue(np.isnan(landmarks(np.zeros((40, 50)))).all())
+        features = np.full((381, 6), np.nan)
+        self.assertEqual(measure(features), {"observed": 0})
+        model = ground_model(schedule(16, 381), trajectory)
+        features[:, 0] = features[:, 1] = 55 - 330 * model[:, 2]
+        features[:, 2:4] = 390 - 330 * model[:, :2]
+        features[:, 4:] = [330, 50]
+        features[216] = np.nan
+        info = measure(features)
+        self.assertEqual(info["observed"], 359)
+        self.assertGreater(min(info["phase_corr"]), 0.9)
+        self.assertEqual(info["edge_frames"], 0)
+
+    def test_motion_trial_uses_separate_scoring_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "m03E").mkdir()
+            put(
+                root / "m03E/receipt.json",
+                {
+                    "selection": {"name": "test"},
+                    "sha256": "a",
+                    "path": "agentlab/method1/work/gabc123abc123",
+                },
+            )
+            folder = root / "benchmarks" / "extra"
+            folder.mkdir(parents=True)
+            put(
+                folder / "manifest.json",
+                {
+                    "m03E": {
+                        "sha256": "a",
+                        "path": "../../work/gabc123abc123/data/final.mp4",
+                    }
+                },
+            )
+            (folder / "scores.csv").touch()
+            args = root, ["m03"], "host", "agentlab/method1", "extra"
+            schedule_benchmark(*args, arms="E")
+            self.assertRaises(ValueError, schedule_benchmark, *args, arms="EE")
+            put(folder / "manifest.json", {})
+            self.assertRaises(ValueError, schedule_benchmark, *args, arms="E")
+
+    def test_stride_controls_are_relative_and_cover_each_phase(self):
+        p = schedule(16, 381)
+        target = ground_model(p, trajectory)
+        self.assertTrue(np.allclose(target[(p > 0.10) & (p < 0.25), 0], 0))
+        self.assertTrue(np.allclose(target[(p > 0.36) & (p < 0.66), 1], 0))
+        self.assertTrue((target[(p > 0.8) & (p < 0.9), :2] > 0).all())
+        mask = np.zeros((100, 160))
+        mask[15:90, 20:140] = 1
+        src, dst = pose_controls(mask, [20, 15, 139, 89], target[2])
+        self.assertEqual(src.shape, dst.shape)
+        np.testing.assert_allclose(dst[-4:-2, 1], 89)
+        self.assertRaises(
+            ValueError, pose_controls, mask * 0, [20, 15, 139, 89], target[2]
+        )
+
     def test_visible_timeline_separates_alternative_from_primary_history(self):
         content = {
             "branches": {"v": {"owners": ["base"] * 7 + ["v"] * 25}},

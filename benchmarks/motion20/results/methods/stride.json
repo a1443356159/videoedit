@@ -1,0 +1,218 @@
+[
+  {
+    "label": "m03-model",
+    "sha256": "5ee8b33cd8c9a471dcec160a8575ac8cc12b559e82b3ce475064a2a4466a1fcd",
+    "observed": 360,
+    "torso_range_pct": 5.918,
+    "phase_corr": [
+      0.172,
+      0.4481,
+      0.4967
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m03-raw",
+    "sha256": "0ada2ff18c76dbf202da4565f80dde335619336e3f8edcd449e9f2523d7ee744",
+    "observed": 360,
+    "torso_range_pct": 4.482,
+    "phase_corr": [
+      0.0123,
+      0.0259,
+      0.0783
+    ],
+    "edge_frames": 68
+  },
+  {
+    "label": "m03-timing",
+    "sha256": "4ad7b9a7bcf65ee60304a4d0833f71ec0ebc4104ba7a2619b8dd67bef4980518",
+    "observed": 360,
+    "torso_range_pct": 4.091,
+    "phase_corr": [
+      -0.0643,
+      0.174,
+      0.2858
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m03A",
+    "sha256": "54ba2863375b61aa8df77897fe895b9406c71c4a137ec7baa1c3cb63f3aba5a0",
+    "observed": 360,
+    "torso_range_pct": 3.448,
+    "phase_corr": [
+      -0.0014,
+      0.2092,
+      -0.041
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m03B",
+    "sha256": "a9ee7fc6fbd2fd60b2ac7176b43f444bb8ee5725b670bf3e5a432f1a0423ad1d",
+    "observed": 360,
+    "torso_range_pct": 3.392,
+    "phase_corr": [
+      0.0338,
+      0.0754,
+      -0.0296
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m08-model",
+    "sha256": "b6232781ae5294668d9ee51cf5d4888193b5731ff823d013eb2afdcf91dfae0f",
+    "observed": 360,
+    "torso_range_pct": 3.423,
+    "phase_corr": [
+      0.0317,
+      0.1717,
+      0.1647
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m08-raw",
+    "sha256": "286e72c7860eed5e53253a981fa0cebd6ecbbf9ba60715a4f0161bfa7c26e691",
+    "observed": 360,
+    "torso_range_pct": 3.562,
+    "phase_corr": [
+      -0.0402,
+      -0.0755,
+      0.0502
+    ],
+    "edge_frames": 62
+  },
+  {
+    "label": "m08-timing",
+    "sha256": "7b8aec4536ac1c1f9d715c7ccc234b665dbcbfb6686af5fafd5574b1d1ea5f17",
+    "observed": 360,
+    "torso_range_pct": 3.872,
+    "phase_corr": [
+      -0.2166,
+      -0.0985,
+      -0.3639
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m08A",
+    "sha256": "54fb02adf9923e720a58e8c014c5cc68e696e2c061ad597f3eb5aca213e5acd1",
+    "observed": 360,
+    "torso_range_pct": 3.717,
+    "phase_corr": [
+      0.0392,
+      -0.0343,
+      0.0655
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m08B",
+    "sha256": "41fa038e033a626ee84cf4704e465d1a09dd9e1eda21550a4dfda2e4e22b528e",
+    "observed": 360,
+    "torso_range_pct": 3.455,
+    "phase_corr": [
+      -0.0361,
+      0.0636,
+      0.0553
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m13-model",
+    "sha256": "b741ff1687c2cf9c7a30dae9c3483e6645fe78e6bcc4d6b8c96123a128dc85da",
+    "observed": 360,
+    "torso_range_pct": 4.559,
+    "phase_corr": [
+      0.4016,
+      0.461,
+      0.3987
+    ],
+    "edge_frames": 17
+  },
+  {
+    "label": "m13-raw",
+    "sha256": "3cc284c2362529685005f256cae0ac02a02fa861e169f91029fdeda53b15036e",
+    "observed": 360,
+    "torso_range_pct": 3.387,
+    "phase_corr": [
+      -0.03,
+      -0.0305,
+      -0.0147
+    ],
+    "edge_frames": 15
+  },
+  {
+    "label": "m13-timing",
+    "sha256": "f80dbdf930869a7ad6ff6d064ee2afc79280acfcaea2bef6526c1d749f57659f",
+    "observed": 360,
+    "torso_range_pct": 3.961,
+    "phase_corr": [
+      0.0743,
+      -0.0939,
+      -0.0036
+    ],
+    "edge_frames": 1
+  },
+  {
+    "label": "m13A",
+    "sha256": "cfba35a595fa4d181f0dc93cc8e69baa73bfa09d5af53768dfef76c88a8a5d58",
+    "observed": 359,
+    "torso_range_pct": 3.382,
+    "phase_corr": [
+      0.0056,
+      -0.0654,
+      -0.0842
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m13B",
+    "sha256": "a9e36d17349fd8d67106f41f19f099a80e04cc24b1d8b6facf89e6be217b78a2",
+    "observed": 360,
+    "torso_range_pct": 2.366,
+    "phase_corr": [
+      -0.1211,
+      0.0007,
+      -0.1177
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m18-raw",
+    "sha256": "fa3a63cf4aa7fb88a57de0382b5746f52b9f43dff0c9e258b443fac242e369b5",
+    "observed": 360,
+    "torso_range_pct": 2.322,
+    "phase_corr": [
+      0.1082,
+      0.1575,
+      -0.0614
+    ],
+    "edge_frames": 193
+  },
+  {
+    "label": "m18A",
+    "sha256": "abeb8ad4a47b8ad3ff2d682420784d4a677fa8899b5b0e3a23e02197a123cf72",
+    "observed": 360,
+    "torso_range_pct": 3.835,
+    "phase_corr": [
+      0.0586,
+      -0.1035,
+      0.0788
+    ],
+    "edge_frames": 0
+  },
+  {
+    "label": "m18B",
+    "sha256": "b3ef1e0d29992bb558ed480aefe5e77bfe3fcc40b089c96df8d6cfcc9c925bf6",
+    "observed": 360,
+    "torso_range_pct": 8.266,
+    "phase_corr": [
+      -0.0173,
+      0.1132,
+      -0.1328
+    ],
+    "edge_frames": 0
+  }
+]

@@ -1,5 +1,7 @@
 # 自由 Agent 与干预方法库
 
+[完整 Motion20 配对结果和运动模型重放](method_results.md)覆盖以下四个试跑样本。试跑只用于追溯开发过程，不要将其再次计入总数。
+
 [工作流](../../docs/intervention-library.md) · [六次历史生成用量](results/free/agent_usage.csv) · [M01 同噪声检查](results/methods/probe-m01.json) · [M09 同噪声检查](results/methods/probe-m09.json)
 
 ## 四组流程试跑
