@@ -1,12 +1,14 @@
 """Counterfactual protocol checks using identifiers, never actual video scores."""
 
 import hashlib
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-from benchmarks.director.study import TASKS, design, evaluate, expected, prepare
+from benchmarks.director.study import TASKS, design, evaluate, expected, main, prepare
 
 
 def fixture(task):
@@ -36,6 +38,30 @@ def fixture(task):
 
 
 class DirectorStudyTests(unittest.TestCase):
+    def test_cli_separates_public_prompts_from_host_records(self):
+        with redirect_stdout(io.StringIO()) as out:
+            main(["list"])
+        self.assertEqual(
+            out.getvalue().splitlines(),
+            [f"{key}\t{task['prompt']}" for key, task in TASKS.items()],
+        )
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root) / "run"
+            with redirect_stdout(io.StringIO()):
+                main(["prepare", "dispatch", str(dest), "--seed", "13"])
+            with redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit):
+                main(["audit", str(dest)])
+            self.assertIn("records.json", err.getvalue())
+            self.assertIn("reviews.json", err.getvalue())
+            plan, records, reviews = fixture(TASKS["dispatch"])
+            for name, data in [("records", records), ("reviews", reviews)]:
+                (dest / f"{name}.json").write_text(json.dumps(data), encoding="utf8")
+            with redirect_stdout(io.StringIO()) as audit:
+                main(["audit", str(dest)])
+            self.assertEqual(
+                json.loads(audit.getvalue()), evaluate(plan, records, reviews)
+            )
+
     def test_schedules_are_counterbalanced_and_sample_continuous_conditions(self):
         for task in TASKS.values():
             schedules = [design(task, seed) for seed in range(100)]

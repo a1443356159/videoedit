@@ -160,28 +160,45 @@ def prepare(dest, task, seed, blocks):
     )
 
 
-if __name__ == "__main__":
+def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
-    build = commands.add_parser("prepare")
+    commands.add_parser("list", help="show task names and public prompts")
+    build = commands.add_parser("prepare", help="create a new private host directory")
     build.add_argument("task", choices=TASKS)
     build.add_argument("directory", type=Path)
-    build.add_argument("--seed", type=int, default=secrets.randbits(63))
+    build.add_argument(
+        "--seed", type=int, help="event schedule seed, independent of diffusion"
+    )
     build.add_argument("--blocks", type=int, default=32)
-    audit = commands.add_parser("audit")
+    audit = commands.add_parser(
+        "audit", help="check locked frames and score independent reviews"
+    )
     audit.add_argument("directory", type=Path)
-    args = cli.parse_args()
-    if args.command == "prepare":
-        prepare(args.directory, TASKS[args.task], args.seed, args.blocks)
-    else:
+    args = cli.parse_args(argv)
+    if args.command == "list":
+        for name, task in TASKS.items():
+            print(f"{name}\t{task['prompt']}")
+    elif args.command == "prepare":
+        seed = secrets.randbits(63) if args.seed is None else args.seed
+        try:
+            prepare(args.directory, TASKS[args.task], seed, args.blocks)
+        except (FileExistsError, ValueError) as exc:
+            cli.error(str(exc))
         print(
-            json.dumps(
-                evaluate(
-                    *(
-                        json.loads((args.directory / name).read_bytes())
-                        for name in ("host.json", "records.json", "reviews.json")
-                    )
-                ),
-                indent=2,
-            )
+            f"Created {args.directory}. Keep host.json private. Share only prompt.txt with the director."
         )
+    else:
+        files = [
+            args.directory / name
+            for name in ("host.json", "records.json", "reviews.json")
+        ]
+        missing = [file.name for file in files if not file.is_file()]
+        if missing:
+            cli.error(f"Cannot audit without {', '.join(missing)} in {args.directory}")
+        result = evaluate(*(json.loads(file.read_bytes()) for file in files))
+        print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()
