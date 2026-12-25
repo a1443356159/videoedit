@@ -1,4 +1,4 @@
-"""Command line entry point. Render separately with python -m videoedit.render."""
+"""Agent-directed video generation, run verification and offline review."""
 
 import argparse
 import json

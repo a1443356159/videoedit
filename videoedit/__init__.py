@@ -1,4 +1,4 @@
-"""VideoEdit. Agent decisions are data. Only trusted renderer code runs here."""
+"""Agent-directed long-horizon video generation and independent evaluation."""
 
 __version__ = "0.4.0"
 __all__ = ["Experiment", "RenderProfile", "TextToVideo", "verify_generation"]

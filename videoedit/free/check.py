@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .session import Session, put, read
-from .wan import Wan
+from ..adapters.wan import Wan
+from ..director.session import Session, put, read
 
 
 def main(ref, root):

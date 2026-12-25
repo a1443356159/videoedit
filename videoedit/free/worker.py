@@ -8,8 +8,8 @@ import time
 import traceback
 from pathlib import Path
 
-from .session import Session, name_of, put, read
-from .wan import Wan
+from ..adapters.wan import Wan
+from ..director.session import Session, name_of, put, read
 
 
 def main(path):

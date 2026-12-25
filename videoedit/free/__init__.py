@@ -1,1 +1,1 @@
-"""Low-level generation API. The caller owns all decisions and image processing."""
+"""Trusted workspace transport, experiment materials and legacy imports."""
