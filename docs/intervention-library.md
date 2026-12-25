@@ -82,3 +82,22 @@ python benchmarks/motion20/method_metrics.py work/motion --host HOST
 ```
 
 `v2` 指部署了运动接口的新目录，保留原工作目录和原提交。`timeline.csv` 显示最终提交的每块帧范围、实际主历史、连续近期块数、辅助历史与编辑步骤。调用次数只表示程序执行过，效果要结合最终选中的画面检查。
+
+## 复核 Agent 做出的选择
+
+对同一任务的所有完整分支直接从生成机已保存的块导出。使用运行时同一环境和编码器，脚本会核对重新导出的提交版与原片完全一致。以下命令的 `$RUN` 是单个已交付任务的工作目录，含 `data/final.json`。目标目录应为新目录。把它连同 `hashes.json` 复制到复核机的 `work/choices/exports/m06D`。复核无需重新运行 Diffusion。
+
+```sh
+PYTHONPATH=. python benchmarks/motion20/method_evidence.py "$RUN" --export-candidates exports/m06D
+python benchmarks/motion20/method_choice.py work/trial work/choices m06D --judge
+```
+
+支持同一任务的 2 至 4 条完整分支。固定将同种子其他条件按 A、B、C、D 顺序补足四路后随机打乱。评审看不到条件、生成顺序和入选状态。只有本次生成的落选分支通过而提交版未通过，才是 `missed_pass`。参考片通过不计。匿名顺序、各视频哈希和首次判断均冻结。单独看补充评审中严重性降低与完全通过的差异。
+
+新增条件可在独立输出目录中与固定的三条原片一起复核。先用 `method_metrics.py` 采集新增条件的证据。以下命令对 A、B、D、E 重新盲评。保留原 A、B、C、D 结论，两个候选集的排名不合并。
+
+```sh
+python benchmarks/motion20/method_choice.py work/trial work/motion m03E m08E m13E --against ABD --judge
+```
+
+新版 `method_evidence.py` 还收集未入选分支各块的 RGB 和 latent 摘要。`timeline.csv` 中 `computed_sources` 和 `full_clip_sources` 是实际算过及被完整候选继承的来源数，`distinct_rgb` 和 `full_clip_distinct_rgb` 是对应的不重复像素结果数。旧版收据缺少摘要时不推算。`computed_after_first_clip` 记录第一条成片完成后在该位置成功计算的次数。`budget_left_at_first_clip` 扣除了此前所有计费尝试。用评审的 `case,arm,first_block` 对齐时间表中的 `case,arm,block`。首错块由独立评审事后标出，这些诊断只用于离线研究。

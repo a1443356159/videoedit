@@ -40,8 +40,13 @@ def collect(root):
             "latent": 0,
         },
     )
+    outputs = {}
     for file in data.glob("*/b*/trace.json"):
         tr = load(file)
+        branch = file.parent.parent.name
+        if tr["seed"] != task["seed"] or file.parent.name != f"b{tr['block']:04}":
+            raise ValueError("Mismatched output trace")
+        outputs.setdefault(branch, {})[str(tr["block"])] = [tr["rgb"], tr["latent"]]
         meta = tr.get("intervention", {})
         for item in ("extra_predictions", "extra_prefill"):
             costs[item] += meta.get(item, 0)
@@ -68,13 +73,40 @@ def collect(root):
         "selection": final,
         "branches": branches,
         "cost": costs,
+        "outputs": outputs,
         "trace": traces,
         "sha256": hashlib.sha256((data / "final.mp4").read_bytes()).hexdigest(),
     }
 
 
+def export_candidates(root, dest, record):
+    """Re-encode every complete path from the saved arrays without diffusion."""
+    from videoedit.free.session import Session, name_of
+
+    session = Session(root / "data", record["task"], None)
+    paths = [
+        name_of(k)
+        for k, v in record["branches"].items()
+        if v["end"] == record["task"]["blocks"]
+    ]
+    dest.mkdir(parents=True, exist_ok=False)
+    hashes = {}
+    for name in paths:
+        file = dest / (name + ".mp4")
+        session.export(name, file)
+        hashes[name] = hashlib.sha256(file.read_bytes()).hexdigest()
+    if hashes[record["selection"]["name"]] != record["sha256"]:
+        raise ValueError("Re-export did not reproduce the original submission")
+    (dest / "hashes.json").write_text(json.dumps(hashes), encoding="utf8")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
+    p.add_argument("--export-candidates", type=Path)
     args = p.parse_args()
-    print(json.dumps(collect(args.root)))
+    record = collect(args.root)
+    if args.export_candidates:
+        export_candidates(args.root, args.export_candidates, record)
+    else:
+        print(json.dumps(record))

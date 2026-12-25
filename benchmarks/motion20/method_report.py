@@ -9,7 +9,7 @@ from statistics import mean, median
 
 from method_bench import DIMS, SUITES
 from method_judge import protocol, unblind
-from method_metrics import summary, write_csv
+from method_metrics import events, summary, write_csv
 from method_run import cases, read
 
 PAIRS = ("BA", "CA", "DC", "DA")
@@ -18,6 +18,52 @@ PAIRS = ("BA", "CA", "DC", "DA")
 def clean_frames(b):
     # Time observed before the first sustained serious error, censored at clip end.
     return 381 if b is None else max(0, (b - 1) * 12 - 3)
+
+
+def coverage(content, log):
+    """Count successful computations at each position, including abandoned paths.
+
+    Two descendants using the same saved block count once. Different computations
+    can still produce identical images. This is a search diagnostic, not quality.
+    """
+    horizon = content["task"]["blocks"]
+    full = [b["owners"] for b in content["branches"].values() if b["end"] == horizon]
+    if not full or any(len(owners) != horizon for owners in full):
+        raise ValueError("Incomplete ownership record")
+    attempts = [t for t in log if t["kind"] == "compute"]
+    by_block = defaultdict(dict)
+    for i, t in enumerate(attempts, 1):
+        if not t["ok"]:
+            continue
+        at = by_block[t["block"]]
+        if t["branch"] in at:
+            raise ValueError("Repeated successful computation of a saved block")
+        at[t["branch"]] = i
+    if not by_block[horizon]:
+        raise ValueError("No completed clip")
+    first_full = min(by_block[horizon].values())
+    for block, owners in enumerate(zip(*full, strict=True), 1):
+        at = by_block[block]
+        if not set(owners).issubset(at):
+            raise ValueError("Missing computation for a retained block")
+        counts = {
+            "computed_sources": len(at),
+            "full_clip_sources": len(set(owners)),
+            "computed_after_first_clip": sum(i > first_full for i in at.values()),
+            "budget_left_at_first_clip": content["task"]["limit"] - first_full,
+        }
+        if "outputs" in content:
+            saved = {k: content["outputs"][k][str(block)] for k in at}
+            chosen = content["branches"][content["selection"]["name"]]["owners"]
+            tr = content["trace"][block - 1]
+            if saved[chosen[block - 1]] != [tr["rgb"], tr["latent"]]:
+                raise ValueError("Selected block has different output hashes")
+            for i, kind in enumerate(("rgb", "latent")):
+                counts[f"distinct_{kind}"] = len({v[i] for v in saved.values()})
+                counts[f"full_clip_distinct_{kind}"] = len(
+                    {saved[k][i] for k in owners}
+                )
+        yield counts
 
 
 def timeline(content):
@@ -189,7 +235,11 @@ def report(root, dest, sessions=None):
         trials.append(row)
         if row["submitted"]:
             evidence = read(receipt.parent / "evidence.json")
-            blocks.extend({**case, "arm": arm, **t} for t in timeline(evidence))
+            search = coverage(evidence, events(receipt.parent / "events.jsonl"))
+            blocks.extend(
+                {**case, "arm": arm, **t, **s}
+                for t, s in zip(timeline(evidence), search, strict=True)
+            )
         by_case[key][arm] = row
         if len(by_case[key]) < 4:
             continue

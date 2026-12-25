@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import sys
@@ -14,10 +15,11 @@ sys.path.insert(0, str(STUDY))
 import method_suite as suite
 from method_bench import schedule as schedule_benchmark
 from method_calibration import calibrate, reference, rolloff, tail_pressure
+from method_choice import audit, candidates
 from method_judge import DIMENSIONS, PROTOCOL, judge, protocol, unblind, verdict
 from method_metrics import decisions
 from method_recurrence import correlation, occupancy_gain
-from method_report import aggregate, clean_frames, pairs, scores, timeline
+from method_report import aggregate, clean_frames, coverage, pairs, scores, timeline
 from method_review import complete, save_sheet
 from method_run import cases, checked, put, run
 from method_stride import ground_model, pose_controls, schedule
@@ -40,9 +42,76 @@ def ratings():
 
 
 class StudyTests(unittest.TestCase):
+    def test_choice_preserves_arms_and_only_credits_own_alternatives(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d) / "base"
+            out = Path(d) / "more"
+            for arm in "ABDE":
+                folder = (out if arm == "E" else base) / ("m03" + arm)
+                folder.mkdir(parents=True)
+                final = folder / "final.mp4"
+                final.write_bytes(arm.encode())
+                record = {
+                    "case": "m03",
+                    "arm": arm,
+                    "task": {"blocks": 1, "prompt": "action"},
+                    "selection": {"name": "take"},
+                    "sha256": hashlib.sha256(final.read_bytes()).hexdigest(),
+                    "branches": {
+                        name: {"start": 1, "end": 1, "source": None}
+                        for name in ("take", "second")
+                    },
+                }
+                put(folder / "receipt.json", record)
+                put(folder / "evidence.json", record)
+                if arm == "D":
+                    exported = out / "exports" / "m03D"
+                    exported.mkdir(parents=True)
+                    (exported / "second.mp4").write_bytes(b"other")
+                    put(
+                        exported / "hashes.json",
+                        {
+                            "take": record["sha256"],
+                            "second": hashlib.sha256(b"other").hexdigest(),
+                        },
+                    )
+                    (folder / "events.jsonl").write_text(
+                        "".join(
+                            json.dumps(
+                                {"kind": "compute", "block": 1, "branch": k, "ok": True}
+                            )
+                            + "\n"
+                            for k in record["branches"]
+                        )
+                    )
+
+            def review(root, key, trusted):
+                packet = root / "review" / key / "private.json"
+                order = json.loads(packet.read_bytes())["order"]
+                return {
+                    slot: {"pass": name in ("A", "B")}
+                    for slot, name in zip("WXYZ", order, strict=True)
+                }
+
+            with (
+                patch("method_choice.write_packet"),
+                patch("method_choice.judge", side_effect=review),
+            ):
+                extra = audit(base, out, "m03E", assess=True, against="ABD")
+                self.assertEqual(set(extra["verdict"]), set("ABDE"))
+                self.assertNotIn("missed_pass", extra)
+                choice = audit(base, out, "m03D", assess=True)
+                self.assertFalse(choice["missed_pass"])
+                self.assertTrue(choice["verdict"]["A"]["pass"])
+                (exported / "second.mp4").write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "Unverified"):
+                    audit(base, out, "m03D")
+                with self.assertRaisesRegex(ValueError, "different controls"):
+                    audit(base, out, "m03E", against="AAB")
+
     def test_revisions_are_distinct_from_continuation_and_submission(self):
         archive = {
-            "task": {"blocks": 3},
+            "task": {"blocks": 3, "limit": 8},
             "selection": {"name": "first"},
             "branches": {
                 "prefix": {"source": None, "start": 1, "end": 2},
@@ -69,6 +138,43 @@ class StudyTests(unittest.TestCase):
         self.assertEqual(stats["computed_after_first_full"], 3)
         self.assertEqual(stats["selected_completion_index"], 1)
         self.assertRaises(ValueError, decisions, archive, events[:3])
+        self.assertEqual(candidates(archive, events), ["first", "later"])
+        archive["selection"]["name"] = "later"
+        self.assertEqual(candidates(archive, events), ["later", "first"])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            candidates(archive, events + [events[2]])
+        branches = archive["branches"]
+        branches["first"]["owners"] = ["prefix", "prefix", "first"]
+        branches["later"]["owners"] = ["prefix", "later", "later"]
+        rows = list(coverage(archive, events))
+        self.assertEqual([r["computed_sources"] for r in rows], [1, 2, 2])
+        self.assertEqual([r["full_clip_sources"] for r in rows], [1, 2, 2])
+        self.assertEqual([r["computed_after_first_clip"] for r in rows], [0, 1, 1])
+        self.assertEqual(rows[0]["budget_left_at_first_clip"], 5)
+        with self.assertRaisesRegex(ValueError, "Missing computation"):
+            list(coverage(archive, events[1:]))
+        archive["outputs"] = {
+            "prefix": {"1": ["a", "A"], "2": ["b", "B"]},
+            "first": {"3": ["c", "C"]},
+            "later": {"2": ["b", "B2"], "3": ["d", "D"]},
+        }
+        archive["trace"] = [
+            {"rgb": rgb, "latent": latent}
+            for rgb, latent in [("a", "A"), ("b", "B2"), ("d", "D")]
+        ]
+        rows = list(coverage(archive, events))
+        self.assertEqual([r["distinct_rgb"] for r in rows], [1, 1, 2])
+        self.assertEqual([r["full_clip_distinct_latent"] for r in rows], [1, 2, 2])
+        archive["trace"][1]["latent"] = "bad"
+        with self.assertRaisesRegex(ValueError, "different output hashes"):
+            list(coverage(archive, events))
+        del archive["outputs"]
+        archive["selection"]["name"] = "first"
+        branches["later"].update(end=2, owners=["prefix", "later"])
+        partial = events[:4]
+        self.assertEqual(list(coverage(archive, partial))[1]["full_clip_sources"], 1)
+        with self.assertRaisesRegex(ValueError, "two to four"):
+            candidates(archive, partial)
 
     def test_blind_skill_and_seal(self):
         rows = {
