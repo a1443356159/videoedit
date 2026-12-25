@@ -15,6 +15,7 @@ import method_suite as suite
 from method_bench import schedule as schedule_benchmark
 from method_calibration import calibrate, reference, rolloff, tail_pressure
 from method_judge import DIMENSIONS, PROTOCOL, judge, protocol, unblind, verdict
+from method_metrics import decisions
 from method_recurrence import correlation, occupancy_gain
 from method_report import aggregate, clean_frames, pairs, scores, timeline
 from method_review import complete, save_sheet
@@ -39,6 +40,36 @@ def ratings():
 
 
 class StudyTests(unittest.TestCase):
+    def test_revisions_are_distinct_from_continuation_and_submission(self):
+        archive = {
+            "task": {"blocks": 3},
+            "selection": {"name": "first"},
+            "branches": {
+                "prefix": {"source": None, "start": 1, "end": 2},
+                "first": {"source": "prefix", "start": 3, "end": 3},
+                "later": {"source": "first", "start": 2, "end": 3},
+                "fail": {"source": "later", "start": 3, "end": 2},
+            },
+        }
+        events = [
+            {"kind": "compute", "block": b, "ok": name != "fail", "branch": name}
+            for name, b in [
+                ("prefix", 1),
+                ("prefix", 2),
+                ("first", 3),
+                ("later", 2),
+                ("later", 3),
+                ("fail", 3),
+            ]
+        ]
+        stats = decisions(archive, events)
+        self.assertEqual(stats["complete_candidates"], 2)
+        self.assertEqual(stats["prefix_revisions"], 1)
+        self.assertEqual(stats["max_revised_blocks"], 2)
+        self.assertEqual(stats["computed_after_first_full"], 3)
+        self.assertEqual(stats["selected_completion_index"], 1)
+        self.assertRaises(ValueError, decisions, archive, events[:3])
+
     def test_blind_skill_and_seal(self):
         rows = {
             k: {**v, **dict.fromkeys(DIMENSIONS, "ok")}

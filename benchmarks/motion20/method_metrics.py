@@ -39,6 +39,41 @@ def download(folder, host, script):
         data.write_text(json.dumps(json.loads(raw)), encoding="utf8")
 
 
+def decisions(content, evs):
+    """Observable search behavior, without inferring why a branch was selected."""
+    branches = content["branches"]
+    selected = content["selection"]["name"]
+    horizon = content["task"]["blocks"]
+    attempts = [t for t in evs if t["kind"] == "compute"]
+    full = [
+        (i, t["branch"])
+        for i, t in enumerate(attempts, 1)
+        if t["block"] == horizon and t["ok"]
+    ]
+    names = [name for _, name in full]
+    if selected not in names or set(names) != {
+        key for key, b in branches.items() if b["end"] == horizon
+    }:
+        raise ValueError("Completion events do not match branches")
+    overlapping = [
+        branches[b["source"]]["end"] - b["start"] + 1
+        for b in branches.values()
+        if b["source"]
+        and b["start"] <= b["end"]
+        and b["start"] <= branches[b["source"]]["end"]
+    ]
+    return {
+        "opening_attempts": sum(
+            b["start"] == 1 and b["end"] > 0 for b in branches.values()
+        ),
+        "prefix_revisions": len(overlapping),
+        "max_revised_blocks": max(overlapping, default=0),
+        "complete_candidates": len(full),
+        "computed_after_first_full": len(attempts) - full[0][0],
+        "selected_completion_index": names.index(selected) + 1,
+    }
+
+
 def summary(folder):
     r = load(folder / "receipt.json")
     a = r["agent"]
@@ -77,6 +112,7 @@ def summary(folder):
     trace = content["trace"]
     owners = content["branches"][r["selection"]["name"]]["owners"]
     metrics.update(content["cost"])
+    metrics.update(decisions(content, evs))
     metrics["branches"] = len(content["branches"])
     metrics["retained_branches"] = len(set(owners))
     metrics["unused_blocks"] = metrics["computed"] - len(owners)

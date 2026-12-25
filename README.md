@@ -1,6 +1,6 @@
 # videoedit
 
-**研究主线**　[Agent 构建可执行的运动和物理模型，Diffusion 负责局部渲染](docs/executable-motion.md)。分开验证模型是否合理、渲染是否执行了约束、长程状态是否真的延缓错误累积。
+**研究主线**　[Agent 如何自主使用视频生成工具](docs/agent-decisions.md)。在同等预算下，研究它如何发现风险、选择办法、根据真实后续调整决策，以及从自己的候选中选出成片。Diffusion 提供预测与渲染，[运动建模](docs/executable-motion.md)、像素编程和历史选择按需使用。
 
 **独立评审**　[评审指南](skills/video-verifier/SKILL.md)要求先按原指令逐片检查，再做匿名比较，记录持续错误和严重瞬时问题的时段。新的四组实验只用独立 Agent 验收。[已有结果](benchmarks/motion20/method_results.md)保留历史评测供追溯。
 
