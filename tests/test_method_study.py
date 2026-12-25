@@ -15,7 +15,7 @@ import method_suite as suite
 from method_calibration import calibrate, reference, rolloff, tail_pressure
 from method_judge import unblind, verdict
 from method_recurrence import correlation, occupancy_gain
-from method_report import aggregate, clean_frames, pairs, scores
+from method_report import aggregate, clean_frames, pairs, scores, timeline
 from method_review import complete, save_sheet
 from method_run import cases, checked, put, run
 
@@ -34,6 +34,46 @@ def ratings():
 
 
 class StudyTests(unittest.TestCase):
+    def test_visible_timeline_separates_alternative_from_primary_history(self):
+        content = {
+            "branches": {"v": {"owners": ["base"] * 7 + ["v"] * 25}},
+            "selection": {"name": "v"},
+            "trace": [{"block": i, "edits": []} for i in range(1, 33)],
+        }
+        content["trace"][7].update(
+            intervention={
+                "read": [1, 2, 3, 4, 5, 7],
+                "reread": {"ids": [5, 6, 7], "steps": [1, 2]},
+            },
+            edits=[{"step": 4, "kind": "rgb"}],
+        )
+        rows = list(timeline(content))
+        self.assertEqual(rows[0]["first_frame"], 1)
+        self.assertEqual(rows[1]["first_frame"], 10)
+        self.assertEqual(rows[-1]["last_frame"], 381)
+        self.assertTrue(rows[7]["branch_change"])
+        self.assertFalse(rows[8]["branch_change"])
+        self.assertEqual(rows[7]["contiguous_recent"], 1)
+        self.assertEqual(rows[8]["contiguous_recent"], 5)
+        self.assertEqual(rows[7]["alternative_steps"], "1 2")
+        self.assertEqual(rows[7]["edits"], "rgb@4")
+
+    def test_late_failure_is_distinct_from_a_bad_opening_and_a_short_glitch(self):
+        rows = []
+        for b, ref in [(1, None), (3, 5), (None, 6), (None, None)]:
+            r = ratings()
+            r["B"]["first_block"], r["A"]["first_block"] = b, ref
+            rows.append({"scene": "s", "split": "all", **pairs(r)[0]})
+        g = next(aggregate(rows))
+        self.assertEqual(g["post_opening_n"], 3)
+        self.assertEqual(g["post_opening_delayed"], 1)
+        self.assertEqual(g["post_opening_earlier"], 1)
+        self.assertEqual(g["post_opening_median_frames"], 0)
+        self.assertEqual(g["both_censored"], 1)
+        self.assertEqual(g["new_severe"], 4)
+        self.assertEqual(g["lost_pass"], 4)
+        self.assertIsNone(next(aggregate(rows[:1]))["post_opening_mean_frames"])
+
     def test_disconnected_fetch_does_not_restart_the_agent(self):
         with (
             tempfile.TemporaryDirectory() as tmp,

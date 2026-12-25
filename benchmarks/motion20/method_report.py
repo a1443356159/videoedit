@@ -20,6 +20,33 @@ def clean_frames(b):
     return 381 if b is None else max(0, (b - 1) * 12 - 3)
 
 
+def timeline(content):
+    """Selected trajectory only. A reread is separate from the primary context."""
+    owners = content["branches"][content["selection"]["name"]]["owners"]
+    for b, (owner, tr) in enumerate(zip(owners, content["trace"], strict=True), 1):
+        if tr["block"] != b:
+            raise ValueError("Trace not in block order")
+        req = tr.get("intervention", {})
+        default = list(range(1, b)) if b <= 7 else [1, *range(b - 5, b)]
+        ids = req.get("read", default)
+        recent = 0
+        while b - recent - 1 >= 1 and b - recent - 1 in ids:
+            recent += 1
+        alt = req.get("reread", {})
+        yield {
+            "block": b,
+            "first_frame": clean_frames(b) + 1,
+            "last_frame": clean_frames(b + 1),
+            "branch_change": b > 1 and owner != owners[b - 2],
+            "read": " ".join(map(str, ids)),
+            "contiguous_recent": recent,
+            "alternative_read": " ".join(map(str, alt.get("ids", []))),
+            "alternative_steps": " ".join(map(str, alt.get("steps", []))),
+            "patched_sites": req.get("patch_kv", {}).get("active", 0),
+            "edits": " ".join(f"{e['kind']}@{e['step']}" for e in tr["edits"]),
+        }
+
+
 def pairs(rows):
     results = []
     for current, base in PAIRS:
@@ -40,6 +67,7 @@ def pairs(rows):
                 "fixed_sustained": ref["first_block"] is not None
                 and r["first_block"] is None,
                 "opening_error": r["first_block"] == 1 or ref["first_block"] == 1,
+                "both_censored": r["first_block"] is None and ref["first_block"] is None,
                 "pass_delta": int(r["pass"]) - int(ref["pass"]),
                 "delta_frames_observed": clean_frames(r["first_block"])
                 - clean_frames(ref["first_block"]),
@@ -54,6 +82,10 @@ def aggregate(rows):
         for group in {row["scene"], row["split"]}:
             groups[group, row["comparison"]].append(row)
     for (group, comparison), items in sorted(groups.items()):
+        # Diagnostic slice only. The opening can itself be affected by the agent.
+        later = [
+            x["delta_frames_observed"] for x in items if not x["opening_error"]
+        ]
         yield {
             "group": group,
             "comparison": comparison,
@@ -75,6 +107,14 @@ def aggregate(rows):
             },
             "median_delta_frames": median(x["delta_frames_observed"] for x in items),
             "mean_delta_frames": mean(x["delta_frames_observed"] for x in items),
+            "gained_pass": sum(x["pass_delta"] > 0 for x in items),
+            "lost_pass": sum(x["pass_delta"] < 0 for x in items),
+            "both_censored": sum(x["both_censored"] for x in items),
+            "post_opening_n": len(later),
+            "post_opening_delayed": sum(d > 0 for d in later),
+            "post_opening_earlier": sum(d < 0 for d in later),
+            "post_opening_median_frames": median(later) if later else None,
+            "post_opening_mean_frames": mean(later) if later else None,
         }
 
 
@@ -123,6 +163,7 @@ def report(root, dest, sessions=None):
     entries = cases()
     by_case = defaultdict(dict)
     trials, reviews, comparisons, metrics, assessors = [], [], [], [], []
+    blocks = []
     for receipt in sorted(root.glob("*/receipt.json")):
         record = read(receipt)
         key, arm = record["case"], record["arm"]
@@ -144,6 +185,9 @@ def report(root, dest, sessions=None):
             "images": images(sessions, record["agent"].get("session")),
         }
         trials.append(row)
+        if row["submitted"]:
+            evidence = read(receipt.parent / "evidence.json")
+            blocks.extend({**case, "arm": arm, **t} for t in timeline(evidence))
         by_case[key][arm] = row
         if len(by_case[key]) < 4:
             continue
@@ -170,6 +214,7 @@ def report(root, dest, sessions=None):
     dest.mkdir(parents=True, exist_ok=True)
     for name, rows in [
         ("generation", trials),
+        ("timeline", blocks),
         ("reviews", reviews),
         ("verification", assessors),
         ("paired", comparisons),
